@@ -12,7 +12,7 @@ const applications = [
     category: "Environmental Control",
     title: "Condensation Prevention",
     description: "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
-    image: "/applications/condensation.jpg",
+    image: "/product/IMG_1156.JPG",
     className: "md:col-span-8 md:row-span-2",
     initialAnimation: { opacity: 0, x: -100, y: 0 }, // Slide from left
   },
@@ -20,7 +20,7 @@ const applications = [
     category: "Environmental Control",
     title: "Corrosion & Rust Control",
     description: "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
-    image: "/applications/corrosion.jpg",
+    image: "/product/IMG_1149.JPG",
     className: "md:col-span-4 md:row-span-1",
     initialAnimation: { opacity: 0, x: 0, y: -100 }, // Slide from top
   },
@@ -28,7 +28,7 @@ const applications = [
     category: "Process Application",
     title: "Product Drying",
     description: "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
-    image: "/applications/drying.jpg",
+    image: "/product/IMG_1233.JPG",
     className: "md:col-span-4 md:row-span-1",
     initialAnimation: { opacity: 0, x: 100, y: 0 }, // Slide from right
   },
@@ -36,7 +36,7 @@ const applications = [
     category: "Environmental Control",
     title: "Mould & Mildew Prevention",
     description: "Eliminate the moisture needed for fungus to establish in archival and food storage.",
-    image: "/applications/mould.jpg",
+    image: "/product/IMG_1190.JPG",
     className: "md:col-span-4 md:row-span-1",
     initialAnimation: { opacity: 0, x: -100, y: 100 }, // Slide from bottom-left
   },
@@ -44,7 +44,7 @@ const applications = [
     category: "Process Application",
     title: "Moisture Regain Prevention",
     description: "Protect hygroscopic materials like cocoa and spices after initial drying.",
-    image: "/applications/moisture.jpg",
+    image: "/product/IMG_1398.JPG",
     className: "md:col-span-4 md:row-span-1",
     initialAnimation: { opacity: 0, x: 0, y: 100 }, // Slide from bottom
   },
@@ -52,7 +52,7 @@ const applications = [
     category: "Process Application",
     title: "Ultra-Low Dew Point Drying",
     description: "Sustained −40°C dew points for lithium battery and dry room assembly.",
-    image: "/applications/ultra-low.jpg",
+    image: "/product/IMG_1296.JPG",
     className: "md:col-span-4 md:row-span-1",
     initialAnimation: { opacity: 0, x: 100, y: 100 }, // Slide from bottom-right
   },

@@ -1,10 +1,12 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -19,74 +21,79 @@ const textVariants: Variants = {
 
 export function HeroSection() {
   return (
-    <section className="from-primary-light via-primary-light/40 to-background relative flex min-h-screen w-full flex-col items-center justify-center gap-6 overflow-hidden bg-linear-to-b px-6 py-16 text-center">
-      <motion.div
-        aria-hidden
-        className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-white/60 blur-3xl"
-        animate={{ x: [0, 30, -10, 0], y: [0, -20, 15, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+    <section className="relative flex min-h-screen w-full items-center overflow-hidden px-6 py-16 sm:px-12 lg:px-20">
+      <Image
+        src="/product/hero.JPG"
+        alt="Casilica dehumidification units staged for dispatch at the manufacturing facility"
+        fill
+        priority
+        className="object-cover object-[75%_center]"
+        sizes="100vw"
       />
-      <motion.div
-        aria-hidden
-        className="bg-primary/25 absolute -right-24 -bottom-24 h-96 w-96 rounded-full blur-3xl"
-        animate={{ x: [0, -25, 15, 0], y: [0, 20, -15, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/55 to-black/15" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/20" />
 
-      <motion.span
-        custom={0}
-        initial="hidden"
-        animate="visible"
-        variants={textVariants}
-        className="bg-background/90 text-primary relative rounded-full px-4 py-1 text-xs font-medium tracking-wide uppercase shadow-sm"
-      >
-        Industrial Climate Control
-      </motion.span>
+      <div className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-6 text-left">
+        <motion.span
+          custom={0}
+          initial="hidden"
+          animate="visible"
+          variants={textVariants}
+          className="bg-background/90 text-primary rounded-full px-4 py-1 text-xs font-medium tracking-wide uppercase shadow-sm"
+        >
+          Industrial Climate Control
+        </motion.span>
 
-      <motion.h1
-        custom={0.1}
-        initial="hidden"
-        animate="visible"
-        variants={textVariants}
-        className="from-primary to-primary-dark relative max-w-3xl bg-linear-to-r bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl"
-      >
-        Dehumidification, Air Cooling &amp; Air-Conditioning Equipment
-      </motion.h1>
+        <motion.h1
+          custom={0.1}
+          initial="hidden"
+          animate="visible"
+          variants={textVariants}
+          className="mt-6 text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
+        >
+          Dehumidification, Air Cooling
+          <br />
+          &amp; Air-Conditioning Equipment
+        </motion.h1>
 
-      <motion.p
-        custom={0.2}
-        initial="hidden"
-        animate="visible"
-        variants={textVariants}
-        className="relative max-w-2xl text-lg text-zinc-600"
-      >
-        {siteConfig.description}
-      </motion.p>
+        <motion.p
+          custom={0.2}
+          initial="hidden"
+          animate="visible"
+          variants={textVariants}
+          className="max-w-md text-lg text-zinc-200"
+        >
+          {siteConfig.description}
+        </motion.p>
 
-      <motion.div
-        custom={0.3}
-        initial="hidden"
-        animate="visible"
-        variants={textVariants}
-        className="relative flex gap-3"
-      >
-        <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-          <Link
-            href="#products"
-            className={buttonVariants({ variant: "primary", size: "lg" })}
-          >
-            Explore Products
-          </Link>
+        <motion.div
+          custom={0.3}
+          initial="hidden"
+          animate="visible"
+          variants={textVariants}
+          className="flex gap-3"
+        >
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="#products"
+              className={buttonVariants({ variant: "primary", size: "lg" })}
+            >
+              Explore Products
+            </Link>
+          </motion.div>
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="#about"
+              className={cn(
+                buttonVariants({ variant: "secondary", size: "lg" }),
+                "border-white text-white hover:bg-white/10",
+              )}
+            >
+              Learn More
+            </Link>
+          </motion.div>
         </motion.div>
-        <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-          <Link
-            href="#about"
-            className={buttonVariants({ variant: "secondary", size: "lg" })}
-          >
-            Learn More
-          </Link>
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
