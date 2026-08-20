@@ -20,41 +20,41 @@ export function AboutSection() {
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section ref={containerRef} id="about" className="relative bg-white border-t border-black/5 py-24 lg:py-40 overflow-hidden">
-      
+    <section ref={containerRef} id="about" className="sticky top-16 z-0 flex h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden border-t border-black/5 bg-white py-6 lg:py-8">
+
       {/* Background Decor */}
       <div className="absolute top-[20%] left-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-primary-light/10 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="container mx-auto px-6 md:px-12 lg:px-24">
-        
+      <div className="container mx-auto flex h-full min-h-0 flex-col px-6 md:px-12 lg:px-24">
+
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start mb-20 lg:mb-28">
+        <div className="flex shrink-0 flex-col lg:flex-row gap-8 lg:gap-24 items-start mb-6 lg:mb-8">
           <div className="w-full lg:w-1/2 relative z-10">
             <Reveal>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 backdrop-blur-md px-4 py-2 text-xs font-bold text-primary shadow-sm tracking-widest uppercase">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 backdrop-blur-md px-4 py-2 text-xs font-bold text-primary shadow-sm tracking-widest uppercase">
                 About Casilica
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="text-5xl lg:text-7xl font-black tracking-tight text-zinc-900 leading-[1.05]">
-                Engineered for <br className="hidden lg:block"/>
+              <h2 className="text-4xl lg:text-6xl font-black tracking-tight text-zinc-900 leading-[1.05]">
+                Engineered for{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Efficiency</span>
               </h2>
             </Reveal>
           </div>
-          
-          <div className="w-full lg:w-1/2 lg:pt-4 relative z-10">
+
+          <div className="w-full lg:w-1/2 relative z-10">
             <Reveal delay={0.2}>
-              <p className="text-xl lg:text-2xl font-medium leading-relaxed text-zinc-600 mb-8">
+              <p className="text-base lg:text-xl font-medium leading-relaxed text-zinc-600 mb-4">
                 {siteConfig.about}
               </p>
             </Reveal>
-            
+
             <Reveal delay={0.3}>
               <Link
                 href="#products"
-                className="group inline-flex items-center gap-2 text-lg font-bold text-primary hover:text-primary-light transition-colors"
+                className="group inline-flex items-center gap-2 text-base lg:text-lg font-bold text-primary hover:text-primary-light transition-colors"
               >
                 <span className="relative overflow-hidden">
                   <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Discover Our Solutions</span>
@@ -67,7 +67,7 @@ export function AboutSection() {
         </div>
 
         {/* Massive Premium Image Presentation */}
-        <CurtainReveal className="relative w-full aspect-[4/3] md:aspect-[21/9] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl">
+        <CurtainReveal className="relative w-full min-h-0 flex-1 rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl">
           <motion.div
             style={{ y }}
             initial={{ scale: 1.15 }}

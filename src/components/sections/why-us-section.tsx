@@ -110,7 +110,7 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
 
 export function WhyUsSection() {
   return (
-    <section className="relative overflow-hidden border-t border-black/5 bg-white px-6 py-32">
+    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-32 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
       {/* Animated Background Blobs */}
       <motion.div
         animate={{
