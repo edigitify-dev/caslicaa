@@ -14,7 +14,7 @@ const applications = [
     description: "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
     image: "/product/IMG_1156.JPG",
     className: "md:col-span-8 md:row-span-2",
-    initialAnimation: { opacity: 0, x: -100, y: 0 }, // Slide from left
+    initialAnimation: { opacity: 0, x: -32, y: 0 }, // Slide from left
   },
   {
     category: "Environmental Control",
@@ -22,7 +22,7 @@ const applications = [
     description: "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
     image: "/product/IMG_1149.JPG",
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 0, y: -100 }, // Slide from top
+    initialAnimation: { opacity: 0, x: 0, y: -32 }, // Slide from top
   },
   {
     category: "Process Application",
@@ -30,7 +30,7 @@ const applications = [
     description: "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
     image: "/product/IMG_1233.JPG",
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 100, y: 0 }, // Slide from right
+    initialAnimation: { opacity: 0, x: 32, y: 0 }, // Slide from right
   },
   {
     category: "Environmental Control",
@@ -38,7 +38,7 @@ const applications = [
     description: "Eliminate the moisture needed for fungus to establish in archival and food storage.",
     image: "/product/IMG_1190.JPG",
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: -100, y: 100 }, // Slide from bottom-left
+    initialAnimation: { opacity: 0, x: -24, y: 24 }, // Slide from bottom-left
   },
   {
     category: "Process Application",
@@ -46,7 +46,7 @@ const applications = [
     description: "Protect hygroscopic materials like cocoa and spices after initial drying.",
     image: "/product/IMG_1398.JPG",
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 0, y: 100 }, // Slide from bottom
+    initialAnimation: { opacity: 0, x: 0, y: 32 }, // Slide from bottom
   },
   {
     category: "Process Application",
@@ -54,7 +54,7 @@ const applications = [
     description: "Sustained −40°C dew points for lithium battery and dry room assembly.",
     image: "/product/IMG_1296.JPG",
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 100, y: 100 }, // Slide from bottom-right
+    initialAnimation: { opacity: 0, x: 24, y: 24 }, // Slide from bottom-right
   },
 ];
 
@@ -94,12 +94,13 @@ export function ApplicationsSection() {
               initial={app.initialAnimation}
               whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ 
-                duration: 0.8, 
-                delay: index * 0.15, 
-                ease: [0.16, 1, 0.3, 1] // Custom spring-like easing for a premium feel
+              transition={{
+                duration: 0.6,
+                delay: Math.min(index, 3) * 0.06,
+                ease: [0.16, 1, 0.3, 1], // Fast-start decelerate — no slow ramp-up, no pause
               }}
-              className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-xl transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 ${app.className}`}
+              style={{ willChange: "transform, opacity" }}
+              className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-xl transition-shadow duration-500 hover:shadow-2xl hover:shadow-primary/20 ${app.className}`}
             >
               {/* Background Image */}
               <div className="absolute inset-0 z-0">
