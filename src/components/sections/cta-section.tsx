@@ -3,9 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export function CtaSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,48 +12,42 @@ export function CtaSection() {
     offset: ["start end", "end start"]
   });
 
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.9, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0.5, 1]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [0.95, 1]);
 
   return (
-    <section ref={ref} className="bg-white px-6 py-32 border-t border-black/5 pb-40">
+    <section ref={ref} className="bg-zinc-50 px-6 py-16 md:py-24 border-t border-black/5">
       <motion.div 
-        style={{ scale, opacity }}
-        className="relative mx-auto max-w-5xl overflow-hidden rounded-[3rem] bg-zinc-900 px-6 py-24 text-center shadow-2xl sm:px-16"
+        style={{ scale }}
+        className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-zinc-950 px-6 py-16 md:py-20 text-center shadow-2xl sm:px-16 border border-zinc-800"
       >
-        <div className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto mb-8 flex h-2 w-24 rounded-full bg-primary"
-          />
-          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            Looking for Engineered <br/><span className="text-primary">Climate Control?</span>
+        {/* Glows */}
+        <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-primary/20 blur-[100px] mix-blend-screen" />
+        <div className="pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-primary-light/10 blur-[100px] mix-blend-screen" />
+
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-bold text-zinc-300 backdrop-blur-md">
+            Ready to upgrade?
+          </div>
+          
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white mb-6">
+            Engineered climate control for <br className="hidden md:block"/>
+            <span className="text-primary-light">maximum efficiency.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-xl text-zinc-400">
-            Explore what Casilica&apos;s dehumidification, air cooling, and
-            air-conditioning systems can do for your facility.
+          
+          <p className="mx-auto max-w-2xl text-lg text-zinc-400 mb-10">
+            Join the industry leaders who rely on Casilica's precision dehumidification and air cooling systems.
           </p>
           
-          <motion.div 
-            className="mt-12 inline-block"
-            whileHover={{ scale: 1.05 }} 
-            whileTap={{ scale: 0.95 }}
-          >
+          <div className="flex flex-col sm:flex-row items-center gap-4">
             <Link
-              href="#products"
-              className={buttonVariants({ variant: "primary", size: "lg", className: "rounded-full px-8 py-6 text-lg font-semibold shadow-lg shadow-primary/20 flex items-center gap-2 group" })}
+              href="#contact"
+              className="group flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-primary-hover hover:scale-105"
             >
-              Explore Products
-              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              Start Your Project
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-          </motion.div>
+          </div>
         </div>
-        
-        {/* Abstract shapes inside CTA */}
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]" />
       </motion.div>
     </section>
   );

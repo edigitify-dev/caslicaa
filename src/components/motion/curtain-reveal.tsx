@@ -18,7 +18,7 @@ export function CurtainReveal({
 }) {
   return (
     <motion.div
-      initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
+      initial={{ clipPath: "inset(0% 50% 0% 50%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.9, delay, ease: EASE }}

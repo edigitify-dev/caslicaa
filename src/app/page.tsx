@@ -4,6 +4,7 @@ import { FacilitySection } from "@/components/sections/facility-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProductsSection } from "@/components/sections/products-section";
 import { ApplicationsSection } from "@/components/sections/applications-section";
+import { ClientSection } from "@/components/sections/client-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
 import { Marquee } from "@/components/ui/marquee";
 
@@ -20,6 +21,7 @@ export default function Home() {
     <>
       <HeroSection />
       <Marquee items={marqueeItems} />
+      <ClientSection />
       <AboutSection />
       <WhyUsSection />
       <ProductsSection />
