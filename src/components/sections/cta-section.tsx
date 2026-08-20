@@ -18,7 +18,7 @@ export function CtaSection() {
     <section ref={ref} className="bg-zinc-50 px-6 py-16 md:py-24 border-t border-black/5">
       <motion.div 
         style={{ scale }}
-        className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-zinc-950 px-6 py-16 md:py-20 text-center shadow-2xl sm:px-16 border border-zinc-800"
+        className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-primary-dark px-6 py-16 md:py-20 text-center shadow-2xl sm:px-16 border border-primary-light/10"
       >
         {/* Glows */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-primary/20 blur-[100px] mix-blend-screen" />

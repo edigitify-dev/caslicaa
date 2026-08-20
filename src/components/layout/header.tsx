@@ -16,7 +16,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-zinc-950/95 backdrop-blur-md border-b border-white/5 shadow-sm py-3" : "bg-zinc-950 border-b border-transparent py-4"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-primary-dark/95 backdrop-blur-md border-b border-white/5 shadow-sm py-3" : "bg-primary-dark border-b border-transparent py-4"}`}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 md:px-12">
         <Link href="/" className="shrink-0 flex items-center gap-3">
           <Image

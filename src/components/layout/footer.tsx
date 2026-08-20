@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="relative bg-zinc-950 border-t border-white/10 overflow-hidden pt-24 pb-12">
+    <footer className="relative bg-primary-dark border-t border-white/10 overflow-hidden pt-24 pb-12">
       <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 lg:gap-8 mb-24">
@@ -17,10 +17,10 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-4">
               {/* Social placeholders */}
-              <div className="h-12 w-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-primary hover:bg-primary/10 transition-all cursor-pointer">
+              <div className="h-12 w-12 rounded-full bg-primary border border-primary-light/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-primary-light hover:bg-primary-light/10 transition-all cursor-pointer">
                 In
               </div>
-              <div className="h-12 w-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-primary hover:bg-primary/10 transition-all cursor-pointer">
+              <div className="h-12 w-12 rounded-full bg-primary border border-primary-light/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-primary-light hover:bg-primary-light/10 transition-all cursor-pointer">
                 Tw
               </div>
             </div>
