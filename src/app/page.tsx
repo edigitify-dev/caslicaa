@@ -1,21 +1,31 @@
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { AboutSection } from "@/components/sections/about-section";
+import { CtaSection } from "@/components/sections/cta-section";
+import { FacilitySection } from "@/components/sections/facility-section";
+import { HeroSection } from "@/components/sections/hero-section";
+import { ProductsSection } from "@/components/sections/products-section";
+import { ApplicationsSection } from "@/components/sections/applications-section";
+import { WhyUsSection } from "@/components/sections/why-us-section";
+import { Marquee } from "@/components/ui/marquee";
+
+const marqueeItems = [
+  "Dehumidification Systems",
+  "Air Cooling Equipment",
+  "Air-Conditioning Systems",
+  "Engineered Solutions",
+  "R&D Driven Efficiency",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-1 items-center justify-center px-6 py-24">
-      <div className="flex max-w-2xl flex-col items-center gap-6 text-center">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          {siteConfig.name}
-        </h1>
-        <p className="text-lg text-zinc-600 dark:text-zinc-400">
-          {siteConfig.description}
-        </p>
-        <div className="flex gap-3">
-          <Button variant="primary">Get started</Button>
-          <Button variant="secondary">Learn more</Button>
-        </div>
-      </div>
-    </div>
+    <>
+      <HeroSection />
+      <Marquee items={marqueeItems} />
+      <AboutSection />
+      <WhyUsSection />
+      <ProductsSection />
+      <ApplicationsSection />
+      <FacilitySection />
+      <CtaSection />
+    </>
   );
 }
