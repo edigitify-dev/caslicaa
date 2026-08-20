@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Wind, Snowflake, ThermometerSun, Settings, Fan, Layers, Activity } from "lucide-react";
+import { ArrowUpRight, Wind, Snowflake, ThermometerSun, Settings, Fan, Layers, Activity, ChevronDown, ChevronUp } from "lucide-react";
 import Image from "next/image";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -12,10 +12,13 @@ const icons = [Wind, Snowflake, ThermometerSun, Settings, Fan, Layers, Activity]
 
 export function ProductsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [showAll, setShowAll] = useState(false);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
+
+  const displayedProducts = showAll ? siteConfig.products : siteConfig.products.slice(0, 4);
 
   return (
     <section id="products" className="relative bg-zinc-50 border-t border-black/5 py-24 lg:py-40" ref={containerRef}>
@@ -63,7 +66,7 @@ export function ProductsSection() {
 
           {/* Scrolling Right Column (Cards) */}
           <div className="w-full lg:w-[60%] flex flex-col gap-12 lg:gap-24 relative z-10 pb-20">
-            {siteConfig.products.map((product, index) => {
+            {displayedProducts.map((product, index) => {
               const Icon = icons[index % icons.length];
               
               return (
@@ -75,6 +78,23 @@ export function ProductsSection() {
                 />
               );
             })}
+
+            {/* View More Button */}
+            {siteConfig.products.length > 4 && (
+              <div className="flex justify-center mt-4">
+                <button
+                  onClick={() => setShowAll(!showAll)}
+                  className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-8 py-4 text-base font-bold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
+                >
+                  <span>{showAll ? "View Less" : "View All Products"}</span>
+                  {showAll ? (
+                    <ChevronUp className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-1" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 transition-transform duration-500 group-hover:translate-y-1" />
+                  )}
+                </button>
+              </div>
+            )}
           </div>
 
         </div>

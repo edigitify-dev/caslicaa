@@ -19,7 +19,7 @@ const textVariants: Variants = {
 
 export function HeroSection() {
   return (
-    <section className="from-primary-light via-primary-light/40 to-background relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-center gap-6 overflow-hidden bg-linear-to-b px-6 py-16 text-center">
+    <section className="from-primary-light via-primary-light/40 to-background relative flex min-h-screen w-full flex-col items-center justify-center gap-6 overflow-hidden bg-linear-to-b px-6 py-16 text-center">
       <motion.div
         aria-hidden
         className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-white/60 blur-3xl"

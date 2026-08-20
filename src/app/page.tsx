@@ -20,13 +20,13 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <Marquee items={marqueeItems} />
-      <ClientSection />
       <AboutSection />
-      <WhyUsSection />
-      <ProductsSection />
       <ApplicationsSection />
+      <WhyUsSection />
+      <Marquee items={marqueeItems} />
+      <ProductsSection />
       <FacilitySection />
+      <ClientSection />
       <CtaSection />
     </>
   );

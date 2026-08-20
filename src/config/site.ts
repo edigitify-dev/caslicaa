@@ -16,30 +16,6 @@ export const siteConfig = {
   ],
   products: [
     {
-      title: "Air Handling Unit - Floor Mounted",
-      description:
-        "Robust floor-mounted units designed for optimal air circulation and climate control.",
-      image: "/products/1 (1).png",
-    },
-    {
-      title: "Air Handling Unit - Ceiling Suspended",
-      description:
-        "Space-saving suspended units engineered for high-efficiency air management.",
-      image: "/products/2 (1).png",
-    },
-    {
-      title: "Plate Type Heat Exchanger Module",
-      description:
-        "Advanced modules for efficient heat transfer and energy conservation.",
-      image: "/products/3 (1).png",
-    },
-    {
-      title: "Cross Flow Heat Exchanger",
-      description:
-        "High-performance cross flow systems for superior thermal recovery.",
-      image: "/products/4 (1).png",
-    },
-    {
       title: "Dehumidifier",
       description:
         "Engineered dehumidification systems for stringent moisture control.",
@@ -56,7 +32,34 @@ export const siteConfig = {
       description:
         "Rotary heat exchangers delivering disruptive technologies for energy efficiency.",
       image: "/products/7.png",
+      
     },
+    {
+      title: "Air Handling Unit - Ceiling Suspended",
+      description:
+        "Space-saving suspended units engineered for high-efficiency air management.",
+      image: "/products/2 (1).png",
+    },
+    {
+      title: "Air Handling Unit - Floor Mounted",
+      description:
+        "Robust floor-mounted units designed for optimal air circulation and climate control.",
+      image: "/products/1 (1).png",
+    },
+    
+    {
+      title: "Plate Type Heat Exchanger Module",
+      description:
+        "Advanced modules for efficient heat transfer and energy conservation.",
+      image: "/products/3 (1).png",
+    },
+    {
+      title: "Cross Flow Heat Exchanger",
+      description:
+        "High-performance cross flow systems for superior thermal recovery.",
+      image: "/products/4 (1).png",
+    },
+    
   ],
 } as const;
 

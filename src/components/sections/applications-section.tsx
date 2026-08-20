@@ -14,6 +14,7 @@ const applications = [
     description: "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
     image: "/applications/condensation.jpg",
     className: "md:col-span-8 md:row-span-2",
+    initialAnimation: { opacity: 0, x: -100, y: 0 }, // Slide from left
   },
   {
     category: "Environmental Control",
@@ -21,6 +22,7 @@ const applications = [
     description: "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
     image: "/applications/corrosion.jpg",
     className: "md:col-span-4 md:row-span-1",
+    initialAnimation: { opacity: 0, x: 0, y: -100 }, // Slide from top
   },
   {
     category: "Process Application",
@@ -28,6 +30,7 @@ const applications = [
     description: "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
     image: "/applications/drying.jpg",
     className: "md:col-span-4 md:row-span-1",
+    initialAnimation: { opacity: 0, x: 100, y: 0 }, // Slide from right
   },
   {
     category: "Environmental Control",
@@ -35,6 +38,7 @@ const applications = [
     description: "Eliminate the moisture needed for fungus to establish in archival and food storage.",
     image: "/applications/mould.jpg",
     className: "md:col-span-4 md:row-span-1",
+    initialAnimation: { opacity: 0, x: -100, y: 100 }, // Slide from bottom-left
   },
   {
     category: "Process Application",
@@ -42,6 +46,7 @@ const applications = [
     description: "Protect hygroscopic materials like cocoa and spices after initial drying.",
     image: "/applications/moisture.jpg",
     className: "md:col-span-4 md:row-span-1",
+    initialAnimation: { opacity: 0, x: 0, y: 100 }, // Slide from bottom
   },
   {
     category: "Process Application",
@@ -49,6 +54,7 @@ const applications = [
     description: "Sustained −40°C dew points for lithium battery and dry room assembly.",
     image: "/applications/ultra-low.jpg",
     className: "md:col-span-4 md:row-span-1",
+    initialAnimation: { opacity: 0, x: 100, y: 100 }, // Slide from bottom-right
   },
 ];
 
@@ -85,11 +91,15 @@ export function ApplicationsSection() {
           {applications.map((app, index) => (
             <motion.div
               key={app.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-              className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-xl transition-all hover:shadow-2xl hover:shadow-primary/20 ${app.className}`}
+              initial={app.initialAnimation}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ 
+                duration: 0.8, 
+                delay: index * 0.15, 
+                ease: [0.16, 1, 0.3, 1] // Custom spring-like easing for a premium feel
+              }}
+              className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-xl transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 ${app.className}`}
             >
               {/* Background Image */}
               <div className="absolute inset-0 z-0">
