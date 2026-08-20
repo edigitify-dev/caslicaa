@@ -49,9 +49,9 @@ const bentoClasses = [
 
 export function ClientSection() {
   return (
-    <section className="relative bg-white py-24 lg:py-32">
+    <section className="relative bg-white py-16 md:py-20 lg:py-24">
       <div className="container mx-auto px-6 md:px-12 lg:px-24">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start relative">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start relative">
           
           {/* Subtle background blob exclusively behind the grid on the right */}
           <div className="hidden lg:block absolute top-0 right-0 w-[50%] h-full bg-primary-light/10 rounded-[3rem] -z-10" />
@@ -64,12 +64,12 @@ export function ClientSection() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-zinc-900 tracking-tight leading-[1.1] mb-6">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
                 Trusted across India's largest enterprises
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="text-base text-zinc-500 font-medium leading-relaxed mb-10 max-w-sm">
+              <p className="text-sm md:text-base text-zinc-500 font-medium leading-relaxed mb-8 max-w-sm">
                 From global banks to Fortune 500 manufacturers, enterprises rely on us to deliver PAN-India climate control infrastructure.
               </p>
             </Reveal>
@@ -79,13 +79,13 @@ export function ClientSection() {
             </Reveal>
 
             <Reveal delay={0.4}>
-              <div className="flex items-start gap-12">
+              <div className="flex items-start gap-10">
                 <div>
-                  <div className="text-3xl font-bold text-zinc-900 mb-1">2,300+</div>
+                  <div className="text-2xl font-bold text-zinc-900 mb-1">2,300+</div>
                   <div className="text-xs text-zinc-500 font-medium">Enterprises served</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-zinc-900 mb-1">250+</div>
+                  <div className="text-2xl font-bold text-zinc-900 mb-1">250+</div>
                   <div className="text-xs text-zinc-500 font-medium">Technology experts</div>
                 </div>
               </div>

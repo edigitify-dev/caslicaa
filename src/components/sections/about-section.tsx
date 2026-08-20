@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center border-t border-black/5 py-24 lg:py-32">
+    <section id="about" className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center border-t border-black/5 py-16 md:py-20 lg:py-24">
       {/* Fixed Background Image using clip-path to contain the fixed position */}
       <div className="absolute inset-0 z-0 [clip-path:inset(0)]">
         <div className="fixed inset-0 h-screen w-full">
@@ -37,14 +37,14 @@ export function AboutSection() {
           </Reveal>
           
           <Reveal delay={0.1}>
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-8">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2] mb-6">
               Engineered for{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Efficiency</span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="text-lg lg:text-2xl font-medium leading-relaxed text-zinc-300 mb-12 max-w-3xl mx-auto">
+            <p className="text-base lg:text-lg font-medium leading-relaxed text-zinc-300 mb-8 max-w-3xl mx-auto">
               {siteConfig.about}
             </p>
           </Reveal>

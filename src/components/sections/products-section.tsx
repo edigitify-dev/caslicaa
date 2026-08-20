@@ -21,7 +21,7 @@ export function ProductsSection() {
   const displayedProducts = showAll ? siteConfig.products : siteConfig.products.slice(0, 4);
 
   return (
-    <section id="products" className="relative bg-zinc-50 border-t border-black/5 py-24 lg:py-40" ref={containerRef}>
+    <section id="products" className="relative bg-zinc-50 border-t border-black/5 py-16 md:py-20 lg:py-24" ref={containerRef}>
       
       {/* Background Decor (Wrapped in its own overflow container so it doesn't break sticky) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -31,7 +31,7 @@ export function ProductsSection() {
 
       <div className="container mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 relative items-start">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 relative items-start">
           
           {/* Sticky Left Column */}
           <div className="w-full lg:w-[40%] lg:sticky lg:top-32 shrink-0 z-20">
@@ -42,19 +42,19 @@ export function ProductsSection() {
                 <span className="mr-2 flex h-2 w-2 rounded-full bg-primary animate-pulse" />
                 Our Core Offerings
               </motion.div>
-              <h2 className="text-5xl font-black tracking-tight text-zinc-900 sm:text-6xl lg:text-[4.5rem] leading-[1.05]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
                 Engineered <br className="hidden lg:block"/><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Solutions</span>
               </h2>
             </Reveal>
-            
-            <Reveal delay={0.2} className="mt-8 max-w-md">
-               <p className="text-xl text-zinc-600 font-medium leading-relaxed">
+
+            <Reveal delay={0.2} className="mt-6 max-w-md">
+               <p className="text-base lg:text-lg text-zinc-600 font-medium leading-relaxed">
                 Explore our comprehensive range of customized climate control equipment, engineered for maximum efficiency and precision.
               </p>
             </Reveal>
 
             {/* Custom Progress Indicator for the side */}
-            <div className="hidden lg:block mt-16">
+            <div className="hidden lg:block mt-10">
               <div className="h-[250px] w-1.5 bg-zinc-200/80 rounded-full relative overflow-hidden shadow-inner">
                 <motion.div 
                   className="absolute top-0 left-0 w-full bg-gradient-to-b from-primary to-primary-light rounded-full shadow-[0_0_15px_rgba(49,103,91,0.5)]"
@@ -65,7 +65,7 @@ export function ProductsSection() {
           </div>
 
           {/* Scrolling Right Column (Cards) */}
-          <div className="w-full lg:w-[60%] flex flex-col gap-12 lg:gap-24 relative z-10 pb-20">
+          <div className="w-full lg:w-[60%] flex flex-col gap-8 lg:gap-12 relative z-10 pb-12">
             {displayedProducts.map((product, index) => {
               const Icon = icons[index % icons.length];
               
@@ -84,7 +84,7 @@ export function ProductsSection() {
               <div className="flex justify-center mt-4">
                 <button
                   onClick={() => setShowAll(!showAll)}
-                  className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-8 py-4 text-base font-bold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
+                  className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-6 py-3 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
                 >
                   <span>{showAll ? "View Less" : "View All Products"}</span>
                   {showAll ? (
@@ -113,34 +113,34 @@ function ProductCard({ product, index, icon: Icon }: any) {
       className="group relative flex flex-col overflow-hidden rounded-[2.5rem] bg-white border border-black/5 shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 hover:-translate-y-2"
     >
       {/* Content Top */}
-      <div className="p-10 lg:p-14 pb-8 lg:pb-8 relative z-10">
+      <div className="p-6 lg:p-8 pb-4 lg:pb-4 relative z-10">
         <div className="flex items-start justify-between">
-          <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 shadow-sm transition-all duration-500 group-hover:bg-primary group-hover:text-white group-hover:shadow-lg group-hover:shadow-primary/30 group-hover:scale-110 group-hover:-rotate-3">
-            <Icon strokeWidth={1.5} className="h-8 w-8" />
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 shadow-sm transition-all duration-500 group-hover:bg-primary group-hover:text-white group-hover:shadow-lg group-hover:shadow-primary/30 group-hover:scale-110 group-hover:-rotate-3">
+            <Icon strokeWidth={1.5} className="h-6 w-6" />
           </div>
-          <div className="text-[100px] leading-none font-black text-zinc-100/50 transition-all duration-500 group-hover:text-primary/10 select-none pointer-events-none">
+          <div className="text-[56px] leading-none font-black text-zinc-100/50 transition-all duration-500 group-hover:text-primary/10 select-none pointer-events-none">
             0{index + 1}
           </div>
         </div>
-        
-        <h3 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+
+        <h3 className="text-xl lg:text-2xl font-bold tracking-tight text-zinc-900 leading-tight">
           {product.title}
         </h3>
-        <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+        <p className="mt-3 text-sm lg:text-base leading-relaxed text-zinc-600">
           {product.description}
         </p>
-        
-        <div className="mt-10 flex items-center gap-2 text-base font-bold text-primary transition-colors">
+
+        <div className="mt-6 flex items-center gap-2 text-sm font-bold text-primary transition-colors">
           <span className="relative overflow-hidden">
             <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Explore Details</span>
             <span className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-primary-light">Explore Details</span>
           </span>
-          <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary-light" />
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary-light" />
         </div>
       </div>
 
       {/* Image Bottom */}
-      <div className="relative h-72 lg:h-96 w-full bg-zinc-50 border-t border-zinc-100 overflow-hidden group-hover:bg-zinc-100 transition-colors duration-500 flex items-center justify-center p-8">
+      <div className="relative h-48 lg:h-64 w-full bg-zinc-50 border-t border-zinc-100 overflow-hidden group-hover:bg-zinc-100 transition-colors duration-500 flex items-center justify-center p-6">
         {product.image && (
           <div className="relative w-full h-full z-10 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-4">
             <Image 

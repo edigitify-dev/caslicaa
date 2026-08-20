@@ -21,7 +21,7 @@ const textVariants: Variants = {
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-screen w-full items-center overflow-hidden px-6 py-16 sm:px-12 lg:px-20">
+    <section className="relative flex min-h-screen w-full items-center overflow-hidden px-6 py-12 sm:px-12 lg:px-20">
       <Image
         src="/product/hero.JPG"
         alt="Casilica dehumidification units staged for dispatch at the manufacturing facility"
@@ -49,7 +49,7 @@ export function HeroSection() {
           initial="hidden"
           animate="visible"
           variants={textVariants}
-          className="mt-6 text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
+          className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl"
         >
           Dehumidification, Air Cooling
           <br />
@@ -61,7 +61,7 @@ export function HeroSection() {
           initial="hidden"
           animate="visible"
           variants={textVariants}
-          className="max-w-md text-lg text-zinc-200"
+          className="max-w-md text-base text-zinc-200"
         >
           {siteConfig.description}
         </motion.p>

@@ -23,10 +23,10 @@ export function FacilitySection() {
     <section
       id="facility"
       ref={containerRef}
-      className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-white px-6 py-32 border-t border-black/5"
+      className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-white px-6 py-16 md:py-20 lg:py-24 border-t border-black/5"
     >
       {/* Background Parallax Typography */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden whitespace-nowrap text-[15vw] font-black leading-none text-zinc-50 select-none">
+      <div className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden whitespace-nowrap text-[9vw] font-black leading-none text-zinc-50 select-none">
         <motion.div style={{ x: x1, opacity }} className="pl-10">
           MANUFACTURING EXCELLENCE
         </motion.div>
@@ -38,40 +38,40 @@ export function FacilitySection() {
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         <Reveal>
           <motion.div
-            className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner"
+            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner"
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <Factory className="h-8 w-8" strokeWidth={1.5} />
+            <Factory className="h-6 w-6" strokeWidth={1.5} />
           </motion.div>
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
             State-of-the-Art <span className="text-primary">Facilities</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-xl text-zinc-600 leading-relaxed">
+          <p className="mx-auto mt-4 max-w-2xl text-base lg:text-lg text-zinc-600 leading-relaxed">
             {siteConfig.facility}
           </p>
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 sm:grid-cols-2">
-            <motion.div 
+          <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
+            <motion.div
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white p-8 shadow-md transition-shadow hover:shadow-xl"
+              className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white p-6 shadow-md transition-shadow hover:shadow-xl"
             >
               <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-150" />
               <div className="relative z-10">
-                <p className="text-6xl font-black tracking-tighter text-zinc-900">
+                <p className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900">
                   <AnimatedCounter value={2} />
                 </p>
-                <p className="mt-2 text-lg font-medium text-zinc-500 uppercase tracking-widest">
+                <p className="mt-2 text-sm md:text-base font-medium text-zinc-500 uppercase tracking-widest">
                   Pre-engineered Factories
                 </p>
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white p-8 shadow-md transition-shadow hover:shadow-xl"
+              className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white p-6 shadow-md transition-shadow hover:shadow-xl"
             >
               <div className="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-150" />
               <div className="relative z-10 flex h-full flex-col justify-center">
@@ -79,10 +79,10 @@ export function FacilitySection() {
                   <MapPin className="h-5 w-5" />
                   <span className="font-semibold tracking-wider uppercase">Location</span>
                 </div>
-                <p className="text-4xl font-black tracking-tight text-zinc-900">
+                <p className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
                   Delhi NCR
                 </p>
-                <p className="mt-1 text-lg font-medium text-zinc-500">
+                <p className="mt-1 text-sm md:text-base font-medium text-zinc-500">
                   India
                 </p>
               </div>

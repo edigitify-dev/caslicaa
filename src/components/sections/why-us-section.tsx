@@ -79,7 +79,7 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex h-full flex-col justify-between rounded-3xl border border-primary/10 bg-white/80 p-8 shadow-xl backdrop-blur-md transition-all hover:bg-white"
+      className="group relative flex h-full flex-col justify-between rounded-3xl border border-primary/10 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all hover:bg-white"
     >
       {/* Glow Effect */}
       <div
@@ -88,12 +88,12 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
 
       <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
         <div
-          className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20"
+          className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20"
         >
-          <feature.icon className="h-7 w-7" strokeWidth={1.5} />
+          <feature.icon className="h-6 w-6" strokeWidth={1.5} />
         </div>
 
-        <h3 className="mb-3 text-xl font-bold tracking-tight text-zinc-900">
+        <h3 className="mb-2 text-lg font-bold tracking-tight text-zinc-900">
           {feature.title}
         </h3>
         <p className="text-sm leading-relaxed text-zinc-600">
@@ -110,7 +110,7 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
 
 export function WhyUsSection() {
   return (
-    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-32 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
+    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-16 md:py-20 lg:py-24 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
       {/* Animated Background Blobs */}
       <motion.div
         animate={{
@@ -139,7 +139,7 @@ export function WhyUsSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <Reveal className="mb-20 text-center">
+        <Reveal className="mb-12 md:mb-14 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -150,13 +150,13 @@ export function WhyUsSection() {
             <span className="bg-primary mr-2 flex h-2 w-2 rounded-full" />
             The Casilica Advantage
           </motion.div>
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
             Why Choose{" "}
             <span className="text-primary">
               Casilica
             </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-600">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-600">
             Built on decades of engineering discipline, pioneering energy
             efficiency, and a commitment to world-class manufacturing standards.
           </p>
