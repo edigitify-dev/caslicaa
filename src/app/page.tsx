@@ -20,8 +20,8 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <AboutSection />
       <ApplicationsSection />
+      <AboutSection />
       <WhyUsSection />
       <Marquee items={marqueeItems} />
       <ProductsSection />
