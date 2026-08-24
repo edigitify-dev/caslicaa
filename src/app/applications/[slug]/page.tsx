@@ -82,16 +82,18 @@ export default async function ApplicationDetailPage({
                 {application.category}
               </span>
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-light/20 to-primary/10 text-primary-light ring-1 ring-inset ring-primary-light/20">
-                <Icon className="h-8 w-8" strokeWidth={1.5} />
-              </div>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                {application.title}
-              </h1>
-            </Reveal>
+            <div className="mb-6 flex items-center gap-4 sm:gap-5">
+              <Reveal delay={0.1}>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-light/20 to-primary/10 text-primary-light ring-1 ring-inset ring-primary-light/20 sm:h-14 sm:w-14 lg:h-16 lg:w-16">
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8" strokeWidth={1.5} />
+                </div>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+                  {application.title}
+                </h1>
+              </Reveal>
+            </div>
             <Reveal delay={0.2}>
               <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
                 {application.summary}

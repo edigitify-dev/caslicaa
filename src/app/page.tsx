@@ -24,13 +24,13 @@ export default function Home() {
       <HeroSection />
       <ApplicationsSection />
       <AboutSection />
-      <WhyUsSection />
+      <LegacySection />
+      {/* <WhyUsSection /> */}
       {/* <Marquee items={marqueeItems} /> */}
       <ProductsSection />
-      <FacilitySection />
+      {/* <FacilitySection /> */}
       <CaseStudiesSection />
       <ClientSection />
-      <LegacySection />
       <CtaSection />
     </>
   );

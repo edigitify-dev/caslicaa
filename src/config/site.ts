@@ -17,17 +17,16 @@ export const siteConfig = {
       children: [
         { label: "Industries", href: "/industries" },
         { label: "Applications", href: "/#applications" },
-        { label: "Tools", href: "#" },
+        { label: "Tools", href: "/tools" },
       ],
     },
-    { label: "Facility", href: "#facility" },
     {
       label: "Innovation",
       href: "/innovation",
       children: [
         { label: "R&D", href: "/innovation" },
         { label: "Case Studies", href: "#" },
-        { label: "Sustainability", href: "#" },
+        { label: "Sustainability", href: "/sustainability" },
       ],
     },
     { label: "Careers", href: "#" },

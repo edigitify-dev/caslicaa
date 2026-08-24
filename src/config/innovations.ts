@@ -27,7 +27,7 @@ export const innovations: Innovation[] = [
     title: "R80 Desiccant Rotor",
     status: "Launching",
     description:
-      "The successor to our R98 series. R80 uses MOF (metal-organic framework) material — the same class of material being explored for next-generation gas storage and carbon capture — and regenerates at just 80°C, well below what R98 or conventional silica gel rotors need.",
+      "The successor to our R98 series. R80 uses MOF (metal-organic framework) material, the same class of material being explored for next-generation gas storage and carbon capture, and regenerates at just 80°C, well below what R98 or conventional silica gel rotors need.",
     icon: Atom,
   },
   {
@@ -61,7 +61,7 @@ export const innovations: Innovation[] = [
     title: "Thyristor-Based Control",
     status: "Proven in Field",
     description:
-      "Thyristor-controlled heating in place of simple on/off staging — smoother regulation, less wasted energy.",
+      "Thyristor-controlled heating in place of simple on/off staging, for smoother regulation and less wasted energy.",
     stat: "18–20% energy savings vs. non-thyristor control",
     icon: Cpu,
   },

@@ -29,9 +29,9 @@ export const applications: Application[] = [
       "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
     icon: Droplets,
     whyItHappens:
-      "Condensation forms when warm, moist air contacts a surface below its dew point — cold pipes, chilled product, ante-room doorways, AHU ductwork. Left unmanaged, it leads to dripping, slip hazards, mould growth and product spoilage in cold-chain environments.",
+      "Condensation forms when warm, moist air contacts a surface below its dew point: cold pipes, chilled product, ante-room doorways, AHU ductwork. Left unmanaged, it leads to dripping, slip hazards, mould growth and product spoilage in cold-chain environments.",
     howWeAddressIt:
-      "Casilica addresses this by controlling the dew point of the ambient air itself, so it stays below the temperature of the coldest surface in the space — rather than trying to insulate every cold surface individually.",
+      "Casilica addresses this by controlling the dew point of the ambient air itself, so it stays below the temperature of the coldest surface in the space, rather than trying to insulate every cold surface individually.",
     whereItShowsUp: [
       "Cold storage ante-rooms",
       "Ice cream manufacturing",
@@ -48,9 +48,9 @@ export const applications: Application[] = [
       "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
     icon: ShieldAlert,
     whyItHappens:
-      "Moisture in the air accelerates oxidation of exposed metal — machinery, electrical panels, stored components, structural steel. In enclosed or poorly ventilated spaces this can progress quickly, especially in coastal or high-humidity regions of India.",
+      "Moisture in the air accelerates oxidation of exposed metal: machinery, electrical panels, stored components, structural steel. In enclosed or poorly ventilated spaces this can progress quickly, especially in coastal or high-humidity regions of India.",
     howWeAddressIt:
-      "Casilica designs dehumidification to hold ambient RH below the threshold where corrosion accelerates, sized to the specific enclosure — from a switchgear room to a confined marine compartment.",
+      "Casilica designs dehumidification to hold ambient RH below the threshold where corrosion accelerates, sized to the specific enclosure, from a switchgear room to a confined marine compartment.",
     whereItShowsUp: [
       "Automotive parts storage",
       "Electrical panel rooms",
@@ -67,7 +67,7 @@ export const applications: Application[] = [
       "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
     icon: Wind,
     whyItHappens:
-      "Many products — food, pharmaceutical, chemical, industrial — require controlled drying to a target moisture content, not just heat. Over-drying wastes energy and can damage the product; under-drying leaves it vulnerable to microbial growth or degradation in storage.",
+      "Many products (food, pharmaceutical, chemical, industrial) require controlled drying to a target moisture content, not just heat. Over-drying wastes energy and can damage the product; under-drying leaves it vulnerable to microbial growth or degradation in storage.",
     howWeAddressIt:
       "Casilica's FBD-AirMax systems and desiccant dehumidifiers work alongside existing drying processes to hold the inlet air moisture content at the level the process actually needs, improving consistency and reducing energy waste from over-drying.",
     whereItShowsUp: [
@@ -105,7 +105,7 @@ export const applications: Application[] = [
       "Protect hygroscopic materials like cocoa and spices after initial drying.",
     icon: Package,
     whyItHappens:
-      "Hygroscopic materials — cocoa, sugar, spices, tobacco, textiles, seeds — reabsorb moisture from the air even after drying, if stored in uncontrolled conditions. This causes caking, clumping, texture change and reduced shelf life.",
+      "Hygroscopic materials (cocoa, sugar, spices, tobacco, textiles, seeds) reabsorb moisture from the air even after drying, if stored in uncontrolled conditions. This causes caking, clumping, texture change and reduced shelf life.",
     howWeAddressIt:
       "Casilica designs storage-area dehumidification that holds RH low enough to prevent reabsorption, protecting the investment already made in the drying process.",
     whereItShowsUp: [
@@ -125,7 +125,7 @@ export const applications: Application[] = [
       "Sustained −40°C dew points for lithium battery and dry room assembly.",
     icon: Snowflake,
     whyItHappens:
-      "Some processes need air drier than standard desiccant dehumidification typically delivers — dew points down in the −35°C to −40°C range, sustained continuously. Lithium-ion cell manufacturing is the clearest example, but the same underlying need shows up anywhere trace moisture directly affects product safety or performance.",
+      "Some processes need air drier than standard desiccant dehumidification typically delivers: dew points down in the −35°C to −40°C range, sustained continuously. Lithium-ion cell manufacturing is the clearest example, but the same underlying need shows up anywhere trace moisture directly affects product safety or performance.",
     howWeAddressIt:
       "For this tier of requirement, Casilica draws on the R80 rotor platform (MOF-based, 80°C regeneration) developed in partnership with Seibu Giken DST (Sweden), paired with Casilica's own dry-room envelope, air distribution and controls engineering for the Indian market.",
     whereItShowsUp: ["Lithium battery cell manufacturing", "Dry room assembly areas"],

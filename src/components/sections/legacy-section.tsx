@@ -17,19 +17,19 @@ const principles = [
     icon: ShieldCheck,
     title: "Trust as infrastructure",
     description:
-      "Repeat AMC contracts and clients who come back aren't a tagline for us — they're the actual scoreboard we track.",
+      "Repeat AMC contracts and clients who come back aren't a tagline for us. They're the actual scoreboard we track.",
   },
   {
     icon: BadgeCheck,
     title: "Innovation with proof attached",
     description:
-      "Every new technology we ship carries a badge — Launching or Proven in Field — because innovation without follow-through is just noise.",
+      "Every new technology we ship carries a badge, Launching or Proven in Field, because innovation without follow-through is just noise.",
   },
   {
     icon: Award,
     title: "Young company, no shortcuts",
     description:
-      "Some of the names we compete with have been at this for sixty years. Casilica itself is twelve — we're not going to claim otherwise. But the engineering instincts here didn't start from zero: the promoter group behind Casilica has been building air-treatment equipment for over four decades. We just intend to earn the rest of that trust faster, the only way it's ever actually earned: one honest project at a time.",
+      "Some of the names we compete with have been at this for sixty years. Casilica itself is twelve, and we're not going to claim otherwise. But the engineering instincts here didn't start from zero: the promoter group behind Casilica has been building air-treatment equipment for over four decades. We just intend to earn the rest of that trust faster, the only way it's ever actually earned: one honest project at a time.",
   },
 ];
 
@@ -95,7 +95,7 @@ export function LegacySection() {
               <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
                 Short-term wins are easy to chase and easy to lose. We&apos;d
                 rather be the system still running, still trusted, twenty
-                years from now — and we design every decision, from rotor
+                years from now, and we design every decision, from rotor
                 material to after-sales service, around that.
               </p>
             </Reveal>

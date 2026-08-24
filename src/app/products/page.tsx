@@ -52,7 +52,7 @@ export default function ProductsPage() {
               </Reveal>
               <Reveal delay={0.2}>
                 <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  Dehumidifiers, air handling units, and heat recovery systems —
+                  Dehumidifiers, air handling units, and heat recovery systems,
                   each one sized, engineered and built for the load it actually
                   has to carry. Filter by category to find the right fit.
                 </p>

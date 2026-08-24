@@ -12,7 +12,7 @@ const caseStudies = [
     title: "Geltec, Bangalore",
     subtitle: "Multiple installations",
     description:
-      "Dehumidifiers and AHUs maintain designed temperature, humidity and positive pressure with filtered air across a 19,500 cu. ft. production block for softgel capsule manufacturing — a process where room conditions are critical.",
+      "Dehumidifiers and AHUs maintain designed temperature, humidity and positive pressure with filtered air across a 19,500 cu. ft. production block for softgel capsule manufacturing, a process where room conditions are critical.",
     highlightTitle: "Client-confirmed",
     highlightDesc: "Repeat orders placed for additional areas",
     color: "from-blue-500/20 to-cyan-500/20",
@@ -25,7 +25,7 @@ const caseStudies = [
     title: "Li-ion electrode line",
     subtitle: "System configuration pending",
     description:
-      "Placeholder — describe dew point requirement and system configuration. Precise moisture control is critical for preventing lithium degradation during the manufacturing process.",
+      "Placeholder: describe dew point requirement and system configuration. Precise moisture control is critical for preventing lithium degradation during the manufacturing process.",
     highlightTitle: "Dew point",
     highlightDesc: "-[XX]°C",
     color: "from-orange-500/20 to-amber-500/20",

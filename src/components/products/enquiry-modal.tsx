@@ -89,7 +89,7 @@ export function EnquiryModal({
                   <CheckCircle2 className="h-7 w-7" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-zinc-900">
-                  Got it — thank you.
+                  Got it, thank you.
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-zinc-500">
                   Our engineering team will review your enquiry and get back to
@@ -112,7 +112,7 @@ export function EnquiryModal({
                   Tell us what you need
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-500">
-                  Our engineering team reviews every enquiry personally —
+                  Our engineering team reviews every enquiry personally,
                   usually a response within one working day.
                 </p>
 
@@ -168,11 +168,11 @@ export function EnquiryModal({
                     <select
                       name="product"
                       key={defaultProduct ?? "unset"}
-                      defaultValue={defaultProduct ?? "Not sure — help me choose"}
+                      defaultValue={defaultProduct ?? "Not sure, help me choose"}
                       className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-900 transition-colors focus:border-primary focus:outline-none"
                     >
-                      <option value="Not sure — help me choose">
-                        Not sure — help me choose
+                      <option value="Not sure, help me choose">
+                        Not sure, help me choose
                       </option>
                       {siteConfig.products.map((product) => (
                         <option key={product.title} value={product.title}>
@@ -189,7 +189,7 @@ export function EnquiryModal({
                     <textarea
                       name="requirement"
                       rows={4}
-                      placeholder="RH target, load, space size, timeline — whatever you've got."
+                      placeholder="RH target, load, space size, timeline, whatever you've got."
                       className="w-full resize-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-primary focus:outline-none"
                     />
                   </label>

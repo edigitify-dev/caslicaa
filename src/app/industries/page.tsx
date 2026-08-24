@@ -55,8 +55,8 @@ export default function IndustriesPage() {
               <Reveal delay={0.2}>
                 <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
                   Every sector below shows the specific processes and spaces we
-                  design for. Don&apos;t see your exact application listed —
-                  get in touch and we&apos;ll tell you honestly whether we&apos;re
+                  design for. Don&apos;t see your exact application listed?
+                  Get in touch and we&apos;ll tell you honestly whether we&apos;re
                   a fit.
                 </p>
               </Reveal>

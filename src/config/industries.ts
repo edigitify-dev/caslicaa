@@ -75,7 +75,7 @@ export const industries: Industry[] = [
     category: "Energy & EV",
     title: "Lithium Battery Dry Rooms",
     description:
-      "Lithium-ion cell manufacturing and battery assembly require some of the tightest humidity tolerances in industrial manufacturing — moisture reacts directly with lithium metal, affecting product safety, performance and shelf life.",
+      "Lithium-ion cell manufacturing and battery assembly require some of the tightest humidity tolerances in industrial manufacturing: moisture reacts directly with lithium metal, affecting product safety, performance and shelf life.",
     subApplications: [
       "Cell Manufacturing Dry Rooms (ultra-low dew point)",
       "Battery Pack Assembly Areas",
@@ -93,12 +93,12 @@ export const industries: Industry[] = [
     category: "Manufacturing",
     title: "Automotive",
     description:
-      "Automotive manufacturing and component storage involve several distinct humidity-sensitive processes — from paint-shop powder coating to precision parts storage.",
+      "Automotive manufacturing and component storage involve several distinct humidity-sensitive processes, from paint-shop powder coating to precision parts storage.",
     subApplications: [
       "Powder Coating Areas",
       "Automobile Parts Storage",
       "Engine Testing Rooms",
-      "Tyre Creel Room & Wire Storage — see the Tyre & Creel Room industry",
+      "Tyre Creel Room & Wire Storage (see the Tyre & Creel Room industry)",
     ],
     cta: "Get in touch to discuss RH requirements across your plant's different process zones.",
   },
@@ -107,14 +107,14 @@ export const industries: Industry[] = [
     category: "Aviation & Defence",
     title: "Aviation & Defence",
     description:
-      "Aviation and defence storage applications often involve high-value or safety-critical materials — munitions, aircraft components and navigational equipment — where moisture ingress carries outsized consequences.",
+      "Aviation and defence storage applications often involve high-value or safety-critical materials (munitions, aircraft components and navigational equipment) where moisture ingress carries outsized consequences.",
     subApplications: [
       "Military Arms & Ammunition Storage",
       "JET Engine Storage",
       "Instrument Landing System",
       "Explosives / Dynamite Storage",
     ],
-    cta: "Contact Casilica for storage facility humidity control requirements — we can work within your existing safety and access protocols.",
+    cta: "Contact Casilica for storage facility humidity control requirements; we can work within your existing safety and access protocols.",
   },
   {
     slug: "fertilizer-chemicals",
@@ -130,7 +130,7 @@ export const industries: Industry[] = [
     category: "Food & Beverage",
     title: "Food Processing",
     description:
-      "Food processing covers a wide range of moisture-sensitive operations — mixing, drying, packaging and storage — each with its own tolerance for humidity.",
+      "Food processing covers a wide range of moisture-sensitive operations (mixing, drying, packaging and storage) each with its own tolerance for humidity.",
     subApplications: [
       "Spray Drying",
       "Convenience & Health Food Processing",
@@ -150,7 +150,7 @@ export const industries: Industry[] = [
       "Yeast Making",
       "Supermarkets & Retail Cold Chain",
     ],
-    cta: "Tell us about your process line — we'll help identify where humidity control has the most impact on product quality.",
+    cta: "Tell us about your process line; we'll help identify where humidity control has the most impact on product quality.",
   },
   {
     slug: "seed-storage",
@@ -168,7 +168,7 @@ export const industries: Industry[] = [
     category: "Food & Beverage",
     title: "Ice Cream",
     description:
-      "Ice cream manufacturing and cold storage involve constant contact between very cold surfaces and ambient air — a setup that produces condensation, frost buildup and ice formation unless humidity is actively managed.",
+      "Ice cream manufacturing and cold storage involve constant contact between very cold surfaces and ambient air, a setup that produces condensation, frost buildup and ice formation unless humidity is actively managed.",
     subApplications: ["Ante-Rooms in Cold Storage", "Frost-Free Refrigerated Storage"],
     cta: "Ask us about ante-room dehumidification to reduce ice buildup and refrigeration load.",
   },
@@ -199,7 +199,7 @@ export const industries: Industry[] = [
     category: "Defence & Marine",
     title: "Submarine, Naval & Marine",
     description:
-      "Enclosed marine and naval vessel compartments — weapon systems bays, electronics rooms, ammunition storage and general vessel lay-up — present one of the more demanding humidity control challenges in industrial engineering.",
+      "Enclosed marine and naval vessel compartments (weapon systems bays, electronics rooms, ammunition storage and general vessel lay-up) present one of the more demanding humidity control challenges in industrial engineering.",
     subApplications: [
       "Vessel Lay-Up",
       "Onboard Electronics & Control Rooms",
@@ -221,7 +221,7 @@ export const industries: Industry[] = [
     category: "Commercial & Hospitality",
     title: "Indoor Swimming Pools",
     description:
-      "Indoor pools generate continuous moisture evaporation from the water surface, which — if not managed — condenses on windows, structural steel and HVAC ductwork, leading to corrosion, mould and reduced building lifespan.",
+      "Indoor pools generate continuous moisture evaporation from the water surface, which, if not managed, condenses on windows, structural steel and HVAC ductwork, leading to corrosion, mould and reduced building lifespan.",
     subApplications: ["Hotel & Club Indoor Pools", "Residential Indoor Pools"],
     cta: "Contact Casilica to discuss dehumidification for your indoor pool facility.",
   },
@@ -230,7 +230,7 @@ export const industries: Industry[] = [
     category: "Manufacturing",
     title: "Leather & Garments",
     description:
-      "Leather and finished garments are both organic, moisture-absorbing materials — stored or warehoused in humid conditions, they degrade in ways that are hard to reverse once they've started.",
+      "Leather and finished garments are both organic, moisture-absorbing materials: stored or warehoused in humid conditions, they degrade in ways that are hard to reverse once they've started.",
     subApplications: ["Leather Storage & Packaging", "Garment Storage & Packaging"],
     cta: "Talk to Casilica about warehouse humidity control for leather or garment storage.",
   },
@@ -239,7 +239,7 @@ export const industries: Industry[] = [
     category: "Utilities",
     title: "Power",
     description:
-      "Power generation and transmission infrastructure — switchgear rooms, turbine halls, control equipment — depends on staying dry to avoid two related but distinct problems: electrical failure from moisture ingress, and long-term corrosion of stored or idle equipment.",
+      "Power generation and transmission infrastructure (switchgear rooms, turbine halls, control equipment) depends on staying dry to avoid two related but distinct problems: electrical failure from moisture ingress, and long-term corrosion of stored or idle equipment.",
     subApplications: [
       "Switchgear Room Humidity Control",
       "Turbine Storage",
@@ -252,7 +252,7 @@ export const industries: Industry[] = [
     category: "Technology & Infrastructure",
     title: "IT, Data Centres & Telecom",
     description:
-      "Data centres, server rooms and telecom infrastructure sites run dense, high-value electronics continuously — and humidity is one of the quieter threats to their long-term reliability, alongside heat.",
+      "Data centres, server rooms and telecom infrastructure sites run dense, high-value electronics continuously, and humidity is one of the quieter threats to their long-term reliability, alongside heat.",
     subApplications: [
       "Data Centres & Server Rooms",
       "Telecom Equipment Shelters & BTS Sites",
@@ -261,7 +261,7 @@ export const industries: Industry[] = [
     callout: {
       title: "A Note on Technology",
       description:
-        "Some corrosion-control products in this sector (including Casilica's competitors' offerings) use gas-phase chemical filtration for corrosive gas contamination — a different technology from dehumidification. Casilica's systems address humidity-driven corrosion; for sites with known corrosive gas contamination, a combined approach may be worth discussing.",
+        "Some corrosion-control products in this sector (including Casilica's competitors' offerings) use gas-phase chemical filtration for corrosive gas contamination, a different technology from dehumidification. Casilica's systems address humidity-driven corrosion; for sites with known corrosive gas contamination, a combined approach may be worth discussing.",
     },
     cta: "Ask us about humidity control for your data centre, server room or telecom site.",
   },
@@ -270,7 +270,7 @@ export const industries: Industry[] = [
     category: "Manufacturing",
     title: "Electronics & Electrical",
     description:
-      "Electronics manufacturing — PCB assembly, semiconductor handling, component storage — requires low, stable humidity to protect both the manufacturing process and the finished product from moisture-related defects.",
+      "Electronics manufacturing (PCB assembly, semiconductor handling, component storage) requires low, stable humidity to protect both the manufacturing process and the finished product from moisture-related defects.",
     subApplications: [
       "PCB Assembly Areas",
       "Semiconductor & Component Assembly",

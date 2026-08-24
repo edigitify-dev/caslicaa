@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -42,9 +41,9 @@ export function HeroSection() {
             variants={textVariants}
             className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl"
           >
-            Dehumidification, Air Cooling
+            Precise humidity control.
             <br />
-            &amp; Air-Conditioning Equipment
+            Efficiently engineered.
           </motion.h1>
 
           <motion.p
@@ -54,7 +53,10 @@ export function HeroSection() {
             variants={textVariants}
             className="max-w-md text-base text-zinc-200"
           >
-            {siteConfig.description}
+            From desiccant and refrigerant dehumidifiers to humidifiers, AHUs,
+            and drying systems, we engineer complete humidity-control
+            solutions that keep your processes exactly where they need to be.
+            Precise control. Reliable performance. Optimised energy use.
           </motion.p>
 
           <motion.div

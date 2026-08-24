@@ -19,7 +19,7 @@ const features = [
     category: "Process",
     title: "Stringent quality control",
     description:
-      "Every panel and unit goes through documented inspection before dispatch — the same checkpoint discipline we hold our own engineering team to.",
+      "Every panel and unit goes through documented inspection before dispatch, the same checkpoint discipline we hold our own engineering team to.",
   },
   {
     icon: Wrench,
@@ -33,7 +33,7 @@ const features = [
     category: "Response",
     title: "Service within 48 hours",
     description:
-      "Once an enquiry is raised, service response follows within 48 hours — and spare parts are kept available, not back-ordered.",
+      "Once an enquiry is raised, service response follows within 48 hours, and spare parts are kept available, not back-ordered.",
   },
 ];
 

@@ -129,7 +129,7 @@ export function ProductsCatalog() {
             </h3>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-zinc-500 md:text-base">
               Tell us your RH target, load and space, and we&apos;ll size the
-              right system — usually within one working day.
+              right system, usually within one working day.
             </p>
           </div>
           <button

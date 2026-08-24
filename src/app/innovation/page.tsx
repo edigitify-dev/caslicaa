@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: `Innovation | ${siteConfig.name}`,
   description:
-    "What Casilica has shipped and what's launching next — rotor technology, heat recovery and controls, each one marked proven in field or launching.",
+    "What Casilica has shipped and what's launching next: rotor technology, heat recovery and controls, each one marked proven in field or launching.",
 };
 
 export default function InnovationPage() {
