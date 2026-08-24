@@ -46,10 +46,7 @@ export default function IndustriesPage() {
               
               <Reveal delay={0.1}>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                  Built for the{" "}
-                  <span className="inline-block pr-1 text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-primary">
-                    room you actually have.
-                  </span>
+                  Built for the room you actually have.
                 </h1>
               </Reveal>
               <Reveal delay={0.2}>

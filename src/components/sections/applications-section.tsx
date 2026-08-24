@@ -50,8 +50,8 @@ export function ApplicationsSection() {
         <div className="mb-10 md:mb-14 max-w-4xl">
           <Reveal>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
-              Start with the problem, <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">not the product.</span>
+              Diagnose the cause, <br className="hidden md:block"/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">not just the symptom.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
@@ -129,17 +129,6 @@ export function ApplicationsSection() {
                       <p className="mt-3 text-zinc-500 font-medium text-base leading-relaxed">
                         {app.summary}
                       </p>
-                    </div>
-
-                    <div className="relative mt-8 flex flex-wrap gap-2">
-                      {app.whereItShowsUp.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-black/10 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-600 shadow-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
                     </div>
                   </div>
                 ) : (

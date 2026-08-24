@@ -38,8 +38,7 @@ export function AboutSection() {
           
           <Reveal delay={0.1}>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2] mb-6">
-              Engineered for{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Efficiency</span>
+              Engineered for Efficiency
             </h2>
           </Reveal>
 
