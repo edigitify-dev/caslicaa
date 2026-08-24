@@ -50,7 +50,7 @@ const bentoClasses = [
 export function ClientSection() {
   return (
     <section className="relative bg-white py-16 md:py-20 lg:py-24">
-      <div className="container mx-auto px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start relative">
           
           {/* Subtle background blob exclusively behind the grid on the right */}

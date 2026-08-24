@@ -5,8 +5,10 @@ import { HeroSection } from "@/components/sections/hero-section";
 import { ProductsSection } from "@/components/sections/products-section";
 import { ApplicationsSection } from "@/components/sections/applications-section";
 import { ClientSection } from "@/components/sections/client-section";
+import { LegacySection } from "@/components/sections/legacy-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
-import { Marquee } from "@/components/ui/marquee";
+import { CaseStudiesSection } from "@/components/sections/case-studies-section";
+// import { Marquee } from "@/components/ui/marquee";
 
 const marqueeItems = [
   "Dehumidification Systems",
@@ -23,10 +25,12 @@ export default function Home() {
       <ApplicationsSection />
       <AboutSection />
       <WhyUsSection />
-      <Marquee items={marqueeItems} />
+      {/* <Marquee items={marqueeItems} /> */}
       <ProductsSection />
       <FacilitySection />
+      <CaseStudiesSection />
       <ClientSection />
+      <LegacySection />
       <CtaSection />
     </>
   );

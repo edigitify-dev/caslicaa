@@ -5,61 +5,93 @@ export const siteConfig = {
   about:
     "Casilica offers customized and engineered solutions in the field of Dehumidification Systems for stringent moisture control. Through continuous efforts in R&D, Casilica offers disruptive technologies to save substantial energy.",
   facility:
-    "Casilica has a world-class, state-of-the-art facility across two pre-engineered factories in Delhi NCR, India.",
+    "Casilica has a world-class, state of the art facility across two pre-engineered factories in Delhi NCR, India.",
   location: "Delhi NCR, India",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "#about" },
-    { label: "Products", href: "#products" },
+    {
+      label: "Products",
+      href: "/products",
+      children: [
+        { label: "Industries", href: "/industries" },
+        { label: "Applications", href: "/#applications" },
+        { label: "Tools", href: "#" },
+      ],
+    },
     { label: "Facility", href: "#facility" },
+    {
+      label: "Innovation",
+      href: "/innovation",
+      children: [
+        { label: "R&D", href: "/innovation" },
+        { label: "Case Studies", href: "#" },
+        { label: "Sustainability", href: "#" },
+      ],
+    },
+    { label: "Careers", href: "#" },
+  ],
+  productCategories: [
+    "Show All",
+    "Desiccant",
+    "Refrigerant",
+    "Humidification",
+    "Air Handling",
+    "Drying Systems",
+    "Energy Recovery",
+    "Air Quality",
   ],
   products: [
     {
-      title: "Dehumidifier",
+      title: "Desiccant Dehumidifiers",
+      category: "Desiccant",
       description:
-        "Engineered dehumidification systems for stringent moisture control.",
+        "Rotor-based systems for low dew points, independent of temperature, built for pharma, batteries and dry rooms.",
       image: "/products/5 (1).png",
     },
     {
-      title: "Energy / Heat Recovery Unit",
+      title: "Refrigerant Dehumidifiers",
+      category: "Refrigerant",
       description:
-        "Comprehensive recovery units designed to maximize energy savings.",
-      image: "/products/6 (2).png",
+        "Compressor-based dehumidification for moderate RH targets where capital and running cost need to stay lean.",
+      image: "/products/1 (1).png",
     },
     {
-      title: "Heat Recovery Wheel",
+      title: "Steam & Ultrasonic Humidifiers",
+      category: "Humidification",
       description:
-        "Rotary heat exchangers delivering disruptive technologies for energy efficiency.",
-      image: "/products/7.png",
-      
-    },
-    {
-      title: "Air Handling Unit - Ceiling Suspended",
-      description:
-        "Space-saving suspended units engineered for high-efficiency air management.",
+        "Precise moisture addition for processes that fail as easily from too little humidity as too much.",
       image: "/products/2 (1).png",
     },
     {
-      title: "Air Handling Unit - Floor Mounted",
+      title: "Air Handling Units (AHUs)",
+      category: "Air Handling",
       description:
-        "Robust floor-mounted units designed for optimal air circulation and climate control.",
-      image: "/products/1 (1).png",
-    },
-    
-    {
-      title: "Plate Type Heat Exchanger Module",
-      description:
-        "Advanced modules for efficient heat transfer and energy conservation.",
+        "Custom-built AHUs, filtration, cooling, heating and airflow control engineered around your layout.",
       image: "/products/3 (1).png",
     },
     {
-      title: "Cross Flow Heat Exchanger",
+      title: "FBD-AirMax",
+      category: "Drying Systems",
       description:
-        "High-performance cross flow systems for superior thermal recovery.",
+        "Purpose-built AHU for fluid bed dryers, matched airflow and thermal profile for consistent batch drying.",
       image: "/products/4 (1).png",
     },
-    
+    {
+      title: "Heat Exchangers",
+      category: "Energy Recovery",
+      description:
+        "Plate-type and air-to-air heat exchangers that recover waste heat and cut the net energy a system needs to condition air.",
+      image: "/products/6 (2).png",
+    },
+    {
+      title: "VOC Abatement Systems",
+      category: "Air Quality",
+      description:
+        "Placeholder, add a description for VOC abatement systems here.",
+      image: "/products/7.png",
+    },
   ],
 } as const;
 

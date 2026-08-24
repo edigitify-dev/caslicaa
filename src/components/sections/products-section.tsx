@@ -29,19 +29,13 @@ export function ProductsSection() {
         <div className="absolute right-[5%] bottom-[10%] h-[600px] w-[600px] rounded-full bg-primary-light/5 blur-[120px]" />
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+      <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
         
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 relative items-start">
           
           {/* Sticky Left Column */}
           <div className="w-full lg:w-[40%] lg:sticky lg:top-32 shrink-0 z-20">
             <Reveal>
-              <motion.div
-                className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-white/80 backdrop-blur-md px-4 py-2 text-sm font-bold text-primary shadow-sm"
-              >
-                <span className="mr-2 flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-                Our Core Offerings
-              </motion.div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
                 Engineered <br className="hidden lg:block"/><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Solutions</span>
               </h2>
@@ -132,8 +126,8 @@ function ProductCard({ product, index, icon: Icon }: any) {
 
         <div className="mt-6 flex items-center gap-2 text-sm font-bold text-primary transition-colors">
           <span className="relative overflow-hidden">
-            <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Explore Details</span>
-            <span className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-primary-light">Explore Details</span>
+            <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Ask about this</span>
+            <span className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-primary-light">Ask about this</span>
           </span>
           <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary-light" />
         </div>

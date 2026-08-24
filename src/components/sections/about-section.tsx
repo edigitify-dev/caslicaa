@@ -26,7 +26,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="container relative z-10 mx-auto flex h-full flex-col items-center justify-center px-6 md:px-12 lg:px-24">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-6 md:px-12 lg:px-24">
         
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">

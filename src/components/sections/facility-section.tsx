@@ -23,7 +23,7 @@ export function FacilitySection() {
     <section
       id="facility"
       ref={containerRef}
-      className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-white px-6 py-16 md:py-20 lg:py-24 border-t border-black/5"
+      className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-white px-6 py-16 md:px-12 md:py-20 lg:px-24 lg:py-24 border-t border-black/5"
     >
       {/* Background Parallax Typography */}
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden whitespace-nowrap text-[9vw] font-black leading-none text-zinc-50 select-none">

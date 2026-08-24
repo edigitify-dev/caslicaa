@@ -2,34 +2,38 @@
 
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Factory, Globe2, Wrench, Zap } from "lucide-react";
+import { BadgeCheck, ClipboardCheck, Clock, Wrench } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 
 const features = [
   {
-    icon: Globe2,
-    title: "Global Manufacturing Leadership",
+    icon: BadgeCheck,
+    category: "Certification",
+    title: "AHRI-certified cooling coils",
     description:
-      "One of the world's leading manufacturers of industrial dehumidification, air cooling, and air-conditioning equipment.",
+      "Our cooling coils carry AHRI certification, so performance figures are independently verified, not just claimed on a datasheet.",
+  },
+  {
+    icon: ClipboardCheck,
+    category: "Process",
+    title: "Stringent quality control",
+    description:
+      "Every panel and unit goes through documented inspection before dispatch — the same checkpoint discipline we hold our own engineering team to.",
   },
   {
     icon: Wrench,
-    title: "Custom Engineering",
+    category: "Aftercare",
+    title: "Preventive maintenance & AMCs",
     description:
-      "Customized and engineered solutions in the field of Dehumidification Systems for stringent moisture control.",
+      "We stay on after commissioning. Scheduled preventive maintenance and AMC coverage keep systems running at the efficiency they were designed for.",
   },
   {
-    icon: Zap,
-    title: "R&D & Energy Efficiency",
+    icon: Clock,
+    category: "Response",
+    title: "Service within 48 hours",
     description:
-      "Continuous R&D efforts deliver disruptive technologies that save substantial energy.",
-  },
-  {
-    icon: Factory,
-    title: "State-of-the-Art Facilities",
-    description:
-      "Two pre-engineered, world-class manufacturing factories in Delhi NCR, India.",
+      "Once an enquiry is raised, service response follows within 48 hours — and spare parts are kept available, not back-ordered.",
   },
 ];
 
@@ -93,6 +97,9 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
           <feature.icon className="h-6 w-6" strokeWidth={1.5} />
         </div>
 
+        <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-primary/70">
+          {feature.category}
+        </span>
         <h3 className="mb-2 text-lg font-bold tracking-tight text-zinc-900">
           {feature.title}
         </h3>
@@ -110,7 +117,7 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
 
 export function WhyUsSection() {
   return (
-    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-16 md:py-20 lg:py-24 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
+    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-16 md:px-12 md:py-20 lg:px-24 lg:py-24 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
       {/* Animated Background Blobs */}
       <motion.div
         animate={{
@@ -138,18 +145,8 @@ export function WhyUsSection() {
         className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-dark/10 blur-[128px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-[1800px]">
         <Reveal className="mb-12 md:mb-14 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-white/80 px-4 py-1.5 text-sm font-semibold text-primary shadow-sm backdrop-blur-sm"
-          >
-            <span className="bg-primary mr-2 flex h-2 w-2 rounded-full" />
-            The Casilica Advantage
-          </motion.div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
             Why Choose{" "}
             <span className="text-primary">

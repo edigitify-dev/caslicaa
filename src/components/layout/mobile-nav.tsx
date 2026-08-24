@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -8,6 +9,7 @@ import { siteConfig } from "@/config/site";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
     <div className="md:hidden">
@@ -57,16 +59,74 @@ export function MobileNav() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="bg-primary absolute inset-x-0 top-16 z-50 flex flex-col gap-1 border-t border-white/10 px-6 py-4 shadow-lg"
           >
-            {siteConfig.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {siteConfig.nav.map((item) => {
+              const children = "children" in item ? item.children : undefined;
+
+              if (!children) {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-2 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+
+              const isExpanded = expanded === item.label;
+
+              return (
+                <div key={item.label}>
+                  <div className="flex items-center justify-between rounded-md px-2 py-2 text-sm font-medium text-white/90">
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="transition-colors hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${item.label} submenu`}
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setExpanded((prev) => (prev === item.label ? null : item.label))
+                      }
+                      className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  </div>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="overflow-hidden pl-4"
+                      >
+                        {children.map((child) => (
+                          <Link
+                            key={child.label}
+                            href={child.href}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-md px-2 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </motion.div>
         )}
       </AnimatePresence>
