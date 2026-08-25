@@ -140,7 +140,7 @@ const CaseStudyCard = ({ study, index }: { study: any; index: number }) => {
 
 export function CaseStudiesSection() {
   return (
-    <section className="relative z-10 overflow-hidden bg-zinc-50/50 px-6 py-24 md:px-12 md:py-32 lg:px-24">
+    <section id="case-studies" className="relative z-10 overflow-hidden bg-zinc-50/50 px-6 py-24 md:px-12 md:py-32 lg:px-24">
       {/* Subtle Background Pattern */}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
       

@@ -10,25 +10,23 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   nav: [
     { label: "Home", href: "/" },
-    { label: "About", href: "#about" },
     {
-      label: "Products",
-      href: "/products",
-      children: [
-        { label: "Industries", href: "/industries" },
-        { label: "Applications", href: "/#applications" },
-        { label: "Tools", href: "/tools" },
-      ],
+      label: "About",
+      href: "/about",
+      children: [{ label: "Sustainability", href: "/sustainability" }],
     },
+    { label: "Products", href: "/products" },
     {
       label: "Innovation",
       href: "/innovation",
       children: [
         { label: "R&D", href: "/innovation" },
-        { label: "Case Studies", href: "#" },
-        { label: "Sustainability", href: "/sustainability" },
+        { label: "Tools", href: "/tools" },
+        { label: "Industries", href: "/industries" },
+        { label: "Applications", href: "/#applications" },
       ],
     },
+    { label: "Case Studies", href: "/#case-studies" },
     { label: "Careers", href: "#" },
   ],
   productCategories: [

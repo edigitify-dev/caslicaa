@@ -1,42 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, BadgeCheck, Hourglass, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-
-const principles = [
-  {
-    icon: Hourglass,
-    title: "Long-term by design",
-    description:
-      "We size for the decade a system has to run, not the day it ships. Right-sizing and serviceability come before margin in every design review.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Trust as infrastructure",
-    description:
-      "Repeat AMC contracts and clients who come back aren't a tagline for us. They're the actual scoreboard we track.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Innovation with proof attached",
-    description:
-      "Every new technology we ship carries a badge, Launching or Proven in Field, because innovation without follow-through is just noise.",
-  },
-  {
-    icon: Award,
-    title: "Young company, no shortcuts",
-    description:
-      "Some of the names we compete with have been at this for sixty years. Casilica itself is twelve, and we're not going to claim otherwise. But the engineering instincts here didn't start from zero: the promoter group behind Casilica has been building air-treatment equipment for over four decades. We just intend to earn the rest of that trust faster, the only way it's ever actually earned: one honest project at a time.",
-  },
-];
-
-const stats = [
-  { value: 12, suffix: "+", label: "Years of Casilica" },
-  { value: 40, suffix: "+", label: "Years of group engineering heritage" },
-];
+import { legacyPrinciples as principles, legacyStats as stats } from "@/config/legacy";
 
 export function LegacySection() {
   return (
@@ -118,20 +88,28 @@ export function LegacySection() {
           </Reveal>
         </div>
 
-        <StaggerGroup className="mt-16 grid grid-cols-1 gap-6 border-t border-white/10 pt-12 sm:grid-cols-2 md:mt-20">
+        <StaggerGroup className="mt-16 grid grid-cols-1 gap-5 border-t border-white/10 pt-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {principles.map((principle) => (
             <StaggerItem key={principle.title}>
-              <div className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary-light/30 hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-primary/10 lg:p-8">
-                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-light/20 to-primary/10 text-primary-light ring-1 ring-inset ring-primary-light/20 transition-transform duration-500 group-hover:scale-110">
-                  <principle.icon className="h-5 w-5" strokeWidth={1.75} />
+              <div className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary-light/30 hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-primary/10">
+                <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-light/20 to-primary/10 text-primary-light ring-1 ring-inset ring-primary-light/20 transition-transform duration-500 group-hover:scale-110">
+                  <principle.icon className="h-4 w-4" strokeWidth={1.75} />
                 </div>
 
-                <h3 className="relative z-10 text-lg font-bold tracking-tight text-white">
+                <h3 className="relative z-10 text-base font-bold tracking-tight text-white">
                   {principle.title}
                 </h3>
-                <p className="relative z-10 text-sm leading-relaxed text-zinc-400 lg:text-base">
+                <p className="relative z-10 line-clamp-3 text-sm leading-relaxed text-zinc-400">
                   {principle.description}
                 </p>
+
+                <Link
+                  href="/about"
+                  className="relative z-10 mt-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary-light transition-colors hover:text-white"
+                >
+                  Read more
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
 
                 <div className="relative z-10 mt-auto h-[2px] w-10 rounded-full bg-white/10 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary-light group-hover:to-primary" />
               </div>
