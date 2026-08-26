@@ -48,8 +48,13 @@ export function Footer() {
             <div>
               <h4 className="text-white text-sm font-bold mb-5">Company</h4>
               <ul className="space-y-3 flex flex-col">
-                {["About Us", "Our Facility", "Careers", "Contact"].map(link => (
-                  <Link key={link} href="#" className="text-sm text-zinc-400 hover:text-primary-light transition-colors font-medium w-fit">{link}</Link>
+                {[
+                  { label: "About Us", href: "/about" },
+                  { label: "Our Facility", href: "/about#facility" },
+                  { label: "Careers", href: "/careers" },
+                  { label: "Contact", href: "/contact" },
+                ].map(link => (
+                  <Link key={link.label} href={link.href} className="text-sm text-zinc-400 hover:text-primary-light transition-colors font-medium w-fit">{link.label}</Link>
                 ))}
               </ul>
             </div>

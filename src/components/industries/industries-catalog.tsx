@@ -227,7 +227,7 @@ function IndustryCard({
                   {industry.cta}
                 </p>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/20 transition-all hover:bg-primary-hover hover:shadow-primary/40"
                 >
                   Get in Touch

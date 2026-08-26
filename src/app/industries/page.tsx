@@ -135,7 +135,7 @@ export default function IndustriesPage() {
                 </p>
               </div>
               <Link
-                href="/#contact"
+                href="/contact"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-hover hover:shadow-primary/40 hover:scale-105"
               >
                 Get in Touch

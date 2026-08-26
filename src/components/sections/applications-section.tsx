@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -50,8 +51,8 @@ export function ApplicationsSection() {
         <div className="mb-10 md:mb-14 max-w-4xl">
           <Reveal>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
-              Six root causes, <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">behind almost every moisture problem.</span>
+              <br className="hidden md:block"/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Applications</span>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
@@ -65,6 +66,7 @@ export function ApplicationsSection() {
         <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-65 md:auto-rows-70 gap-4 md:gap-6">
           {applications.map((app, index) => {
             const meta = layout[index];
+            const hasImage = Boolean(app.image);
 
             return (
               <motion.div
@@ -78,20 +80,36 @@ export function ApplicationsSection() {
                   ease: [0.16, 1, 0.3, 1], // Fast-start decelerate — no slow ramp-up, no pause
                 }}
                 style={{ willChange: "transform, opacity" }}
-                className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10 ${meta.className}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10 ${meta.className}`}
               >
-                {/* Decorative Glow */}
-                <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-primary/5 blur-3xl transition-transform duration-700 ease-out group-hover:scale-125" />
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.03]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, #171717 1px, transparent 1px), linear-gradient(to bottom, #171717 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
-                    WebkitMaskImage: "radial-gradient(circle at 100% 0%, black, transparent 65%)",
-                    maskImage: "radial-gradient(circle at 100% 0%, black, transparent 65%)",
-                  }}
-                />
+                {hasImage ? (
+                  /* Photo background */
+                  <div className="absolute inset-0">
+                    <Image
+                      src={app.image!}
+                      alt={app.title}
+                      fill
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 66vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
+                  </div>
+                ) : (
+                  <>
+                    {/* Decorative Glow */}
+                    <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-primary/5 blur-3xl transition-transform duration-700 ease-out group-hover:scale-125" />
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-[0.03]"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(to right, #171717 1px, transparent 1px), linear-gradient(to bottom, #171717 1px, transparent 1px)",
+                        backgroundSize: "28px 28px",
+                        WebkitMaskImage: "radial-gradient(circle at 100% 0%, black, transparent 65%)",
+                        maskImage: "radial-gradient(circle at 100% 0%, black, transparent 65%)",
+                      }}
+                    />
+                  </>
+                )}
 
                 {/* Whole card is clickable */}
                 <Link
@@ -109,24 +127,44 @@ export function ApplicationsSection() {
                   /* Featured Content */
                   <div className="relative z-10 flex flex-1 flex-col justify-between p-7 md:p-10">
                     {/* Giant decorative icon filling the extra space */}
-                    <app.icon
-                      aria-hidden
-                      strokeWidth={1}
-                      className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 text-primary/[0.06] transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-6"
-                    />
+                    {!hasImage && (
+                      <app.icon
+                        aria-hidden
+                        strokeWidth={1}
+                        className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 text-primary/[0.06] transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-6"
+                      />
+                    )}
 
                     <div className="relative max-w-lg">
-                      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-light text-white shadow-lg shadow-primary/20 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6">
+                      <div
+                        className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 ${
+                          hasImage
+                            ? "bg-white/10 text-white ring-1 ring-inset ring-white/20 backdrop-blur-md"
+                            : "bg-gradient-to-br from-primary to-primary-light text-white shadow-primary/20"
+                        }`}
+                      >
                         <app.icon className="h-8 w-8" strokeWidth={1.5} />
                       </div>
 
-                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                      <span
+                        className={`text-xs font-bold uppercase tracking-wider ${
+                          hasImage ? "text-primary-light" : "text-primary"
+                        }`}
+                      >
                         {app.category}
                       </span>
-                      <h4 className="mt-2 text-2xl md:text-3xl font-bold text-zinc-900 tracking-tight leading-tight">
+                      <h4
+                        className={`mt-2 text-2xl md:text-3xl font-bold tracking-tight leading-tight ${
+                          hasImage ? "text-white" : "text-zinc-900"
+                        }`}
+                      >
                         {app.title}
                       </h4>
-                      <p className="mt-3 text-zinc-500 font-medium text-base leading-relaxed">
+                      <p
+                        className={`mt-3 text-base font-medium leading-relaxed ${
+                          hasImage ? "text-white/80" : "text-zinc-500"
+                        }`}
+                      >
                         {app.summary}
                       </p>
                     </div>
@@ -134,21 +172,41 @@ export function ApplicationsSection() {
                 ) : (
                   /* Standard Content */
                   <div className="relative z-10 flex flex-1 flex-col p-6 md:p-7">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-light text-white shadow-md shadow-primary/20 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-md transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 ${
+                        hasImage
+                          ? "bg-white/10 text-white ring-1 ring-inset ring-white/20 backdrop-blur-md"
+                          : "bg-gradient-to-br from-primary to-primary-light text-white shadow-primary/20"
+                      }`}
+                    >
                       <app.icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
 
-                    <span className="mt-5 text-[10px] font-bold uppercase tracking-wider text-primary/70">
+                    <span
+                      className={`mt-5 text-[10px] font-bold uppercase tracking-wider ${
+                        hasImage ? "text-primary-light" : "text-primary/70"
+                      }`}
+                    >
                       {app.category}
                     </span>
-                    <h4 className="mt-1.5 text-lg font-bold text-zinc-900 tracking-tight leading-snug">
+                    <h4
+                      className={`mt-1.5 text-lg font-bold tracking-tight leading-snug ${
+                        hasImage ? "text-white" : "text-zinc-900"
+                      }`}
+                    >
                       {app.title}
                     </h4>
-                    <p className="mt-2 text-zinc-500 font-medium text-sm leading-relaxed">
+                    <p
+                      className={`mt-2 text-sm font-medium leading-relaxed ${
+                        hasImage ? "text-white/80" : "text-zinc-500"
+                      }`}
+                    >
                       {app.summary}
                     </p>
 
-                    <div className="mt-auto pt-5 h-[2px] w-8 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-primary-light" />
+                    {!hasImage && (
+                      <div className="mt-auto pt-5 h-[2px] w-8 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-primary-light" />
+                    )}
                   </div>
                 )}
               </motion.div>
@@ -158,16 +216,16 @@ export function ApplicationsSection() {
 
         {/* Footer CTA */}
         <Reveal delay={0.4}>
-          <div className="mt-10 md:mt-14 flex flex-col md:flex-row items-center justify-between border-t border-black/10 pt-8">
-             <p className="text-base font-bold text-zinc-700 mb-6 md:mb-0">
+          <div className="mt-10 md:mt-18 flex flex-col items-center justify-center gap-8 border-t border-black/10 pt-20 text-center">
+             <p className="text-lg md:text-4xl font-bold text-zinc-700">
                Not seeing your specific problem?
              </p>
             <Link
-              href="/#contact"
-              className="group relative flex items-center gap-2 rounded-full bg-white border border-primary/20 px-6 py-3 text-sm font-bold text-primary shadow-sm transition-all hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/30 overflow-hidden"
+              href="https://casilica.com/casix/public/login"
+              className="group relative flex items-center gap-2 rounded-full bg-white border border-primary/20 px-9 py-5 text-lg md:text-xl font-bold text-primary shadow-sm transition-all hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/30 overflow-hidden"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                Ask us to assess your facility <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <span className="relative z-10 flex items-center gap-3">
+               Dehumidifier selection tool <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>
           </div>

@@ -45,14 +45,14 @@ export function ApplicationsTabsSection() {
         <div className="mb-12 max-w-4xl md:mb-16">
           <Reveal>
             <div className="mb-4 text-xs font-black text-primary-light uppercase tracking-[0.2em]">
-              ROOT-CAUSE EXPLORER
+              
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="mb-4 text-2xl font-bold leading-[1.2] tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
-              Which problem,{" "}
+              
               <span className="bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">
-                which industries.
+                Industries
               </span>
             </h2>
           </Reveal>

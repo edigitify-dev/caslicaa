@@ -9,6 +9,7 @@ import { ClientSection } from "@/components/sections/client-section";
 import { LegacySection } from "@/components/sections/legacy-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
+import { TestimonialsSection } from "@/components/sections/testimonials-section";
 // import { Marquee } from "@/components/ui/marquee";
 
 const marqueeItems = [
@@ -24,14 +25,15 @@ export default function Home() {
     <>
       <HeroSection />
       <ApplicationsSection />
-      <ApplicationsTabsSection />
       <AboutSection />
+      <ApplicationsTabsSection />
       <LegacySection />
       {/* <WhyUsSection /> */}
       {/* <Marquee items={marqueeItems} /> */}
       <ProductsSection />
       {/* <FacilitySection /> */}
       <CaseStudiesSection />
+      {/* <TestimonialsSection /> */}
       <ClientSection />
       <CtaSection />
     </>

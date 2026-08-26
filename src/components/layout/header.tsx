@@ -73,7 +73,7 @@ export function Header() {
           })}
         </nav>
         <div className="hidden md:flex items-center gap-4">
-          <Link href="#contact" className="px-6 py-2.5 rounded-full bg-primary text-white text-sm font-bold shadow-sm transition-all hover:bg-primary-hover hover:shadow-md">
+          <Link href="/contact" className="px-6 py-2.5 rounded-full bg-primary text-white text-sm font-bold shadow-sm transition-all hover:bg-primary-hover hover:shadow-md">
             Get in Touch
           </Link>
         </div>

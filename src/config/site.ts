@@ -7,6 +7,8 @@ export const siteConfig = {
   facility:
     "Casilica has a world-class, state of the art facility across two pre-engineered factories in Delhi NCR, India.",
   location: "Delhi NCR, India",
+  email: "info@casilica.com",
+  phone: "+91 123 456 7890",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   nav: [
     { label: "Home", href: "/" },
@@ -26,7 +28,7 @@ export const siteConfig = {
     },
     { label: "Industries & Applications", href: "/industries" },
     { label: "Case Studies", href: "/case-studies" },
-    { label: "Careers", href: "#" },
+    { label: "Careers", href: "/careers" },
   ],
   productCategories: [
     "Show All",

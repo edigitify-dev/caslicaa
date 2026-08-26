@@ -28,7 +28,7 @@ type HeroSlide = {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    image: "/product/hero.JPG",
+    image: "/hero.png",
     alt: "Casilica dehumidification units staged for dispatch at the manufacturing facility",
     objectPosition: "object-[75%_center]",
     href: "/products",
@@ -38,41 +38,41 @@ const HERO_SLIDES: HeroSlide[] = [
     description:
       "From desiccant and refrigerant dehumidifiers to humidifiers, AHUs, and drying systems, we engineer complete humidity-control solutions that keep your processes exactly where they need to be.",
   },
-  {
-    image: "/product/IMG_1149.JPG",
-    alt: "Casilica dehumidification systems in production — watch the video",
-    href: YOUTUBE_HREF,
-    external: true,
-    label: "Watch on YouTube",
-    eyebrow: "See It In Action",
-    headline: ["Inside the plant.", "Watch how it's built."],
-    description:
-      "A quick look at how Casilica systems come together, from fabrication to final testing before dispatch.",
-  },
-  {
-    image: "/product/IMG_1233.JPG",
-    alt: "Casilica manufacturing facility floor",
-    eyebrow: "Manufacturing",
-    headline: ["Built in-house,", "end to end."],
-    description:
-      "Every unit is fabricated, assembled and tested at our own facility, so quality stays in our hands from the first weld to final dispatch.",
-  },
-  {
-    image: "/product/IMG_1296.JPG",
-    alt: "Casilica engineering and assembly line",
-    eyebrow: "Engineering",
-    headline: ["Engineered for", "the room you have."],
-    description:
-      "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual load, layout and process.",
-  },
-  {
-    image: "/product/IMG_1369.JPG",
-    alt: "Casilica dehumidification equipment ready for deployment",
-    eyebrow: "Ready to Deploy",
-    headline: ["From our floor", "to your facility."],
-    description:
-      "Systems staged, tested and ready for dispatch across India, built to run reliably from day one.",
-  },
+  // {
+  //   image: "/product/IMG_1149.JPG",
+  //   alt: "Casilica dehumidification systems in production — watch the video",
+  //   href: YOUTUBE_HREF,
+  //   external: true,
+  //   label: "Watch on YouTube",
+  //   eyebrow: "See It In Action",
+  //   headline: ["Inside the plant.", "Watch how it's built."],
+  //   description:
+  //     "A quick look at how Casilica systems come together, from fabrication to final testing before dispatch.",
+  // },
+  // {
+  //   image: "/product/IMG_1233.JPG",
+  //   alt: "Casilica manufacturing facility floor",
+  //   eyebrow: "Manufacturing",
+  //   headline: ["Built in-house,", "end to end."],
+  //   description:
+  //     "Every unit is fabricated, assembled and tested at our own facility, so quality stays in our hands from the first weld to final dispatch.",
+  // },
+  // {
+  //   image: "/product/IMG_1296.JPG",
+  //   alt: "Casilica engineering and assembly line",
+  //   eyebrow: "Engineering",
+  //   headline: ["Engineered for", "the room you have."],
+  //   description:
+  //     "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual load, layout and process.",
+  // },
+  // {
+  //   image: "/product/IMG_1369.JPG",
+  //   alt: "Casilica dehumidification equipment ready for deployment",
+  //   eyebrow: "Ready to Deploy",
+  //   headline: ["From our floor", "to your facility."],
+  //   description:
+  //     "Systems staged, tested and ready for dispatch across India, built to run reliably from day one.",
+  // },
 ];
 
 const SLIDE_INTERVAL = 5500;

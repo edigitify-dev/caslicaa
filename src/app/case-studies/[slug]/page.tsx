@@ -220,7 +220,7 @@ export default async function CaseStudyDetailPage({
                   <div className="mt-8 border-t border-black/10 pt-6">
                     <p className="mb-4 text-sm font-medium leading-relaxed text-zinc-500">{study.cta}</p>
                     <Link
-                      href="/#contact"
+                      href="/contact"
                       className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-hover hover:shadow-primary/40"
                     >
                       Talk to an Engineer

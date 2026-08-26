@@ -27,15 +27,15 @@ export function AboutSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-6 md:px-12 lg:px-24">
-        
+
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
           <Reveal>
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-zinc-900/80 backdrop-blur-md px-5 py-2.5 text-xs font-bold text-primary-light shadow-sm tracking-widest uppercase">
+            <div className="mb-6 text-xs font-black uppercase tracking-[0.2em] text-primary-light">
               About Casilica
             </div>
           </Reveal>
-          
+
           <Reveal delay={0.1}>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2] mb-6">
               Engineered for Efficiency
