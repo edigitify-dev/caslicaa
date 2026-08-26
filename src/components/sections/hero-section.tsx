@@ -1,71 +1,173 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { Play } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
-const textVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay, ease: EASE },
-  }),
+// Placeholder — swap for the real video link once it's provided.
+const YOUTUBE_HREF = "https://www.youtube.com";
+
+type HeroSlide = {
+  image: string;
+  alt: string;
+  objectPosition?: string;
+  href?: string;
+  external?: boolean;
+  label?: string;
+  eyebrow: string;
+  headline: string[];
+  description: string;
 };
 
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    image: "/product/hero.JPG",
+    alt: "Casilica dehumidification units staged for dispatch at the manufacturing facility",
+    objectPosition: "object-[75%_center]",
+    href: "/products",
+    label: "View products",
+    eyebrow: "Complete Systems",
+    headline: ["Precise humidity control.", "Efficiently engineered."],
+    description:
+      "From desiccant and refrigerant dehumidifiers to humidifiers, AHUs, and drying systems, we engineer complete humidity-control solutions that keep your processes exactly where they need to be.",
+  },
+  {
+    image: "/product/IMG_1149.JPG",
+    alt: "Casilica dehumidification systems in production — watch the video",
+    href: YOUTUBE_HREF,
+    external: true,
+    label: "Watch on YouTube",
+    eyebrow: "See It In Action",
+    headline: ["Inside the plant.", "Watch how it's built."],
+    description:
+      "A quick look at how Casilica systems come together, from fabrication to final testing before dispatch.",
+  },
+  {
+    image: "/product/IMG_1233.JPG",
+    alt: "Casilica manufacturing facility floor",
+    eyebrow: "Manufacturing",
+    headline: ["Built in-house,", "end to end."],
+    description:
+      "Every unit is fabricated, assembled and tested at our own facility, so quality stays in our hands from the first weld to final dispatch.",
+  },
+  {
+    image: "/product/IMG_1296.JPG",
+    alt: "Casilica engineering and assembly line",
+    eyebrow: "Engineering",
+    headline: ["Engineered for", "the room you have."],
+    description:
+      "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual load, layout and process.",
+  },
+  {
+    image: "/product/IMG_1369.JPG",
+    alt: "Casilica dehumidification equipment ready for deployment",
+    eyebrow: "Ready to Deploy",
+    headline: ["From our floor", "to your facility."],
+    description:
+      "Systems staged, tested and ready for dispatch across India, built to run reliably from day one.",
+  },
+];
+
+const SLIDE_INTERVAL = 5500;
+
 export function HeroSection() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const slide = HERO_SLIDES[index];
+
+  const backgroundImage = (
+    <Image
+      src={slide.image}
+      alt={slide.alt}
+      fill
+      priority={index === 0}
+      className={cn("object-cover", slide.objectPosition ?? "object-center")}
+      sizes="100vw"
+    />
+  );
+
   return (
-    <section className="relative flex min-h-screen w-full items-center overflow-hidden py-12">
-      <Image
-        src="/product/hero.JPG"
-        alt="Casilica dehumidification units staged for dispatch at the manufacturing facility"
-        fill
-        priority
-        className="object-cover object-[75%_center]"
-        sizes="100vw"
-      />
+    <section
+      className="relative flex min-h-screen w-full items-center overflow-hidden py-12"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <AnimatePresence>
+        <motion.div
+          key={slide.image}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1 }}
+          className="absolute inset-0"
+        >
+          {slide.href ? (
+            <Link
+              href={slide.href}
+              target={slide.external ? "_blank" : undefined}
+              rel={slide.external ? "noopener noreferrer" : undefined}
+              aria-label={slide.label}
+              className="absolute inset-0 block"
+            >
+              {backgroundImage}
+              {slide.external && (
+                <span className="absolute right-16 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/15 p-5 backdrop-blur-sm transition-transform duration-300 hover:scale-110 lg:flex">
+                  <Play className="h-6 w-6 fill-white text-white" />
+                </span>
+              )}
+            </Link>
+          ) : (
+            backgroundImage
+          )}
+        </motion.div>
+      </AnimatePresence>
+
       <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/55 to-black/15" />
       <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/20" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-6 md:px-12 lg:px-24">
         <div className="flex w-full max-w-2xl flex-col items-start gap-6 text-left">
-          <motion.h1
-            custom={0.1}
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl"
-          >
-            Precise humidity control.
-            <br />
-            Efficiently engineered.
-          </motion.h1>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.image}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="flex flex-col gap-4"
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-light">
+                {slide.eyebrow}
+              </span>
+              <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                {slide.headline.map((line, i) => (
+                  <span key={line}>
+                    {line}
+                    {i < slide.headline.length - 1 && <br />}
+                  </span>
+                ))}
+              </h1>
+              <p className="max-w-md text-base text-zinc-200">{slide.description}</p>
+            </motion.div>
+          </AnimatePresence>
 
-          <motion.p
-            custom={0.2}
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            className="max-w-md text-base text-zinc-200"
-          >
-            From desiccant and refrigerant dehumidifiers to humidifiers, AHUs,
-            and drying systems, we engineer complete humidity-control
-            solutions that keep your processes exactly where they need to be.
-            Precise control. Reliable performance. Optimised energy use.
-          </motion.p>
-
-          <motion.div
-            custom={0.3}
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            className="flex gap-3"
-          >
+          <div className="flex gap-3">
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="#products"
@@ -85,8 +187,24 @@ export function HeroSection() {
                 Learn More
               </Link>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
+      </div>
+
+      {/* Slide indicators */}
+      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {HERO_SLIDES.map((s, i) => (
+          <button
+            key={s.image}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`Go to slide ${i + 1}`}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-300",
+              i === index ? "w-8 bg-white" : "w-1.5 bg-white/40 hover:bg-white/60",
+            )}
+          />
+        ))}
       </div>
     </section>
   );

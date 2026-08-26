@@ -22,9 +22,9 @@ export const siteConfig = {
       children: [
         { label: "R&D", href: "/innovation" },
         { label: "Tools", href: "/tools" },
-        { label: "Industries & Applications", href: "/industries" },
       ],
     },
+    { label: "Industries & Applications", href: "/industries" },
     { label: "Case Studies", href: "/#case-studies" },
     { label: "Careers", href: "#" },
   ],

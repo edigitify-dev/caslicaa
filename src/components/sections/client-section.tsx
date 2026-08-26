@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -23,103 +22,109 @@ const allClients = [
   "/client/l13.jpg",
 ];
 
-// Defined 15 specific bento grid spans matching the screenshot pattern (4 columns total per row)
-const bentoClasses = [
-  // Row 1
-  "md:col-span-2",
-  "md:col-span-1",
-  "md:col-span-1",
-  // Row 2
-  "md:col-span-1",
-  "md:col-span-2",
-  "md:col-span-1",
-  // Row 3
-  "md:col-span-1",
-  "md:col-span-1",
-  "md:col-span-2",
-  // Row 4
-  "md:col-span-2",
-  "md:col-span-1",
-  "md:col-span-1",
-  // Row 5
-  "md:col-span-1",
-  "md:col-span-2",
-  "md:col-span-1",
-];
+const rowOne = allClients.slice(0, 8);
+const rowTwo = allClients.slice(8);
+
+const edgeFadeStyle = {
+  maskImage:
+    "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+};
+
+function LogoCard({ src }: { src: string }) {
+  return (
+    <div className="group flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-zinc-100 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/15 hover:shadow-xl hover:shadow-primary/5 md:h-24 md:w-52">
+      <div className="relative h-12 w-32 md:h-14 md:w-44">
+        <Image
+          src={src}
+          alt="Client logo"
+          fill
+          className="object-contain mix-blend-multiply"
+          sizes="200px"
+        />
+      </div>
+    </div>
+  );
+}
+
+function MarqueeRow({
+  logos,
+  direction,
+  duration,
+}: {
+  logos: string[];
+  direction: "left" | "right";
+  duration: number;
+}) {
+  const track = [...logos, ...logos];
+  return (
+    <div className="relative overflow-hidden py-2" style={edgeFadeStyle}>
+      <div
+        className="flex w-max gap-4 md:gap-6"
+        style={{
+          animation: `marquee-${direction} ${duration}s linear infinite`,
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.animationPlayState = "paused";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.animationPlayState = "running";
+        }}
+      >
+        {track.map((client, index) => (
+          <LogoCard key={`${client}-${index}`} src={client} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function ClientSection() {
   return (
-    <section className="relative bg-white py-16 md:py-20 lg:py-24">
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start relative">
-          
-          {/* Subtle background blob exclusively behind the grid on the right */}
-          <div className="hidden lg:block absolute top-0 right-0 w-[50%] h-full bg-primary-light/10 rounded-[3rem] -z-10" />
-
-          {/* Left Side: Sticky Heading & Stats */}
-          <div className="w-full lg:w-[35%] lg:sticky lg:top-32 shrink-0 z-20">
+    <section className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-24">
+        <div className="mb-14 flex flex-col gap-8 md:mb-20 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
             <Reveal>
               <div className="mb-4 text-xs font-black text-primary-light uppercase tracking-[0.2em]">
                 CLIENT PORTFOLIO
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
-                Trusted across India's largest enterprises
+              <h2 className="mb-4 text-2xl font-bold leading-[1.2] tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+                Trusted across India&apos;s largest enterprises
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="text-sm md:text-base text-zinc-500 font-medium leading-relaxed mb-8 max-w-sm">
+              <p className="max-w-sm text-sm font-medium leading-relaxed text-zinc-500 md:text-base">
                 From global banks to Fortune 500 manufacturers, enterprises rely on us to deliver PAN-India climate control infrastructure.
               </p>
             </Reveal>
-            
-            <Reveal delay={0.3}>
-              <div className="h-px w-full bg-zinc-200 mb-10 max-w-sm" />
-            </Reveal>
+          </div>
 
-            <Reveal delay={0.4}>
-              <div className="flex items-start gap-10">
-                <div>
-                  <div className="text-2xl font-bold text-zinc-900 mb-1">2,300+</div>
-                  <div className="text-xs text-zinc-500 font-medium">Enterprises served</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-zinc-900 mb-1">250+</div>
-                  <div className="text-xs text-zinc-500 font-medium">Technology experts</div>
-                </div>
+          <Reveal delay={0.3}>
+            <div className="flex items-center gap-10 md:gap-14">
+              <div>
+                <div className="mb-1 text-2xl font-bold text-zinc-900 md:text-3xl">2,300+</div>
+                <div className="text-xs font-medium text-zinc-500">Enterprises served</div>
               </div>
-            </Reveal>
-          </div>
-
-          {/* Right Side: Exact Bento Grid */}
-          <div className="w-full lg:w-[65%] flex flex-col relative z-10 lg:pl-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] md:auto-rows-[160px] gap-2 md:gap-3">
-              {allClients.map((client, index) => (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: (index % 5) * 0.1 }}
-                  key={client}
-                  className={`group relative flex items-center justify-center rounded-2xl bg-white border border-zinc-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-xl hover:shadow-primary/5 hover:border-primary/10 transition-all duration-300 overflow-hidden ${bentoClasses[index] || "md:col-span-1"}`}
-                >
-                  <div className="relative w-4/5 h-4/5">
-                    <Image
-                      src={client}
-                      alt={`Client Logo ${index + 1}`}
-                      fill
-                      className="object-contain transition-transform duration-500 group-hover:scale-110 mix-blend-multiply"
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                    />
-                  </div>
-                </motion.div>
-              ))}
+              <div className="h-10 w-px bg-zinc-200" />
+              <div>
+                <div className="mb-1 text-2xl font-bold text-zinc-900 md:text-3xl">250+</div>
+                <div className="text-xs font-medium text-zinc-500">Technology experts</div>
+              </div>
             </div>
-          </div>
-
+          </Reveal>
         </div>
       </div>
+
+      <Reveal delay={0.3}>
+        <div className="space-y-4 md:space-y-6">
+          <MarqueeRow logos={rowOne} direction="left" duration={38} />
+          <MarqueeRow logos={rowTwo} direction="right" duration={34} />
+        </div>
+      </Reveal>
     </section>
   );
 }
