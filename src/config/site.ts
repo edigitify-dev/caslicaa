@@ -25,7 +25,7 @@ export const siteConfig = {
       ],
     },
     { label: "Industries & Applications", href: "/industries" },
-    { label: "Case Studies", href: "/#case-studies" },
+    { label: "Case Studies", href: "/case-studies" },
     { label: "Careers", href: "#" },
   ],
   productCategories: [

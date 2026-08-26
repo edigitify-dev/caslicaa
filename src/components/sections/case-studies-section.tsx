@@ -2,11 +2,13 @@
 
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Activity, Battery, Leaf } from "lucide-react";
+import { Activity, ArrowUpRight, Battery, Leaf } from "lucide-react";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 
 const caseStudies = [
   {
+    slug: "geltec-bangalore",
     icon: Activity,
     industry: "Pharma · Softgel Capsules",
     title: "Geltec, Bangalore",
@@ -20,6 +22,7 @@ const caseStudies = [
     iconBg: "bg-blue-100",
   },
   {
+    slug: "li-ion-electrode-dry-room",
     icon: Battery,
     industry: "Battery · Dry Room",
     title: "Li-ion electrode line",
@@ -33,6 +36,7 @@ const caseStudies = [
     iconBg: "bg-orange-100",
   },
   {
+    slug: "rajnigandha-tobacco-katha",
     icon: Leaf,
     industry: "Tobacco & Katha Manufacturing",
     title: "Rajnigandha",
@@ -100,6 +104,13 @@ const CaseStudyCard = ({ study, index }: { study: any; index: number }) => {
         className={`absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${study.color}`}
       />
 
+      {/* Whole card is clickable */}
+      <Link
+        href={`/case-studies/${study.slug}`}
+        className="absolute inset-0 z-20"
+        aria-label={`Read the ${study.title} case study`}
+      />
+
       <div style={{ transform: "translateZ(30px)" }}>
         <div className="mb-6 flex items-center justify-between">
           <div
@@ -133,6 +144,11 @@ const CaseStudyCard = ({ study, index }: { study: any; index: number }) => {
         <span className="block text-sm font-semibold text-zinc-900">
           {study.highlightDesc}
         </span>
+      </div>
+
+      <div className="relative mt-5 flex items-center gap-2 text-sm font-bold text-primary" style={{ transform: "translateZ(30px)" }}>
+        Read case study
+        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
       </div>
     </motion.div>
   );

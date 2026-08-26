@@ -50,13 +50,13 @@ export function ApplicationsSection() {
         <div className="mb-10 md:mb-14 max-w-4xl">
           <Reveal>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
-              Diagnose the cause, <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">not just the symptom.</span>
+              Six root causes, <br className="hidden md:block"/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">behind almost every moisture problem.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-2xl font-medium">
-              Most moisture issues trace back to a small set of root causes. Here's each one, and the industries where it shows up most.
+              Nearly every humidity failure we're called in for traces back to one of these. Explore each one below, or jump into the interactive tool to match a cause to your industry.
             </p>
           </Reveal>
         </div>
