@@ -19,6 +19,8 @@ export type Industry = {
   title: string;
   description: string;
   subApplications: string[];
+  /** Slugs into config/applications.ts — the root-cause problems this industry runs into. */
+  relatedApplications?: string[];
   callout?: { title: string; description: string };
   cta: string;
 };
@@ -68,6 +70,7 @@ export const industries: Industry[] = [
       "Clean Room Humidity Control",
       "Diagnostic Rooms & Research Labs",
     ],
+    relatedApplications: ["condensation-prevention"],
     cta: "Talk to our design engineers about your facility's RH specification and layout.",
   },
   {
@@ -86,6 +89,7 @@ export const industries: Industry[] = [
       description:
         "Casilica DH Pvt. Ltd. partners with Seibu Giken DST (Sweden) for rotor technology used in ultra-low dew point lithium-ion cell manufacturing applications. This partnership brings decades of sorption dehumidification rotor expertise into dry-room systems engineered and delivered for the Indian market.",
     },
+    relatedApplications: ["ultra-low-dew-point-drying"],
     cta: "Ask us about dry-room design for your cell manufacturing or battery assembly line.",
   },
   {
@@ -100,6 +104,7 @@ export const industries: Industry[] = [
       "Engine Testing Rooms",
       "Tyre Creel Room & Wire Storage (see the Tyre & Creel Room industry)",
     ],
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Get in touch to discuss RH requirements across your plant's different process zones.",
   },
   {
@@ -114,6 +119,7 @@ export const industries: Industry[] = [
       "Instrument Landing System",
       "Explosives / Dynamite Storage",
     ],
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Contact Casilica for storage facility humidity control requirements; we can work within your existing safety and access protocols.",
   },
   {
@@ -123,6 +129,7 @@ export const industries: Industry[] = [
     description:
       "Fertilizer bagging and chemical plant control rooms face two distinct moisture-related challenges: product caking or degradation in bagging areas, and corrosion of electronics in control rooms.",
     subApplications: ["Fertilizer Bagging Area", "Control Room Corrosion Prevention"],
+    relatedApplications: ["corrosion-rust-control", "moisture-regain-prevention"],
     cta: "Speak with Casilica about humidity control for your bagging line or control room environment.",
   },
   {
@@ -150,6 +157,7 @@ export const industries: Industry[] = [
       "Yeast Making",
       "Supermarkets & Retail Cold Chain",
     ],
+    relatedApplications: ["product-drying", "mould-mildew-fungus-prevention"],
     cta: "Tell us about your process line; we'll help identify where humidity control has the most impact on product quality.",
   },
   {
@@ -161,6 +169,11 @@ export const industries: Industry[] = [
       "Seed Drying & Storage",
       "Seed Processing Facilities (cleaning, grading, treatment)",
     ],
+    relatedApplications: [
+      "product-drying",
+      "mould-mildew-fungus-prevention",
+      "moisture-regain-prevention",
+    ],
     cta: "Discuss your seed storage facility's moisture control requirements with our team.",
   },
   {
@@ -170,6 +183,7 @@ export const industries: Industry[] = [
     description:
       "Ice cream manufacturing and cold storage involve constant contact between very cold surfaces and ambient air, a setup that produces condensation, frost buildup and ice formation unless humidity is actively managed.",
     subApplications: ["Ante-Rooms in Cold Storage", "Frost-Free Refrigerated Storage"],
+    relatedApplications: ["condensation-prevention"],
     cta: "Ask us about ante-room dehumidification to reduce ice buildup and refrigeration load.",
   },
   {
@@ -183,6 +197,7 @@ export const industries: Industry[] = [
       "Cocoa & Raw Material Storage",
       "Confectionery Manufacturing",
     ],
+    relatedApplications: ["product-drying", "moisture-regain-prevention"],
     cta: "Talk to Casilica about humidity control for your chocolate production line or storage facility.",
   },
   {
@@ -192,6 +207,11 @@ export const industries: Industry[] = [
     description:
       "Spice processing and storage in India spans drying, grinding and packaging operations, each vulnerable to humidity in different ways.",
     subApplications: ["Spice & Seasoning Drying", "Spice Storage & Warehousing"],
+    relatedApplications: [
+      "product-drying",
+      "mould-mildew-fungus-prevention",
+      "moisture-regain-prevention",
+    ],
     cta: "Get in touch to discuss drying or storage humidity control for your spice processing facility.",
   },
   {
@@ -205,6 +225,7 @@ export const industries: Industry[] = [
       "Onboard Electronics & Control Rooms",
       "Ammunition & Weapons Storage (Marine)",
     ],
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Discuss your vessel or marine facility's humidity control challenge with Casilica's design engineers.",
   },
   {
@@ -214,6 +235,7 @@ export const industries: Industry[] = [
     description:
       "Tyre manufacturing depends on textile cord (rayon, nylon, polyester) and steel wire maintaining a specific, stable moisture content before they're built into the tyre carcass.",
     subApplications: ["Textile Cord Creel Rooms", "Bead & Belt Wire Storage"],
+    relatedApplications: ["moisture-regain-prevention"],
     cta: "Speak with Casilica about creel room or wire storage humidity control for your tyre manufacturing facility.",
   },
   {
@@ -223,6 +245,7 @@ export const industries: Industry[] = [
     description:
       "Indoor pools generate continuous moisture evaporation from the water surface, which, if not managed, condenses on windows, structural steel and HVAC ductwork, leading to corrosion, mould and reduced building lifespan.",
     subApplications: ["Hotel & Club Indoor Pools", "Residential Indoor Pools"],
+    relatedApplications: ["condensation-prevention"],
     cta: "Contact Casilica to discuss dehumidification for your indoor pool facility.",
   },
   {
@@ -232,6 +255,7 @@ export const industries: Industry[] = [
     description:
       "Leather and finished garments are both organic, moisture-absorbing materials: stored or warehoused in humid conditions, they degrade in ways that are hard to reverse once they've started.",
     subApplications: ["Leather Storage & Packaging", "Garment Storage & Packaging"],
+    relatedApplications: ["mould-mildew-fungus-prevention"],
     cta: "Talk to Casilica about warehouse humidity control for leather or garment storage.",
   },
   {
@@ -245,6 +269,7 @@ export const industries: Industry[] = [
       "Turbine Storage",
       "Equipment Preservation in Power Plants",
     ],
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Speak with Casilica about humidity control for switchgear rooms or idle equipment storage.",
   },
   {
@@ -263,6 +288,7 @@ export const industries: Industry[] = [
       description:
         "Some corrosion-control products in this sector (including Casilica's competitors' offerings) use gas-phase chemical filtration for corrosive gas contamination, a different technology from dehumidification. Casilica's systems address humidity-driven corrosion; for sites with known corrosive gas contamination, a combined approach may be worth discussing.",
     },
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Ask us about humidity control for your data centre, server room or telecom site.",
   },
   {
@@ -277,6 +303,7 @@ export const industries: Industry[] = [
       "Moisture-Sensitive Component Storage",
       "Corrosion Prevention for Electronic Assemblies",
     ],
+    relatedApplications: ["corrosion-rust-control"],
     cta: "Discuss RH requirements for your electronics assembly floor or component storage area.",
   },
 ];

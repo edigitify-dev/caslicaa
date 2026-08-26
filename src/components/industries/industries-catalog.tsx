@@ -5,23 +5,28 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Factory, Info } from "lucide-react";
 
-import { categoryIcons, industries, industryCategories } from "@/config/industries";
+import { applications, getApplicationBySlug } from "@/config/applications";
+import { categoryIcons, industries } from "@/config/industries";
+
+const SHOW_ALL = "Show All";
 
 export function IndustriesCatalog() {
-  const [active, setActive] = useState<string>("Show All");
+  const [active, setActive] = useState<string>(SHOW_ALL);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const counts = useMemo(() => {
     const map = new Map<string, number>();
     for (const industry of industries) {
-      map.set(industry.category, (map.get(industry.category) ?? 0) + 1);
+      for (const slug of industry.relatedApplications ?? []) {
+        map.set(slug, (map.get(slug) ?? 0) + 1);
+      }
     }
     return map;
   }, []);
 
   const filtered = useMemo(() => {
-    if (active === "Show All") return industries;
-    return industries.filter((industry) => industry.category === active);
+    if (active === SHOW_ALL) return industries;
+    return industries.filter((industry) => industry.relatedApplications?.includes(active));
   }, [active]);
 
   const toggle = (slug: string) => {
@@ -38,14 +43,14 @@ export function IndustriesCatalog() {
       {/* Filter Tabs — full-bleed band, content aligned to the page grid */}
       <div className="sticky top-16 z-30 mb-12 w-full border-b border-black/5 bg-zinc-50/90 py-5 backdrop-blur-md md:top-20 md:mb-16">
         <div className="scrollbar-hide mx-auto flex max-w-[1800px] gap-2 overflow-x-auto px-6 md:px-12 lg:px-24">
-          {industryCategories.map((category) => {
-            const isActive = active === category;
-            const count = category === "Show All" ? industries.length : (counts.get(category) ?? 0);
+          {[{ slug: SHOW_ALL, title: SHOW_ALL }, ...applications].map((tab) => {
+            const isActive = active === tab.slug;
+            const count = tab.slug === SHOW_ALL ? industries.length : (counts.get(tab.slug) ?? 0);
 
             return (
               <button
-                key={category}
-                onClick={() => setActive(category)}
+                key={tab.slug}
+                onClick={() => setActive(tab.slug)}
                 className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 md:px-5 md:text-xs ${
                   isActive ? "text-white" : "text-zinc-500 hover:text-zinc-900"
                 }`}
@@ -58,7 +63,7 @@ export function IndustriesCatalog() {
                   />
                 )}
                 <span className="relative z-10">
-                  {category}
+                  {tab.title}
                   <span className={`ml-1.5 ${isActive ? "text-white/70" : "text-zinc-400"}`}>
                     ({count})
                   </span>
@@ -177,6 +182,35 @@ function IndustryCard({
                   </li>
                 ))}
               </ul>
+
+              {industry.relatedApplications && industry.relatedApplications.length > 0 && (
+                <div className="mt-6">
+                  <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    Related Applications
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {industry.relatedApplications.map((slug) => {
+                      const application = getApplicationBySlug(slug);
+                      if (!application) return null;
+                      const AppIcon = application.icon;
+
+                      return (
+                        <Link
+                          key={slug}
+                          href={`/applications/${slug}`}
+                          className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 py-2 pl-2 pr-4 text-xs font-bold text-primary transition-all hover:border-primary/30 hover:bg-primary/10 md:text-sm"
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+                            <AppIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          </span>
+                          {application.title}
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-all -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {industry.callout && (
                 <div className="mt-6 flex gap-3 rounded-2xl border border-primary/10 bg-primary/5 p-4 md:p-5">

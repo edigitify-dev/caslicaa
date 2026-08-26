@@ -4,6 +4,7 @@ import { FacilitySection } from "@/components/sections/facility-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProductsSection } from "@/components/sections/products-section";
 import { ApplicationsSection } from "@/components/sections/applications-section";
+import { ApplicationsTabsSection } from "@/components/sections/applications-tabs-section";
 import { ClientSection } from "@/components/sections/client-section";
 import { LegacySection } from "@/components/sections/legacy-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
@@ -23,6 +24,7 @@ export default function Home() {
     <>
       <HeroSection />
       <ApplicationsSection />
+      <ApplicationsTabsSection />
       <AboutSection />
       <LegacySection />
       {/* <WhyUsSection /> */}

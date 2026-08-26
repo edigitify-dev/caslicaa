@@ -5,13 +5,15 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { IndustriesCatalog } from "@/components/industries/industries-catalog";
+import { ApplicationsTable } from "@/components/industries/applications-table";
+import { applications } from "@/config/applications";
 import { industries, industryCategories } from "@/config/industries";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Industries | ${siteConfig.name}`,
+  title: `Industries & Applications | ${siteConfig.name}`,
   description:
-    "The sectors and processes Casilica designs dehumidification, air handling and heat recovery systems for.",
+    "The sectors Casilica designs for, and the specific moisture problem, condensation, corrosion, drying or mould, that shows up in each one.",
 };
 
 export default function IndustriesPage() {
@@ -51,10 +53,11 @@ export default function IndustriesPage() {
               </Reveal>
               <Reveal delay={0.2}>
                 <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  Every sector below shows the specific processes and spaces we
-                  design for. Don&apos;t see your exact application listed?
-                  Get in touch and we&apos;ll tell you honestly whether we&apos;re
-                  a fit.
+                  Every sector below shows the specific processes we design
+                  for and the root-cause application, condensation,
+                  corrosion, drying, that actually drives the spec.
+                  Don&apos;t see your exact case listed? Get in touch and
+                  we&apos;ll tell you honestly whether we&apos;re a fit.
                 </p>
               </Reveal>
             </div>
@@ -84,8 +87,39 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      {/* Catalog */}
+      {/* Applications */}
+      <section className="relative bg-zinc-50 pt-16 md:pt-20 lg:pt-24">
+        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+          <Reveal>
+            <div className="mb-8 max-w-2xl md:mb-10">
+              <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
+                Applications
+              </div>
+              <h2 className="text-2xl font-bold leading-[1.2] tracking-tight text-zinc-900 sm:text-3xl">
+                The {applications.length} root-cause problems we design for.
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ApplicationsTable />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Industries */}
       <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
+        <div className="mx-auto mb-8 max-w-[1800px] px-6 md:mb-10 md:px-12 lg:px-24">
+          <Reveal>
+            <div className="max-w-2xl">
+              <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
+                Industries
+              </div>
+              <h2 className="text-2xl font-bold leading-[1.2] tracking-tight text-zinc-900 sm:text-3xl">
+                Where each application shows up.
+              </h2>
+            </div>
+          </Reveal>
+        </div>
         <IndustriesCatalog />
 
         <div className="mx-auto mt-16 max-w-[1800px] px-6 md:mt-20 md:px-12 lg:px-24">
