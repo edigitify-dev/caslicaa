@@ -43,7 +43,7 @@ export function CtaSection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              href="#selection-tool"
+              href="https://casilica.com/casix/public/login"
               className="group flex items-center justify-center gap-2 rounded-full bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/10 hover:scale-105 border border-white/10"
             >
               Try the Selection Tool
