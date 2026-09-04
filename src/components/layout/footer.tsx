@@ -50,6 +50,8 @@ export function Footer() {
               <ul className="space-y-3 flex flex-col">
                 {[
                   { label: "About Us", href: "/about" },
+                  { label: "Sustainability", href: "/sustainability" },
+                  { label: "Community & CSR", href: "/csr" },
                   { label: "Our Facility", href: "/about#facility" },
                   { label: "Careers", href: "/careers" },
                   { label: "Contact", href: "/contact" },

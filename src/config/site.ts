@@ -13,11 +13,81 @@ export const siteConfig = {
   nav: [
     { label: "Home", href: "/" },
     {
-      label: "About",
+      label: "About Us",
       href: "/about",
-      children: [{ label: "Sustainability", href: "/sustainability" }],
+      children: [
+        { label: "About Us", href: "/about" },
+        { label: "Sustainability", href: "/sustainability" },
+        { label: "Community and CSR", href: "/csr" },
+      ],
     },
-    { label: "Products", href: "/products" },
+    {
+      label: "Products",
+      href: "/products",
+      children: [
+        {
+          label: "Desiccant Dehumidifier",
+          href: "/products#desiccant",
+          image: "/products/5 (1).png",
+          description: "Ultra-low dew point rotor systems for pharma & dry rooms.",
+          children: [
+            { label: "Compact Dehumidifier", href: "/products#compact-dehumidifier", image: "/products/5 (1).png", description: "Space-saving desiccant dehumidifier unit." },
+            { label: "CRD Series", href: "/products#crd-series", image: "/products/5 (1).png", description: "Continuous regeneration desiccant series." },
+            { label: "R98 Series", href: "/products#r98-series", image: "/products/5 (1).png", description: "High-efficiency industrial desiccant unit." },
+            { label: "R80 Series", href: "/products#r80-series", image: "/products/5 (1).png", description: "Heavy-duty desiccant moisture control." },
+            { label: "Low Dew Point Dehumidifiers", href: "/products#low-dew-point", image: "/products/5 (1).png", description: "Deep drying down to sub-zero dew points." },
+          ],
+        },
+        {
+          label: "Refrigerant Dehumidifier – Ceiling & Floor",
+          href: "/products#refrigerant",
+          image: "/products/1 (1).png",
+          description: "Ceiling suspended & floor mounted compressor units.",
+        },
+        {
+          label: "FBD-AirMaXX – AHU for process applications",
+          href: "/products#fbd-airmaxx",
+          image: "/products/4 (1).png",
+          description: "Fluid bed dryer air handling and thermal system.",
+        },
+        {
+          label: "Steam Humidifier",
+          href: "/products#steam-humidifier",
+          image: "/products/2 (1).png",
+          description: "Sterile isothermal steam moisture addition.",
+        },
+        {
+          label: "Ultrasonic Humidifier",
+          href: "/products#ultrasonic-humidifier",
+          image: "/products/2 (1).png",
+          description: "High-precision energy-efficient mist generator.",
+        },
+        {
+          label: "Air Handling Units",
+          href: "/products#air-handling-units",
+          image: "/products/3 (1).png",
+          description: "Custom modular filtration, cooling & airflow AHU.",
+        },
+        {
+          label: "VOC Abatement and Recovery System",
+          href: "/products#voc-abatement",
+          image: "/products/7.png",
+          description: "Capture, treat and recover industrial solvents & VOCs.",
+        },
+        {
+          label: "Desiccant Rotor",
+          href: "/products#desiccant-rotor",
+          image: "/products/5 (1).png",
+          description: "Silica gel honeycomb rotor for maximum adsorption.",
+        },
+        {
+          label: "Plate Type Heat Exchanger – Air to Air",
+          href: "/products#heat-exchanger",
+          image: "/products/6 (2).png",
+          description: "Air-to-air energy recovery heat exchanger plates.",
+        },
+      ],
+    },
     {
       label: "Innovation",
       href: "/innovation",
@@ -45,50 +115,64 @@ export const siteConfig = {
       title: "Desiccant Dehumidifiers",
       category: "Desiccant",
       description:
-        "Rotor-based systems for low dew points, independent of temperature, built for pharma, batteries and dry rooms.",
+        "Rotor-based systems for low dew points, independent of temperature. Includes Compact, CRD Series, R98 Series, R80 Series, and Low Dew Point Dehumidifiers.",
       image: "/products/5 (1).png",
     },
     {
-      title: "Refrigerant Dehumidifiers",
+      title: "Refrigerant Dehumidifier – Ceiling Suspended and Floor Mounted",
       category: "Refrigerant",
       description:
-        "Compressor-based dehumidification for moderate RH targets where capital and running cost need to stay lean.",
+        "Compressor-based dehumidification available in ceiling-suspended and floor-mounted configurations for commercial and industrial spaces.",
       image: "/products/1 (1).png",
     },
     {
-      title: "Steam & Ultrasonic Humidifiers",
+      title: "FBD-AirMaXX – AHU for Process Applications",
+      category: "Drying Systems",
+      description:
+        "Purpose-built air handling unit for fluid bed dryers, matched airflow and thermal profile for consistent batch drying.",
+      image: "/products/4 (1).png",
+    },
+    {
+      title: "Steam Humidifier",
       category: "Humidification",
       description:
-        "Precise moisture addition for processes that fail as easily from too little humidity as too much.",
+        "Isothermal steam humidification providing precise, sterile moisture addition for cleanrooms, labs, and industrial processing.",
       image: "/products/2 (1).png",
     },
     {
-      title: "Air Handling Units (AHUs)",
+      title: "Ultrasonic Humidifier",
+      category: "Humidification",
+      description:
+        "High-efficiency ultrasonic mist generators providing fine, instant relative humidity control with minimal power draw.",
+      image: "/products/2 (1).png",
+    },
+    {
+      title: "Air Handling Units",
       category: "Air Handling",
       description:
         "Custom-built AHUs, filtration, cooling, heating and airflow control engineered around your layout.",
       image: "/products/3 (1).png",
     },
     {
-      title: "FBD-AirMax",
-      category: "Drying Systems",
-      description:
-        "Purpose-built AHU for fluid bed dryers, matched airflow and thermal profile for consistent batch drying.",
-      image: "/products/4 (1).png",
-    },
-    {
-      title: "Heat Exchangers",
-      category: "Energy Recovery",
-      description:
-        "Plate-type and air-to-air heat exchangers that recover waste heat and cut the net energy a system needs to condition air.",
-      image: "/products/6 (2).png",
-    },
-    {
-      title: "VOC Abatement Systems",
+      title: "VOC Abatement and Recovery System",
       category: "Air Quality",
       description:
-        "Placeholder, add a description for VOC abatement systems here.",
+        "Concentrator and recovery systems engineered to capture, treat, and eliminate volatile organic compounds from industrial exhaust air.",
       image: "/products/7.png",
+    },
+    {
+      title: "Desiccant Rotor",
+      category: "Desiccant",
+      description:
+        "Honeycombed silica gel and molecular sieve rotors engineered for maximum moisture adsorption, longevity, and thermal recovery.",
+      image: "/products/5 (1).png",
+    },
+    {
+      title: "Plate Type Heat Exchanger – Air to Air",
+      category: "Energy Recovery",
+      description:
+        "Cross-flow and counter-flow air-to-air plate heat exchangers that recover waste heat and reduce HVAC power consumption.",
+      image: "/products/6 (2).png",
     },
   ],
 } as const;

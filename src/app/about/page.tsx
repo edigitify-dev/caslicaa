@@ -1,223 +1,368 @@
 import type { Metadata } from "next";
-import { Factory, Rocket } from "lucide-react";
+import Image from "next/image";
+import {
+  Award,
+  BadgeCheck,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
+  Clock,
+  Factory,
+  Hourglass,
+  Layers,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { FacilitySection } from "@/components/sections/facility-section";
-import { WhyUsSection } from "@/components/sections/why-us-section";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `About | ${siteConfig.name}`,
+  title: `About Us | ${siteConfig.name}`,
   description:
-    "Casilica is twelve years old, backed by a promoter group with over four decades of air-treatment engineering heritage. Here's how that shapes what we build.",
+    "Casilica is backed by over four decades of air-treatment engineering heritage. Learn about our manufacturing roots, engineering principles, and facilities.",
 };
 
-const timeline = [
+const companyMilestones = [
   {
-    icon: Factory,
-    value: "40+ years",
-    label:
-      "The promoter group behind Casilica builds air-treatment equipment, the engineering instincts here didn't start from zero.",
+    year: "1980s",
+    title: "Promoter Group Heritage",
+    description:
+      "Foundational roots in industrial air conditioning, coil manufacturing, and heavy ventilation systems across North India.",
   },
   {
-    icon: Rocket,
-    value: "12+ years",
-    label:
-      "Casilica applies that heritage specifically to dehumidification, engineered systems for stringent moisture control.",
+    year: "2012",
+    title: "Casilica Incorporation",
+    description:
+      "Establishment of Casilica as a specialized brand focusing strictly on desiccant dehumidification and moisture control.",
+  },
+  {
+    year: "2018",
+    title: "Second Plant Expansion",
+    description:
+      "Commissioned our second pre-engineered facility in Delhi NCR with automated CNC sheet metal machinery.",
+  },
+  {
+    year: "2024+",
+    title: "Next-Gen Low-Energy Systems",
+    description:
+      "Pioneered ultra-low dew point systems for Li-ion battery dry rooms, pharmaceutical cleanrooms, and food processing.",
+  },
+];
+
+const qualityGuarantees = [
+  {
+    icon: BadgeCheck,
+    title: "AHRI Certified Performance",
+    subtitle: "Cooling Coils",
+    text: "Independently verified thermal data.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Multi-Stage Shop Testing",
+    subtitle: "Quality Control",
+    text: "Strict pre-dispatch verification.",
+  },
+  {
+    icon: Wrench,
+    title: "Preventive AMC Coverage",
+    subtitle: "Aftercare",
+    text: "Long-term operation reliability.",
+  },
+  {
+    icon: Clock,
+    title: "48-Hour Service Response",
+    subtitle: "Field Support",
+    text: "Local spares stock & SLA response.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-32 md:pb-20 md:pt-40">
-        {/* Grid Texture */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-          }}
-        />
-
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
-
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
+    <div className="bg-white text-zinc-900 min-h-screen">
+      {/* Ultra-Clean Architectural Hero Section */}
+      <section className="relative bg-white pt-28 md:pt-36 pb-16 border-b border-zinc-200">
+        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+          {/* Header & Subtitle Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end pb-12 border-b border-zinc-200">
+            <div className="lg:col-span-7">
               <Reveal>
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-white/[0.03] px-5 py-2.5 text-xs font-bold text-primary-light shadow-sm tracking-widest uppercase backdrop-blur-md">
-                  About Casilica
-                </div>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                  Twelve years young, engineered like we&apos;ve done this for{" "}
-                  <span className="inline-block pr-1 text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-primary">
-                    forty.
-                  </span>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.15]">
+                  Engineered for decades, not just dispatch.
                 </h1>
               </Reveal>
-              <Reveal delay={0.15}>
-                <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  {siteConfig.about}
-                </p>
-              </Reveal>
-              <Reveal delay={0.25}>
-                <p className="mt-3 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  We&apos;re not going to claim sixty years of history we
-                  don&apos;t have. But we&apos;re not starting from zero
-                  either, and everything below is about what that actually
-                  means in practice.
+            </div>
+
+            <div className="lg:col-span-5">
+              <Reveal delay={0.1}>
+                <p className="text-base md:text-lg font-medium text-zinc-600 leading-relaxed">
+                  Casilica applies over four decades of group engineering heritage specifically to precision moisture control and desiccant dehumidification.
                 </p>
               </Reveal>
             </div>
-
-            <Reveal delay={0.3} className="shrink-0">
-              <div className="flex divide-x divide-white/10 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={12} />
-                    <span className="text-primary-light">+</span>
-                  </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Years of Casilica
-                  </div>
-                </div>
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={40} />
-                    <span className="text-primary-light">+</span>
-                  </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Years of group heritage
-                  </div>
-                </div>
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={2} />
-                  </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Pre-engineered factories
-                  </div>
-                </div>
-              </div>
-            </Reveal>
           </div>
+
+          {/* Minimalist Live Impact Ticker Bar */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 border-b border-zinc-200 py-8 bg-zinc-50/60 rounded-2xl my-10 px-6">
+            <div className="py-2">
+              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+                <AnimatedCounter value={12} />
+                <span className="text-primary">+ Years</span>
+              </div>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                Dedicated Casilica Brand
+              </p>
+            </div>
+
+            <div className="py-2 sm:pl-6">
+              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+                <AnimatedCounter value={40} />
+                <span className="text-primary">+ Years</span>
+              </div>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                Group Engineering Heritage
+              </p>
+            </div>
+
+            <div className="py-2 lg:pl-6">
+              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+                <AnimatedCounter value={2} />
+                <span className="text-zinc-900"> Plants</span>
+              </div>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                Pre-Engineered Facilities
+              </p>
+            </div>
+
+            <div className="py-2 lg:pl-6">
+              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+                <span>100%</span>
+              </div>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                In-House Manufacturing
+              </p>
+            </div>
+          </div>
+
+          {/* Full-Width Panoramic Equipment Frame */}
+          <Reveal delay={0.15}>
+            <div className="relative w-full aspect-[21/9] min-h-[320px] sm:min-h-[420px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-xl">
+              <Image
+                src="/product/hero.JPG"
+                alt="Casilica Heavy Industrial Dehumidifier Unit Assembly"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1200px) 100vw, 1800px"
+              />
+              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 rounded-full bg-white/90 backdrop-blur-md px-4 py-1.5 border border-zinc-200 shadow-sm text-xs font-bold text-zinc-900">
+                Delhi NCR Manufacturing Hub
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="relative bg-white py-16 md:py-20 lg:py-24">
+      {/* 2. Timeline & Evolution Stepper Section (Vertical Stepper Layout) */}
+      <section className="bg-zinc-50/70 py-16 md:py-24 border-b border-zinc-200">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
-            <div className="lg:w-[55%]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left Header */}
+            <div className="lg:col-span-5 lg:sticky lg:top-32">
               <Reveal>
-                <div className="mb-4 text-xs font-black text-primary uppercase tracking-[0.2em]">
-                  Our Story
-                </div>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2] mb-6">
-                  A young company with old instincts.
+                <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                  Engineering Timeline
+                </span>
+                <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
+                  Evolution built on continuous discipline.
                 </h2>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p className="text-base lg:text-lg text-zinc-600 leading-relaxed mb-5">
-                  {siteConfig.facility} Every unit that leaves it is sized for
-                  the decade it has to run, not the day it ships, right-sizing
-                  and serviceability come before margin in every design
-                  review we run.
+                <p className="mt-4 text-sm md:text-base text-zinc-600 leading-relaxed font-medium">
+                  From traditional ventilation and coil manufacturing to advanced desiccant rotors and ultra-low dew point systems, our timeline represents steady engineering progress.
                 </p>
               </Reveal>
-              <Reveal delay={0.3}>
-                <p className="text-base lg:text-lg text-zinc-600 leading-relaxed">
-                  That discipline isn&apos;t something we&apos;re inventing on
-                  the fly. Repeat AMC contracts and clients who come back
-                  aren&apos;t a tagline, they&apos;re the actual scoreboard we
-                  track, and every new technology we ship carries a badge,
-                  Launching or Proven in Field, because innovation without
-                  follow-through is just noise.
-                </p>
+
+              <Reveal delay={0.1} className="mt-8">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-md">
+                  <Image
+                    src="/product/IMG_1358.JPG"
+                    alt="Casilica Assembly Line Equipment"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                </div>
               </Reveal>
             </div>
 
-            <div className="lg:w-[45%]">
-              <Reveal delay={0.2}>
-                <div className="relative flex flex-col gap-10 border-l-2 border-primary/15 pl-8">
-                  {timeline.map((item) => (
-                    <div key={item.value} className="relative">
-                      <span className="absolute -left-8 top-1 h-3 w-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-white" />
-                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                        <item.icon className="h-5 w-5" strokeWidth={1.5} />
-                      </div>
-                      <div className="text-xl font-bold tracking-tight text-zinc-900">
-                        {item.value}
-                      </div>
-                      <p className="mt-1 max-w-sm text-sm leading-relaxed text-zinc-500">
-                        {item.label}
+            {/* Right Stepper Timeline */}
+            <div className="lg:col-span-7 pl-0 lg:pl-6">
+              <div className="relative border-l-2 border-zinc-300 ml-4 space-y-10 py-2">
+                {companyMilestones.map((m, idx) => (
+                  <div key={m.year} className="relative pl-8 group">
+                    {/* Circle Dot */}
+                    <div className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-zinc-900 bg-white group-hover:bg-zinc-900 transition-colors" />
+
+                    <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:shadow-md group-hover:border-zinc-300">
+                      <span className="inline-block px-3 py-1 rounded-md bg-zinc-100 text-xs font-bold text-zinc-900 font-mono mb-2">
+                        {m.year}
+                      </span>
+                      <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
+                        {m.title}
+                      </h3>
+                      <p className="mt-2 text-xs md:text-sm text-zinc-600 font-medium leading-relaxed">
+                        {m.description}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </Reveal>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Principles */}
-      <section className="relative overflow-hidden bg-primary-dark py-16 md:py-20 lg:py-24 border-t border-white/5">
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/10 blur-[140px]" />
+      {/* 3. Engineering Principles Matrix (Asymmetric 2x2 Grid) */}
+      <section className="bg-white py-16 md:py-24 border-b border-zinc-200">
+        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+          <div className="max-w-3xl mb-12">
+            <Reveal>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                Our Operating Ethos
+              </span>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
+                Four principles guiding every unit we design.
+              </h2>
+              <p className="mt-3 text-base text-zinc-600 leading-relaxed font-medium">
+                Right-sizing, transparent engineering claims, and field-proven reliability over marketing hype.
+              </p>
+            </Reveal>
+          </div>
 
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <Reveal className="max-w-2xl">
-            <div className="mb-4 text-xs font-black text-primary-light uppercase tracking-[0.2em]">
-              What We Stand For
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2]">
-              Four principles, no exceptions.
-            </h2>
-          </Reveal>
-
-          <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2">
-            {legacyPrinciples.map((principle) => (
-              <StaggerItem key={principle.title}>
-                <div className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary-light/30 hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-primary/10 lg:p-8">
-                  <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-light/20 to-primary/10 text-primary-light ring-1 ring-inset ring-primary-light/20 transition-transform duration-500 group-hover:scale-110">
-                    <principle.icon className="h-5 w-5" strokeWidth={1.75} />
+          {/* 2x2 Asymmetric Grid with Left-Border Accents */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {legacyPrinciples.map((p, idx) => (
+              <div
+                key={p.title}
+                className="bg-zinc-50 border-l-4 border-zinc-900 rounded-r-2xl p-8 border-t border-b border-r border-zinc-200 transition-all duration-300 hover:bg-zinc-100/60"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-900 shadow-sm">
+                    <p.icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-
-                  <h3 className="relative z-10 text-lg font-bold tracking-tight text-white">
-                    {principle.title}
-                  </h3>
-                  <p className="relative z-10 text-sm leading-relaxed text-zinc-400 lg:text-base">
-                    {principle.description}
-                  </p>
-
-                  <div className="relative z-10 mt-auto h-[2px] w-10 rounded-full bg-white/10 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary-light group-hover:to-primary" />
+                  <span className="text-xs font-bold font-mono text-zinc-400">
+                    P-0{idx + 1}
+                  </span>
                 </div>
-              </StaggerItem>
+                <h3 className="text-xl font-bold text-zinc-900 tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-xs md:text-sm text-zinc-600 font-medium leading-relaxed">
+                  {p.description}
+                </p>
+              </div>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
-      <WhyUsSection />
-      <FacilitySection />
-    </>
+      {/* 4. Dual Manufacturing Facilities Showcase */}
+      <section className="bg-zinc-50/70 py-16 md:py-24 border-b border-zinc-200">
+        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+          <div className="max-w-3xl mb-12">
+            <Reveal>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                Factory Infrastructure
+              </span>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
+                Two pre-engineered plants in Delhi NCR.
+              </h2>
+              <p className="mt-3 text-base text-zinc-600 leading-relaxed font-medium">
+                {siteConfig.facility}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            {/* Facility Photo 1 */}
+            <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm">
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 mb-6 bg-zinc-100">
+                <Image
+                  src="/product/IMG_1156.JPG"
+                  alt="Industrial Dehumidification Assembly Bay"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
+                  Heavy Structural Fabrication & Sheet Metal
+                </h3>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
+                  <MapPin className="h-3.5 w-3.5 text-primary" /> NCR Plant 1
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-zinc-600 font-medium leading-relaxed">
+                Dedicated CNC punching, double-skin casing fabrication, and automatic powder-coating lines.
+              </p>
+            </div>
+
+            {/* Facility Photo 2 */}
+            <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm">
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 mb-6 bg-zinc-100">
+                <Image
+                  src="/product/IMG_1296.JPG"
+                  alt="Desiccant Rotor & Refrigeration Testing Bay"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
+                  Rotor Integration & Psychrometric Testing
+                </h3>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
+                  <MapPin className="h-3.5 w-3.5 text-primary" /> NCR Plant 2
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-zinc-600 font-medium leading-relaxed">
+                Cleanroom assembly for desiccant rotors, refrigeration circuit brazing, and pre-dispatch testing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Distinct Horizontal Quality Guarantees Bar */}
+      <section className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {qualityGuarantees.map((q) => (
+              <div key={q.title} className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-zinc-100 border border-zinc-200 text-zinc-900">
+                  <q.icon className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-primary block">
+                    {q.subtitle}
+                  </span>
+                  <h4 className="text-sm font-bold text-zinc-900 tracking-tight">
+                    {q.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-zinc-600 font-medium">
+                    {q.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
