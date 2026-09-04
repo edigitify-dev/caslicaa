@@ -28,7 +28,7 @@ type HeroSlide = {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    image: "/hero.png",
+    image: "/images/hero.png",
     alt: "Casilica dehumidification units staged for dispatch at the manufacturing facility",
     objectPosition: "object-[75%_center]",
     href: "/products",
@@ -138,8 +138,8 @@ export function HeroSection() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/55 to-black/15" />
-      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/20" />
+      <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-6 md:px-12 lg:px-24">
         <div className="flex w-full max-w-2xl flex-col items-start gap-6 text-left">
@@ -152,10 +152,16 @@ export function HeroSection() {
               transition={{ duration: 0.5, ease: EASE }}
               className="flex flex-col gap-4"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-light">
+              <span
+                className="text-xs font-bold uppercase tracking-[0.2em] text-white"
+                style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
+              >
                 {slide.eyebrow}
               </span>
-              <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              <h1
+                className="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl"
+                style={{ textShadow: "0 2px 16px rgba(0,0,0,0.65)" }}
+              >
                 {slide.headline.map((line, i) => (
                   <span key={line}>
                     {line}
@@ -163,7 +169,12 @@ export function HeroSection() {
                   </span>
                 ))}
               </h1>
-              <p className="max-w-md text-base text-zinc-200">{slide.description}</p>
+              <p
+                className="max-w-md text-base text-zinc-100"
+                style={{ textShadow: "0 1px 8px rgba(0,0,0,0.55)" }}
+              >
+                {slide.description}
+              </p>
             </motion.div>
           </AnimatePresence>
 

@@ -39,7 +39,7 @@ export default function CsrPage() {
           <Reveal delay={0.2} className="mt-8">
             <div className="relative w-full aspect-[23/8] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl">
               <Image
-                src="/banner/Outdoor_23x8-01-01-01.jpg"
+                src="/banner/banner1.png"
                 alt="Casilica Corporate & Industrial Outdoor Banner"
                 fill
                 priority
@@ -153,8 +153,8 @@ export default function CsrPage() {
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="relative w-full aspect-[2/1] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-md">
             <Image
-              src="/banner/Outdoor 8x4 ft option CTC-01.jpg"
-              alt="Casilica Corporate Outdoor 8x4 Banner"
+              src="/banner/bann2.png"
+              alt="Casilica Corporate Outdoor Banner"
               fill
               className="object-contain"
               sizes="(max-width: 1200px) 100vw, 1800px"
