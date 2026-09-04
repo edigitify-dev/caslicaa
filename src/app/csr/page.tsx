@@ -39,11 +39,11 @@ export default function CsrPage() {
           <Reveal delay={0.2} className="mt-8">
             <div className="relative w-full aspect-[23/8] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl">
               <Image
-                src="/banner/banner1.png"
+                src="/banner/csr_banner_top.jpg"
                 alt="Casilica Corporate & Industrial Outdoor Banner"
                 fill
                 priority
-                className="object-contain"
+                className="object-cover"
                 sizes="(max-width: 1200px) 100vw, 1800px"
               />
             </div>
@@ -153,10 +153,10 @@ export default function CsrPage() {
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="relative w-full aspect-[2/1] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-md">
             <Image
-              src="/banner/bann2.png"
-              alt="Casilica Corporate Outdoor Banner"
+              src="/banner/csr_banner_bottom.jpg"
+              alt="Casilica CSR Apprenticeship & Community Training"
               fill
-              className="object-contain"
+              className="object-cover"
               sizes="(max-width: 1200px) 100vw, 1800px"
             />
           </div>
