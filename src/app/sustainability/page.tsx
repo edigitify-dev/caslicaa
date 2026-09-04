@@ -169,55 +169,63 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      {/* Section 2: Design Practices — Editorial Row List */}
-      <section className="bg-white py-16 md:py-24 border-b border-zinc-200">
+      {/* Section 2: Design Practices — Magazine Typographic Grid */}
+      <section className="bg-zinc-50 py-16 md:py-24 border-b border-zinc-200">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b-2 border-zinc-900">
-            <div className="max-w-2xl">
-              <Reveal>
-                <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                  How It Shows Up
-                </span>
-                <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
-                  Seven ways sustainability is built into how we engineer.
-                </h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.1}>
-              <p className="text-sm md:text-base text-zinc-600 max-w-lg leading-relaxed font-medium">
-                From rotor regeneration efficiency and system right-sizing to solar-powered manufacturing and rainwater harvesting — sustainability is baked in at every layer.
-              </p>
+
+          {/* Section Header */}
+          <div className="mb-16">
+            <Reveal>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                How It Shows Up
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 leading-tight max-w-2xl">
+                Seven ways efficiency becomes sustainability.
+              </h2>
             </Reveal>
           </div>
 
-          {/* Editorial Row List */}
-          <div className="divide-y divide-zinc-200 border-b border-zinc-200">
-            {sustainabilityPractices.map((practice) => (
-              <div
-                key={practice.number}
-                className="group relative flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8 px-4 sm:px-6 transition-all duration-300 hover:bg-zinc-50/80 border-l-4 border-transparent hover:border-zinc-900"
-              >
-                {/* Index & Icon */}
-                <div className="flex items-center gap-4 lg:w-1/4 shrink-0">
-                  <span className="text-2xl font-black font-mono text-zinc-300 group-hover:text-zinc-900 transition-colors">
+          {/* Typographic Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-200">
+            {sustainabilityPractices.map((practice, i) => {
+              const isLast = i === sustainabilityPractices.length - 1;
+              const totalItems = sustainabilityPractices.length;
+              const cols = 3;
+              const remainder = totalItems % cols;
+              const spanFull = isLast && remainder === 1;
+              return (
+              <Reveal key={practice.number} className={spanFull ? "lg:col-span-3" : ""}>
+                <div className="group relative bg-zinc-50 hover:bg-white transition-colors duration-300 p-8 md:p-10 flex flex-col gap-6 h-full overflow-hidden">
+
+                  {/* Giant decorative number */}
+                  <span
+                    aria-hidden
+                    className="absolute -top-4 -right-2 text-[9rem] font-black text-zinc-100 leading-none select-none group-hover:text-zinc-200 transition-colors duration-500 pointer-events-none"
+                  >
                     {practice.number}
                   </span>
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-500 group-hover:bg-zinc-900 group-hover:text-white transition-all duration-300">
-                    <practice.icon className="h-4.5 w-4.5" strokeWidth={1.75} />
-                  </div>
-                </div>
 
-                {/* Title & Description */}
-                <div className="lg:w-3/4">
-                  <h3 className="text-lg md:text-xl font-bold tracking-tight text-zinc-900 group-hover:text-primary transition-colors">
-                    {practice.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 font-medium">
-                    {practice.description}
-                  </p>
+                  {/* Icon */}
+                  <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-zinc-200 shadow-sm group-hover:border-primary/30 group-hover:shadow-md transition-all duration-300">
+                    <practice.icon className="h-5 w-5 text-zinc-700 group-hover:text-primary transition-colors duration-300" strokeWidth={1.5} />
+                  </div>
+
+                  {/* Content */}
+                  <div className="relative z-10 flex flex-col gap-2 mt-auto">
+                    <h3 className="text-base font-bold tracking-tight text-zinc-900 leading-snug group-hover:text-primary transition-colors duration-200">
+                      {practice.title}
+                    </h3>
+                    <p className={`text-sm leading-relaxed text-zinc-500 font-medium ${spanFull ? "lg:max-w-xl" : ""}`}>
+                      {practice.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom accent line */}
+                  <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary group-hover:w-full transition-all duration-500" />
                 </div>
-              </div>
-            ))}
+              </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
