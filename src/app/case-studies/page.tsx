@@ -34,13 +34,8 @@ export default function CaseStudiesPage() {
 
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Reveal delay={0.05}>
-                <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  Engineering Proof & Proven Outcomes
-                </div>
-              </Reveal>
               <Reveal delay={0.1}>
-                <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
+                <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
                   Real Dehumidification Installations. Quantifiable Results.
                 </h1>
               </Reveal>

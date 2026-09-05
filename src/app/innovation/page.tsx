@@ -35,13 +35,8 @@ export default function InnovationPage() {
 
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Reveal delay={0.05}>
-                <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  R&D Breakthroughs & Field-Tested Tech
-                </div>
-              </Reveal>
               <Reveal delay={0.1}>
-                <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
+                <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
                   Thermodynamic Innovation. Quantifiable Field Savings.
                 </h1>
               </Reveal>
@@ -90,10 +85,7 @@ export default function InnovationPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 max-w-3xl">
-              <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                R&D Architecture
-              </div>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 Four Pillars of Casilica Desiccant Efficiency
               </h2>
               <p className="mt-2 text-sm text-zinc-600 sm:text-base">

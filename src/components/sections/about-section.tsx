@@ -29,12 +29,6 @@ export function AboutSection() {
       <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-6 md:px-12 lg:px-24">
         {/* Direct Text Layer with Soft Lighter Central Overlay */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-          <Reveal>
-            <div className="mb-4 inline-flex items-center rounded-full bg-white/95 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary shadow-lg backdrop-blur-md">
-              About Casilica
-            </div>
-          </Reveal>
-
           <Reveal delay={0.1}>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-5 [text-shadow:_0_2px_16px_rgba(0,0,0,0.85)]">
               Engineered for Efficiency, Built for Climate Reliability

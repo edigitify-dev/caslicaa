@@ -27,13 +27,8 @@ export function ProductsCarousel() {
         {/* Header with Nav Controls */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div className="max-w-2xl">
-            <Reveal>
-              <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                Equipment Portfolio
-              </div>
-            </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
                 Engineered Product Lines
               </h2>
             </Reveal>

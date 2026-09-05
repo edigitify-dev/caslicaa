@@ -14,9 +14,6 @@ export function CaseStudiesSection() {
     <section id="case-studies" className="relative bg-white py-20 md:py-28 border-t border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-14 text-center">
-          <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-3">
-            Verified Case Studies
-          </div>
           <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
             Real Dehumidification Installations
           </h2>

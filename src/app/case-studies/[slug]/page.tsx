@@ -90,13 +90,6 @@ export default async function CaseStudyDetailPage({
 
           {/* Title & Client Overview */}
           <div className="max-w-4xl">
-            <Reveal delay={0.05}>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                <Icon className="h-3.5 w-3.5" />
-                {study.industry}
-              </div>
-            </Reveal>
-
             <Reveal delay={0.1}>
               <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
                 {study.title}
