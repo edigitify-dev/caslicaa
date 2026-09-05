@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ArrowRight, Layers, ChevronRight } from "lucide-react";
+import { ChevronDown, ArrowRight, Factory, ChevronRight } from "lucide-react";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { siteConfig } from "@/config/site";
 import { industries } from "@/config/industries";
@@ -193,7 +193,7 @@ export function Header() {
                                       </div>
                                     ) : (
                                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 border border-zinc-200">
-                                        <Layers className="h-4 w-4 text-primary" />
+                                        <Factory className="h-4 w-4 text-primary" strokeWidth={1.5} />
                                       </div>
                                     )}
                                     <span className="line-clamp-1 text-[11px] font-bold text-zinc-800 group-hover/item:text-zinc-900">

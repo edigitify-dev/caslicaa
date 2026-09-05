@@ -36,8 +36,7 @@ export default function InnovationPage() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <Reveal delay={0.05}>
-                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Lightbulb className="h-3.5 w-3.5" />
+                <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
                   R&D Breakthroughs & Field-Tested Tech
                 </div>
               </Reveal>
@@ -91,8 +90,7 @@ export default function InnovationPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                <Cpu className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
                 R&D Architecture
               </div>
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Rocket, Zap, SlidersHorizontal } from "lucide-react";
+import { CheckCircle2, Zap, SlidersHorizontal } from "lucide-react";
 
 import { innovations, innovationStatuses, type InnovationStatus } from "@/config/innovations";
 
@@ -30,8 +30,7 @@ export function InnovationCatalog() {
       {/* Sticky Filter Header - Pure White Background */}
       <div className="sticky top-16 z-30 mb-10 w-full border-b border-zinc-200/80 bg-white/95 py-4 backdrop-blur-md md:top-20 md:mb-14">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
+          <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-400">
             Filter Breakthroughs
           </div>
 
@@ -129,7 +128,7 @@ function InnovationCard({ item }: { item: (typeof innovations)[number] }) {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md">
-                <Rocket className="h-3.5 w-3.5" />
+                <Zap className="h-3.5 w-3.5" />
                 Launching
               </span>
             )}

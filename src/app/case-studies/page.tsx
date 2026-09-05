@@ -35,8 +35,7 @@ export default function CaseStudiesPage() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <Reveal delay={0.05}>
-                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Sliders className="h-3.5 w-3.5" />
+                <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
                   Engineering Proof & Proven Outcomes
                 </div>
               </Reveal>

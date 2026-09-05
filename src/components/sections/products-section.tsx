@@ -2,13 +2,11 @@
 
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Wind, Snowflake, ThermometerSun, Settings, Fan, Layers, Activity, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import Image from "next/image";
 
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
-
-const icons = [Wind, Snowflake, ThermometerSun, Settings, Fan, Layers, Activity];
 
 export function ProductsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,7 +21,7 @@ export function ProductsSection() {
   return (
     <section id="products" className="relative bg-zinc-50 border-t border-black/5 py-16 md:py-20 lg:py-24" ref={containerRef}>
       
-      {/* Background Decor (Wrapped in its own overflow container so it doesn't break sticky) */}
+      {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute left-[5%] top-[10%] h-[800px] w-[800px] rounded-full bg-primary/5 blur-[120px]" />
         <div className="absolute right-[5%] bottom-[10%] h-[600px] w-[600px] rounded-full bg-primary-light/5 blur-[120px]" />
@@ -60,18 +58,13 @@ export function ProductsSection() {
 
           {/* Scrolling Right Column (Cards) */}
           <div className="w-full lg:w-[60%] flex flex-col gap-8 lg:gap-12 relative z-10 pb-12">
-            {displayedProducts.map((product, index) => {
-              const Icon = icons[index % icons.length];
-              
-              return (
-                <ProductCard 
-                  key={product.title} 
-                  product={product} 
-                  index={index} 
-                  icon={Icon} 
-                />
-              );
-            })}
+            {displayedProducts.map((product, index) => (
+              <ProductCard 
+                key={product.title} 
+                product={product} 
+                index={index} 
+              />
+            ))}
 
             {/* View More Button */}
             {siteConfig.products.length > 4 && (
@@ -97,7 +90,7 @@ export function ProductsSection() {
   );
 }
 
-function ProductCard({ product, index, icon: Icon }: any) {
+function ProductCard({ product, index }: any) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 150, scale: 0.95 }}
@@ -108,11 +101,11 @@ function ProductCard({ product, index, icon: Icon }: any) {
     >
       {/* Content Top */}
       <div className="p-6 lg:p-8 pb-4 lg:pb-4 relative z-10">
-        <div className="flex items-start justify-between">
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 shadow-sm transition-all duration-500 group-hover:bg-primary group-hover:text-white group-hover:shadow-lg group-hover:shadow-primary/30 group-hover:scale-110 group-hover:-rotate-3">
-            <Icon strokeWidth={1.5} className="h-6 w-6" />
-          </div>
-          <div className="text-[56px] leading-none font-black text-zinc-100/50 transition-all duration-500 group-hover:text-primary/10 select-none pointer-events-none">
+        <div className="flex items-center justify-between mb-4">
+          <span className="rounded-md bg-zinc-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-primary border border-zinc-200/60">
+            {product.category}
+          </span>
+          <div className="text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 group-hover:text-primary/20 select-none pointer-events-none font-mono">
             0{index + 1}
           </div>
         </div>
