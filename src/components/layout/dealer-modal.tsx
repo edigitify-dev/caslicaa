@@ -71,9 +71,6 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
             {!submitted ? (
               <div>
                 <div className="pr-8">
-                  <div className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-primary mb-3">
-                    Partnership Enquiry
-                  </div>
                   <h3 className="text-2xl font-bold tracking-tight text-zinc-900">
                     Let&apos;s talk partnership
                   </h3>
