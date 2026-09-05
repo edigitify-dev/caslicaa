@@ -16,15 +16,16 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { ProductsCarousel } from "@/components/sections/products-carousel";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `About Us | ${siteConfig.name}`,
   description:
-    "Casilica is backed by over four decades of air-treatment engineering heritage. Learn about our manufacturing roots, engineering principles, and facilities.",
+    "Casilica is backed by over four decades of air-treatment engineering heritage. Learn about our manufacturing roots, engineering principles, facilities, and product portfolio.",
 };
 
 const companyMilestones = [
@@ -167,7 +168,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Timeline & Evolution Stepper Section (Vertical Stepper Layout) */}
+      {/* 2. Products Showcase Carousel */}
+      <ProductsCarousel />
+
+      {/* 3. Timeline & Evolution Stepper Section (Vertical Stepper Layout) */}
       <section className="bg-zinc-50/70 py-16 md:py-24 border-b border-zinc-200">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -201,7 +205,7 @@ export default function AboutPage() {
             {/* Right Stepper Timeline */}
             <div className="lg:col-span-7 pl-0 lg:pl-6">
               <div className="relative border-l-2 border-zinc-300 ml-4 space-y-10 py-2">
-                {companyMilestones.map((m, idx) => (
+                {companyMilestones.map((m) => (
                   <div key={m.year} className="relative pl-8 group">
                     {/* Circle Dot */}
                     <div className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-zinc-900 bg-white group-hover:bg-zinc-900 transition-colors" />
@@ -225,7 +229,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Engineering Principles Matrix (Asymmetric 2x2 Grid) */}
+      {/* 4. Engineering Principles Matrix (Asymmetric 2x2 Grid) */}
       <section className="bg-white py-16 md:py-24 border-b border-zinc-200">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="max-w-3xl mb-12">
@@ -269,7 +273,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Dual Manufacturing Facilities Showcase */}
+      {/* 5. Dual Manufacturing Facilities Showcase */}
       <section className="bg-zinc-50/70 py-16 md:py-24 border-b border-zinc-200">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="max-w-3xl mb-12">
@@ -338,7 +342,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Distinct Horizontal Quality Guarantees Bar */}
+      {/* 6. Distinct Horizontal Quality Guarantees Bar */}
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

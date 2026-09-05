@@ -7,6 +7,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
+import { industries } from "@/config/industries";
+import { slugify } from "@/config/applications";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -78,6 +80,7 @@ export function MobileNav() {
               }
 
               const isExpanded = expanded === item.label;
+              const isIndustriesNav = item.label === "Industries & Applications";
 
               return (
                 <div key={item.label}>
@@ -116,7 +119,19 @@ export function MobileNav() {
                         className="overflow-hidden pl-3 flex flex-col gap-1 border-l-2 border-white/10 ml-2 my-1"
                       >
                         {children.map((child) => {
-                          const subChildren = "children" in child ? (child.children as readonly any[]) : undefined;
+                          let subChildren =
+                            "children" in child ? (child.children as readonly any[]) : undefined;
+
+                          if (isIndustriesNav && !subChildren) {
+                            const matchInd = industries.find((i) => child.href.includes(i.slug));
+                            if (matchInd && matchInd.subApplications.length > 0) {
+                              subChildren = matchInd.subApplications.map((sub) => ({
+                                label: sub,
+                                href: `/applications/${slugify(sub)}`,
+                              }));
+                            }
+                          }
+
                           const isSubExpanded = subExpanded === child.label;
 
                           return (

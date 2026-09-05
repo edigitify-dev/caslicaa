@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Factory, Info } from "lucide-react";
 
-import { applications, getApplicationBySlug } from "@/config/applications";
+import { applications, getApplicationBySlug, slugify } from "@/config/applications";
 import { categoryIcons, industries } from "@/config/industries";
 
 const SHOW_ALL = "Show All";
@@ -173,12 +173,15 @@ function IndustryCard({
               </h4>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                 {industry.subApplications.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-zinc-700"
-                  >
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                    {item}
+                  <li key={item}>
+                    <Link
+                      href={`/applications/${slugify(item)}`}
+                      className="group inline-flex items-center gap-2.5 text-sm font-semibold text-zinc-700 hover:text-primary transition-colors"
+                    >
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary group-hover:scale-125 transition-transform" />
+                      <span>{item}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
                   </li>
                 ))}
               </ul>

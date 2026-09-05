@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Rocket } from "lucide-react";
+import { CheckCircle2, Rocket, Zap, SlidersHorizontal } from "lucide-react";
 
 import { innovations, innovationStatuses, type InnovationStatus } from "@/config/innovations";
 
@@ -26,44 +27,50 @@ export function InnovationCatalog() {
 
   return (
     <div className="relative z-10">
-      {/* Filter Tabs — full-bleed band, content aligned to the page grid */}
-      <div className="sticky top-16 z-30 mb-12 w-full border-b border-black/5 bg-zinc-50/90 py-5 backdrop-blur-md md:top-20 md:mb-16">
-        <div className="scrollbar-hide mx-auto flex max-w-[1800px] gap-2 overflow-x-auto px-6 md:px-12 lg:px-24">
-          {tabs.map((tab) => {
-            const isActive = active === tab;
-            const count = tab === "All" ? innovations.length : (counts.get(tab) ?? 0);
+      {/* Sticky Filter Header - Pure White Background */}
+      <div className="sticky top-16 z-30 mb-10 w-full border-b border-zinc-200/80 bg-white/95 py-4 backdrop-blur-md md:top-20 md:mb-14">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
+            Filter Breakthroughs
+          </div>
 
-            return (
-              <button
-                key={tab}
-                onClick={() => setActive(tab)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 md:px-5 md:text-xs ${
-                  isActive ? "text-white" : "text-zinc-500 hover:text-zinc-900"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-innovation-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary shadow-lg shadow-primary/25"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10">
-                  {tab}
-                  <span className={`ml-1.5 ${isActive ? "text-white/70" : "text-zinc-400"}`}>
-                    ({count})
+          <div className="scrollbar-hide flex gap-2 overflow-x-auto">
+            {tabs.map((tab) => {
+              const isActive = active === tab;
+              const count = tab === "All" ? innovations.length : (counts.get(tab) ?? 0);
+
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setActive(tab)}
+                  className={`relative shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                    isActive
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200/80 hover:text-zinc-900"
+                  }`}
+                >
+                  <span>
+                    {tab}
+                    <span
+                      className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${
+                        isActive ? "bg-white/20 text-white" : "bg-zinc-200 text-zinc-600"
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </span>
-                </span>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           layout
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((item) => (
@@ -73,7 +80,9 @@ export function InnovationCatalog() {
         </motion.div>
 
         {filtered.length === 0 && (
-          <div className="py-24 text-center text-zinc-500">Nothing in this category yet.</div>
+          <div className="py-20 text-center text-sm text-zinc-500">
+            No innovations found in this category.
+          </div>
         )}
       </div>
     </div>
@@ -87,45 +96,74 @@ function InnovationCard({ item }: { item: (typeof innovations)[number] }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.94 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-black/5 bg-white p-7 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/15 md:p-8"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl sm:p-6"
     >
-      <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5 blur-2xl transition-transform duration-700 group-hover:scale-125" />
+      <div>
+        {/* Card Header Showcase Image */}
+        <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950">
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-center opacity-90 transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent" />
 
-      <div className="relative z-10 flex items-start justify-between">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-          <Icon className="h-6 w-6" strokeWidth={1.5} />
+          {/* Top Left Category Pill */}
+          <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-md">
+            <Icon className="h-3.5 w-3.5 text-primary" />
+            {item.category}
+          </div>
+
+          {/* Top Right Status Badge */}
+          <div className="absolute right-3 top-3">
+            {proven ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Proven
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md">
+                <Rocket className="h-3.5 w-3.5" />
+                Launching
+              </span>
+            )}
+          </div>
         </div>
 
-        {proven ? (
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
-            <CheckCircle2 className="h-4 w-4" strokeWidth={2} />
-            Proven in Field
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary-light">
-            <Rocket className="h-4 w-4" strokeWidth={2} />
-            Launching
-          </span>
+        {/* Card Title & Description */}
+        <h3 className="text-xl font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-primary">
+          {item.title}
+        </h3>
+
+        <p className="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+          {item.description}
+        </p>
+
+        {/* Technical Note (if available) */}
+        {item.technicalNote && (
+          <div className="mt-4 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 text-xs text-zinc-600">
+            <span className="block font-bold text-zinc-900">Engineering Note:</span>
+            <span className="mt-0.5 block leading-relaxed">{item.technicalNote}</span>
+          </div>
         )}
       </div>
 
-      <h3 className="relative z-10 mt-5 text-lg font-bold tracking-tight text-zinc-900 md:text-xl">
-        {item.title}
-      </h3>
-      <p className="relative z-10 mt-2 flex-1 text-sm leading-relaxed text-zinc-600">
-        {item.description}
-      </p>
-
+      {/* Card Bottom Impact Metric */}
       {item.stat && (
-        <div className="relative z-10 mt-6 rounded-2xl border border-zinc-100 bg-zinc-50 p-4 transition-colors group-hover:bg-primary/5">
-          <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-            Measured Impact
+        <div className="mt-5 rounded-xl border border-primary/10 bg-primary/5 p-3.5">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+            <Zap className="h-3 w-3" />
+            Measured Field Impact
+          </div>
+          <span className="mt-1 block text-xs font-bold text-zinc-900 sm:text-sm">
+            {item.stat}
           </span>
-          <span className="mt-1 block text-sm font-semibold text-zinc-900">{item.stat}</span>
         </div>
       )}
     </motion.div>

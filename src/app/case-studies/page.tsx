@@ -1,83 +1,74 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Sliders, ChevronRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { caseStudies } from "@/config/case-studies";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Case Studies | ${siteConfig.name}`,
+  title: `Industrial Case Studies | ${siteConfig.name}`,
   description:
-    "Real installations, the problem we were called in to solve, how we solved it, and the outcome for the client.",
+    "Real engineering installations: moisture problems solved, desiccant solutions deployed, and quantifiable client outcomes achieved across 14 industrial sectors.",
 };
 
 export default function CaseStudiesPage() {
-  const industryCount = new Set(caseStudies.map((study) => study.industry)).size;
+  const industryCount = new Set(caseStudies.map((study) => study.category)).size;
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-32 md:pb-20 md:pt-40">
-        {/* Grid Texture */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-          }}
-        />
+      {/* Hero Header Section - Pure White Background */}
+      <section className="relative border-b border-zinc-200/80 bg-white pb-14 pt-28 md:pb-20 md:pt-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Breadcrumb Navigation */}
+          <Reveal>
+            <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500">
+              <Link href="/" className="transition-colors hover:text-zinc-900">
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+              <span className="font-semibold text-primary">Case Studies</span>
+            </nav>
+          </Reveal>
 
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
-
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Reveal>
-                <div className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-primary-light">
-                  CASE STUDIES
+              <Reveal delay={0.05}>
+                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                  <Sliders className="h-3.5 w-3.5" />
+                  Engineering Proof & Proven Outcomes
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                  Real installations. Real numbers.
+                <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
+                  Real Dehumidification Installations. Quantifiable Results.
                 </h1>
               </Reveal>
-              <Reveal delay={0.2}>
-                <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  The problem we were called in to solve, how we solved it, and what
-                  changed for the client afterward. No stock photography, no
-                  generic claims.
+              <Reveal delay={0.15}>
+                <p className="mt-4 text-base font-medium text-zinc-600 md:text-lg leading-relaxed">
+                  Explore 14 documented case studies detailing site moisture challenges, engineered desiccant solutions, and verified quality outcomes across pharmaceutical, energy, agricultural, and industrial processing facilities.
                 </p>
               </Reveal>
             </div>
 
-            <Reveal delay={0.3} className="shrink-0">
-              <div className="flex divide-x divide-white/10 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={caseStudies.length} />
-                    <span className="text-primary-light">+</span>
+            {/* Stats Counter Banner */}
+            <Reveal delay={0.2} className="shrink-0">
+              <div className="flex divide-x divide-zinc-200 rounded-2xl border border-zinc-200 bg-zinc-50/70 shadow-xs">
+                <div className="px-6 py-4 md:px-8 md:py-5 text-center sm:text-left">
+                  <div className="text-2xl font-black text-zinc-900 lg:text-3xl">
+                    {caseStudies.length}
                   </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Installations Documented
+                  <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                    Documented Installations
                   </div>
                 </div>
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={industryCount} />
+                <div className="px-6 py-4 md:px-8 md:py-5 text-center sm:text-left">
+                  <div className="text-2xl font-black text-zinc-900 lg:text-3xl">
+                    {industryCount}
                   </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Industries Covered
+                  <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                    Sectors Covered
                   </div>
                 </div>
               </div>
@@ -86,80 +77,89 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      {/* Grid */}
-      <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {caseStudies.map((study, index) => (
-              <Reveal key={study.slug} delay={Math.min(index, 5) * 0.08}>
-                <Link
-                  href={`/case-studies/${study.slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/10 md:p-8"
-                >
-                  {/* Ghost icon */}
-                  <study.icon
-                    aria-hidden
-                    strokeWidth={1}
-                    className="pointer-events-none absolute -bottom-6 -right-6 h-40 w-40 text-primary/[0.05] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6"
-                  />
+      {/* Case Studies Grid - Pure White Background */}
+      <section className="relative bg-white py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {caseStudies.map((study, index) => {
+              const IconComp = study.icon;
+              return (
+                <Reveal key={study.slug} delay={Math.min(index, 6) * 0.05}>
+                  <Link
+                    href={`/case-studies/${study.slug}`}
+                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl sm:p-6"
+                  >
+                    <div>
+                      {/* Card Image Showcase - CLEAN WITHOUT OVERLAY CAPSULES */}
+                      <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950">
+                        <Image
+                          src={study.image}
+                          alt={study.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
 
-                  <div className="relative z-10 mb-6 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-light text-white shadow-md shadow-primary/20 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6">
-                      <study.icon className="h-6 w-6" strokeWidth={1.5} />
-                    </div>
-                    <span className="rounded-full bg-zinc-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-600">
-                      {study.industry}
-                    </span>
-                  </div>
-
-                  <div className="relative z-10">
-                    <h3 className="text-lg font-bold tracking-tight text-zinc-900 md:text-xl">
-                      {study.client}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600 md:text-base">
-                      {study.title}
-                    </p>
-                  </div>
-
-                  {study.metrics?.[0] && (
-                    <div className="relative z-10 mt-6 rounded-2xl border border-black/5 bg-zinc-50 p-4 transition-colors group-hover:bg-primary/5">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                        {study.metrics[0].label}
+                      {/* Client Name & Title */}
+                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        {study.client}
                       </span>
-                      <span className="mt-1 block text-sm font-bold text-zinc-900">
-                        {study.metrics[0].value}
-                      </span>
-                    </div>
-                  )}
+                      <h2 className="mt-1.5 text-lg font-bold leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-primary">
+                        {study.title}
+                      </h2>
 
-                  <div className="relative z-10 mt-6 flex items-center gap-2 text-sm font-bold text-primary">
-                    Read case study
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+                      {/* Summary */}
+                      <p className="mt-2.5 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                        {study.summary}
+                      </p>
+                    </div>
+
+                    {/* Bottom Metrics & Action */}
+                    <div>
+                      {study.metrics?.[0] && (
+                        <div className="mt-5 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5">
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                            {study.metrics[0].label}
+                          </span>
+                          <span className="mt-0.5 block text-xs font-bold text-emerald-950 sm:text-sm">
+                            {study.metrics[0].value}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-bold text-primary">
+                        <span className="flex items-center gap-1">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+                          Read Case Study
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
 
-          {/* Footer CTA */}
-          <Reveal delay={0.3}>
-            <div className="mt-16 flex flex-col items-center gap-6 rounded-[2rem] border border-black/5 bg-white px-6 py-10 text-center shadow-sm md:mt-20 md:px-12 md:py-12">
-              <div>
-                <h3 className="text-lg font-bold tracking-tight text-zinc-900 md:text-xl">
-                  Want results like these for your facility?
-                </h3>
-                <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-zinc-500 md:text-base">
-                  Tell us about your process and we&apos;ll tell you honestly whether
-                  we&apos;re a fit.
-                </p>
+          {/* Bottom Consultation CTA Box */}
+          <Reveal delay={0.2}>
+            <div className="mt-16 rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center sm:p-12 md:mt-20">
+              <h3 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl">
+                Require Custom Humidity Solutions for Your Process Facility?
+              </h3>
+              <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-zinc-600 sm:text-base">
+                Get in touch with Casilica engineers for a site moisture audit, load calculation, and custom equipment sizing.
+              </p>
+              <div className="mt-6 flex justify-center">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-primary-hover"
+                >
+                  Request Application Consultation
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
               </div>
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:scale-105 hover:bg-primary-hover hover:shadow-primary/40"
-              >
-                Get in Touch
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
             </div>
           </Reveal>
         </div>
@@ -167,3 +167,5 @@ export default function CaseStudiesPage() {
     </>
   );
 }
+
+

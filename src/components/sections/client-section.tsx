@@ -27,21 +27,21 @@ const rowTwo = allClients.slice(8);
 
 const edgeFadeStyle = {
   maskImage:
-    "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+    "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
   WebkitMaskImage:
-    "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+    "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
 };
 
-function LogoCard({ src }: { src: string }) {
+function LogoItem({ src }: { src: string }) {
   return (
-    <div className="group flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-zinc-100 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/15 hover:shadow-xl hover:shadow-primary/5 md:h-24 md:w-52">
-      <div className="relative h-12 w-32 md:h-14 md:w-44">
+    <div className="group relative flex h-24 w-56 shrink-0 items-center justify-center px-4 transition-all duration-300 md:h-28 md:w-72">
+      <div className="relative h-20 w-52 md:h-24 md:w-64">
         <Image
           src={src}
           alt="Client logo"
           fill
-          className="object-contain mix-blend-multiply"
-          sizes="200px"
+          className="object-contain mix-blend-multiply opacity-100 transition-transform duration-300 group-hover:scale-105"
+          sizes="320px"
         />
       </div>
     </div>
@@ -59,9 +59,9 @@ function MarqueeRow({
 }) {
   const track = [...logos, ...logos];
   return (
-    <div className="relative overflow-hidden py-2" style={edgeFadeStyle}>
+    <div className="relative overflow-hidden py-4" style={edgeFadeStyle}>
       <div
-        className="flex w-max gap-4 md:gap-6"
+        className="flex w-max items-center gap-6 md:gap-10"
         style={{
           animation: `marquee-${direction} ${duration}s linear infinite`,
         }}
@@ -73,7 +73,7 @@ function MarqueeRow({
         }}
       >
         {track.map((client, index) => (
-          <LogoCard key={`${client}-${index}`} src={client} />
+          <LogoItem key={`${client}-${index}`} src={client} />
         ))}
       </div>
     </div>
@@ -82,12 +82,12 @@ function MarqueeRow({
 
 export function ClientSection() {
   return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24 border-t border-zinc-100">
       <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-24">
-        <div className="mb-14 flex flex-col gap-8 md:mb-20 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-12 flex flex-col gap-8 md:mb-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <Reveal>
-              <div className="mb-4 text-xs font-black text-primary-light uppercase tracking-[0.2em]">
+              <div className="mb-3 text-xs font-black text-primary uppercase tracking-[0.2em]">
                 CLIENT PORTFOLIO
               </div>
             </Reveal>
