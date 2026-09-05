@@ -363,7 +363,7 @@ export default async function ApplicationDetailPage({
               {recommendedProducts.map((prod, idx) => (
                 <Reveal key={prod.title} delay={idx * 0.08}>
                   <div className="group flex h-full flex-col overflow-hidden bg-white p-6 rounded-2xl border border-zinc-200/80 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                    <div className="relative h-48 w-full overflow-hidden bg-primary-dark/95 rounded-xl mb-5">
+                    <div className="relative h-48 w-full overflow-hidden rounded-xl bg-zinc-100/90 border border-zinc-200/60 mb-5">
                       <Image
                         src={prod.image}
                         alt={prod.title}
