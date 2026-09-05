@@ -221,11 +221,11 @@ export function ApplicationsSection() {
                Not seeing your specific problem?
              </p>
             <Link
-              href="https://casilica.com/casix/public/login"
+              href="/contact"
               className="group relative flex items-center gap-2 rounded-full bg-white border border-primary/20 px-9 py-5 text-lg md:text-xl font-bold text-primary shadow-sm transition-all hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/30 overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-3">
-               Dehumidifier selection tool <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+               Talk to an Airgineer <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>
           </div>

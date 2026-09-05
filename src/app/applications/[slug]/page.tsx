@@ -122,11 +122,6 @@ export default async function ApplicationDetailPage({
                 {application.title}
               </h1>
             </Reveal>
-            <Reveal delay={0.15}>
-              <p className="mt-4 text-base font-medium text-zinc-200 md:text-lg lg:text-xl leading-relaxed">
-                {application.summary}
-              </p>
-            </Reveal>
 
             {/* Quick Action Buttons */}
             <Reveal delay={0.2}>
