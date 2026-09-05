@@ -49,7 +49,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Energy & EV · Dry Room",
     category: "Energy & EV",
     icon: Battery,
-    image: "/applications/ultra-low.jpg",
+    image: "/new/lithium.png",
     title: "Lithium-Ion Battery Production: Ultra-Low Dew Point & Humidity Control Solution",
     summary:
       "Advanced desiccant dehumidification maintaining ultra-low humidity levels in dry rooms to prevent component corrosion, extend battery lifespan, and cut scrap rates.",

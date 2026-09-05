@@ -14,7 +14,7 @@ export function AboutSection() {
       <div className="absolute inset-0 z-0 [clip-path:inset(0)]">
         <div className="fixed inset-0 h-screen w-full">
           <Image
-            src="/product/hero.JPG"
+            src="/new/factory.png"
             alt="Casilica industrial climate control manufacturing facility"
             fill
             sizes="100vw"

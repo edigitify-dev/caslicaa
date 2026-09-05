@@ -60,8 +60,8 @@ export const applications: Application[] = [
     summary:
       "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
     icon: Droplets,
-    image: "/app2.jpeg",
-    heroImage: "/banner/banner1.png",
+    image: "/new/condensation prevention.png",
+    heroImage: "/new/condensation prevention.png",
     whyItHappens:
       "Condensation forms when warm, moist air contacts a surface below its dew point: cold pipes, chilled product, ante-room doorways, AHU ductwork. Left unmanaged, it leads to dripping, slip hazards, mould growth and product spoilage in cold-chain environments.",
     howWeAddressIt:
@@ -91,8 +91,8 @@ export const applications: Application[] = [
     summary:
       "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
     icon: ShieldAlert,
-    image: "/app4.jpeg",
-    heroImage: "/banner/Outdoor_23x8-01-01-01.jpg",
+    image: "/new/corrosion and rust.png",
+    heroImage: "/new/corrosion and rust.png",
     whyItHappens:
       "Moisture in the air accelerates oxidation of exposed metal: machinery, electrical panels, stored components, structural steel. In enclosed or poorly ventilated spaces this can progress quickly, especially in coastal or high-humidity regions of India.",
     howWeAddressIt:
@@ -122,8 +122,8 @@ export const applications: Application[] = [
     summary:
       "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
     icon: Wind,
-    image: "/app3.jpeg",
-    heroImage: "/banner/Poster 2A_33x48.jpg",
+    image: "/new/product drying.png",
+    heroImage: "/new/product drying.png",
     whyItHappens:
       "Many products (food, pharmaceutical, chemical, industrial) require controlled drying to a target moisture content, not just heat. Over-drying wastes energy and can damage the product; under-drying leaves it vulnerable to microbial growth or degradation in storage.",
     howWeAddressIt:
@@ -153,8 +153,8 @@ export const applications: Application[] = [
     summary:
       "Eliminate the moisture needed for fungus to establish in archival and food storage.",
     icon: Microscope,
-    image: "/app5.jpeg",
-    heroImage: "/banner/bann2.png",
+    image: "/new/mould and fungus.png",
+    heroImage: "/new/mould and fungus.png",
     whyItHappens:
       "Mould and fungus need moisture to establish. Once RH stays above roughly 65–70% for sustained periods, especially with organic material present, growth can start within days.",
     howWeAddressIt:
@@ -184,8 +184,8 @@ export const applications: Application[] = [
     summary:
       "Protect hygroscopic materials like cocoa and spices after initial drying.",
     icon: Package,
-    image: "/app6.jpeg",
-    heroImage: "/banner/Poster 2B_33x48.jpg",
+    image: "/new/moisture.png",
+    heroImage: "/new/moisture.png",
     whyItHappens:
       "Hygroscopic materials (cocoa, sugar, spices, tobacco, textiles, seeds) reabsorb moisture from the air even after drying, if stored in uncontrolled conditions. This causes caking, clumping, texture change and reduced shelf life.",
     howWeAddressIt:
@@ -216,8 +216,8 @@ export const applications: Application[] = [
     summary:
       "Sustained −40°C dew points for lithium battery and dry room assembly.",
     icon: Snowflake,
-    image: "/app7.jpeg",
-    heroImage: "/banner/Pharmaceutical Mailer.jpg",
+    image: "/new/lithium.png",
+    heroImage: "/new/lithium.png",
     whyItHappens:
       "Some processes need air drier than standard desiccant dehumidification typically delivers: dew points down in the −35°C to −40°C range, sustained continuously. Lithium-ion cell manufacturing is the clearest example, but the same underlying need shows up anywhere trace moisture directly affects product safety or performance.",
     howWeAddressIt:
