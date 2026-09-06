@@ -28,9 +28,9 @@ type HeroSlide = {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    image: "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
-    alt: "Casilica industrial desiccant dehumidification manufacturing facility",
-    objectPosition: "object-center",
+    image: "/images/hero.png",
+    alt: "Casilica dehumidification units staged for dispatch at the manufacturing facility",
+    objectPosition: "object-[75%_center]",
     href: "/products",
     label: "View products",
     eyebrow: "Complete Systems",
@@ -38,36 +38,41 @@ const HERO_SLIDES: HeroSlide[] = [
     description:
       "From desiccant and refrigerant dehumidifiers to humidifiers, AHUs, and drying systems, we engineer complete humidity-control solutions that keep your processes exactly where they need to be.",
   },
-  {
-    image: "/new/factory.png",
-    alt: "Casilica state-of-the-art manufacturing facility floor",
-    href: "/about",
-    label: "Explore Manufacturing",
-    eyebrow: "In-House Manufacturing",
-    headline: ["Built in-house,", "end to end."],
-    description:
-      "Every unit is fabricated, assembled and tested at our own pre-engineered facilities, so quality stays strictly in our hands from initial design to final dispatch.",
-  },
-  {
-    image: "/new/lithium.png",
-    alt: "Lithium-ion battery dry room ultra-low dew point dehumidification system",
-    href: "/applications/ultra-low-dew-point-drying",
-    label: "Explore Dry Rooms",
-    eyebrow: "Dry Room Technology",
-    headline: ["Ultra-low dew point", "solutions for EV & Battery."],
-    description:
-      "Sustained −40°C dew point control engineered for lithium battery dry rooms and sensitive pharmaceutical cleanrooms.",
-  },
-  {
-    image: "/new/moisture.png",
-    alt: "Precision moisture control and desiccant drying system",
-    href: "/applications/moisture-regain-prevention",
-    label: "Explore Applications",
-    eyebrow: "Process Dehumidification",
-    headline: ["Engineered for your", "exact humidity load."],
-    description:
-      "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual thermal load, layout, and process requirements.",
-  },
+  // {
+  //   image: "/product/IMG_1149.JPG",
+  //   alt: "Casilica dehumidification systems in production — watch the video",
+  //   href: YOUTUBE_HREF,
+  //   external: true,
+  //   label: "Watch on YouTube",
+  //   eyebrow: "See It In Action",
+  //   headline: ["Inside the plant.", "Watch how it's built."],
+  //   description:
+  //     "A quick look at how Casilica systems come together, from fabrication to final testing before dispatch.",
+  // },
+  // {
+  //   image: "/product/IMG_1233.JPG",
+  //   alt: "Casilica manufacturing facility floor",
+  //   eyebrow: "Manufacturing",
+  //   headline: ["Built in-house,", "end to end."],
+  //   description:
+  //     "Every unit is fabricated, assembled and tested at our own facility, so quality stays in our hands from the first weld to final dispatch.",
+  // },
+  // {
+  //   image: "/product/IMG_1296.JPG",
+  //   alt: "Casilica engineering and assembly line",
+  //   eyebrow: "Engineering",
+  //   headline: ["Engineered for", "the room you have."],
+  //   description:
+  //     "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual load, layout and process.",
+  // },
+  // {
+  //   image: "/product/IMG_1369.JPG",
+  //   alt: "Casilica dehumidification equipment ready for deployment",
+  //   eyebrow: "Ready to Deploy",
+  //   headline: ["From our floor", "to your facility."],
+  //   description:
+  //     "Systems staged, tested and ready for dispatch across India, built to run reliably from day one.",
+  // },
 ];
 
 const SLIDE_INTERVAL = 5500;

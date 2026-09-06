@@ -153,7 +153,7 @@ export default function AboutPage() {
           <Reveal delay={0.15}>
             <div className="relative w-full aspect-[21/9] min-h-[320px] sm:min-h-[420px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-xl">
               <Image
-                src="/product/hero.JPG"
+                src="/new/factory.png"
                 alt="Casilica Heavy Industrial Dehumidifier Unit Assembly"
                 fill
                 priority
@@ -192,8 +192,8 @@ export default function AboutPage() {
               <Reveal delay={0.1} className="mt-8">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-md">
                   <Image
-                    src="/product/IMG_1358.JPG"
-                    alt="Casilica Assembly Line Equipment"
+                    src="/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png"
+                    alt="Casilica Precision Systems Assembly Floor"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"

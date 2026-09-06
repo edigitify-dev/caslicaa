@@ -86,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Agriculture · Seed Processing",
     category: "Agriculture",
     icon: Wheat,
-    image: "/app1.jpeg",
+    image: "/new/product drying.png",
     title: "Seed Drying & Storage Moisture Control Solutions",
     summary:
       "Desiccant dehumidifiers protecting seed viability, preventing mold and fungal growth, and maximizing crop germination yields.",
@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Manufacturing · Specialty Glass",
     category: "Manufacturing",
     icon: ShieldAlert,
-    image: "/app2.jpeg",
+    image: "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
     title: "Specialty Glass Lamination Humidity Control & Bonding Optimization",
     summary:
       "Reliable, energy-efficient desiccant dehumidification maintaining low-dew point conditions to prevent PVB interlayer moisture defects and seasonal lamination failure.",
@@ -160,7 +160,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Tobacco & Katha Manufacturing",
     category: "Food & Consumer Goods",
     icon: Leaf,
-    image: "/applications/moisture.jpg",
+    image: "/new/moisture.png",
     title: "Humidity Control for Rajnigandha's Katha & Tobacco Storage & Processing",
     summary:
       "Site-engineered desiccant dehumidifier system protecting Katha and tobacco products from moisture absorption, aroma loss, and spoilage.",
@@ -197,7 +197,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Cold Chain · Food & Pharma Storage",
     category: "Cold Storage",
     icon: Snowflake,
-    image: "/app3.jpeg",
+    image: "/new/condensation prevention.png",
     title: "Sub-Zero Cold Storage Dehumidification & Frost Elimination",
     summary:
       "Casilica low-temperature desiccant dehumidifiers maintaining target RH in cold rooms, eliminating ice formation on cooling coils and reducing refrigeration energy costs.",
@@ -240,7 +240,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Warehousing · Pharma, Food & Consumer Goods",
     category: "Logistics & Warehousing",
     icon: Package,
-    image: "/app4.jpeg",
+    image: "/new/corrosion and rust.png",
     title: "Warehouse Bulk Storage Humidity & Moisture Preservation",
     summary:
       "Large-space desiccant dehumidification preventing inventory spoilage, carton softening, and financial losses across pharmaceutical and food warehouses.",
@@ -277,7 +277,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Packaging · Cleanrooms & Packing Halls",
     category: "Pharmaceutical",
     icon: Building2,
-    image: "/banner/Pharmaceutical Mailer.jpg",
+    image: "/new/lithium.png",
     title: "Packing Hall Environmental Control & Packaging Seal Preservation",
     summary:
       "Custom desiccant dehumidification delivering dry air to packing suites, preventing raw material clumping, packaging seal failures, and machinery downtime.",
@@ -314,7 +314,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Pharma · Cephalosporin & Antibiotics",
     category: "Pharmaceutical",
     icon: Activity,
-    image: "/app5.jpeg",
+    image: "/new/mould and fungus.png",
     title: "Cephalosporin Powder Manufacturing Moisture Control & Yield Optimization",
     summary:
       "Targeted desiccant dehumidification holding strict RH parameters during antibiotic synthesis, eliminating powder degradation, machine downtime, and batch rejection.",

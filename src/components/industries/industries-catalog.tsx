@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Factory, Info } from "lucide-react";
 
@@ -108,6 +109,10 @@ function IndustryCard({
   onToggle: () => void;
 }) {
   const Icon = categoryIcons[industry.category] ?? Factory;
+  const primaryApp = industry.relatedApplications?.[0]
+    ? getApplicationBySlug(industry.relatedApplications[0])
+    : null;
+  const industryImg = primaryApp?.image || "/new/factory.png";
 
   return (
     <motion.div
@@ -164,6 +169,21 @@ function IndustryCard({
             className="overflow-hidden"
           >
             <div className="border-t border-black/5 px-5 pb-6 pt-5 md:px-7 md:pb-8">
+              {/* High-Resolution Industrial Showcase Banner */}
+              <div className="mb-6 relative aspect-[21/9] sm:aspect-[24/8] w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-sm bg-zinc-950">
+                <Image
+                  src={industryImg}
+                  alt={industry.title}
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 text-xs font-semibold text-white/90 drop-shadow-md">
+                  {industry.title} · Engineered Moisture Control Environment
+                </div>
+              </div>
+
               <p className="mb-5 text-sm leading-relaxed text-zinc-500 sm:hidden">
                 {industry.description}
               </p>

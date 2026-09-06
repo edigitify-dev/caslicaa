@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MapPin, Factory } from "lucide-react";
 
@@ -87,6 +88,30 @@ export function FacilitySection() {
                 </p>
               </div>
             </motion.div>
+          </div>
+        </Reveal>
+
+        {/* Industrial Plant & Engineering Showcase Gallery */}
+        <Reveal delay={0.3} className="mt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-lg bg-zinc-950">
+              <Image
+                src="/new/factory.png"
+                alt="Casilica Manufacturing Facility Plant"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-lg bg-zinc-950">
+              <Image
+                src="/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png"
+                alt="Precision Engineering & Air Systems Assembly Floor"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
           </div>
         </Reveal>
       </div>
