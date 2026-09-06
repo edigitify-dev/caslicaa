@@ -13,32 +13,32 @@ const layout = [
   {
     featured: true,
     className: "md:col-span-8 md:row-span-2",
-    initialAnimation: { opacity: 0, x: -32, y: 0 }, // Slide from left
+    initialAnimation: { opacity: 0, x: -40, y: 0, scale: 0.96 }, // Slide & scale from left
   },
   {
     featured: false,
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 0, y: -32 }, // Slide from top
+    initialAnimation: { opacity: 0, x: 0, y: -40, scale: 0.96 }, // Slide & scale from top
   },
   {
     featured: false,
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 32, y: 0 }, // Slide from right
+    initialAnimation: { opacity: 0, x: 40, y: 0, scale: 0.96 }, // Slide & scale from right
   },
   {
     featured: false,
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: -24, y: 24 }, // Slide from bottom-left
+    initialAnimation: { opacity: 0, x: -30, y: 30, scale: 0.96 }, // Slide & scale from bottom-left
   },
   {
     featured: false,
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 0, y: 32 }, // Slide from bottom
+    initialAnimation: { opacity: 0, x: 0, y: 40, scale: 0.96 }, // Slide & scale from bottom
   },
   {
     featured: false,
     className: "md:col-span-4 md:row-span-1",
-    initialAnimation: { opacity: 0, x: 24, y: 24 }, // Slide from bottom-right
+    initialAnimation: { opacity: 0, x: 30, y: 30, scale: 0.96 }, // Slide & scale from bottom-right
   },
 ] as const;
 
@@ -72,12 +72,12 @@ export function ApplicationsSection() {
               <motion.div
                 key={app.slug}
                 initial={meta.initialAnimation}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{
-                  duration: 0.6,
-                  delay: Math.min(index, 3) * 0.06,
-                  ease: [0.16, 1, 0.3, 1], // Fast-start decelerate — no slow ramp-up, no pause
+                  duration: 0.55,
+                  delay: Math.min(index, 3) * 0.07,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ willChange: "transform, opacity" }}
                 className={`group relative flex flex-col overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10 ${meta.className}`}

@@ -123,9 +123,9 @@ export function ApplicationsTabsSection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.slug}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -16, scale: 0.97 }}
                   transition={{ duration: 0.35, ease: EASE }}
                   className="flex h-full min-h-[420px] flex-col p-7 md:p-10"
                 >
