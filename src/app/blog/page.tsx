@@ -86,18 +86,14 @@ export default function BlogPage() {
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent lg:hidden" />
-                    <div className="absolute top-4 left-4 inline-flex items-center rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-primary shadow-sm">
-                      {featuredPost.category}
-                    </div>
                   </div>
 
                   {/* Content Frame */}
                   <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
                     <div>
-                      <div className="hidden lg:inline-flex items-center rounded-full bg-primary/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-primary mb-4">
+                      <span className="block text-xs font-extrabold uppercase tracking-wider text-primary mb-2">
                         {featuredPost.category}
-                      </div>
+                      </span>
 
                       <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-3xl leading-snug group-hover:text-primary transition-colors">
                         <Link href={`/blog/${featuredPost.slug}`}>
@@ -174,7 +170,7 @@ export default function BlogPage() {
                 >
                   <div>
                     {/* Cover Image */}
-                    <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950">
+                    <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950">
                       <Image
                         src={post.image}
                         alt={post.title}
@@ -182,10 +178,11 @@ export default function BlogPage() {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute top-3 left-3 inline-flex items-center rounded-full bg-white/90 backdrop-blur-md px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary shadow-xs">
-                        {post.category}
-                      </div>
                     </div>
+
+                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-primary mb-1">
+                      {post.category}
+                    </span>
 
                     {/* Metadata */}
                     <div className="mb-2 flex items-center justify-between text-xs font-semibold text-zinc-400">

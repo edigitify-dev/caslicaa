@@ -86,9 +86,9 @@ export default async function BlogDetailPage({
 
           {/* Title & Category Header */}
           <Reveal delay={0.05}>
-            <div className="mb-4 inline-flex items-center rounded-full bg-primary/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-primary">
+            <span className="block text-xs font-extrabold uppercase tracking-wider text-primary mb-2">
               {post.category}
-            </div>
+            </span>
           </Reveal>
 
           <Reveal delay={0.1}>
