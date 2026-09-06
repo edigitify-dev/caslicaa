@@ -120,6 +120,7 @@ export const siteConfig = {
       ],
     },
     { label: "Case Studies", href: "/case-studies" },
+    { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
   ],
   productCategories: [
