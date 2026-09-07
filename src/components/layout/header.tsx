@@ -22,7 +22,7 @@ export function Header() {
   const [activeIndustrySlug, setActiveIndustrySlug] = useState<string>("food-processing");
   const [activePreview, setActivePreview] = useState<ProductPreview>({
     label: "Desiccant Dehumidifier",
-    href: "/products#desiccant",
+    href: "/products/desiccant-dehumidifiers",
     image: "/products/5 (1).png",
     description: "Ultra-low dew point rotor systems for pharma, dry rooms & battery production.",
   });
@@ -93,80 +93,12 @@ export function Header() {
                       <div>
                         {/* Mega Menu Grid */}
                         <div className="grid grid-cols-12 gap-5 p-5 bg-white">
-                          {/* Column 1: Desiccant Dehumidifiers with Sub-series */}
-                          <div className="col-span-4 flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/80 p-3.5 shadow-inner">
-                            {children
-                              .filter(
-                                (c) => "children" in c && Array.isArray(c.children) && c.children.length > 0
-                              )
-                              .map((c) => (
-                                <div
-                                  key={c.label}
-                                  className="flex flex-col gap-2"
-                                  onMouseEnter={() =>
-                                    setActivePreview({
-                                      label: c.label,
-                                      href: c.href,
-                                      image: c.image ?? "/products/5 (1).png",
-                                      description: c.description ?? "Rotor-based moisture control system.",
-                                    })
-                                  }
-                                >
-                                  <Link
-                                    href={c.href}
-                                    className="group/des flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-primary hover:text-primary-hover transition-colors"
-                                  >
-                                    <span className="flex items-center gap-2">
-                                      {c.image && (
-                                        <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white border border-zinc-200 p-0.5 shadow-xs">
-                                          <Image
-                                            src={c.image}
-                                            alt={c.label}
-                                            width={24}
-                                            height={24}
-                                            className="h-full w-full object-contain"
-                                          />
-                                        </span>
-                                      )}
-                                      <span>{c.label}</span>
-                                    </span>
-                                    <ArrowRight className="h-3 w-3 text-primary opacity-0 transition-all group-hover/des:opacity-100 group-hover/des:translate-x-0.5" />
-                                  </Link>
-
-                                  <div className="flex flex-col gap-1 pl-2 border-l-2 border-primary/30 ml-1">
-                                    {(c.children as readonly any[]).map((sub) => (
-                                      <Link
-                                        key={sub.label}
-                                        href={sub.href}
-                                        onMouseEnter={() =>
-                                          setActivePreview({
-                                            label: sub.label,
-                                            href: sub.href,
-                                            image: sub.image ?? "/products/5 (1).png",
-                                            description: sub.description ?? "High precision engineered desiccant unit.",
-                                          })
-                                        }
-                                        className="group/sub flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-600 transition-all hover:bg-zinc-200/60 hover:text-zinc-900"
-                                      >
-                                        <span className="h-1.5 w-1.5 rounded-full bg-primary/60 transition-colors group-hover/sub:bg-primary shrink-0" />
-                                        <span className="line-clamp-1">{sub.label}</span>
-                                      </Link>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))}
-                          </div>
-
-                          {/* Column 2: Other Equipment Lines with Product Thumbnails */}
-                          <div className="col-span-5 grid grid-cols-1 gap-1">
-                            <div className="mb-1 text-[10px] font-black uppercase tracking-widest text-zinc-400 px-2">
+                          {/* Column 1: Equipment & Systems */}
+                          <div className="col-span-9 grid grid-cols-2 gap-1">
+                            <div className="col-span-2 mb-1 text-[10px] font-black uppercase tracking-widest text-zinc-400 px-2">
                               Equipment & Systems
                             </div>
-                            {children
-                              .filter(
-                                (c) => !("children" in c && Array.isArray(c.children) && c.children.length > 0)
-                              )
-                              .map((child) => (
+                            {children.map((child) => (
                                 <Link
                                   key={child.label}
                                   href={child.href}

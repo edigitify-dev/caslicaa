@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   CloudDrizzle,
@@ -151,6 +152,19 @@ export function ProductsCatalog() {
   );
 }
 
+function getProductSlug(title: string): string {
+  if (title.includes("Desiccant Dehumidifiers")) return "desiccant-dehumidifiers";
+  if (title.includes("Refrigerant Dehumidifier")) return "refrigerant-dehumidifier";
+  if (title.includes("FBD-AirMaXX")) return "fbd-airmaxx-ahu-process";
+  if (title.includes("Steam Humidifier")) return "steam-humidifier";
+  if (title.includes("Ultrasonic Humidifier")) return "ultrasonic-humidifier";
+  if (title.includes("Air Handling Units")) return "air-handling-units";
+  if (title.includes("VOC Abatement")) return "voc-abatement-system";
+  if (title.includes("Desiccant Rotor")) return "desiccant-rotor";
+  if (title.includes("Plate Type Heat Exchanger")) return "plate-type-heat-exchanger";
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 function ProductCard({
   product,
   onAskAboutThis,
@@ -159,6 +173,7 @@ function ProductCard({
   onAskAboutThis: () => void;
 }) {
   const Icon = categoryIcons[product.category] ?? Fan;
+  const productSlug = getProductSlug(product.title);
 
   return (
     <motion.div
@@ -169,8 +184,11 @@ function ProductCard({
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/15"
     >
-      {/* Image */}
-      <div className="relative flex h-56 w-full items-center justify-center overflow-hidden border-b border-black/5 bg-zinc-50 p-8 transition-colors duration-500 group-hover:bg-zinc-100">
+      {/* Image Link */}
+      <Link
+        href={`/products/${productSlug}`}
+        className="relative flex h-56 w-full items-center justify-center overflow-hidden border-b border-black/5 bg-zinc-50 p-8 transition-colors duration-500 group-hover:bg-zinc-100"
+      >
         <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl transition-transform duration-700 group-hover:scale-125" />
         {product.image && (
           <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:scale-110">
@@ -183,11 +201,11 @@ function ProductCard({
             />
           </div>
         )}
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="relative z-10 flex flex-1 flex-col p-6 md:p-7">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
             <Icon className="h-5 w-5" strokeWidth={1.75} />
           </div>
@@ -196,28 +214,33 @@ function ProductCard({
           </span>
         </div>
 
-        <h3 className="text-lg font-bold tracking-tight text-zinc-900 leading-snug">
-          {product.title}
+        <h3 className="text-lg font-bold tracking-tight text-zinc-900 leading-snug group-hover:text-primary transition-colors">
+          <Link href={`/products/${productSlug}`}>
+            {product.title}
+          </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 line-clamp-3">
           {product.description}
         </p>
 
-        <button
-          type="button"
-          onClick={onAskAboutThis}
-          className="relative z-20 mt-5 flex w-fit items-center gap-2 text-sm font-bold text-primary"
-        >
-          <span className="relative overflow-hidden">
-            <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">
-              Ask about this
-            </span>
-            <span className="absolute left-0 top-0 inline-block translate-y-full text-primary-light transition-transform duration-300 group-hover:translate-y-0">
-              Ask about this
-            </span>
-          </span>
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary-light" />
-        </button>
+        {/* Action Buttons */}
+        <div className="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between gap-3">
+          <Link
+            href={`/products/${productSlug}`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 hover:text-primary transition-colors"
+          >
+            <span>View Specs &amp; Gallery</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-primary" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={onAskAboutThis}
+            className="rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary transition-all hover:bg-primary hover:text-white"
+          >
+            Enquire
+          </button>
+        </div>
       </div>
     </motion.div>
   );

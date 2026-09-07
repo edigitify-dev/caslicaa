@@ -50,14 +50,16 @@ export function ApplicationsSection() {
         {/* Header */}
         <div className="mb-10 md:mb-14 max-w-4xl">
           <Reveal>
+            <div className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Applications
+            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 tracking-tight leading-[1.2] mb-4">
-              <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Applications</span>
+              The root-cause problems we design for.
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-2xl font-medium">
-              Nearly every humidity failure we're called in for traces back to one of these. Explore each one below, or jump into the interactive tool to match a cause to your industry.
+              Nearly every humidity failure we&apos;re called in for traces back to one of these. Explore each one below, or jump into the interactive tool to match a cause to your industry.
             </p>
           </Reveal>
         </div>
@@ -92,7 +94,7 @@ export function ApplicationsSection() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 66vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                   </div>
                 ) : (
                   <>
@@ -124,8 +126,8 @@ export function ApplicationsSection() {
                 </div>
 
                 {meta.featured ? (
-                  /* Featured Content */
-                  <div className="relative z-10 flex flex-1 flex-col justify-between p-7 md:p-10">
+                  /* Featured Content — text pinned to bottom */
+                  <div className="relative z-10 flex flex-1 flex-col justify-end p-7 md:p-10">
                     {/* Giant decorative icon filling the extra space */}
                     {!hasImage && (
                       <app.icon
@@ -136,76 +138,28 @@ export function ApplicationsSection() {
                     )}
 
                     <div className="relative max-w-lg">
-                      <div
-                        className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 ${
-                          hasImage
-                            ? "bg-white/10 text-white ring-1 ring-inset ring-white/20 backdrop-blur-md"
-                            : "bg-gradient-to-br from-primary to-primary-light text-white shadow-primary/20"
-                        }`}
-                      >
-                        <app.icon className="h-8 w-8" strokeWidth={1.5} />
-                      </div>
-
-                      <span
-                        className={`text-xs font-bold uppercase tracking-wider ${
-                          hasImage ? "text-primary-light" : "text-primary"
-                        }`}
-                      >
-                        {app.category}
-                      </span>
                       <h4
-                        className={`mt-2 text-2xl md:text-3xl font-bold tracking-tight leading-tight ${
+                        className={`text-3xl md:text-4xl font-bold tracking-tight leading-tight ${
                           hasImage ? "text-white" : "text-zinc-900"
                         }`}
                       >
                         {app.title}
                       </h4>
-                      <p
-                        className={`mt-3 text-base font-medium leading-relaxed ${
-                          hasImage ? "text-white/80" : "text-zinc-500"
-                        }`}
-                      >
-                        {app.summary}
-                      </p>
                     </div>
                   </div>
                 ) : (
-                  /* Standard Content */
-                  <div className="relative z-10 flex flex-1 flex-col p-6 md:p-7">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-md transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 ${
-                        hasImage
-                          ? "bg-white/10 text-white ring-1 ring-inset ring-white/20 backdrop-blur-md"
-                          : "bg-gradient-to-br from-primary to-primary-light text-white shadow-primary/20"
-                      }`}
-                    >
-                      <app.icon className="h-5 w-5" strokeWidth={1.75} />
-                    </div>
-
-                    <span
-                      className={`mt-5 text-[10px] font-bold uppercase tracking-wider ${
-                        hasImage ? "text-primary-light" : "text-primary/70"
-                      }`}
-                    >
-                      {app.category}
-                    </span>
+                  /* Standard Content — text pinned to bottom */
+                  <div className="relative z-10 flex flex-1 flex-col justify-end p-6 md:p-7">
                     <h4
-                      className={`mt-1.5 text-lg font-bold tracking-tight leading-snug ${
+                      className={`text-xl font-bold tracking-tight leading-snug ${
                         hasImage ? "text-white" : "text-zinc-900"
                       }`}
                     >
                       {app.title}
                     </h4>
-                    <p
-                      className={`mt-2 text-sm font-medium leading-relaxed ${
-                        hasImage ? "text-white/80" : "text-zinc-500"
-                      }`}
-                    >
-                      {app.summary}
-                    </p>
 
                     {!hasImage && (
-                      <div className="mt-auto pt-5 h-[2px] w-8 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-primary-light" />
+                      <div className="mt-4 h-[2px] w-8 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-primary-light" />
                     )}
                   </div>
                 )}

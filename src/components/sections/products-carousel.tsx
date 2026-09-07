@@ -8,6 +8,19 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
 
+function getProductSlug(title: string): string {
+  if (title.includes("Desiccant Dehumidifiers")) return "desiccant-dehumidifiers";
+  if (title.includes("Refrigerant Dehumidifier")) return "refrigerant-dehumidifier";
+  if (title.includes("FBD-AirMaXX")) return "fbd-airmaxx-ahu-process";
+  if (title.includes("Steam Humidifier")) return "steam-humidifier";
+  if (title.includes("Ultrasonic Humidifier")) return "ultrasonic-humidifier";
+  if (title.includes("Air Handling Units")) return "air-handling-units";
+  if (title.includes("VOC Abatement")) return "voc-abatement-system";
+  if (title.includes("Desiccant Rotor")) return "desiccant-rotor";
+  if (title.includes("Plate Type Heat Exchanger")) return "plate-type-heat-exchanger";
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 export function ProductsCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -44,36 +57,31 @@ export function ProductsCarousel() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scroll("left")}
-                aria-label="Previous product"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary active:scale-95"
+                aria-label="Scroll products left"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all hover:border-primary hover:bg-primary hover:text-white shadow-xs"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={() => scroll("right")}
-                aria-label="Next product"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary active:scale-95"
+                aria-label="Scroll products right"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all hover:border-primary hover:bg-primary hover:text-white shadow-xs"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
-              <Link
-                href="/products"
-                className="ml-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
-              >
-                View All <ArrowUpRight className="h-4 w-4" />
-              </Link>
             </div>
           </Reveal>
         </div>
 
-        {/* Horizontal Carousel Track */}
+        {/* Horizontal Carousel */}
         <div
           ref={scrollRef}
           className="scrollbar-hide flex gap-5 overflow-x-auto scroll-smooth pb-4 pt-2 snap-x snap-mandatory"
         >
           {siteConfig.products.map((product) => (
-            <div
+            <Link
               key={product.title}
+              href={`/products/${getProductSlug(product.title)}`}
               className="group relative flex w-[280px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg sm:w-[310px] sm:p-5"
             >
               <div>
@@ -102,10 +110,10 @@ export function ProductsCarousel() {
 
               {/* Action Link */}
               <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs font-bold text-primary">
-                <span>View Specifications</span>
+                <span>View Specifications &amp; Gallery</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
