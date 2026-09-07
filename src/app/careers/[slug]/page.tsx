@@ -5,10 +5,11 @@ import { ArrowLeft, ArrowUpRight, Briefcase, CheckCircle2, Clock, MapPin } from 
 
 import { ApplicationForm } from "@/components/careers/application-form";
 import { Reveal } from "@/components/motion/reveal";
-import { getJobBySlug, jobOpenings } from "@/config/jobs";
+import { getJobs, getJobBySlug } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const jobOpenings = await getJobs();
   return jobOpenings.map((job) => ({ slug: job.slug }));
 }
 
@@ -18,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const job = getJobBySlug(slug);
+  const job = await getJobBySlug(slug);
 
   if (!job) return {};
 
@@ -34,10 +35,11 @@ export default async function JobDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const job = getJobBySlug(slug);
+  const job = await getJobBySlug(slug);
 
   if (!job) notFound();
 
+  const jobOpenings = await getJobs();
   const related = jobOpenings.filter((item) => item.slug !== job.slug).slice(0, 3);
 
   return (

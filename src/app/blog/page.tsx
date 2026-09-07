@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen, Calendar, ChevronRight, Clock, User } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { blogPosts } from "@/config/blogs";
+import { getBlogs } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,9 +13,10 @@ export const metadata: Metadata = {
     "Explore in-depth technical guides on industrial desiccant dehumidification, dry room dew-point engineering, cleanroom RH compliance, and heat recovery technology.",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const blogPosts = await getBlogs();
   const featuredPost = blogPosts.find((post) => post.featured) ?? blogPosts[0];
-  const gridPosts = blogPosts.filter((post) => post.slug !== featuredPost.slug);
+  const gridPosts = featuredPost ? blogPosts.filter((post) => post.slug !== featuredPost.slug) : blogPosts;
 
   return (
     <div className="bg-white text-zinc-900 min-h-screen">

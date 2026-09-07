@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Sliders, ChevronRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { caseStudies } from "@/config/case-studies";
+import { getCaseStudies } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
     "Real engineering installations: moisture problems solved, desiccant solutions deployed, and quantifiable client outcomes achieved across 14 industrial sectors.",
 };
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+  const caseStudies = await getCaseStudies();
   const industryCount = new Set(caseStudies.map((study) => study.category)).size;
 
   return (

@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutDashboard,
+  BookOpen,
+  Briefcase,
+  FileText,
+  LogOut,
+  ChevronRight,
+} from "lucide-react";
+import Image from "next/image";
+
+const navItems = [
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/blogs", label: "Blogs", icon: BookOpen },
+  { href: "/admin/jobs", label: "Job Openings", icon: Briefcase },
+  { href: "/admin/case-studies", label: "Case Studies", icon: FileText },
+];
+
+export function AdminSidebar() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleLogout() {
+    await fetch("/api/admin/auth/logout", { method: "POST" });
+    router.push("/admin/login");
+    router.refresh();
+  }
+
+  return (
+    <aside className="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/70 bg-white/78 backdrop-blur-xl shadow-[16px_0_80px_rgba(15,23,42,0.06)]">
+      <div className="border-b border-zinc-200/70 px-5 py-5">
+        <Link href="/admin" className="flex items-center justify-center py-2">
+          <span className="text-xl font-bold tracking-tight text-zinc-900">Admin Panel</span>
+        </Link>
+      </div>
+
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+        {navItems.map(({ href, label, icon: Icon }) => {
+          const isActive =
+            href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`group flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium transition-all ${
+                isActive
+                  ? "border border-primary/20 bg-primary/10 text-primary shadow-[0_12px_24px_rgba(49,103,91,0.12)]"
+                  : "border border-transparent text-zinc-600 hover:border-zinc-200 hover:bg-zinc-100/80 hover:text-zinc-900"
+              }`}
+            >
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                isActive ? "bg-primary text-white" : "bg-zinc-100 text-zinc-500 group-hover:bg-white"
+              }`}>
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="truncate">{label}</span>
+              {isActive && <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-60" />}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="border-t border-zinc-200/70 p-3">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium text-zinc-600 transition-all hover:bg-red-50 hover:text-red-600"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 text-zinc-500">
+            <LogOut className="h-4 w-4" />
+          </span>
+          Logout
+        </button>
+      </div>
+    </aside>
+  );
+}

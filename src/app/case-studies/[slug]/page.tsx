@@ -15,10 +15,11 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { caseStudies, getCaseStudyBySlug } from "@/config/case-studies";
+import { getCaseStudies, getCaseStudyBySlug } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const caseStudies = await getCaseStudies();
   return caseStudies.map((study) => ({ slug: study.slug }));
 }
 
@@ -28,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const study = getCaseStudyBySlug(slug);
+  const study = await getCaseStudyBySlug(slug);
 
   if (!study) return {};
 
@@ -44,11 +45,15 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = getCaseStudyBySlug(slug);
+  const study = await getCaseStudyBySlug(slug);
 
   if (!study) notFound();
 
-  const Icon = study.icon;
+  const caseStudies = await getCaseStudies();
+  // If the fetched case study doesn't have an icon yet (DB case studies won't until we do a schema change),
+  // we default to Wrench or similar, but let's just ignore the icon requirement from DB for now
+  // For DB cases, we'll gracefully fallback in rendering if Icon is undefined
+  const Icon = study.icon || Wrench;
   const related = caseStudies
     .filter((item) => item.slug !== study.slug)
     .slice(0, 3);

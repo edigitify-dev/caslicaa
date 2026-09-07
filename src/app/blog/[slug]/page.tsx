@@ -17,10 +17,12 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { blogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "@/config/blogs";
+import { getBlogs, getBlogBySlug } from "@/lib/data-fetchers";
+import { getRelatedBlogPosts } from "@/config/blogs"; // Keep this for now, or we can just fetch all and filter
 import { siteConfig } from "@/config/site";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const blogPosts = await getBlogs();
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
@@ -30,7 +32,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) return {};
 
@@ -46,11 +48,13 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) notFound();
 
-  const relatedPosts = getRelatedBlogPosts(post.slug, 3);
+  // Using a simple fallback for related posts (latest 3) since we didn't add related posts logic to the fetcher yet
+  const allPosts = await getBlogs();
+  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <div className="bg-white text-zinc-900 min-h-screen">

@@ -1,0 +1,116 @@
+import {
+  pgTable,
+  serial,
+  text,
+  boolean,
+  timestamp,
+  json,
+  varchar,
+} from "drizzle-orm/pg-core";
+
+// ─── Blogs ────────────────────────────────────────────────────────────────────
+
+export const blogs = pgTable("blogs", {
+  id: serial("id").primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  readTime: varchar("read_time", { length: 50 }).notNull().default("5 min read"),
+  publishedAt: varchar("published_at", { length: 50 }).notNull(),
+  featured: boolean("featured").default(false),
+  authorName: varchar("author_name", { length: 255 }).notNull(),
+  authorRole: varchar("author_role", { length: 255 }).notNull(),
+  authorAvatar: text("author_avatar"),
+  image: text("image").notNull(),
+  tags: json("tags").$type<string[]>().notNull().default([]),
+  keyTakeaways: json("key_takeaways").$type<string[]>().notNull().default([]),
+  tableOfContents: json("table_of_contents")
+    .$type<{ id: string; title: string }[]>()
+    .notNull()
+    .default([]),
+  contentIntro: text("content_intro").notNull().default(""),
+  contentSections: json("content_sections")
+    .$type<
+      {
+        id: string;
+        title: string;
+        content: string;
+        callout?: string;
+        bulletPoints?: string[];
+      }[]
+    >()
+    .notNull()
+    .default([]),
+  contentConclusion: text("content_conclusion").notNull().default(""),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type Blog = typeof blogs.$inferSelect;
+export type NewBlog = typeof blogs.$inferInsert;
+
+// ─── Jobs ─────────────────────────────────────────────────────────────────────
+
+export const jobs = pgTable("jobs", {
+  id: serial("id").primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  department: varchar("department", { length: 255 }).notNull(),
+  location: varchar("location", { length: 255 }).notNull(),
+  type: varchar("type", { length: 100 }).notNull().default("Full-time"),
+  summary: text("summary").notNull(),
+  responsibilities: json("responsibilities").$type<string[]>().notNull().default([]),
+  requirements: json("requirements").$type<string[]>().notNull().default([]),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type Job = typeof jobs.$inferSelect;
+export type NewJob = typeof jobs.$inferInsert;
+
+// ─── Case Studies ─────────────────────────────────────────────────────────────
+
+export const caseStudies = pgTable("case_studies", {
+  id: serial("id").primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  client: varchar("client", { length: 255 }).notNull(),
+  industry: varchar("industry", { length: 255 }).notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  image: text("image").notNull(),
+  title: text("title").notNull(),
+  summary: text("summary").notNull(),
+  location: varchar("location", { length: 255 }),
+  year: varchar("year", { length: 10 }),
+  challenge: text("challenge").notNull(),
+  keyIssues: json("key_issues").$type<string[]>().default([]),
+  solution: text("solution").notNull(),
+  solutionDetails: json("solution_details").$type<string[]>().default([]),
+  results: json("results").$type<string[]>().notNull().default([]),
+  metrics: json("metrics")
+    .$type<{ label: string; value: string }[]>()
+    .default([]),
+  testimonial: json("testimonial")
+    .$type<{ quote: string; author: string; role?: string }>()
+    .$default(() => null as unknown as { quote: string; author: string; role?: string }),
+  cta: text("cta").notNull().default("Request a Site Assessment"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type CaseStudy = typeof caseStudies.$inferSelect;
+export type NewCaseStudy = typeof caseStudies.$inferInsert;
+
+// ─── Admin Users ──────────────────────────────────────────────────────────────
+
+export const adminUsers = pgTable("admin_users", {
+  id: serial("id").primaryKey(),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type AdminUser = typeof adminUsers.$inferSelect;
+export type NewAdminUser = typeof adminUsers.$inferInsert;

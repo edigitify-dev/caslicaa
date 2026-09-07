@@ -5,11 +5,28 @@ A [Next.js](https://nextjs.org) application using the App Router, TypeScript, an
 ## Getting Started
 
 ```bash
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the result.
+
+The frontend and backend run together through Next.js. Pages are served by the App Router, and backend endpoints are available under `/api`, including the admin APIs under `/api/admin`.
+
+For local development:
+
+```bash
+bun run dev
+```
+
+For a production build and server:
+
+```bash
+bun run build
+bun run start
+```
+
+The production server starts on [http://localhost:3000](http://localhost:3000). Set the variables in `.env.local` using `.env.example` before using the database-backed admin features.
 
 ## Project Structure
 
@@ -37,12 +54,12 @@ src/
 
 | Command             | Description                       |
 | ------------------- | --------------------------------- |
-| `pnpm dev`          | Start the dev server              |
-| `pnpm build`        | Build for production              |
-| `pnpm start`        | Run the production build          |
-| `pnpm lint`         | Run ESLint                        |
-| `pnpm format`       | Format the codebase with Prettier |
-| `pnpm format:check` | Check formatting without writing  |
+| `bun run dev`          | Start the frontend and backend dev server |
+| `bun run build`        | Build for production                     |
+| `bun run start`        | Run the frontend and backend production server |
+| `bun run lint`         | Run ESLint                               |
+| `bun run format`       | Format the codebase with Prettier        |
+| `bun run format:check` | Check formatting without writing        |
 
 ## Learn More
 

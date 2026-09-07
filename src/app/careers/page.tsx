@@ -5,7 +5,7 @@ import { ArrowUpRight, Briefcase, Clock, Mail, MapPin } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { careerDepartments, careerValues } from "@/config/careers";
-import { jobOpenings } from "@/config/jobs";
+import { getJobs } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     "Engineering-led work on the humidity control systems that keep pharma, food, EV and industrial facilities running across India.",
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const jobOpenings = await getJobs();
   return (
     <>
       {/* Hero */}
