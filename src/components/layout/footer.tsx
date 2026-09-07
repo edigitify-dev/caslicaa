@@ -45,11 +45,19 @@ export function Footer() {
             {/* Links Columns */}
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
               <div>
-                <h4 className="text-white text-sm font-bold mb-5">Solutions</h4>
+                <h4 className="text-white text-sm font-bold mb-5">Products</h4>
                 <ul className="space-y-3 flex flex-col">
-                  {["Dehumidification", "Air Cooling", "Air-Conditioning", "Custom Systems"].map((link) => (
-                    <Link key={link} href="/products" className="text-sm text-zinc-400 hover:text-primary-light transition-colors font-medium w-fit">
-                      {link}
+                  {[
+                    { label: "Desiccant Dehumidifiers", href: "/products/desiccant-dehumidifiers" },
+                    { label: "Refrigerant Dehumidifier", href: "/products/refrigerant-dehumidifier" },
+                    { label: "FBD-AirMaXX AHU", href: "/products/fbd-airmaxx-ahu-process" },
+                    { label: "Steam Humidifier", href: "/products/steam-humidifier" },
+                    { label: "Air Handling Units", href: "/products/air-handling-units" },
+                    { label: "VOC Abatement System", href: "/products/voc-abatement-system" },
+                    { label: "View All Products", href: "/products" },
+                  ].map((link) => (
+                    <Link key={link.label} href={link.href} className="text-sm text-zinc-400 hover:text-primary-light transition-colors font-medium w-fit">
+                      {link.label}
                     </Link>
                   ))}
                 </ul>

@@ -32,7 +32,7 @@ export default function ToolsPage() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/10 blur-[140px]" />
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 md:px-12">
-        <div className="max-w-2xl">
+        <div className="mx-auto max-w-2xl text-center">
           <Reveal>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.15]">
               Psychrometric{" "}
@@ -42,10 +42,8 @@ export default function ToolsPage() {
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-600">
-              Move the sliders to convert dry-bulb temperature and relative
-              humidity into dew point and moisture content, useful for a
-              quick estimate while scoping a dehumidification requirement.
+            <p className="mt-4 text-base lg:text-lg font-medium leading-relaxed text-zinc-600">
+              Convert temperature and humidity into dew point and moisture content to quickly estimate dehumidification needs.
             </p>
           </Reveal>
         </div>
