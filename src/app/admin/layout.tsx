@@ -21,25 +21,6 @@ export default async function AdminLayout({
 
       <main className="relative min-h-screen pl-72">
         <div className="w-full px-8 py-8 lg:px-12">
-          {/* Premium Header Bar */}
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200/60 pb-6">
-            <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.35em] text-primary/80">
-                Admin Workspace
-              </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">
-                {siteConfig.name} CMS
-              </h1>
-            </div>
-            <div className="flex items-center gap-3 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 text-sm font-bold text-emerald-700 shadow-sm backdrop-blur-md transition-all hover:bg-emerald-50">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-              </span>
-              Secure Session Active
-            </div>
-          </div>
-
           <div className="pb-12">{children}</div>
         </div>
       </main>

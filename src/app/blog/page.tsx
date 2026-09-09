@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Calendar, ChevronRight, Clock, User } from "lucide-react";
 

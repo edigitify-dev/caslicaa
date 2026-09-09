@@ -2,7 +2,7 @@
 
 import React, { use, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {

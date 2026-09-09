@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import { ArrowUpRight, CheckCircle2, Sliders } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";

@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { uploadToR2 } from "@/lib/r2";
 import { randomUUID } from "crypto";
-import path from "path";
+import sharp from "sharp";
+
+const MAX_DIMENSION = 2000;
+const WEBP_QUALITY = 80;
 
 export async function POST(req: NextRequest) {
   const session = await getSession();
@@ -28,11 +31,28 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "File too large (max 10MB)" }, { status: 400 });
     }
 
-    const ext = path.extname(file.name) || ".jpg";
-    const key = `uploads/${randomUUID()}${ext}`;
-    const buffer = Buffer.from(await file.arrayBuffer());
+    const rawBuffer = Buffer.from(await file.arrayBuffer());
 
-    const url = await uploadToR2(buffer, key, file.type);
+    // GIF (animation) and SVG (vector) pass through untouched; everything
+    // else is resized and re-encoded to WebP once here, at upload time,
+    // instead of asking Vercel's image optimizer to redo it on every request.
+    const canTranscode = file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/webp";
+
+    let buffer = rawBuffer;
+    let contentType = file.type;
+    let ext = file.type === "image/svg+xml" ? ".svg" : ".gif";
+
+    if (canTranscode) {
+      buffer = await sharp(rawBuffer)
+        .resize({ width: MAX_DIMENSION, height: MAX_DIMENSION, fit: "inside", withoutEnlargement: true })
+        .webp({ quality: WEBP_QUALITY })
+        .toBuffer();
+      contentType = "image/webp";
+      ext = ".webp";
+    }
+
+    const key = `uploads/${randomUUID()}${ext}`;
+    const url = await uploadToR2(buffer, key, contentType);
 
     return NextResponse.json({ url, key });
   } catch (err) {

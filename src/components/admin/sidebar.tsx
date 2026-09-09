@@ -32,8 +32,8 @@ export function AdminSidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/70 bg-white/78 backdrop-blur-xl shadow-[16px_0_80px_rgba(15,23,42,0.06)]">
       <div className="border-b border-zinc-200/70 px-5 py-5">
-        <Link href="/admin" className="flex items-center justify-center py-2">
-          <span className="text-xl font-bold tracking-tight text-zinc-900">Admin Panel</span>
+        <Link href="/admin" className="flex items-center justify-center py-4">
+          <Image src="/dashlogo.png" alt="Casilica Logo" width={240} height={80} className="w-52 h-auto object-contain transition-transform hover:scale-105" priority />
         </Link>
       </div>
 

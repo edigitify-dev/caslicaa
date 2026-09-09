@@ -64,13 +64,6 @@ export default async function AdminDashboard() {
               Manage your content pipeline across blogs, careers, and case studies.
             </p>
           </div>
-
-          <div className="flex shrink-0 items-center gap-3">
-            <div className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider ${db ? 'bg-white text-primary' : 'bg-white/20 text-white'}`}>
-              <Database className="h-4 w-4" />
-              {db ? "Live Database Connected" : "Config Mode"}
-            </div>
-          </div>
         </div>
       </section>
 
