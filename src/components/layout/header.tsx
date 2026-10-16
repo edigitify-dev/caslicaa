@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight, Factory, ChevronRight } from "lucide-react";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { siteConfig } from "@/config/site";
 import { industries } from "@/config/industries";
 import { slugify } from "@/config/applications";
@@ -295,6 +296,7 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4 shrink-0 ml-2">
+          <LanguageSwitcher />
           <Link
             href="/contact"
             className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 lg:px-6 py-2.5 text-xs lg:text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-hover hover:shadow-md"

@@ -59,7 +59,8 @@ export const industries: Industry[] = [
     slug: "pharmaceutical",
     category: "Life Sciences",
     title: "Pharmaceutical",
-    description: "Pharmaceutical manufacturing runs on tight environmental tolerances.",
+    description:
+      "Pharmaceutical manufacturing runs on tight environmental tolerances.",
     subApplications: [
       "General Pharmaceutical Manufacturing",
       "Tablet Coating, Compression & Packaging",
@@ -78,7 +79,7 @@ export const industries: Industry[] = [
     category: "Energy & EV",
     title: "Lithium Battery Dry Rooms",
     description:
-      "Lithium-ion cell manufacturing and battery assembly require some of the tightest humidity tolerances in industrial manufacturing: moisture reacts directly with lithium metal, affecting product safety, performance and shelf life.",
+      "LLithium-ion battery production requires ultra-low humidity to ensure safety, performance, and shelf life.",
     subApplications: [
       "Cell Manufacturing Dry Rooms (ultra-low dew point)",
       "Battery Pack Assembly Areas",
@@ -87,7 +88,7 @@ export const industries: Industry[] = [
     callout: {
       title: "Technology Partnership",
       description:
-        "Casilica DH Pvt. Ltd. partners with Seibu Giken DST (Sweden) for rotor technology used in ultra-low dew point lithium-ion cell manufacturing applications. This partnership brings decades of sorption dehumidification rotor expertise into dry-room systems engineered and delivered for the Indian market.",
+        "Casilica DH Pvt. Ltd. partners with Seibu Giken DST (Sweden) to deliver advanced rotor technology for lithium-ion battery dry rooms in India.",
     },
     relatedApplications: ["ultra-low-dew-point-drying"],
     cta: "Ask us about dry-room design for your cell manufacturing or battery assembly line.",
@@ -97,7 +98,7 @@ export const industries: Industry[] = [
     category: "Manufacturing",
     title: "Automotive",
     description:
-      "Automotive manufacturing and component storage involve several distinct humidity-sensitive processes, from paint-shop powder coating to precision parts storage.",
+      "Automotive manufacturing needs precise humidity control for coating and component storage.",
     subApplications: [
       "Powder Coating Areas",
       "Automobile Parts Storage",
@@ -112,7 +113,7 @@ export const industries: Industry[] = [
     category: "Aviation & Defence",
     title: "Aviation & Defence",
     description:
-      "Aviation and defence storage applications often involve high-value or safety-critical materials (munitions, aircraft components and navigational equipment) where moisture ingress carries outsized consequences.",
+      "Aviation and defence storage require strict humidity control to protect critical equipment and materials.",
     subApplications: [
       "Military Arms & Ammunition Storage",
       "JET Engine Storage",
@@ -127,9 +128,15 @@ export const industries: Industry[] = [
     category: "Process Industry",
     title: "Fertilizer & Chemicals",
     description:
-      "Fertilizer bagging and chemical plant control rooms face two distinct moisture-related challenges: product caking or degradation in bagging areas, and corrosion of electronics in control rooms.",
-    subApplications: ["Fertilizer Bagging Area", "Control Room Corrosion Prevention"],
-    relatedApplications: ["corrosion-rust-control", "moisture-regain-prevention"],
+      "Humidity control prevents fertilizer caking, product degradation, and control-room equipment corrosion.",
+    subApplications: [
+      "Fertilizer Bagging Area",
+      "Control Room Corrosion Prevention",
+    ],
+    relatedApplications: [
+      "corrosion-rust-control",
+      "moisture-regain-prevention",
+    ],
     cta: "Speak with Casilica about humidity control for your bagging line or control room environment.",
   },
   {
@@ -137,7 +144,7 @@ export const industries: Industry[] = [
     category: "Food & Beverage",
     title: "Food Processing",
     description:
-      "Food processing covers a wide range of moisture-sensitive operations (mixing, drying, packaging and storage) each with its own tolerance for humidity.",
+      "Humidity control protects food quality during processing, packaging, and storage.",
     subApplications: [
       "Spray Drying",
       "Convenience & Health Food Processing",
@@ -164,7 +171,8 @@ export const industries: Industry[] = [
     slug: "seed-storage",
     category: "Agriculture",
     title: "Seed Storage",
-    description: "Seed viability depends heavily on moisture content during storage.",
+    description:
+      "Seed viability depends heavily on moisture content during storage.",
     subApplications: [
       "Seed Drying & Storage",
       "Seed Processing Facilities (cleaning, grading, treatment)",
@@ -182,7 +190,10 @@ export const industries: Industry[] = [
     title: "Ice Cream",
     description:
       "Ice cream manufacturing and cold storage involve constant contact between very cold surfaces and ambient air, a setup that produces condensation, frost buildup and ice formation unless humidity is actively managed.",
-    subApplications: ["Ante-Rooms in Cold Storage", "Frost-Free Refrigerated Storage"],
+    subApplications: [
+      "Ante-Rooms in Cold Storage",
+      "Frost-Free Refrigerated Storage",
+    ],
     relatedApplications: ["condensation-prevention"],
     cta: "Ask us about ante-room dehumidification to reduce ice buildup and refrigeration load.",
   },
@@ -206,7 +217,10 @@ export const industries: Industry[] = [
     title: "Spices",
     description:
       "Spice processing and storage in India spans drying, grinding and packaging operations, each vulnerable to humidity in different ways.",
-    subApplications: ["Spice & Seasoning Drying", "Spice Storage & Warehousing"],
+    subApplications: [
+      "Spice & Seasoning Drying",
+      "Spice Storage & Warehousing",
+    ],
     relatedApplications: [
       "product-drying",
       "mould-mildew-fungus-prevention",
@@ -254,7 +268,10 @@ export const industries: Industry[] = [
     title: "Leather & Garments",
     description:
       "Leather and finished garments are both organic, moisture-absorbing materials: stored or warehoused in humid conditions, they degrade in ways that are hard to reverse once they've started.",
-    subApplications: ["Leather Storage & Packaging", "Garment Storage & Packaging"],
+    subApplications: [
+      "Leather Storage & Packaging",
+      "Garment Storage & Packaging",
+    ],
     relatedApplications: ["mould-mildew-fungus-prevention"],
     cta: "Talk to Casilica about warehouse humidity control for leather or garment storage.",
   },

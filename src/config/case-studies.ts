@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Manufacturing · Specialty Glass",
     category: "Manufacturing",
     icon: ShieldAlert,
-    image: "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
+    image: "/new/glass.png",
     title: "Specialty Glass Lamination Humidity Control & Bonding Optimization",
     summary:
       "Reliable, energy-efficient desiccant dehumidification maintaining low-dew point conditions to prevent PVB interlayer moisture defects and seasonal lamination failure.",

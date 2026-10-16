@@ -37,7 +37,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Desiccant Technology",
     modelSeries: "CRD & R80 Series",
     dewPointRating: "Down to -40°C to -60°C Dew Point",
-    subtitle: "Sorption-based deep dehumidification engineered for continuous low-humidity requirements.",
+    subtitle:
+      "Sorption-based deep dehumidification engineered for continuous low-humidity requirements.",
     description:
       "Casilica desiccant dehumidifiers utilize synthetic silica gel and MOF honeycombed rotors to remove airborne moisture independent of ambient air temperature. Designed for pharmaceutical cleanrooms, lithium battery dry rooms, and seed storage.",
     overview:
@@ -50,33 +51,49 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — Double-Skin Insulated Desiccant Unit",
       },
       {
-        url: "/product/hero.JPG",
+        url: "/product/hero.png",
         alt: "Casilica Desiccant Unit Assembly Line",
-        caption: "Manufacturing Floor — Assembly of High-CFM Desiccant Chambers",
+        caption:
+          "Manufacturing Floor — Assembly of High-CFM Desiccant Chambers",
       },
       {
         url: "/product/IMG_1233.JPG",
         alt: "Casilica Silica Gel Rotor Fabrication",
-        caption: "Internal Rotor View — Honeycombed Desiccant Adsorption Matrix",
+        caption:
+          "Internal Rotor View — Honeycombed Desiccant Adsorption Matrix",
       },
       {
         url: "/product/IMG_1296.JPG",
         alt: "Casilica Pre-Dispatch Testing Facility",
-        caption: "Quality Assurance — Pre-Dispatch Shop Testing at Delhi NCR Facility",
+        caption:
+          "Quality Assurance — Pre-Dispatch Shop Testing at Delhi NCR Facility",
       },
       {
         url: "/new/lithium.png",
         alt: "Lithium Battery Dry Room Installation",
-        caption: "Field Installation — Ultra-Low Dew Point System in Dry Room Suite",
+        caption:
+          "Field Installation — Ultra-Low Dew Point System in Dry Room Suite",
       },
     ],
     specifications: [
       { label: "Process Airflow Range", value: "300 CFM to 40,000 CFM" },
       { label: "Achievable Dew Point", value: "Down to -60°C (-76°F)" },
-      { label: "Rotor Regeneration Temp", value: "80°C (MOF) / 140°C (Silica Gel)" },
-      { label: "Casing Construction", value: "Double-Skin PUF Panel (30mm/50mm)" },
-      { label: "Control System", value: "PLC with 7\" Color Touch HMI & SCR Modulation" },
-      { label: "Air Filtration", value: "EU4 Pre-Filter + EU7 Bag + EU13 HEPA (Optional)" },
+      {
+        label: "Rotor Regeneration Temp",
+        value: "80°C (MOF) / 140°C (Silica Gel)",
+      },
+      {
+        label: "Casing Construction",
+        value: "Double-Skin PUF Panel (30mm/50mm)",
+      },
+      {
+        label: "Control System",
+        value: 'PLC with 7" Color Touch HMI & SCR Modulation',
+      },
+      {
+        label: "Air Filtration",
+        value: "EU4 Pre-Filter + EU7 Bag + EU13 HEPA (Optional)",
+      },
     ],
     features: [
       {
@@ -124,7 +141,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Refrigerant",
     modelSeries: "CRD-R Series",
     dewPointRating: "+10°C to +15°C Dew Point",
-    subtitle: "High-efficiency compressor-based dehumidification for commercial, industrial, and aquatic spaces.",
+    subtitle:
+      "High-efficiency compressor-based dehumidification for commercial, industrial, and aquatic spaces.",
     description:
       "Compressor-driven condensation dehumidifiers engineered in compact ceiling-suspended and heavy-duty floor-mounted configurations for warehouse storage, indoor swimming pools, and control rooms.",
     overview:
@@ -134,7 +152,8 @@ export const detailedProducts: ProductDetail[] = [
       {
         url: "/products/1 (1).png",
         alt: "Casilica Refrigerant Dehumidifier",
-        caption: "Studio Cutout View — Industrial Ceiling & Floor Refrigerant Unit",
+        caption:
+          "Studio Cutout View — Industrial Ceiling & Floor Refrigerant Unit",
       },
       {
         url: "/product/IMG_1149.JPG",
@@ -149,15 +168,22 @@ export const detailedProducts: ProductDetail[] = [
       {
         url: "/new/condensation prevention.png",
         alt: "Cold Storage Ante-Room Installation",
-        caption: "Field Installation — Condensation Control in Cold Logistics ante-room",
+        caption:
+          "Field Installation — Condensation Control in Cold Logistics ante-room",
       },
     ],
     specifications: [
-      { label: "Dehumidification Capacity", value: "50 Liters/Day to 1,200 Liters/Day" },
+      {
+        label: "Dehumidification Capacity",
+        value: "50 Liters/Day to 1,200 Liters/Day",
+      },
       { label: "Airflow Handling", value: "500 CFM to 8,000 CFM" },
       { label: "Refrigerant Medium", value: "Eco-Friendly R410A / R407C" },
       { label: "Mounting Type", value: "Ceiling Suspended / Floor Standing" },
-      { label: "Compressor Brand", value: "Copeland / Danfoss Scroll Compressor" },
+      {
+        label: "Compressor Brand",
+        value: "Copeland / Danfoss Scroll Compressor",
+      },
       { label: "Drainage", value: "Automatic Condensate Pump Included" },
     ],
     features: [
@@ -206,7 +232,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Drying Systems",
     modelSeries: "AirMaXX Process Series",
     dewPointRating: "Custom Process Dew Point Matching",
-    subtitle: "Purpose-built air handling unit for fluid bed dryers, matched airflow, and thermal profiling.",
+    subtitle:
+      "Purpose-built air handling unit for fluid bed dryers, matched airflow, and thermal profiling.",
     description:
       "Specialized air conditioning system engineered to deliver constant inlet air moisture, temperature, and pressure parameters to pharmaceutical fluid bed dryers (FBD) and fluid bed processors (FBP).",
     overview:
@@ -229,18 +256,34 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Internal Component — Plug Fan Blower with VFD Speed Control",
       },
       {
-        url: "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
+        url: "/new/glass.png",
         alt: "Pharmaceutical Process Installation",
-        caption: "Cleanroom Installation — Connected to Fluid Bed Dryer Granulation Suite",
+        caption:
+          "Cleanroom Installation — Connected to Fluid Bed Dryer Granulation Suite",
       },
     ],
     specifications: [
       { label: "Airflow Capacity", value: "1,000 CFM to 25,000 CFM" },
-      { label: "Inlet Air Moisture Control", value: "Fixed 6.0 g/kg ± 0.5 g/kg" },
-      { label: "Filtration Stages", value: "EU4 Pre-Filter + EU7 Intermediate + EU13 HEPA" },
-      { label: "Heating Medium", value: "Steam Coil / Hot Water Coil / Electrical" },
-      { label: "cGMP Compliance", value: "21 CFR Part 11 Data Logging & DQ/IQ/OQ Protocol" },
-      { label: "Fan Type", value: "Direct-Drive EC Plug Fan with Variable Frequency Drive" },
+      {
+        label: "Inlet Air Moisture Control",
+        value: "Fixed 6.0 g/kg ± 0.5 g/kg",
+      },
+      {
+        label: "Filtration Stages",
+        value: "EU4 Pre-Filter + EU7 Intermediate + EU13 HEPA",
+      },
+      {
+        label: "Heating Medium",
+        value: "Steam Coil / Hot Water Coil / Electrical",
+      },
+      {
+        label: "cGMP Compliance",
+        value: "21 CFR Part 11 Data Logging & DQ/IQ/OQ Protocol",
+      },
+      {
+        label: "Fan Type",
+        value: "Direct-Drive EC Plug Fan with Variable Frequency Drive",
+      },
     ],
     features: [
       {
@@ -283,7 +326,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Humidification",
     modelSeries: "CSH Isothermal Series",
     dewPointRating: "Sterile Isothermal Steam Moisture Addition",
-    subtitle: "Sterile, mineral-free isothermal steam humidification for cleanrooms, laboratories, and processing.",
+    subtitle:
+      "Sterile, mineral-free isothermal steam humidification for cleanrooms, laboratories, and processing.",
     description:
       "Isothermal steam generators producing pure, boiling-point steam for applications requiring sterile moisture addition without cooling room air or introducing mineral dust.",
     overview:
@@ -298,7 +342,8 @@ export const detailedProducts: ProductDetail[] = [
       {
         url: "/product/IMG_1156.JPG",
         alt: "Steam Injection Cylinder",
-        caption: "Internal Component — Stainless Steel Boiling Cylinder & Electrodes",
+        caption:
+          "Internal Component — Stainless Steel Boiling Cylinder & Electrodes",
       },
       {
         url: "/product/IMG_1398.JPG",
@@ -308,11 +353,23 @@ export const detailedProducts: ProductDetail[] = [
     ],
     specifications: [
       { label: "Steam Output Rate", value: "3 kg/hr to 120 kg/hr per unit" },
-      { label: "Water Quality Requirement", value: "Potable / RO / Deionized Water" },
-      { label: "Control Resolution", value: "Proportional 0–10V / 4–20mA Signal" },
+      {
+        label: "Water Quality Requirement",
+        value: "Potable / RO / Deionized Water",
+      },
+      {
+        label: "Control Resolution",
+        value: "Proportional 0–10V / 4–20mA Signal",
+      },
       { label: "Cylinder Type", value: "Cleanable Stainless Steel 304" },
-      { label: "Display & Controls", value: "Digital Micro-Controller with Modbus RTU" },
-      { label: "Steam Manifold", value: "Multi-Jet Stainless Distribution Pipe" },
+      {
+        label: "Display & Controls",
+        value: "Digital Micro-Controller with Modbus RTU",
+      },
+      {
+        label: "Steam Manifold",
+        value: "Multi-Jet Stainless Distribution Pipe",
+      },
     ],
     features: [
       {
@@ -345,7 +402,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Humidification",
     modelSeries: "CUH UltraMist Series",
     dewPointRating: "Sub-Micron Cold Water Mist Addition",
-    subtitle: "High-efficiency ultrasonic mist generators providing fine, instant relative humidity control.",
+    subtitle:
+      "High-efficiency ultrasonic mist generators providing fine, instant relative humidity control.",
     description:
       "Energy-efficient ultrasonic humidifiers utilizing piezoelectric transducers to atomize water into ultra-fine 1–5 micron mist particles for textiles, printing, and cold storage.",
     overview:
@@ -368,7 +426,10 @@ export const detailedProducts: ProductDetail[] = [
       { label: "Droplet Size", value: "1 to 5 Microns (Instant Evaporation)" },
       { label: "Power Draw", value: "90% Lower Power Than Steam Systems" },
       { label: "Water Feed Requirement", value: "RO Water (<10 PPM TDS)" },
-      { label: "Cabinet Material", value: "Corrosion-Proof Stainless Steel 304" },
+      {
+        label: "Cabinet Material",
+        value: "Corrosion-Proof Stainless Steel 304",
+      },
     ],
     features: [
       {
@@ -396,7 +457,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Air Handling",
     modelSeries: "CAHU Custom Series",
     dewPointRating: "Custom Modular HVAC & Filtration",
-    subtitle: "Modular, double-skin air handling units engineered for cleanrooms, industrial plants, and commercial buildings.",
+    subtitle:
+      "Modular, double-skin air handling units engineered for cleanrooms, industrial plants, and commercial buildings.",
     description:
       "Custom-built modular AHUs featuring double-skin insulated panels, EC plug fans, AHRI certified cooling/heating coils, and multi-tier HEPA filtration.",
     overview:
@@ -409,9 +471,10 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — Double-Skin Modular Air Handling Unit",
       },
       {
-        url: "/product/hero.JPG",
+        url: "/product/hero.png",
         alt: "AHU Casing Construction",
-        caption: "Manufacturing Floor — Extruded Aluminum Thermal Frame Assembly",
+        caption:
+          "Manufacturing Floor — Extruded Aluminum Thermal Frame Assembly",
       },
       {
         url: "/product/IMG_1399.JPG",
@@ -422,8 +485,14 @@ export const detailedProducts: ProductDetail[] = [
     specifications: [
       { label: "Airflow Range", value: "1,000 CFM to 60,000 CFM" },
       { label: "Panel Thickness", value: "25mm / 43mm / 50mm PUF Injected" },
-      { label: "Coil Types", value: "Chilled Water / DX / Hot Water / Steam Coils" },
-      { label: "Fan Assembly", value: "Direct-Drive EC Plug Fan / V-Belt Centrifugal Fan" },
+      {
+        label: "Coil Types",
+        value: "Chilled Water / DX / Hot Water / Steam Coils",
+      },
+      {
+        label: "Fan Assembly",
+        value: "Direct-Drive EC Plug Fan / V-Belt Centrifugal Fan",
+      },
       { label: "Filter Racks", value: "G4 Pre-Filter + F7 Medium + H14 HEPA" },
       { label: "Leakage Class", value: "EN1886 Class L1 Air Tightness" },
     ],
@@ -458,7 +527,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Air Quality",
     modelSeries: "CVOC Concentrator Series",
     dewPointRating: "Solvent Capture & Thermal Abatement",
-    subtitle: "Zeolite rotor concentrators engineered to capture, treat, and recover volatile organic solvents.",
+    subtitle:
+      "Zeolite rotor concentrators engineered to capture, treat, and recover volatile organic solvents.",
     description:
       "High-efficiency VOC abatement systems utilizing hydrophobic zeolite rotors to concentrate industrial solvent vapors prior to thermal oxidation or recovery.",
     overview:
@@ -508,7 +578,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Desiccant",
     modelSeries: "CDR Rotor Series",
     dewPointRating: "High-Adsorption Honeycomb Matrix",
-    subtitle: "Silica gel and molecular sieve rotors engineered for maximum moisture adsorption and longevity.",
+    subtitle:
+      "Silica gel and molecular sieve rotors engineered for maximum moisture adsorption and longevity.",
     description:
       "Engineered replacement desiccant rotors featuring active silica gel and MOF honeycombed matrices for industrial dehumidifiers and HVAC energy recovery.",
     overview:
@@ -523,14 +594,21 @@ export const detailedProducts: ProductDetail[] = [
       {
         url: "/product/IMG_1233.JPG",
         alt: "Rotor Flange & Perimeter Seals",
-        caption: "Internal View — Teflon Perimeter Air Seals and Perimeter Gear Drive",
+        caption:
+          "Internal View — Teflon Perimeter Air Seals and Perimeter Gear Drive",
       },
     ],
     specifications: [
       { label: "Rotor Diameters", value: "200mm to 4,000mm" },
-      { label: "Desiccant Content", value: ">82% Active Synthesized Silica Gel / MOF" },
+      {
+        label: "Desiccant Content",
+        value: ">82% Active Synthesized Silica Gel / MOF",
+      },
       { label: "Washability", value: "100% Water Washable Matrix" },
-      { label: "Perimeter Seals", value: "Dual Silicon / Teflon Contact Seals" },
+      {
+        label: "Perimeter Seals",
+        value: "Dual Silicon / Teflon Contact Seals",
+      },
     ],
     features: [
       {
@@ -558,7 +636,8 @@ export const detailedProducts: ProductDetail[] = [
     category: "Energy Recovery",
     modelSeries: "CPHE Air-to-Air Series",
     dewPointRating: "Sensible & Latent Energy Recovery",
-    subtitle: "Cross-flow and counter-flow air-to-air heat exchangers recovering waste energy from HVAC exhaust.",
+    subtitle:
+      "Cross-flow and counter-flow air-to-air heat exchangers recovering waste energy from HVAC exhaust.",
     description:
       "High-efficiency aluminum plate heat exchangers designed to recover heat or cool energy between HVAC supply and exhaust air streams without cross-contamination.",
     overview:
@@ -568,18 +647,29 @@ export const detailedProducts: ProductDetail[] = [
       {
         url: "/products/6 (2).png",
         alt: "Air to Air Plate Heat Exchanger",
-        caption: "Studio Cutout View — Aluminum Cross-Flow Heat Exchanger Block",
+        caption:
+          "Studio Cutout View — Aluminum Cross-Flow Heat Exchanger Block",
       },
       {
         url: "/product/IMG_1358.JPG",
         alt: "Exchanger Staging Line",
-        caption: "Manufacturing Floor — Sealed Plate Edge & Pressure Frame Fabrication",
+        caption:
+          "Manufacturing Floor — Sealed Plate Edge & Pressure Frame Fabrication",
       },
     ],
     specifications: [
-      { label: "Thermal Efficiency", value: "Up to 82% Sensible Heat Effectiveness" },
-      { label: "Plate Material", value: "Epoxy-Coated Aluminum / Stainless Steel 316" },
-      { label: "Air Leakage Rate", value: "<0.1% Cross Infiltration at 1000 Pa" },
+      {
+        label: "Thermal Efficiency",
+        value: "Up to 82% Sensible Heat Effectiveness",
+      },
+      {
+        label: "Plate Material",
+        value: "Epoxy-Coated Aluminum / Stainless Steel 316",
+      },
+      {
+        label: "Air Leakage Rate",
+        value: "<0.1% Cross Infiltration at 1000 Pa",
+      },
       { label: "Operating Temperature", value: "-40°C to +200°C" },
     ],
     features: [
@@ -604,10 +694,15 @@ export const detailedProducts: ProductDetail[] = [
   },
 ];
 
-export function getDetailedProductBySlug(slug: string): ProductDetail | undefined {
+export function getDetailedProductBySlug(
+  slug: string,
+): ProductDetail | undefined {
   return detailedProducts.find((p) => p.slug === slug);
 }
 
-export function getRelatedProducts(currentSlug: string, count = 3): ProductDetail[] {
+export function getRelatedProducts(
+  currentSlug: string,
+  count = 3,
+): ProductDetail[] {
   return detailedProducts.filter((p) => p.slug !== currentSlug).slice(0, count);
 }

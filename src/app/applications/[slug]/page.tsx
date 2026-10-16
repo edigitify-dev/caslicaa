@@ -66,7 +66,7 @@ export default async function ApplicationDetailPage({
   return (
     <>
       {/* 1. Hero Banner with Image Background */}
-      <section className="relative min-h-[440px] overflow-hidden bg-zinc-950 pb-16 pt-28 text-white md:min-h-[500px] md:pb-24 md:pt-36">
+      <section className="relative min-h-[440px] overflow-hidden bg-zinc-950 pt-28 pb-16 text-white md:min-h-[500px] md:pt-36 md:pb-24">
         {/* Hero Background Image with Neutral Dark Overlay (No Green Gradients) */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -96,7 +96,7 @@ export default async function ApplicationDetailPage({
                 Applications
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-              <span className="font-semibold text-white line-clamp-1">
+              <span className="line-clamp-1 font-semibold text-white">
                 {application.title}
               </span>
             </nav>
@@ -128,10 +128,10 @@ export default async function ApplicationDetailPage({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2.5 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary-hover"
+                  className="group bg-primary shadow-primary/30 hover:bg-primary-hover inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition-all"
                 >
                   <PhoneCall className="h-4 w-4" />
-                  Talk to an Airgineer
+                  Talk to an engineer
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
@@ -156,12 +156,12 @@ export default async function ApplicationDetailPage({
               <Reveal>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="h-7 w-1 bg-primary rounded-full" />
+                    <span className="bg-primary h-7 w-1 rounded-full" />
                     <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                       Overview & Moisture Impact
                     </h2>
                   </div>
-                  <p className="text-base md:text-lg leading-relaxed text-zinc-700 font-normal">
+                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
                     {application.whyItHappens}
                   </p>
                 </div>
@@ -174,13 +174,15 @@ export default async function ApplicationDetailPage({
                 <Reveal delay={0.05}>
                   <div className="space-y-6">
                     <div className="flex items-center gap-3">
-                      <span className="h-7 w-1 bg-primary rounded-full" />
+                      <span className="bg-primary h-7 w-1 rounded-full" />
                       <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                         Effects of Uncontrolled Humidity
                       </h3>
                     </div>
                     <p className="text-sm font-medium text-zinc-500">
-                      When relative humidity is left unmonitored during {application.title.toLowerCase()} operations, key risks arise:
+                      When relative humidity is left unmonitored during{" "}
+                      {application.title.toLowerCase()} operations, key risks
+                      arise:
                     </p>
 
                     <div className="divide-y divide-zinc-100">
@@ -189,10 +191,10 @@ export default async function ApplicationDetailPage({
                           key={idx}
                           className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                         >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary font-mono">
+                          <span className="bg-primary/10 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <p className="text-base text-zinc-800 leading-relaxed font-semibold pt-0.5">
+                          <p className="pt-0.5 text-base leading-relaxed font-semibold text-zinc-800">
                             {effect}
                           </p>
                         </div>
@@ -209,12 +211,12 @@ export default async function ApplicationDetailPage({
                   <Reveal delay={0.1}>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <span className="h-7 w-1 bg-primary rounded-full" />
+                        <span className="bg-primary h-7 w-1 rounded-full" />
                         <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                           Causes of Uncontrolled Humidity
                         </h3>
                       </div>
-                      <p className="text-base md:text-lg leading-relaxed text-zinc-700 font-normal">
+                      <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
                         {application.causesOfUncontrolledHumidity}
                       </p>
                     </div>
@@ -225,15 +227,15 @@ export default async function ApplicationDetailPage({
               {/* General Recommendation Specification Box */}
               {application.generalRecommendation && (
                 <Reveal delay={0.15}>
-                  <div className="my-8 rounded-r-2xl border-l-4 border-primary bg-zinc-50 p-6 md:p-8">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                  <div className="border-primary my-8 rounded-r-2xl border-l-4 bg-zinc-50 p-6 md:p-8">
+                    <div className="text-primary flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
                       <Gauge className="h-4 w-4" />
                       Target Specification
                     </div>
                     <h4 className="mt-2 text-xl font-bold text-zinc-900">
                       General Recommendation
                     </h4>
-                    <p className="mt-3 text-base md:text-lg font-medium text-zinc-800 leading-relaxed">
+                    <p className="mt-3 text-base leading-relaxed font-medium text-zinc-800 md:text-lg">
                       {application.generalRecommendation}
                     </p>
                   </div>
@@ -246,12 +248,12 @@ export default async function ApplicationDetailPage({
               <Reveal delay={0.2}>
                 <div id="casilica-solution" className="scroll-mt-28 space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="h-7 w-1 bg-primary rounded-full" />
+                    <span className="bg-primary h-7 w-1 rounded-full" />
                     <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                       Casilica Dehumidification Solution
                     </h3>
                   </div>
-                  <p className="text-base md:text-lg leading-relaxed text-zinc-700 font-normal">
+                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
                     {application.howWeAddressIt}
                   </p>
                 </div>
@@ -262,25 +264,25 @@ export default async function ApplicationDetailPage({
             <div className="space-y-10 lg:col-span-4">
               <Reveal delay={0.1}>
                 <div className="sticky top-28 space-y-8">
-                  {/* Airgineer Consultation Box */}
-                  <div className="rounded-2xl bg-primary-dark p-6 md:p-8 text-white shadow-xl">
-                    <div className="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary-light">
+                  {/* engineer Consultation Box */}
+                  <div className="bg-primary-dark rounded-2xl p-6 text-white shadow-xl md:p-8">
+                    <div className="text-primary-light mb-2 flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase">
                       <Sliders className="h-3.5 w-3.5" />
-                      Airgineering Support
+                      engineering Support
                     </div>
-                    <h4 className="text-lg font-extrabold text-white sm:text-xl leading-snug">
+                    <h4 className="text-lg leading-snug font-extrabold text-white sm:text-xl">
                       Need help selecting the right dehumidification system?
                     </h4>
-                    <p className="mt-3 text-xs font-medium leading-relaxed text-emerald-100 sm:text-sm">
+                    <p className="mt-3 text-xs leading-relaxed font-medium text-emerald-100 sm:text-sm">
                       {application.cta}
                     </p>
 
                     <div className="mt-6">
                       <Link
                         href="/contact"
-                        className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-light px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-white"
+                        className="group bg-primary-light inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-white"
                       >
-                        Talk to an Airgineer
+                        Talk to an engineer
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>
@@ -288,7 +290,7 @@ export default async function ApplicationDetailPage({
 
                   {/* Where This Shows Up */}
                   <div className="space-y-4 border-t border-zinc-200 pt-6">
-                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <h4 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-400 uppercase">
                       <Layers className="h-3.5 w-3.5" />
                       Where This Shows Up
                     </h4>
@@ -298,7 +300,7 @@ export default async function ApplicationDetailPage({
                           key={idx}
                           className="flex items-start gap-2.5 text-sm font-semibold text-zinc-800"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <CheckCircle2 className="text-primary mt-0.5 h-4 w-4 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -307,7 +309,7 @@ export default async function ApplicationDetailPage({
 
                   {/* Related Applications */}
                   <div className="space-y-4 border-t border-zinc-200 pt-6">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <h4 className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
                       Related Sector Applications
                     </h4>
                     <div className="space-y-2">
@@ -317,13 +319,13 @@ export default async function ApplicationDetailPage({
                           <Link
                             key={rel.slug}
                             href={`/applications/${rel.slug}`}
-                            className="group flex items-center justify-between py-2 text-sm font-semibold text-zinc-800 transition-colors hover:text-primary"
+                            className="group hover:text-primary flex items-center justify-between py-2 text-sm font-semibold text-zinc-800 transition-colors"
                           >
                             <div className="flex items-center gap-2.5">
-                              <RelIcon className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-primary" />
+                              <RelIcon className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-colors" />
                               <span className="line-clamp-1">{rel.title}</span>
                             </div>
-                            <ChevronRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                            <ChevronRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
                           </Link>
                         );
                       })}
@@ -342,14 +344,15 @@ export default async function ApplicationDetailPage({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="mb-12">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-primary">
+                <span className="text-primary mb-2 block text-xs font-bold tracking-widest uppercase">
                   Casilica Equipment Lineup
                 </span>
                 <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
                   Recommended Products For This Application
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm font-medium text-zinc-600 sm:text-base">
-                  Heavy-duty desiccant dehumidifiers and air handling systems configured for precision relative humidity control.
+                  Heavy-duty desiccant dehumidifiers and air handling systems
+                  configured for precision relative humidity control.
                 </p>
               </div>
             </Reveal>
@@ -357,8 +360,8 @@ export default async function ApplicationDetailPage({
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {recommendedProducts.map((prod, idx) => (
                 <Reveal key={prod.title} delay={idx * 0.08}>
-                  <div className="group flex h-full flex-col overflow-hidden bg-white p-6 rounded-2xl border border-zinc-200/80 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                    <div className="relative h-48 w-full overflow-hidden rounded-xl bg-zinc-100/90 border border-zinc-200/60 mb-5">
+                  <div className="group hover:border-primary/40 flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div className="relative mb-5 h-48 w-full overflow-hidden rounded-xl border border-zinc-200/60 bg-zinc-100/90">
                       <Image
                         src={prod.image}
                         alt={prod.title}
@@ -366,16 +369,16 @@ export default async function ApplicationDetailPage({
                         className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <h3 className="text-base font-bold text-zinc-900 group-hover:text-primary transition-colors">
+                    <h3 className="group-hover:text-primary text-base font-bold text-zinc-900 transition-colors">
                       {prod.title}
                     </h3>
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
                       {prod.description}
                     </p>
-                    <div className="mt-6 pt-4 border-t border-zinc-100">
+                    <div className="mt-6 border-t border-zinc-100 pt-4">
                       <Link
                         href={prod.href}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-primary transition-all hover:gap-2"
+                        className="text-primary inline-flex items-center gap-1.5 text-xs font-bold transition-all hover:gap-2"
                       >
                         View Specifications
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -390,7 +393,7 @@ export default async function ApplicationDetailPage({
       )}
 
       {/* 4. Bottom Contact Banner */}
-      <section className="relative overflow-hidden bg-primary-dark py-16 text-white md:py-20">
+      <section className="bg-primary-dark relative overflow-hidden py-16 text-white md:py-20">
         <div className="pointer-events-none absolute inset-0 opacity-15">
           <div className="absolute inset-0 bg-[radial-gradient(#32b699_1px,transparent_1px)] [background-size:24px_24px]" />
         </div>
@@ -401,12 +404,14 @@ export default async function ApplicationDetailPage({
               Require Custom RH Control Parameters For Your Facility?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-emerald-100 sm:text-base">
-              Get in touch with Casilica design engineers to calculate exact air volume, moisture load, and rotor specifications for {application.title}.
+              Get in touch with Casilica design engineers to calculate exact air
+              volume, moisture load, and rotor specifications for{" "}
+              {application.title}.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-xl bg-primary-light px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition-all hover:bg-white"
+                className="group bg-primary-light inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition-all hover:bg-white"
               >
                 Contact Application Engineer
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

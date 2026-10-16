@@ -291,7 +291,7 @@ export default async function CaseStudyDetailPage({
             <div className="space-y-8 lg:col-span-4">
               <Reveal delay={0.1}>
                 <div className="sticky top-28 space-y-8">
-                  {/* Airgineer Consultation Card */}
+                  {/* engineer Consultation Card */}
                   <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                       <Sliders className="h-3.5 w-3.5" />
@@ -309,7 +309,7 @@ export default async function CaseStudyDetailPage({
                         href="/contact"
                         className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-hover"
                       >
-                        Talk to an Airgineer
+                        Talk to an engineer
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>

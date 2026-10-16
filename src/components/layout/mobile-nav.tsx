@@ -9,6 +9,7 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { industries } from "@/config/industries";
 import { slugify } from "@/config/applications";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -63,6 +64,9 @@ export function MobileNav() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="bg-primary-dark border-b border-white/10 absolute inset-x-0 top-16 z-50 flex max-h-[85vh] overflow-y-auto flex-col gap-1 px-6 py-4 shadow-2xl"
           >
+            <div className="border-b border-white/10 pb-3 mb-2">
+              <LanguageSwitcher mobile />
+            </div>
             {siteConfig.nav.map((item) => {
               const children = "children" in item ? (item.children as readonly any[]) : undefined;
 

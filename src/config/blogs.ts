@@ -288,7 +288,7 @@ export const blogPosts: BlogPost[] = [
       name: "Vikramaditya Roy",
       role: "Thermal Systems & Energy Director",
     },
-    image: "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
+    image: "/new/glass.png",
     tags: ["Energy Efficiency", "Heat Recovery", "Thyristor Control", "Desiccant Rotor", "Sustainability"],
     keyTakeaways: [
       "Reactivation heating accounts for over 75% of total operating power in desiccant dehumidifiers.",
