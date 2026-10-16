@@ -56,8 +56,8 @@ export function ProductsCatalog() {
   return (
     <div className="relative z-10">
       {/* Filter Tabs — full-bleed band, content aligned to the page grid */}
-      <div className="sticky top-16 z-30 mb-12 w-full border-b border-black/5 bg-zinc-50/90 py-5 backdrop-blur-md md:top-20 md:mb-16">
-        <div className="scrollbar-hide mx-auto flex max-w-[1800px] gap-2 overflow-x-auto px-6 md:px-12 lg:px-24">
+      <div className="sticky top-[68px] z-30 mb-10 w-full border-b border-black/5 bg-zinc-50/95 py-3 backdrop-blur-md md:top-[72px] md:mb-16 md:py-5">
+        <div className="scrollbar-hide mx-auto flex max-w-[1800px] gap-2 overflow-x-auto px-5 sm:px-6 md:px-12 lg:px-24">
           {siteConfig.productCategories.map((category) => {
             const isActive = active === category;
             const count =
@@ -96,7 +96,7 @@ export function ProductsCatalog() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         {/* Grid */}
         <motion.div
           layout

@@ -46,9 +46,10 @@ export function ApplicationsSection() {
   return (
     <section
       id="applications"
-      className="relative overflow-hidden border-t border-black/5 bg-zinc-50 py-16 md:py-20 lg:py-24"
+      className="relative overflow-hidden border-t py-16 md:py-20 lg:py-24"
+      style={{ background: "var(--crystal-50)", borderColor: "var(--crystal-200)" }}
     >
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="mb-10 max-w-4xl md:mb-14">
           <Reveal>
@@ -85,8 +86,8 @@ export function ApplicationsSection() {
                   delay: Math.min(index, 3) * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{ willChange: "transform, opacity" }}
-                className={`group hover:border-primary/20 hover:shadow-primary/10 relative flex flex-col overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${meta.className}`}
+                style={{ willChange: "transform, opacity", background: "linear-gradient(145deg, #ffffff 60%, var(--crystal-50) 100%)", borderColor: "var(--crystal-200)" }}
+                className={`group hover:border-primary/20 hover:shadow-primary/10 relative flex flex-col overflow-hidden rounded-[2rem] border shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${meta.className}`}
               >
                 {hasImage ? (
                   /* Photo background */
@@ -176,7 +177,7 @@ export function ApplicationsSection() {
 
         {/* Footer CTA */}
         <Reveal delay={0.4}>
-          <div className="mt-10 flex flex-col items-center justify-center gap-8 border-t border-black/10 pt-20 text-center md:mt-18">
+          <div className="mt-10 flex flex-col items-center justify-center gap-8 border-t pt-20 text-center md:mt-18" style={{ borderColor: "var(--crystal-300)" }}>
             <p className="text-lg font-bold text-zinc-700 md:text-4xl">
               Not seeing your specific problem?
             </p>

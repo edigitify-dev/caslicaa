@@ -19,7 +19,7 @@ export default async function CareersPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-32 md:pb-20 md:pt-40">
+      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -39,7 +39,7 @@ export default async function CareersPage() {
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
 
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <Reveal>
@@ -97,7 +97,7 @@ export default async function CareersPage() {
 
       {/* Values */}
       <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
               <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
@@ -131,7 +131,7 @@ export default async function CareersPage() {
 
       {/* Open Positions */}
       <section className="relative bg-white py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
               <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
@@ -181,7 +181,7 @@ export default async function CareersPage() {
 
       {/* Departments */}
       <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
               <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">

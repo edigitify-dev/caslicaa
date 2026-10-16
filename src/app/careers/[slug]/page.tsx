@@ -45,7 +45,7 @@ export default async function JobDetailPage({
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-32 md:pb-20 md:pt-40">
+      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -65,7 +65,7 @@ export default async function JobDetailPage({
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
 
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <Link
               href="/careers"
@@ -115,7 +115,7 @@ export default async function JobDetailPage({
 
       {/* Content */}
       <section className="relative bg-white py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Main Column */}
             <div className="lg:col-span-7">
@@ -165,7 +165,7 @@ export default async function JobDetailPage({
             {/* Sidebar: Apply */}
             <div className="lg:col-span-5">
               <Reveal delay={0.15}>
-                <div className="sticky top-32 rounded-3xl border border-black/5 bg-zinc-50 p-6 md:p-8">
+                <div className="rounded-3xl border border-black/5 bg-zinc-50 p-6 md:p-8 lg:sticky lg:top-32">
                   <h3 className="mb-1 text-lg font-bold tracking-tight text-zinc-900">
                     Apply for this role
                   </h3>

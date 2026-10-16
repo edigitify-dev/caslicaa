@@ -21,7 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteTranslator />
       <Preloader />
       <Header />
-      <main className="flex min-h-screen flex-1 flex-col pt-[69px] md:pt-[73px]">
+      <main className="flex min-h-screen flex-1 flex-col pt-[68px] md:pt-[72px]">
         {children}
       </main>
       <Footer />

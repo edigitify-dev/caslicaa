@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight, Factory, ChevronRight } from "lucide-react";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -19,6 +20,7 @@ type ProductPreview = {
 };
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeIndustrySlug, setActiveIndustrySlug] = useState<string>("food-processing");
   const [activePreview, setActivePreview] = useState<ProductPreview>({
@@ -30,40 +32,48 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 h-[68px] border-b md:h-[72px] transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled
-          ? "bg-primary-dark/95 backdrop-blur-md border-b border-white/5 shadow-sm py-3"
-          : "bg-primary-dark border-b border-transparent py-4"
+          ? "border-white/10 bg-primary-dark/95 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          : "border-white/10 bg-primary-dark"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1850px] items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <Link href="/" className="shrink-0 flex items-center gap-3 mr-4">
+      <div className="relative mx-auto flex h-full w-full max-w-[1800px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8 2xl:gap-10 2xl:px-12">
+        <Link href="/" aria-label={`${siteConfig.name} home`} className="flex shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white">
           <Image
             src="/logo.png"
             alt={siteConfig.name}
             width={130}
             height={28}
             priority
-            className="h-6 w-auto"
+            className="h-[26px] w-auto md:h-7"
           />
         </Link>
 
-        <nav className="hidden items-center gap-3 lg:gap-5 xl:gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden h-full min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
           {siteConfig.nav.map((item) => {
             const children = "children" in item ? (item.children as readonly any[]) : undefined;
+            const isActive = item.href === "/"
+              ? pathname === "/"
+              : pathname === item.href || pathname.startsWith(`${item.href}/`) ||
+                children?.some((child) => pathname === child.href) ||
+                (item.href === "/industries" && pathname.startsWith("/applications/"));
+            const linkClassName = `relative inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:px-2.5 2xl:text-sm after:absolute after:inset-x-2.5 after:bottom-0 after:h-px after:bg-primary-light after:transition-transform ${isActive ? "text-white after:scale-x-100" : "text-white/70 after:scale-x-0 hover:after:scale-x-100"}`;
 
             if (!children) {
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-xs lg:text-sm font-bold text-zinc-300 transition-colors hover:text-white whitespace-nowrap"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={linkClassName}
                 >
                   {item.label}
                 </Link>
@@ -74,19 +84,20 @@ export function Header() {
             const isIndustries = item.label === "Industries & Applications";
 
             return (
-              <div key={item.label} className="group relative">
+              <div key={item.label} className={`group flex h-full items-center ${isProducts || isIndustries ? "" : "relative"}`}>
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1.5 text-xs lg:text-sm font-bold text-zinc-300 transition-colors hover:text-white py-1 whitespace-nowrap"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={linkClassName}
                 >
                   {item.label}
-                  <ChevronDown className="h-3.5 w-3.5 text-zinc-400 transition-transform duration-300 group-hover:rotate-180 group-hover:text-white shrink-0" />
+                  <ChevronDown aria-hidden="true" className="h-3 w-3 shrink-0 text-white/40 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white group-focus-within:rotate-180" />
                 </Link>
 
-                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2.5 opacity-0 transition-all duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 -translate-y-1">
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                   {/* SOLID WHITE DROPDOWN CONTAINER FOR ALL NAV MENUS */}
                   <div
-                    className={`overflow-hidden rounded-2xl bg-white text-zinc-900 border border-zinc-200 shadow-2xl shadow-black/15 ${
+                    className={`max-h-[calc(100dvh-104px)] max-w-[calc(100vw-64px)] overflow-y-auto rounded-2xl bg-white text-zinc-900 border border-zinc-200/80 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.25)] ${
                       isProducts ? "w-[840px]" : isIndustries ? "w-[980px]" : "w-[260px]"
                     }`}
                   >
@@ -295,16 +306,19 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4 shrink-0 ml-2">
-          <LanguageSwitcher />
+        <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-5">
+          <div className="border-r border-white/15 pr-4 2xl:pr-5">
+            <LanguageSwitcher />
+          </div>
           <Link
             href="/contact"
-            className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 lg:px-6 py-2.5 text-xs lg:text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-hover hover:shadow-md"
+            className="group/contact inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-xs font-semibold text-primary-dark shadow-sm transition-[background-color,box-shadow] hover:bg-emerald-50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white 2xl:px-5 2xl:text-[13px]"
           >
             Get in Touch
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover/contact:translate-x-0.5" />
           </Link>
         </div>
-        <div className="md:hidden">
+        <div className="xl:hidden">
           <MobileNav />
         </div>
       </div>

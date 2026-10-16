@@ -18,18 +18,18 @@ export default function CsrPage() {
   return (
     <div className="bg-white text-zinc-900 min-h-screen">
       {/* Editorial Hero Section */}
-      <section className="relative bg-white pt-28 md:pt-36 pb-10 border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <section className="relative bg-white pt-24 md:pt-36 pb-10 border-b border-zinc-200">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           {/* Concise, Minimalist Hero Title Header */}
           <div className="max-w-3xl">
             <Reveal>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 leading-[1.1]">
+              <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
                 Engineering with Purpose.
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-3 text-lg md:text-xl font-medium text-zinc-600">
+              <p className="mt-3 text-base font-medium text-zinc-600 sm:text-lg md:text-xl">
                 Community Impact, Technical Skilling & Sustainable Manufacturing
               </p>
             </Reveal>
@@ -37,7 +37,7 @@ export default function CsrPage() {
 
           {/* High-Impact Public Banner Image — 100% Complete Image Visible */}
           <Reveal delay={0.2} className="mt-8">
-            <div className="relative w-full aspect-[23/8] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-xl sm:aspect-[23/8] md:rounded-3xl">
               <Image
                 src="/banner/csr_banner_top.jpg"
                 alt="Casilica Corporate & Industrial Outdoor Banner"
@@ -95,12 +95,12 @@ export default function CsrPage() {
 
       {/* Section 1: Responsible Manufacturing in Action */}
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left: Real Manufacturing Assembly Photo */}
-            <div className="lg:col-span-6 relative flex flex-col h-full min-h-[420px] lg:min-h-[500px]">
+            <div className="relative flex h-full min-h-[320px] flex-col lg:col-span-6 lg:min-h-[500px]">
               <Reveal className="h-full w-full">
-                <div className="relative h-full w-full min-h-[420px] lg:min-h-[500px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg">
+                <div className="relative h-full w-full min-h-[320px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
                   <Image
                     src="/product/IMG_1356.JPG"
                     alt="Assembly of Casilica Dehumidifier Equipment"
@@ -150,8 +150,8 @@ export default function CsrPage() {
 
       {/* Section 2: Outdoor 8x4 Ft Banner Showcase — 100% Complete Image Visible */}
       <section className="bg-white py-8 border-t border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="relative w-full aspect-[2/1] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-md">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-md sm:aspect-[2/1] md:rounded-3xl">
             <Image
               src="/banner/csr_banner_bottom.jpg"
               alt="Casilica CSR Apprenticeship & Community Training"
@@ -165,7 +165,7 @@ export default function CsrPage() {
 
       {/* Section 3: Community Initiatives & Vocational Skilling (Executive Editorial Row List - NO Cards) */}
       <section className="bg-white py-16 md:py-24 border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b-2 border-zinc-900">
             <div className="max-w-2xl">
               <Reveal>
@@ -218,7 +218,7 @@ export default function CsrPage() {
 
       {/* Section 4: Real Precision Engineering & Workplace Welfare (Cards with Complete Images) */}
       <section className="bg-zinc-50 py-16 md:py-24 border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="max-w-3xl mb-12">
             <Reveal>
               <span className="text-xs font-bold uppercase tracking-widest text-primary">
@@ -309,7 +309,7 @@ export default function CsrPage() {
 
       {/* Editorial Call-to-Action / CSR Committee Statement (Clean White Base, NO Black BG) */}
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative overflow-hidden rounded-3xl bg-zinc-50 border border-zinc-300 text-zinc-900 p-10 md:p-16 shadow-lg">
             <div className="max-w-3xl">
               <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-3 block">

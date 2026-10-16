@@ -60,21 +60,23 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
     <div
       ref={rootRef}
       translate="no"
-      className={`relative text-xs font-bold text-white ${mobile ? "w-full" : "shrink-0"}`}
+      className={`relative text-xs font-medium text-white ${mobile ? "w-full" : "shrink-0"}`}
     >
       <button
         type="button"
-        aria-label="Choose language"
+        aria-label={`Choose language, current language: ${current.label}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={`flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-white/10 ${mobile ? "w-full" : ""}`}
+        className={`flex h-10 cursor-pointer items-center gap-2 rounded-lg px-2 transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${mobile ? "w-full" : ""}`}
       >
-        <Globe2 aria-hidden="true" className="h-4 w-4 shrink-0" />
-        <span className="max-w-32 truncate">{current.label}</span>
+        <Globe2 aria-hidden="true" className="h-4 w-4 shrink-0 text-white/60" />
+        <span className={mobile ? "max-w-48 truncate" : "min-w-5 text-center text-[11px] tracking-wider"}>
+          {mobile ? current.label : current.code.split("-")[0].toUpperCase()}
+        </span>
         <ChevronDown
           aria-hidden="true"
-          className={`ml-auto h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`ml-auto h-3 w-3 shrink-0 text-white/40 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -82,7 +84,7 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
         <ul
           role="listbox"
           aria-label="Languages"
-          className={`z-50 mt-1 overflow-hidden rounded-md bg-white py-1 text-zinc-900 shadow-xl ${
+          className={`z-50 mt-3 overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-1.5 text-zinc-900 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.25)] ${
             mobile ? "w-full" : "absolute right-0 top-full w-52"
           }`}
         >
@@ -95,8 +97,8 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
                   role="option"
                   aria-selected={selected}
                   onClick={() => choose(item.code)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold hover:bg-zinc-100 ${
-                    selected ? "text-primary" : ""
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-primary ${
+                    selected ? "bg-primary/5 text-primary" : ""
                   }`}
                 >
                   <span>{item.label}</span>

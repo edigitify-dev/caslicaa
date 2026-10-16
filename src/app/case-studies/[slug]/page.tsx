@@ -290,7 +290,7 @@ export default async function CaseStudyDetailPage({
             {/* Right Sidebar Editorial Column */}
             <div className="space-y-8 lg:col-span-4">
               <Reveal delay={0.1}>
-                <div className="sticky top-28 space-y-8">
+                <div className="space-y-8 lg:sticky lg:top-28">
                   {/* engineer Consultation Card */}
                   <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
@@ -368,4 +368,3 @@ export default async function CaseStudyDetailPage({
     </>
   );
 }
-

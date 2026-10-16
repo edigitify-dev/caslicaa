@@ -9,6 +9,12 @@
   --primary-dark: #234a41;
   --primary-light: #32b699;
   --primary-foreground: #ffffff;
+
+  /* Crystal white surface palette */
+  --crystal-50:  #F8F9FB;   /* near-white with a hint of cool blue */
+  --crystal-100: #F2F4F7;   /* softest silver-gray */
+  --crystal-200: #E8ECF1;   /* light-border gray */
+  --crystal-300: #D8DDE6;   /* medium divider */
 }
 
 @theme inline {
@@ -21,6 +27,11 @@
   --color-primary-light: var(--primary-light);
   --color-primary-foreground: var(--primary-foreground);
 
+  --color-crystal-50:  var(--crystal-50);
+  --color-crystal-100: var(--crystal-100);
+  --color-crystal-200: var(--crystal-200);
+  --color-crystal-300: var(--crystal-300);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -30,10 +41,38 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::selection {

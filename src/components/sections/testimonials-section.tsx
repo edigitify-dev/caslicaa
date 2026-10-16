@@ -6,7 +6,7 @@ import { testimonials } from "@/config/testimonials";
 export function TestimonialsSection() {
   return (
     <section className="relative border-t border-black/5 bg-white py-16 md:py-20 lg:py-24">
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         <div className="mb-10 max-w-2xl md:mb-14">
           <Reveal>
             <div className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-primary-light">

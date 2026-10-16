@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <>
       <footer className="relative bg-primary-dark border-t border-white/10 overflow-hidden pt-16 pb-8 md:pt-20">
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-12 md:pb-16">
 

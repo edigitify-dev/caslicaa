@@ -15,7 +15,7 @@ export function CtaSection() {
   const scale = useTransform(scrollYProgress, [0, 0.5], [0.95, 1]);
 
   return (
-    <section ref={ref} className="bg-zinc-50 px-6 py-12 md:px-12 md:py-16 lg:px-24 border-t border-black/5">
+    <section ref={ref} className="px-6 py-12 md:px-12 md:py-16 lg:px-24 border-t" style={{ background: "var(--crystal-100)", borderColor: "var(--crystal-200)" }}>
       <motion.div
         style={{ scale }}
         className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-primary-dark px-6 py-10 md:py-14 text-center shadow-2xl sm:px-16 border border-primary-light/10"

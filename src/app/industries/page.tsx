@@ -22,7 +22,7 @@ export default function IndustriesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-32 md:pb-20 md:pt-40">
+      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -42,7 +42,7 @@ export default function IndustriesPage() {
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
         <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
 
-        <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               
@@ -89,7 +89,7 @@ export default function IndustriesPage() {
 
       {/* Applications */}
       <section className="relative bg-zinc-50 pt-16 md:pt-20 lg:pt-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-8 max-w-2xl md:mb-10">
               <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
@@ -108,7 +108,7 @@ export default function IndustriesPage() {
 
       {/* Industries */}
       <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
-        <div className="mx-auto mb-8 max-w-[1800px] px-6 md:mb-10 md:px-12 lg:px-24">
+        <div className="mx-auto mb-8 max-w-[1800px] px-5 sm:px-6 md:mb-10 md:px-12 lg:px-24">
           <Reveal>
             <div className="max-w-2xl">
               <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
@@ -122,7 +122,7 @@ export default function IndustriesPage() {
         </div>
         <IndustriesCatalog />
 
-        <div className="mx-auto mt-16 max-w-[1800px] px-6 md:mt-20 md:px-12 lg:px-24">
+        <div className="mx-auto mt-16 max-w-[1800px] px-5 sm:px-6 md:mt-20 md:px-12 lg:px-24">
           <Reveal>
             <div className="flex flex-col items-center gap-6 rounded-[2rem] border border-black/5 bg-white px-6 py-10 text-center shadow-sm md:px-12 md:py-12">
               <div>

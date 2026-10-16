@@ -263,7 +263,7 @@ export default async function ApplicationDetailPage({
             {/* Right Sidebar Editorial Column */}
             <div className="space-y-10 lg:col-span-4">
               <Reveal delay={0.1}>
-                <div className="sticky top-28 space-y-8">
+                <div className="space-y-8 lg:sticky lg:top-28">
                   {/* engineer Consultation Box */}
                   <div className="bg-primary-dark rounded-2xl p-6 text-white shadow-xl md:p-8">
                     <div className="text-primary-light mb-2 flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase">

@@ -19,19 +19,19 @@ export default function SustainabilityPage() {
     <div className="bg-white text-zinc-900 min-h-screen">
 
       {/* Editorial Hero Section */}
-      <section className="relative bg-white pt-28 md:pt-36 pb-10 border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <section className="relative bg-white pt-24 md:pt-36 pb-10 border-b border-zinc-200">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
 
           {/* Minimal Hero Title */}
           <div className="max-w-3xl">
             <Reveal>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 leading-[1.1]">
+              <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
                 Efficiency is the<br />
                 <span className="text-primary">sustainability strategy.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-3 text-lg md:text-xl font-medium text-zinc-600">
+              <p className="mt-3 text-base font-medium text-zinc-600 sm:text-lg md:text-xl">
                 Energy-efficient engineering &amp; responsible manufacturing
               </p>
             </Reveal>
@@ -39,7 +39,7 @@ export default function SustainabilityPage() {
 
           {/* Banner Image */}
           <Reveal delay={0.2} className="mt-8">
-            <div className="relative w-full aspect-[23/8] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-xl sm:aspect-[23/8] md:rounded-3xl">
               <Image
                 src="/banner/banner1.png"
                 alt="Casilica Sustainability — Corporate Banner"
@@ -94,13 +94,13 @@ export default function SustainabilityPage() {
 
       {/* Section 1: Our Approach */}
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
 
             {/* Left: Image */}
-            <div className="lg:col-span-6 relative flex flex-col h-full min-h-[420px] lg:min-h-[500px]">
+            <div className="relative flex h-full min-h-[320px] flex-col lg:col-span-6 lg:min-h-[500px]">
               <Reveal className="h-full w-full">
-                <div className="relative h-full w-full min-h-[420px] lg:min-h-[500px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg">
+                <div className="relative h-full w-full min-h-[320px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
                   <Image
                     src="/product/IMG_1356.JPG"
                     alt="Casilica Solar-Powered Manufacturing Plant"
@@ -156,8 +156,8 @@ export default function SustainabilityPage() {
 
       {/* Second Banner */}
       <section className="bg-white py-8 border-t border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
-          <div className="relative w-full aspect-[2/1] overflow-hidden rounded-2xl md:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-md">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-md sm:aspect-[2/1] md:rounded-3xl">
             <Image
               src="/banner/bann2.png"
               alt="Casilica Corporate Outdoor Banner"
@@ -171,7 +171,7 @@ export default function SustainabilityPage() {
 
       {/* Section 2: Design Practices — Magazine Typographic Grid */}
       <section className="bg-zinc-50 py-16 md:py-24 border-b border-zinc-200">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
 
           {/* Section Header */}
           <div className="mb-16">
@@ -232,7 +232,7 @@ export default function SustainabilityPage() {
 
       {/* CTA Section */}
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative overflow-hidden rounded-3xl bg-zinc-50 border border-zinc-300 text-zinc-900 p-10 md:p-16 shadow-lg">
             <div className="max-w-3xl">
               <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-3 block">

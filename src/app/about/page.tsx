@@ -86,8 +86,8 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-zinc-900">
       {/* Ultra-Clean Architectural Hero Section */}
-      <section className="relative border-b border-zinc-200 bg-white pt-28 pb-16 md:pt-36">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <section className="relative border-b border-zinc-200 bg-white pt-24 pb-16 md:pt-36">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           {/* Header & Subtitle Grid */}
           <div className="grid grid-cols-1 items-end gap-8 border-b border-zinc-200 pb-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
@@ -175,7 +175,7 @@ export default function AboutPage() {
 
       {/* 3. Timeline & Evolution Stepper Section (Vertical Stepper Layout) */}
       <section className="border-b border-zinc-200 bg-zinc-50/70 py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left Header */}
             <div className="lg:sticky lg:top-32 lg:col-span-5">
@@ -235,7 +235,7 @@ export default function AboutPage() {
 
       {/* 4. Engineering Principles Matrix (Asymmetric 2x2 Grid) */}
       <section className="border-b border-zinc-200 bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="mb-12 max-w-3xl">
             <Reveal>
               <span className="text-primary text-xs font-bold tracking-widest uppercase">
@@ -280,7 +280,7 @@ export default function AboutPage() {
 
       {/* 5. Dual Manufacturing Facilities Showcase */}
       <section className="border-b border-zinc-200 bg-zinc-50/70 py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="mb-12 max-w-3xl">
             <Reveal>
               <span className="text-primary text-xs font-bold tracking-widest uppercase">
@@ -351,7 +351,7 @@ export default function AboutPage() {
 
       {/* 6. Distinct Horizontal Quality Guarantees Bar */}
       <section className="bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {qualityGuarantees.map((q) => (
               <div key={q.title} className="flex items-start gap-4">

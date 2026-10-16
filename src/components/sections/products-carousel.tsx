@@ -36,7 +36,7 @@ export function ProductsCarousel() {
 
   return (
     <section className="relative bg-zinc-50/70 py-14 md:py-20 border-b border-zinc-200">
-      <div className="mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         {/* Header with Nav Controls */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div className="max-w-2xl">

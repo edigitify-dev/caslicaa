@@ -79,7 +79,7 @@ function LogoCard({ src, colorIndex }: { src: string; colorIndex: number }) {
     <div
       className="group relative mr-5 flex h-32 w-56 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-white shadow-[0_8px_26px_rgba(15,23,42,0.07)] ring-1 ring-zinc-900/[0.04] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,23,42,0.12)] md:mr-6 md:h-40 md:w-72"
       style={{
-        background: `linear-gradient(180deg, #ffffff 35%, ${p.bg} 100%)`,
+        background: `linear-gradient(180deg, #ffffff 25%, ${p.bg} 80%, var(--crystal-50) 100%)`,
       }}
     >
       {/* pastel wave */}
@@ -152,7 +152,7 @@ function MarqueeRow({
 
 export function ClientSection() {
   return (
-    <section className="relative overflow-hidden border-t border-zinc-100 bg-gradient-to-b from-white via-slate-50/60 to-white py-16 md:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-t py-16 md:py-20 lg:py-24" style={{ background: "linear-gradient(180deg, #ffffff 0%, var(--crystal-50) 50%, #ffffff 100%)", borderColor: "var(--crystal-200)" }}>
       <style>{`
         @keyframes client-marquee-left {
           from { transform: translate3d(0, 0, 0); }
@@ -181,7 +181,7 @@ export function ClientSection() {
         className="bg-primary/5 pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 md:px-12 lg:px-24">
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-6 md:px-12 lg:px-24">
         <div className="mb-10 flex flex-col gap-8 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <Reveal>

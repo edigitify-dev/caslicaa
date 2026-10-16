@@ -29,7 +29,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-6 md:px-12 lg:px-24">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-24">
         {/* Direct Text Layer with Soft Lighter Central Overlay */}
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <Reveal delay={0.1}>

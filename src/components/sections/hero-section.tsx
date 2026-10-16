@@ -104,7 +104,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative flex min-h-screen w-full items-center overflow-hidden py-12"
+      className="relative flex min-h-[calc(100svh-68px)] w-full items-center overflow-hidden py-12 md:min-h-[calc(100svh-72px)] md:py-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -141,8 +141,8 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/25 to-transparent" />
       <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-6 md:px-12 lg:px-24">
-        <div className="flex w-full max-w-2xl flex-col items-start gap-6 text-left">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+        <div className="flex w-full max-w-2xl flex-col items-start gap-5 text-left sm:gap-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.image}
@@ -159,7 +159,7 @@ export function HeroSection() {
                 {slide.eyebrow}
               </span>
               <h1
-                className="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl"
+                className="text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl"
                 style={{ textShadow: "0 2px 16px rgba(0,0,0,0.65)" }}
               >
                 {slide.headline.map((line, i) => (
@@ -170,7 +170,7 @@ export function HeroSection() {
                 ))}
               </h1>
               <p
-                className="max-w-md text-base text-zinc-100"
+                className="max-w-md text-sm leading-relaxed text-zinc-100 sm:text-base"
                 style={{ textShadow: "0 1px 8px rgba(0,0,0,0.55)" }}
               >
                 {slide.description}
@@ -178,11 +178,11 @@ export function HeroSection() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="#products"
-                className={buttonVariants({ variant: "primary", size: "lg" })}
+                className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full sm:w-auto")}
               >
                 Explore Products
               </Link>
@@ -192,7 +192,7 @@ export function HeroSection() {
                 href="#about"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "lg" }),
-                  "border-white text-white hover:bg-white/10",
+                  "w-full border-white text-white hover:bg-white/10 sm:w-auto",
                 )}
               >
                 Learn More

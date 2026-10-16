@@ -19,7 +19,7 @@ export function ProductsSection() {
   const displayedProducts = showAll ? siteConfig.products : siteConfig.products.slice(0, 4);
 
   return (
-    <section id="products" className="relative bg-zinc-50 border-t border-black/5 py-16 md:py-20 lg:py-24" ref={containerRef}>
+    <section id="products" className="relative border-t py-16 md:py-20 lg:py-24" style={{ background: "var(--crystal-50)", borderColor: "var(--crystal-200)" }} ref={containerRef}>
       
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -27,7 +27,7 @@ export function ProductsSection() {
         <div className="absolute right-[5%] bottom-[10%] h-[600px] w-[600px] rounded-full bg-primary-light/5 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 relative items-start">
           
@@ -97,7 +97,8 @@ function ProductCard({ product, index }: any) {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-150px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[2.5rem] bg-white border border-black/5 shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 hover:-translate-y-2"
+      className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 hover:-translate-y-2"
+      style={{ background: "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)", borderColor: "var(--crystal-200)" }}
     >
       {/* Content Top */}
       <div className="p-6 lg:p-8 pb-4 lg:pb-4 relative z-10">

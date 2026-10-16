@@ -28,13 +28,13 @@ export function InnovationCatalog() {
   return (
     <div className="relative z-10">
       {/* Sticky Filter Header - Pure White Background */}
-      <div className="sticky top-16 z-30 mb-10 w-full border-b border-zinc-200/80 bg-white/95 py-4 backdrop-blur-md md:top-20 md:mb-14">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-400">
+      <div className="sticky top-[68px] z-30 mb-8 w-full border-b border-zinc-200/80 bg-white/95 py-3 backdrop-blur-md md:top-[72px] md:mb-14 md:py-4">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 sm:text-xs">
             Filter Breakthroughs
           </div>
 
-          <div className="scrollbar-hide flex gap-2 overflow-x-auto">
+          <div className="scrollbar-hide flex w-full gap-2 overflow-x-auto sm:w-auto">
             {tabs.map((tab) => {
               const isActive = active === tab;
               const count = tab === "All" ? innovations.length : (counts.get(tab) ?? 0);

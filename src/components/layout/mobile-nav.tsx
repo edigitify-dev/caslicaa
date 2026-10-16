@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -17,13 +17,14 @@ export function MobileNav() {
   const [subExpanded, setSubExpanded] = useState<string | null>(null);
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-label="Toggle menu"
+        aria-controls="mobile-navigation"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-9 w-9 items-center justify-center rounded-md text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {open ? (
           <svg
@@ -36,7 +37,7 @@ export function MobileNav() {
             strokeLinecap="round"
           >
             <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="6" y1="18" x2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
           </svg>
         ) : (
           <svg
@@ -58,11 +59,12 @@ export function MobileNav() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="bg-primary-dark border-b border-white/10 absolute inset-x-0 top-16 z-50 flex max-h-[85vh] overflow-y-auto flex-col gap-1 px-6 py-4 shadow-2xl"
+            className="absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-68px)] flex-col gap-1 overflow-y-auto border-y border-white/10 bg-primary-dark px-5 pb-6 pt-4 shadow-2xl sm:px-6 md:max-h-[calc(100dvh-72px)] lg:px-8 xl:hidden"
           >
             <div className="border-b border-white/10 pb-3 mb-2">
               <LanguageSwitcher mobile />
@@ -76,7 +78,7 @@ export function MobileNav() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-md px-2 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                    className="rounded-xl px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                   >
                     {item.label}
                   </Link>
@@ -88,7 +90,7 @@ export function MobileNav() {
 
               return (
                 <div key={item.label}>
-                  <div className="flex items-center justify-between rounded-md px-2 py-2 text-sm font-bold text-white">
+                  <div className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-white">
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
@@ -120,7 +122,7 @@ export function MobileNav() {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="overflow-hidden pl-3 flex flex-col gap-1 border-l-2 border-white/10 ml-2 my-1"
+                        className="my-1 ml-3 flex flex-col gap-1 overflow-hidden border-l border-white/15 pl-3"
                       >
                         {children.map((child) => {
                           let subChildren =
@@ -140,7 +142,7 @@ export function MobileNav() {
 
                           return (
                             <div key={child.label}>
-                              <div className="flex items-center justify-between py-1.5 px-2 rounded-md hover:bg-white/10">
+                              <div className="flex items-center justify-between rounded-lg px-2 py-2 hover:bg-white/10">
                                 <Link
                                   href={child.href}
                                   onClick={() => setOpen(false)}
@@ -201,6 +203,14 @@ export function MobileNav() {
                 </div>
               );
             })}
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-emerald-50"
+            >
+              Get in Touch
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

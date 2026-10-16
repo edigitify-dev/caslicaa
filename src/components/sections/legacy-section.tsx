@@ -12,7 +12,8 @@ export function LegacySection() {
   return (
     <section
       id="legacy"
-      className="relative overflow-hidden border-t border-zinc-200 bg-white py-20 md:py-28 lg:py-32 text-zinc-900"
+      className="relative overflow-hidden border-t border-crystal-200 py-20 md:py-28 lg:py-32 text-zinc-900"
+      style={{ background: "linear-gradient(180deg, #ffffff 0%, var(--crystal-50) 100%)", borderColor: "var(--crystal-200)" }}
     >
       {/* Ghost Numeral */}
       <div
@@ -22,7 +23,7 @@ export function LegacySection() {
         40+
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1800px] px-6 md:px-12 lg:px-24">
+      <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <Reveal>
@@ -45,7 +46,7 @@ export function LegacySection() {
           </div>
 
           <Reveal delay={0.3} className="shrink-0">
-            <div className="flex divide-x divide-zinc-200 rounded-3xl border border-zinc-200 bg-zinc-50 shadow-sm">
+            <div className="flex divide-x rounded-3xl border shadow-sm" style={{ borderColor: "var(--crystal-200)", background: "linear-gradient(145deg, #ffffff, var(--crystal-50))" }}>
               {stats.map((stat) => (
                 <div key={stat.label} className="px-6 py-5 md:px-8 md:py-6">
                   <div className="flex items-baseline text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
@@ -64,7 +65,7 @@ export function LegacySection() {
         <StaggerGroup className="mt-16 grid grid-cols-1 gap-6 border-t border-zinc-200 pt-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {principles.map((principle) => (
             <StaggerItem key={principle.title}>
-              <div className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-400 hover:bg-white hover:shadow-xl">
+              <div className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl" style={{ borderColor: "var(--crystal-200)", background: "linear-gradient(145deg, #ffffff 60%, var(--crystal-50) 100%)" }}>
                 <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-900 shadow-sm transition-transform duration-300 group-hover:scale-110">
                   <principle.icon className="h-4 w-4" strokeWidth={1.75} />
                 </div>

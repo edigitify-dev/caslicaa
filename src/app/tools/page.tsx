@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <section className="relative overflow-hidden bg-zinc-50 pb-16 pt-32 md:pb-24 md:pt-40">
+    <section className="relative overflow-hidden bg-zinc-50 pb-14 pt-24 md:pb-24 md:pt-40">
       {/* Grid Texture */}
       <div
         aria-hidden
