@@ -186,7 +186,7 @@ export function ApplicationsSection() {
               className="group border-primary/20 text-primary hover:bg-primary hover:shadow-primary/30 relative flex items-center gap-2 overflow-hidden rounded-full border bg-white px-9 py-5 text-lg font-bold shadow-sm transition-all hover:text-white hover:shadow-lg md:text-xl"
             >
               <span className="relative z-10 flex items-center gap-3">
-                Talk to an engineer{" "}
+                Talk to our expert{" "}
                 <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>

@@ -250,7 +250,7 @@ export default function SustainabilityPage() {
                   href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-primary-hover hover:scale-105"
                 >
-                  Talk to an Engineer
+                  Talk to our expert
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link

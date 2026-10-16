@@ -309,7 +309,7 @@ export default async function CaseStudyDetailPage({
                         href="/contact"
                         className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-hover"
                       >
-                        Talk to an engineer
+                        Talk to our expert
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>

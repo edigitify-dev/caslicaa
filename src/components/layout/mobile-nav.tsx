@@ -64,13 +64,16 @@ export function MobileNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-68px)] flex-col gap-1 overflow-y-auto border-y border-white/10 bg-primary-dark px-5 pb-6 pt-4 shadow-2xl sm:px-6 md:max-h-[calc(100dvh-72px)] lg:px-8 xl:hidden"
+            className="bg-primary-dark absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-68px)] flex-col gap-1 overflow-y-auto border-y border-white/10 px-5 pt-4 pb-6 shadow-2xl sm:px-6 md:max-h-[calc(100dvh-72px)] lg:px-8 xl:hidden"
           >
-            <div className="border-b border-white/10 pb-3 mb-2">
+            <div className="mb-2 border-b border-white/10 pb-3">
               <LanguageSwitcher mobile />
             </div>
             {siteConfig.nav.map((item) => {
-              const children = "children" in item ? (item.children as readonly any[]) : undefined;
+              const children =
+                "children" in item
+                  ? (item.children as readonly any[])
+                  : undefined;
 
               if (!children) {
                 return (
@@ -86,7 +89,8 @@ export function MobileNav() {
               }
 
               const isExpanded = expanded === item.label;
-              const isIndustriesNav = item.label === "Industries & Applications";
+              const isIndustriesNav =
+                item.label === "Industries & Applications";
 
               return (
                 <div key={item.label}>
@@ -94,7 +98,7 @@ export function MobileNav() {
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="transition-colors hover:text-primary-light"
+                      className="hover:text-primary-light transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -103,7 +107,9 @@ export function MobileNav() {
                       aria-label={`Toggle ${item.label} submenu`}
                       aria-expanded={isExpanded}
                       onClick={() =>
-                        setExpanded((prev) => (prev === item.label ? null : item.label))
+                        setExpanded((prev) =>
+                          prev === item.label ? null : item.label,
+                        )
                       }
                       className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-white/10"
                     >
@@ -126,15 +132,24 @@ export function MobileNav() {
                       >
                         {children.map((child) => {
                           let subChildren =
-                            "children" in child ? (child.children as readonly any[]) : undefined;
+                            "children" in child
+                              ? (child.children as readonly any[])
+                              : undefined;
 
                           if (isIndustriesNav && !subChildren) {
-                            const matchInd = industries.find((i) => child.href.includes(i.slug));
-                            if (matchInd && matchInd.subApplications.length > 0) {
-                              subChildren = matchInd.subApplications.map((sub) => ({
-                                label: sub,
-                                href: `/applications/${slugify(sub)}`,
-                              }));
+                            const matchInd = industries.find((i) =>
+                              child.href.includes(i.slug),
+                            );
+                            if (
+                              matchInd &&
+                              matchInd.subApplications.length > 0
+                            ) {
+                              subChildren = matchInd.subApplications.map(
+                                (sub) => ({
+                                  label: sub,
+                                  href: `/applications/${slugify(sub)}`,
+                                }),
+                              );
                             }
                           }
 
@@ -149,7 +164,7 @@ export function MobileNav() {
                                   className="flex items-center gap-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:text-white"
                                 >
                                   {child.image && (
-                                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-black/40 border border-white/10 p-0.5">
+                                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-black/40 p-0.5">
                                       <Image
                                         src={child.image}
                                         alt={child.label}
@@ -166,7 +181,9 @@ export function MobileNav() {
                                     type="button"
                                     onClick={() =>
                                       setSubExpanded((prev) =>
-                                        prev === child.label ? null : child.label
+                                        prev === child.label
+                                          ? null
+                                          : child.label,
                                       )
                                     }
                                     className="p-1 text-zinc-400 hover:text-white"
@@ -181,13 +198,13 @@ export function MobileNav() {
                               </div>
 
                               {subChildren && isSubExpanded && (
-                                <div className="pl-4 border-l border-primary-light/30 ml-2 my-1 flex flex-col gap-1">
+                                <div className="border-primary-light/30 my-1 ml-2 flex flex-col gap-1 border-l pl-4">
                                   {subChildren.map((sub) => (
                                     <Link
                                       key={sub.label}
                                       href={sub.href}
                                       onClick={() => setOpen(false)}
-                                      className="py-1 text-[11px] font-semibold text-zinc-400 hover:text-primary-light"
+                                      className="hover:text-primary-light py-1 text-[11px] font-semibold text-zinc-400"
                                     >
                                       {sub.label}
                                     </Link>
@@ -206,7 +223,7 @@ export function MobileNav() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-emerald-50"
+              className="text-primary-dark mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold shadow-sm transition-colors hover:bg-emerald-50"
             >
               Get in Touch
               <ArrowRight aria-hidden="true" className="h-4 w-4" />

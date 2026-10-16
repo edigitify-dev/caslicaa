@@ -25,16 +25,6 @@ const allClients = [
 const rowOne = allClients.slice(0, 8);
 const rowTwo = allClients.slice(8);
 
-// Light pastel palette: [card tint, wave start, wave end]
-const pastels = [
-  { bg: "#fff1f4", from: "#fecdd3", to: "#fde1c8" }, // pink -> peach
-  { bg: "#effbf4", from: "#bbf7d0", to: "#a5f3fc" }, // mint -> aqua
-  { bg: "#eff6ff", from: "#bfdbfe", to: "#ddd6fe" }, // sky -> lavender
-  { bg: "#fffbeb", from: "#fde68a", to: "#fed7aa" }, // lemon -> apricot
-  { bg: "#f5f3ff", from: "#ddd6fe", to: "#fbcfe8" }, // lavender -> rose
-  { bg: "#f0fdfa", from: "#99f6e4", to: "#bae6fd" }, // teal -> baby blue
-];
-
 const edgeFadeStyle: React.CSSProperties = {
   maskImage:
     "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
@@ -45,62 +35,20 @@ const edgeFadeStyle: React.CSSProperties = {
 const dotStyle: React.CSSProperties = {
   backgroundImage:
     "radial-gradient(rgba(148,163,184,0.55) 1.5px, transparent 1.5px)",
-  backgroundSize: "18px 18px",
+  backgroundSize: "14px 14px",
 };
 
-/* Shared gradient defs (referenced by every card's wave) */
-function PastelDefs() {
+function LogoCard({ src, index }: { src: string; index: number }) {
   return (
-    <svg aria-hidden className="absolute h-0 w-0" focusable="false">
-      <defs>
-        {pastels.map((p, i) => (
-          <linearGradient
-            key={i}
-            id={`pastel-wave-${i}`}
-            x1="0"
-            y1="0"
-            x2="1"
-            y2="0"
-          >
-            <stop offset="0%" stopColor={p.from} />
-            <stop offset="100%" stopColor={p.to} />
-          </linearGradient>
-        ))}
-      </defs>
-    </svg>
-  );
-}
-
-function LogoCard({ src, colorIndex }: { src: string; colorIndex: number }) {
-  const p = pastels[colorIndex % pastels.length];
-  const id = colorIndex % pastels.length;
-
-  return (
-    <div
-      className="group relative mr-5 flex h-32 w-56 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-white shadow-[0_8px_26px_rgba(15,23,42,0.07)] ring-1 ring-zinc-900/[0.04] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,23,42,0.12)] md:mr-6 md:h-40 md:w-72"
-      style={{
-        background: `linear-gradient(180deg, #ffffff 25%, ${p.bg} 80%, var(--crystal-50) 100%)`,
-      }}
-    >
-      {/* pastel wave */}
-      <svg
-        aria-hidden
-        viewBox="0 0 400 120"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full opacity-70"
-      >
-        <path
-          d="M0 55 C 70 5, 140 25, 210 65 C 280 105, 340 80, 400 35 L400 120 L0 120 Z"
-          fill={`url(#pastel-wave-${id})`}
-        />
-      </svg>
-
-      <div className="relative z-10 h-16 w-4/5 md:h-24">
+    // margin-right (not flex gap) keeps both groups exactly equal width,
+    // which is what makes the -50% loop seamless.
+    <div className="relative mr-3 flex h-28 w-52 shrink-0 items-center justify-center rounded-lg border border-zinc-200/80 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.04)] sm:mr-4 sm:h-32 sm:w-60 lg:h-[134px] lg:w-72">
+      <div className="relative h-3/5 w-3/5">
         <Image
           src={src}
-          alt="Client logo"
+          alt={`Client logo ${index + 1}`}
           fill
-          className="object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          className="object-contain"
           sizes="288px"
         />
       </div>
@@ -112,31 +60,29 @@ function MarqueeRow({
   logos,
   direction,
   duration,
-  colorOffset = 0,
 }: {
   logos: string[];
   direction: "left" | "right";
   duration: number;
-  colorOffset?: number;
 }) {
-  // Repeat logos inside one group so a single group is always wider than the
-  // screen, then render two identical groups for a seamless -50% loop.
+  // Repeat logos so one group is always wider than the screen, then render
+  // two identical groups and translate by -50% for an endless loop.
   const group = [...logos, ...logos];
 
-  const renderGroup = (suffix: string) => (
+  const renderGroup = (suffix: "a" | "b") => (
     <div className="flex shrink-0 items-center" aria-hidden={suffix === "b"}>
       {group.map((client, index) => (
         <LogoCard
           key={`${suffix}-${client}-${index}`}
           src={client}
-          colorIndex={index + colorOffset}
+          index={index}
         />
       ))}
     </div>
   );
 
   return (
-    <div className="relative overflow-hidden py-6" style={edgeFadeStyle}>
+    <div className="relative overflow-hidden py-2" style={edgeFadeStyle}>
       <div
         className={`client-marquee-track flex w-max ${
           direction === "left" ? "client-marquee-left" : "client-marquee-right"
@@ -152,7 +98,7 @@ function MarqueeRow({
 
 export function ClientSection() {
   return (
-    <section className="relative overflow-hidden border-t py-16 md:py-20 lg:py-24" style={{ background: "linear-gradient(180deg, #ffffff 0%, var(--crystal-50) 50%, #ffffff 100%)", borderColor: "var(--crystal-200)" }}>
+    <section className="relative overflow-hidden bg-white py-14 md:py-16 lg:py-20">
       <style>{`
         @keyframes client-marquee-left {
           from { transform: translate3d(0, 0, 0); }
@@ -175,27 +121,42 @@ export function ClientSection() {
         }
       `}</style>
 
-      <PastelDefs />
+      {/* soft background wash (top-right), swap for a building image if you have one */}
       <div
         aria-hidden
-        className="bg-primary/5 pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full blur-3xl"
+        className="pointer-events-none absolute top-0 right-0 h-[420px] w-[55%]"
+        style={{
+          background:
+            "radial-gradient(ellipse at top right, rgba(226,232,240,0.7), rgba(255,255,255,0) 70%)",
+        }}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-6 md:px-12 lg:px-24">
+      {/* dotted accent on the left */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[165px] left-2 hidden h-14 w-14 lg:block"
+        style={dotStyle}
+      />
+
+      {/* Header */}
+      <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-24">
         <div className="mb-10 flex flex-col gap-8 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <Reveal>
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                CLIENT PORTFOLIO
+              <div className="mb-5 flex items-center gap-4">
+                <span className="bg-primary h-px w-10" />
+                <span className="text-primary text-[11px] font-medium tracking-[0.25em] uppercase">
+                  Our Clients
+                </span>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mb-4 text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+              <h2 className="mb-5 text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
                 Trusted across India&apos;s largest enterprises
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="max-w-sm text-sm leading-relaxed font-medium text-zinc-500 md:text-base">
+              <p className="max-w-md text-sm leading-relaxed text-zinc-600 md:text-base">
                 From global banks to Fortune 500 manufacturers, enterprises rely
                 on us to deliver PAN-India climate control infrastructure.
               </p>
@@ -203,43 +164,30 @@ export function ClientSection() {
           </div>
 
           <Reveal delay={0.3}>
-            <div className="flex items-center gap-10 md:gap-14">
+            <div className="flex items-center gap-8 md:gap-12 lg:pr-4">
               <div>
-                <div className="mb-1 text-2xl font-bold text-zinc-900 md:text-3xl">
+                <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
                   2,300+
                 </div>
-                <div className="text-xs font-medium text-zinc-500">
-                  Enterprises served
-                </div>
+                <div className="text-sm text-zinc-500">Enterprises served</div>
               </div>
-              <div className="h-10 w-px bg-zinc-200" />
+              <div className="h-14 w-px bg-zinc-200" />
               <div>
-                <div className="mb-1 text-2xl font-bold text-zinc-900 md:text-3xl">
+                <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
                   250+
                 </div>
-                <div className="text-xs font-medium text-zinc-500">
-                  Technology experts
-                </div>
+                <div className="text-sm text-zinc-500">Technology experts</div>
               </div>
             </div>
           </Reveal>
         </div>
       </div>
 
+      {/* Continuous marquee rows, moving in opposite directions */}
       <Reveal delay={0.3}>
         <div className="relative space-y-1 md:space-y-2">
-          <MarqueeRow
-            logos={rowOne}
-            direction="left"
-            duration={60}
-            colorOffset={0}
-          />
-          <MarqueeRow
-            logos={rowTwo}
-            direction="right"
-            duration={55}
-            colorOffset={3}
-          />
+          <MarqueeRow logos={rowOne} direction="left" duration={60} />
+          <MarqueeRow logos={rowTwo} direction="right" duration={55} />
         </div>
       </Reveal>
     </section>

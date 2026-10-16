@@ -131,7 +131,7 @@ export default async function ApplicationDetailPage({
                   className="group bg-primary shadow-primary/30 hover:bg-primary-hover inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition-all"
                 >
                   <PhoneCall className="h-4 w-4" />
-                  Talk to an engineer
+                  Talk to our expert
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
@@ -282,7 +282,7 @@ export default async function ApplicationDetailPage({
                         href="/contact"
                         className="group bg-primary-light inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-white"
                       >
-                        Talk to an engineer
+                        Talk to our expert
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>
