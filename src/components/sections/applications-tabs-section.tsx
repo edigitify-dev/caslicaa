@@ -5,12 +5,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { DropIcon } from "@phosphor-icons/react/dist/csr/Drop";
+import { ShieldCheckIcon } from "@phosphor-icons/react/dist/csr/ShieldCheck";
+import { WindIcon } from "@phosphor-icons/react/dist/csr/Wind";
+import { VirusIcon } from "@phosphor-icons/react/dist/csr/Virus";
+import { PackageIcon } from "@phosphor-icons/react/dist/csr/Package";
+import { ThermometerColdIcon } from "@phosphor-icons/react/dist/csr/ThermometerCold";
+import type { Icon } from "@phosphor-icons/react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { applications } from "@/config/applications";
-import { categoryIcons, industries } from "@/config/industries";
+import { industries } from "@/config/industries";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+const rootCauseIcons: Record<string, Icon> = {
+  "condensation-prevention": DropIcon,
+  "corrosion-rust-control": ShieldCheckIcon,
+  "product-drying": WindIcon,
+  "mould-mildew-fungus-prevention": VirusIcon,
+  "moisture-regain-prevention": PackageIcon,
+  "ultra-low-dew-point-drying": ThermometerColdIcon,
+};
 
 const industryCardBackgrounds: Record<string, string> = {
   pharmaceutical: "/applications/cards/industry-pharmaceutical.png",
@@ -32,57 +48,14 @@ const industryCardBackgrounds: Record<string, string> = {
   "electronics-electrical": "/applications/cards/industry-data-centres.png",
 };
 
-const INDUSTRY_COPY: Record<string, string> = {
-  pharmaceutical: "Maintains optimal humidity for stable, high-quality pharma production, protecting sensitive ingredients and keeping cleanrooms within strict regulatory limits.",
-  "ice cream": "Prevents condensation and frost on production lines and cold stores, keeping products fresh and maintaining the smooth texture customers expect.",
-  "indoor swimming pools": "Controls moisture in pool halls to prevent structural damage and keep indoor air comfortable and healthy for swimmers.",
-  "cold storage": "Keeps warehouse air dry so frost, ice build-up and wet floors never slow operations, while protecting stored goods.",
-  "food processing": "Holds humidity steady across production lines to protect shelf life, prevent mould growth and keep hygiene standards consistent.",
-  "data centres": "Protects servers and switchgear from moisture that causes short circuits and corrosion, keeping data halls within safe humidity ranges.",
-  museums: "Stabilises the air around artefacts and archives to slow decay, warping and mould, preserving valuable collections for future generations.",
-  warehousing: "Keeps stored goods and packaging dry through humid seasons, preventing mould, rust and damaged stock.",
-  "water treatment": "Stops damp air from corroding pumps, control panels and pipework in treatment plants, extending equipment life.",
-  marine: "Defends hulls, cargo holds and onboard equipment against salt-laden humid air, reducing corrosion and moisture damage.",
-  chemicals: "Keeps chemical plants and bagging areas dry, preventing caked fertilizer, corroded control equipment and spoiled product.",
-  power: "Keeps switchgear rooms, turbine halls and control equipment dry to avoid insulation failure, corrosion and outages.",
-  "it, data centres & telecom": "Protects dense, high-value electronics in server rooms and telecom sites from condensation and corrosion.",
-  textiles: "Controls moisture content in fibre and fabric to keep weight, strength and colour consistent, preventing mildew.",
-};
-
-const CATEGORY_COPY: Array<[RegExp, (title: string) => string]> = [
-  [/life|pharma|health|medic/i, (t) => `Keeps humidity tightly controlled in ${t.toLowerCase()} to protect sensitive products, maintain consistent quality and meet strict regulatory requirements.`],
-  [/food|beverage|agri/i, (t) => `Removes excess moisture in ${t.toLowerCase()} to keep products fresh, safe and consistent, preventing condensation, mould and spoilage.`],
-  [/commercial|hospitality|building|real/i, (t) => `Manages moisture in ${t.toLowerCase()} to protect the building, prevent condensation and mould, and keep indoor air comfortable for occupants.`],
-  [/industr|manufact|energy|power|chem/i, (t) => `Cuts moisture-related downtime in ${t.toLowerCase()} by protecting equipment, materials and finished goods from corrosion and damp.`],
-  [/storage|logistic|ware|transport/i, (t) => `Keeps stored goods in ${t.toLowerCase()} dry, so stock stays sellable and packaging stays intact throughout the year.`],
-];
-
-function fallbackCopy(title: string, category: string) {
-  const match = CATEGORY_COPY.find(([re]) => re.test(category));
-  return match
-    ? match[1](title)
-    : `Controls humidity in ${title.toLowerCase()} to protect products, equipment and people, preventing condensation, corrosion and mould.`;
-}
-
-function trimWords(text: string, max = 22) {
-  const words = text.trim().split(/\s+/);
-  return words.length <= max ? text.trim() : words.slice(0, max).join(" ").replace(/[,;:(\-]+$/, "") + "…";
-}
-
-type IndustryExtras = { description?: string; image?: string };
+type IndustryExtras = { image?: string };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Industry card — fixed 240px height so the grid never reflows
 // ─────────────────────────────────────────────────────────────────────────────
 function IndustryCard({ industry }: { industry: (typeof industries)[0] }) {
-  const CategoryIcon = categoryIcons[industry.category];
   const extras = industry as typeof industry & IndustryExtras;
   const bg = industryCardBackgrounds[industry.slug] || extras.image;
-  const desc = trimWords(
-    INDUSTRY_COPY[industry.title.toLowerCase()] ??
-      extras.description ??
-      fallbackCopy(industry.title, String(industry.category)),
-  );
 
   return (
     <Link
@@ -105,45 +78,17 @@ function IndustryCard({ industry }: { industry: (typeof industries)[0] }) {
             sizes="(min-width: 1280px) 380px, (min-width: 768px) 50vw, 90vw"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-zinc-950/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-zinc-950/20" />
         </div>
-      )}
-
-      {/* Decorative icon (no-image cards) */}
-      {!bg && CategoryIcon && (
-        <CategoryIcon
-          aria-hidden
-          strokeWidth={0.6}
-          className="text-primary/[0.07] pointer-events-none absolute -right-4 bottom-0 h-36 w-36 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-        />
       )}
 
       {/* Content */}
-      <div className="relative z-10 flex h-full w-full flex-col justify-between p-5">
-        {/* Top row: icon + category */}
-        <div className="flex items-center gap-3">
-          {CategoryIcon && (
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
-              bg
-                ? "bg-white/15 text-white ring-1 ring-white/20 backdrop-blur-sm group-hover:bg-primary"
-                : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white"
-            }`}>
-              <CategoryIcon className="h-4 w-4" strokeWidth={1.75} />
-            </div>
-          )}
-          <p className={`text-[10px] font-bold tracking-[0.14em] uppercase ${bg ? "text-white/70" : "text-primary/60"}`}>
-            {industry.category}
-          </p>
-        </div>
-
-        {/* Bottom: title + desc + arrow */}
+      <div className="relative z-10 flex h-full w-full flex-col justify-end p-5">
+        {/* Bottom: title + arrow */}
         <div>
-          <h3 className={`text-lg font-bold leading-snug tracking-tight ${bg ? "text-white" : "text-zinc-900"}`}>
+          <h3 className={`text-xl font-extrabold leading-snug tracking-tight ${bg ? "text-white" : "text-zinc-900"}`}>
             {industry.title}
           </h3>
-          <p className={`mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed ${bg ? "text-white/80" : "text-zinc-500"}`}>
-            {desc}
-          </p>
           <div className={`mt-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${bg ? "text-white/90" : "text-primary"}`}>
             <span>Explore</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -161,6 +106,7 @@ export function ApplicationsTabsSection() {
   const [activeSlug, setActiveSlug] = useState(applications[0].slug);
 
   const active = applications.find((a) => a.slug === activeSlug) ?? applications[0];
+  const ActiveIcon = rootCauseIcons[active.slug] ?? DropIcon;
   const relatedIndustries = industries.filter((i) =>
     i.relatedApplications?.includes(active.slug),
   );
@@ -231,7 +177,7 @@ export function ApplicationsTabsSection() {
               >
                 {applications.map((app, index) => {
                   const isActive = app.slug === activeSlug;
-                  const Icon = app.icon;
+                  const RootCauseIcon = rootCauseIcons[app.slug] ?? DropIcon;
                   return (
                     <button
                       key={app.slug}
@@ -270,10 +216,10 @@ export function ApplicationsTabsSection() {
                       )}
 
                       {/* Icon */}
-                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
-                        isActive ? "bg-primary text-white shadow-md shadow-primary/30" : "bg-primary/8 text-primary/60 group-hover:bg-primary/15 group-hover:text-primary"
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset transition-colors duration-200 ${
+                        isActive ? "bg-primary text-white shadow-sm shadow-primary/20 ring-white/15" : "bg-white text-primary/80 ring-primary/15 group-hover:bg-primary/5 group-hover:text-primary"
                       }`}>
-                        <Icon className="h-4 w-4" strokeWidth={1.75} />
+                        <RootCauseIcon aria-hidden="true" size={26} weight="duotone" />
                       </div>
 
                       {/* Text */}
@@ -331,7 +277,7 @@ export function ApplicationsTabsSection() {
                 style={{ borderColor: "var(--crystal-200)" }}
               >
                 <div className="flex items-center gap-2">
-                  <active.icon className="h-4 w-4 text-primary" strokeWidth={1.75} />
+                  <ActiveIcon aria-hidden="true" className="h-5 w-5 text-primary" weight="duotone" />
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={active.slug}
@@ -375,7 +321,7 @@ export function ApplicationsTabsSection() {
                     <div className="flex h-full items-center justify-center">
                       <div className="text-center">
                         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/8 text-primary">
-                          <active.icon className="h-5 w-5" strokeWidth={1.5} />
+                          <ActiveIcon aria-hidden="true" className="h-6 w-6" weight="duotone" />
                         </div>
                         <p className="text-sm font-semibold text-zinc-600">No industries listed yet</p>
                         <p className="mt-1 text-xs text-zinc-400">
