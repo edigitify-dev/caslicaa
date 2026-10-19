@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 
-import { Reveal } from "@/components/motion/reveal";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { ProductsCatalog } from "@/components/products/products-catalog";
 import { siteConfig } from "@/config/site";
 
@@ -12,80 +13,101 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  const categoryCount = siteConfig.productCategories.length - 1;
-
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
-        {/* Grid Texture */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-          }}
-        />
-
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
-
-        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              
-              <Reveal delay={0.1}>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                  Engineered equipment for{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-primary">
-                    every climate
-                  </span>{" "}
-                  challenge.
-                </h1>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                  Dehumidifiers, air handling units, and heat recovery systems,
-                  each one sized, engineered and built for the load it actually
-                  has to carry. Filter by category to find the right fit.
+      <section className="overflow-hidden border-b border-zinc-200/80 bg-[#f5f6f2]">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 pt-7 text-xs text-zinc-500 md:pt-9"
+          >
+            <Link href="/" className="hover:text-primary transition-colors">
+              Home
+            </Link>
+            <ChevronRight aria-hidden="true" className="size-3" />
+            <span aria-current="page" className="text-zinc-800">
+              Products
+            </span>
+          </nav>
+          <div className="grid items-center gap-10 pt-10 pb-12 md:gap-12 md:pt-12 md:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+            <div>
+              <p className="text-primary flex items-center gap-3 text-[10px] font-semibold tracking-[0.22em] uppercase sm:text-[11px]">
+                <span aria-hidden="true" className="bg-primary h-px w-7" />
+                The Casilica collection
+              </p>
+              <h1 className="mt-6 text-[clamp(2.75rem,4.8vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.055em] text-zinc-900">
+                Precision air.
+                <br />
+                <span className="text-primary">Purpose-built.</span>
+              </h1>
+              <p className="mt-6 max-w-md text-sm leading-7 text-zinc-600 sm:text-base">
+                From precise humidity control to efficient air handling.
+                Discover equipment engineered around your process, your space,
+                and your performance goals.
+              </p>
+              <a
+                href="#catalogue"
+                className="bg-primary hover:bg-primary-dark focus-visible:outline-primary mt-8 inline-flex items-center gap-6 rounded-full px-6 py-3.5 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Explore the range
+                <ArrowDown aria-hidden="true" className="size-4" />
+              </a>
+              <div className="mt-10 flex gap-8 border-t border-zinc-300/60 pt-5 sm:gap-12">
+                <p className="flex items-baseline gap-2.5">
+                  <span className="text-2xl font-medium tracking-tight text-zinc-900">
+                    {String(siteConfig.products.length).padStart(2, "0")}
+                  </span>
+                  <span className="text-xs text-zinc-500">Product lines</span>
                 </p>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.3} className="shrink-0">
-              <div className="flex divide-x divide-white/10 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={siteConfig.products.length} />
-                    <span className="text-primary-light">+</span>
-                  </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Product Lines
-                  </div>
-                </div>
-                <div className="px-6 py-5 md:px-8 md:py-6">
-                  <div className="flex items-baseline text-3xl font-bold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={categoryCount} />
-                  </div>
-                  <div className="mt-1 max-w-[9.5rem] text-[11px] font-medium uppercase leading-snug tracking-wider text-zinc-500">
-                    Equipment Categories
-                  </div>
-                </div>
+                <p className="flex items-baseline gap-2.5">
+                  <span className="text-2xl font-medium tracking-tight text-zinc-900">
+                    {String(siteConfig.productCategories.length - 1).padStart(
+                      2,
+                      "0",
+                    )}
+                  </span>
+                  <span className="text-xs text-zinc-500">
+                    Specialist categories
+                  </span>
+                </p>
               </div>
-            </Reveal>
+            </div>
+            <Link
+              href="/products/desiccant-dehumidifiers"
+              aria-label="Explore desiccant dehumidifiers"
+              className="group focus-visible:outline-primary relative isolate block aspect-[5/4] overflow-hidden rounded-2xl bg-[#e3e8e2] focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <Image
+                src="/product/hero.png"
+                alt="Casilica industrial dehumidifiers lined up outside the manufacturing facility"
+                fill
+                preload
+                sizes="(max-width: 1023px) 100vw, 46vw"
+                className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#152d26]/85 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-7">
+                <div>
+                  <p className="text-[10px] tracking-[0.18em] text-white/70 uppercase">
+                    Featured technology
+                  </p>
+                  <p className="mt-2 text-xl font-medium tracking-tight">
+                    Desiccant dehumidification
+                  </p>
+                </div>
+                <span className="group-hover:text-primary-dark flex size-10 shrink-0 items-center justify-center rounded-full border border-white/40 transition-colors group-hover:bg-white">
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* Catalog */}
-      <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
+      <section
+        id="catalogue"
+        aria-labelledby="catalogue-heading"
+        className="scroll-mt-24 bg-white py-12 md:py-16 lg:py-20"
+      >
         <ProductsCatalog />
       </section>
     </>

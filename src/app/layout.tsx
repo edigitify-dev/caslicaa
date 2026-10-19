@@ -1,14 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const satoshi = localFont({
+  src: [
+    {
+      path: "./fonts/Satoshi-Variable.woff2",
+      weight: "300 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Satoshi-VariableItalic.woff2",
+      weight: "300 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
+});
+
+const sourceSans3 = localFont({
+  src: [
+    {
+      path: "./fonts/SourceSans3-Variable.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/SourceSans3-VariableItalic.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-source-sans-3",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -32,9 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} notranslate h-full antialiased`}
+      className={`${satoshi.variable} ${sourceSans3.variable} ${geistMono.variable} notranslate h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body className="bg-background text-foreground flex min-h-full flex-col">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

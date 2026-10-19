@@ -171,11 +171,15 @@ export function EnquiryModal({
                       defaultValue={defaultProduct ?? "Desiccant Dehumidifiers"}
                       className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-900 transition-colors focus:border-primary focus:outline-none"
                     >
-                      <option value="Desiccant Dehumidifiers">Desiccant Dehumidifiers</option>
-                      <option value="Refrigerant Dehumidifiers">Refrigerant Dehumidifiers</option>
-                      <option value="Humidifiers">Humidifiers</option>
-                      <option value="AHUs">AHUs</option>
-                      <option value="FBD-AirMax">FBD-AirMax</option>
+                      {defaultProduct &&
+                        !siteConfig.products.some((product) => product.title === defaultProduct) && (
+                          <option value={defaultProduct}>{defaultProduct}</option>
+                        )}
+                      {siteConfig.products.map((product) => (
+                        <option key={product.title} value={product.title}>
+                          {product.title}
+                        </option>
+                      ))}
                       <option value="Dealer / JV Partnership">Dealer / JV Partnership</option>
                       <option value="Other">Other</option>
                     </select>

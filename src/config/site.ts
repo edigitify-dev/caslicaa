@@ -28,7 +28,7 @@ export const siteConfig = {
         {
           label: "Desiccant Dehumidifier",
           href: "/products/desiccant-dehumidifiers",
-          image: "/products/5 (1).png",
+          image: "/products/5.png",
           description: "Ultra-low dew point rotor systems for pharma & dry rooms.",
         },
         {
@@ -70,7 +70,7 @@ export const siteConfig = {
         {
           label: "Desiccant Rotor",
           href: "/products/desiccant-rotor",
-          image: "/products/5 (1).png",
+          image: "/products/1 (1).png",
           description: "Silica gel honeycomb rotor for maximum adsorption.",
         },
         {
@@ -132,7 +132,7 @@ export const siteConfig = {
       category: "Desiccant",
       description:
         "Rotor-based systems for low dew points, independent of temperature. Includes Compact, CRD Series, R98 Series, R80 Series, and Low Dew Point Dehumidifiers.",
-      image: "/products/5 (1).png",
+      image: "/products/5.png",
     },
     {
       title: "Refrigerant Dehumidifier – Ceiling Suspended and Floor Mounted",
@@ -181,7 +181,7 @@ export const siteConfig = {
       category: "Desiccant",
       description:
         "Honeycombed silica gel and molecular sieve rotors engineered for maximum moisture adsorption, longevity, and thermal recovery.",
-      image: "/products/5 (1).png",
+      image: "/products/1 (1).png",
     },
     {
       title: "Plate Type Heat Exchanger – Air to Air",

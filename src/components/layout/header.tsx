@@ -22,7 +22,7 @@ type ProductPreview = {
 const DEFAULT_PREVIEW: ProductPreview = {
   label: "Desiccant Dehumidifier",
   href: "/products/desiccant-dehumidifiers",
-  image: "/products/5 (1).png",
+  image: "/products/5.png",
   description:
     "Ultra-low dew point rotor systems for pharma, dry rooms & battery production.",
 };

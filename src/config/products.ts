@@ -43,12 +43,12 @@ export const detailedProducts: ProductDetail[] = [
       "Casilica desiccant dehumidifiers utilize synthetic silica gel and MOF honeycombed rotors to remove airborne moisture independent of ambient air temperature. Designed for pharmaceutical cleanrooms, lithium battery dry rooms, and seed storage.",
     overview:
       "Unlike conventional cooling-based dehumidifiers that freeze at low dew points, Casilica desiccant systems absorb water vapor directly into a rotating ceramic matrix. The moisture is continuously released via a separate reactivation air stream, delivering constant ultra-dry air year-round.",
-    mainImage: "/products/5 (1).png",
+    mainImage: "/products/5.png",
     gallery: [
       {
-        url: "/products/5 (1).png",
+        url: "/products/5.png",
         alt: "Casilica Industrial Desiccant Dehumidifier Unit",
-        caption: "Studio Cutout View — Double-Skin Insulated Desiccant Unit",
+        caption: "Industrial Desiccant Dehumidifier — Double-Skin Insulated Unit",
       },
       {
         url: "/product/hero.png",
@@ -584,10 +584,10 @@ export const detailedProducts: ProductDetail[] = [
       "Engineered replacement desiccant rotors featuring active silica gel and MOF honeycombed matrices for industrial dehumidifiers and HVAC energy recovery.",
     overview:
       "The desiccant rotor is the heart of any sorption dehumidification system. Casilica desiccant rotors feature a corrugated ceramic structure coated with synthesized silica gel, providing structural integrity, high moisture capacity, and washable durability.",
-    mainImage: "/products/5 (1).png",
+    mainImage: "/products/1 (1).png",
     gallery: [
       {
-        url: "/products/5 (1).png",
+        url: "/products/1 (1).png",
         alt: "Casilica Desiccant Rotor",
         caption: "Studio View — Honeycomb Sorption Rotor Wheel",
       },
@@ -626,7 +626,7 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Dehumidifier System Retrofits",
         href: "/products/desiccant-dehumidifiers",
-        image: "/products/5 (1).png",
+        image: "/products/5.png",
       },
     ],
   },

@@ -4,6 +4,9 @@
   --background: #ffffff;
   --foreground: #171717;
 
+  --font-body-family: var(--font-source-sans-3), Arial, Helvetica, sans-serif;
+  --font-heading-family: var(--font-satoshi), var(--font-body-family);
+
   --primary: #31675b;
   --primary-hover: #2a594e;
   --primary-dark: #234a41;
@@ -32,16 +35,53 @@
   --color-crystal-200: var(--crystal-200);
   --color-crystal-300: var(--crystal-300);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body-family);
+  --font-heading: var(--font-heading-family);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+/* Keep heading typography consistent across page-specific utility classes. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.035em;
+}
+
+/* Use script-appropriate families when the visitor changes site language. */
+html:lang(ru) {
+  --font-heading-family: var(--font-body-family);
+}
+
+html:lang(ar) {
+  --font-body-family: "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
+  --font-heading-family: var(--font-body-family);
+}
+
+html:lang(zh) {
+  --font-body-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading-family: var(--font-body-family);
+}
+
+html:lang(ja) {
+  --font-body-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-heading-family: var(--font-body-family);
 }
 
 html {
