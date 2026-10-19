@@ -1,83 +1,69 @@
-"use client";
-
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function CtaSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.95, 1]);
-
   return (
-    <section ref={ref} className="px-6 py-12 md:px-12 md:py-16 lg:px-24 border-t" style={{ background: "var(--crystal-100)", borderColor: "var(--crystal-200)" }}>
-      <motion.div
-        style={{ scale }}
-        className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-primary-dark px-6 py-10 md:py-14 text-center shadow-2xl sm:px-16 border border-primary-light/10"
-      >
-        {/* Glows */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-primary/20 blur-[100px] mix-blend-screen" />
-        <div className="pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-primary-light/10 blur-[100px] mix-blend-screen" />
+    <section
+      aria-labelledby="cta-heading"
+      className="border-crystal-200 bg-crystal-50 border-t px-5 py-14 sm:px-6 md:px-12 md:py-20 lg:px-24"
+    >
+      <div className="relative mx-auto max-w-[1608px] overflow-hidden rounded-3xl bg-[#102c26] shadow-[0_24px_70px_-30px_rgba(16,44,38,0.35)] md:min-h-[460px] md:rounded-[2rem]">
+        {/* The studio product image fades into the copy's green surface. */}
+        <div className="absolute inset-x-0 top-0 aspect-3/2 lg:inset-y-0 lg:left-auto lg:aspect-auto lg:h-full lg:w-[62%]">
+          <Image
+            src="/product/cta-dehumidifier-ai-v1.webp"
+            alt="Casilica CCD-60 industrial dehumidifier in a green studio setting"
+            fill
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#102c26]/5 to-[#102c26] lg:bg-linear-to-r lg:from-[#102c26] lg:via-[#102c26]/10 lg:to-transparent" />
+        </div>
 
-        <div className="relative z-10 flex flex-col items-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2] mb-4">
-            Facing a humidity challenge? <br className="hidden md:block"/>
-            <span className="text-primary-light">Let's size the perfect fix.</span>
+        <div className="relative flex min-h-[460px] flex-col items-start px-7 pt-[62%] pb-9 sm:px-10 lg:w-[62%] lg:justify-center lg:px-16 lg:py-16">
+          <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold tracking-[0.24em] text-[#b8d4c9] uppercase sm:text-[11px]">
+            <span aria-hidden="true" className="h-px w-7 bg-[#b8d4c9]/60" />
+            Your next project
+          </p>
+
+          <h2
+            id="cta-heading"
+            className="text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.05em] text-white"
+          >
+            Better air.
+            <br />
+            <span className="text-[#b8d4c9]">Built around you.</span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-base text-zinc-400 mb-8">
-            Share your RH target and load requirements, our expert engineering team responds directly, typically within one working day.
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70 sm:max-w-sm sm:text-base">
+            Your humidity challenge. Our engineering expertise.
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center gap-4 mb-8">
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5 md:mt-9">
             <Link
-              href="#quote"
-              className="group flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-primary-hover hover:scale-105 shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)]"
+              href="/contact"
+              className="group inline-flex min-h-14 items-center gap-5 rounded-full bg-white py-2 pr-2 pl-6 text-sm font-semibold text-[#102c26] transition-colors hover:bg-[#e2eee7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Request a Quote
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Talk to an engineer
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#102c26] text-white">
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  strokeWidth={1.5}
+                />
+              </span>
             </Link>
             <Link
               href="https://casilica.com/casix/public/login"
-              className="group flex items-center justify-center gap-2 rounded-full bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/10 hover:scale-105 border border-white/10"
+              className="inline-flex min-h-11 items-center gap-2 border-b border-white/25 text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Try the Selection Tool
+              Explore the selection tool
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-zinc-400">
-            <div className="flex items-center gap-2">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-primary-light">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              No obligation
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-primary-light">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              Direct to our engineers
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-primary-light">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              Built for the long run, not the quarter
-            </div>
-          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
