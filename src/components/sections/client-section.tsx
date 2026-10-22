@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 
+// Same 15 logos as before - only the look changed.
 const allClients = [
   "/client/1.png",
   "/client/2.png",
@@ -22,14 +23,18 @@ const allClients = [
   "/client/15.png",
 ];
 
-const rowOne = allClients.slice(0, 8);
-const rowTwo = allClients.slice(8);
+// Three rows of five, like the client's reference design.
+const rows = [
+  { logos: allClients.slice(0, 5), direction: "left" as const, duration: 45 },
+  { logos: allClients.slice(5, 10), direction: "right" as const, duration: 55 },
+  { logos: allClients.slice(10, 15), direction: "left" as const, duration: 50 },
+];
 
 const edgeFadeStyle: React.CSSProperties = {
   maskImage:
-    "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+    "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
   WebkitMaskImage:
-    "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+    "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
 };
 
 const dotStyle: React.CSSProperties = {
@@ -38,18 +43,18 @@ const dotStyle: React.CSSProperties = {
   backgroundSize: "14px 14px",
 };
 
-function LogoCard({ src, index }: { src: string; index: number }) {
+function LogoItem({ src, index }: { src: string; index: number }) {
   return (
-    // margin-right (not flex gap) keeps both groups exactly equal width,
-    // which is what makes the -50% loop seamless.
-    <div className="relative mr-3 flex h-28 w-52 shrink-0 items-center justify-center rounded-lg border border-zinc-200/80 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.04)] sm:mr-4 sm:h-32 sm:w-60 lg:h-[134px] lg:w-72">
-      <div className="relative h-3/5 w-3/5">
+    // Fixed slot width + padding (not flex gap) keeps both groups exactly
+    // equal width, which is what makes the -50% loop seamless.
+    <div className="flex h-16 w-36 shrink-0 items-center justify-center px-3 sm:h-20 sm:w-44 sm:px-4 lg:h-20 lg:w-52 lg:px-6">
+      <div className="relative h-10 w-full opacity-90 transition duration-300 hover:scale-110 hover:opacity-100 sm:h-12 lg:h-24">
         <Image
           src={src}
           alt={`Client logo ${index + 1}`}
           fill
           className="object-contain"
-          sizes="288px"
+          sizes="208px"
         />
       </div>
     </div>
@@ -65,14 +70,14 @@ function MarqueeRow({
   direction: "left" | "right";
   duration: number;
 }) {
-  // Repeat logos so one group is always wider than the screen, then render
+  // 5 logos repeated 3x so one group is always wider than the screen, then
   // two identical groups and translate by -50% for an endless loop.
-  const group = [...logos, ...logos];
+  const group = [...logos, ...logos, ...logos];
 
   const renderGroup = (suffix: "a" | "b") => (
     <div className="flex shrink-0 items-center" aria-hidden={suffix === "b"}>
       {group.map((client, index) => (
-        <LogoCard
+        <LogoItem
           key={`${suffix}-${client}-${index}`}
           src={client}
           index={index}
@@ -82,7 +87,7 @@ function MarqueeRow({
   );
 
   return (
-    <div className="relative overflow-hidden py-2" style={edgeFadeStyle}>
+    <div className="relative overflow-hidden" style={edgeFadeStyle}>
       <div
         className={`client-marquee-track flex w-max ${
           direction === "left" ? "client-marquee-left" : "client-marquee-right"
@@ -183,11 +188,17 @@ export function ClientSection() {
         </div>
       </div>
 
-      {/* Continuous marquee rows, moving in opposite directions */}
+      {/* Logo wall: no cards, three rows moving in alternating directions */}
       <Reveal delay={0.3}>
-        <div className="relative space-y-1 md:space-y-2">
-          <MarqueeRow logos={rowOne} direction="left" duration={60} />
-          <MarqueeRow logos={rowTwo} direction="right" duration={55} />
+        <div className="relative space-y-1 bg-gradient-to-b from-white via-slate-50/70 to-white py-4 sm:space-y-2 sm:py-6">
+          {rows.map((row, i) => (
+            <MarqueeRow
+              key={i}
+              logos={row.logos}
+              direction={row.direction}
+              duration={row.duration}
+            />
+          ))}
         </div>
       </Reveal>
     </section>
