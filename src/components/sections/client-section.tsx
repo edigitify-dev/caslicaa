@@ -25,9 +25,17 @@ const allClients = [
 
 // Three rows of five, like the client's reference design.
 const rows = [
-  { logos: allClients.slice(0, 5), direction: "left" as const, duration: 45 },
-  { logos: allClients.slice(5, 10), direction: "right" as const, duration: 55 },
-  { logos: allClients.slice(10, 15), direction: "left" as const, duration: 50 },
+  { logos: allClients.slice(0, 5), direction: "left" as const, duration: 100 },
+  {
+    logos: allClients.slice(5, 10),
+    direction: "right" as const,
+    duration: 120,
+  },
+  {
+    logos: allClients.slice(10, 15),
+    direction: "left" as const,
+    duration: 110,
+  },
 ];
 
 const edgeFadeStyle: React.CSSProperties = {
@@ -190,7 +198,7 @@ export function ClientSection() {
 
       {/* Logo wall: no cards, three rows moving in alternating directions */}
       <Reveal delay={0.3}>
-        <div className="relative space-y-1 bg-gradient-to-b from-white via-slate-50/70 to-white py-4 sm:space-y-2 sm:py-6">
+        <div className="relative space-y-4 bg-gradient-to-b from-white via-slate-50/70 to-white py-4 sm:space-y-6 sm:py-6 lg:space-y-8">
           {rows.map((row, i) => (
             <MarqueeRow
               key={i}
