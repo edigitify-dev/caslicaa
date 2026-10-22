@@ -8,6 +8,7 @@ const MAX_DURATION_MS = 9000;
 
 function readShouldPlay() {
   if (typeof window === "undefined") return true;
+  if (window.parent !== window && new URLSearchParams(window.location.search).has("cms-preview")) return false;
   try {
     const last = window.localStorage.getItem(STORAGE_KEY);
     return !last || Date.now() - Number(last) > COOLDOWN_MS;

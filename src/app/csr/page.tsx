@@ -1,7 +1,20 @@
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, GraduationCap, HeartHandshake, Leaf, ShieldCheck, Users } from "lucide-react";
+
+
+import {
+  ArrowRight,
+  CheckCircle2,
+  GraduationCap,
+  HeartHandshake,
+  Leaf,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -16,21 +29,24 @@ export const metadata: Metadata = {
 
 export default function CsrPage() {
   return (
-    <div className="bg-white text-zinc-900 min-h-screen">
+    <div className="min-h-screen bg-white text-zinc-900">
       {/* Editorial Hero Section */}
-      <section className="relative bg-white pt-24 md:pt-36 pb-10 border-b border-zinc-200">
+      <section className="relative border-b border-zinc-200 bg-white pt-24 pb-10 md:pt-36">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           {/* Concise, Minimalist Hero Title Header */}
           <div className="max-w-3xl">
             <Reveal>
-              <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-                Engineering with Purpose.
+              <h1 className="text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
+                <CmsText>Engineering with Purpose.</CmsText>
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
               <p className="mt-3 text-base font-medium text-zinc-600 sm:text-lg md:text-xl">
-                Community Impact, Technical Skilling & Sustainable Manufacturing
+                <CmsText>
+                  Community Impact, Technical Skilling & Sustainable
+                  Manufacturing
+                </CmsText>
               </p>
             </Reveal>
           </div>
@@ -50,43 +66,51 @@ export default function CsrPage() {
           </Reveal>
 
           {/* Metrics & Impact Bar */}
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 border-t border-b border-zinc-200 py-8 bg-zinc-50 rounded-2xl px-6">
+          <div className="mt-10 grid grid-cols-2 gap-6 divide-y divide-zinc-200 rounded-2xl border-t border-b border-zinc-200 bg-zinc-50 px-6 py-8 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
             <div className="py-2">
-              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={5000} />
-                <span className="text-primary">+</span>
+                <span className="text-primary">
+                  <CmsText>+</CmsText>
+                </span>
               </div>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Lives Impacted via CSR
+              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <CmsText>Lives Impacted via CSR</CmsText>
               </p>
             </div>
 
             <div className="py-2 sm:pl-6">
-              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={100} />
-                <span>%</span>
+                <span>
+                  <CmsText>%</CmsText>
+                </span>
               </div>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Ethical Wage & Safety Compliance
+              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <CmsText>Ethical Wage & Safety Compliance</CmsText>
               </p>
             </div>
 
             <div className="py-2 lg:pl-6">
-              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
+              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={40} />
-                <span className="text-primary">+ Years</span>
+                <span className="text-primary">
+                  <CmsText>+ Years</CmsText>
+                </span>
               </div>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Group Manufacturing Heritage
+              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <CmsText>Group Manufacturing Heritage</CmsText>
               </p>
             </div>
 
             <div className="py-2 lg:pl-6">
-              <div className="text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900">
-                <span>0%</span>
+              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
+                <span>
+                  <CmsText>0%</CmsText>
+                </span>
               </div>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Hazardous Effluent Release
+              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <CmsText>Hazardous Effluent Release</CmsText>
               </p>
             </div>
           </div>
@@ -96,11 +120,11 @@ export default function CsrPage() {
       {/* Section 1: Responsible Manufacturing in Action */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+          <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left: Real Manufacturing Assembly Photo */}
             <div className="relative flex h-full min-h-[320px] flex-col lg:col-span-6 lg:min-h-[500px]">
               <Reveal className="h-full w-full">
-                <div className="relative h-full w-full min-h-[320px] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
+                <div className="relative h-full min-h-[320px] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
                   <Image
                     src="/product/IMG_1356.JPG"
                     alt="Assembly of Casilica Dehumidifier Equipment"
@@ -113,31 +137,35 @@ export default function CsrPage() {
             </div>
 
             {/* Right: Pillars & Values */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
+            <div className="flex flex-col justify-center lg:col-span-6">
               <Reveal>
-                <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                  Our Framework
+                <span className="text-primary text-xs font-bold tracking-widest uppercase">
+                  <CmsText>Our Framework</CmsText>
                 </span>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 leading-snug">
-                  Serving People, Partners & Communities.
+                <h2 className="mt-2 text-2xl leading-snug font-bold tracking-tight text-zinc-900 sm:text-3xl">
+                  <CmsText>Serving People, Partners & Communities.</CmsText>
                 </h2>
-                <p className="mt-3 text-sm text-zinc-600 leading-relaxed font-medium">
-                  Built around four core pillars: technical skilling, community welfare, environmental stewardship, and workplace safety.
+                <p className="mt-3 text-sm leading-relaxed font-medium text-zinc-600">
+                  <CmsText>
+                    Built around four core pillars: technical skilling,
+                    community welfare, environmental stewardship, and workplace
+                    safety.
+                  </CmsText>
                 </p>
               </Reveal>
 
               <div className="mt-8 flex flex-col gap-6">
                 {csrPillars.map((pillar) => (
                   <div key={pillar.title} className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 border border-zinc-200 mt-0.5">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-900">
                       <pillar.icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-zinc-900 tracking-tight">
-                        {pillar.title}
+                      <h3 className="text-base font-bold tracking-tight text-zinc-900">
+                        <CmsText>{pillar.title}</CmsText>
                       </h3>
-                      <p className="mt-1 text-xs text-zinc-600 font-medium leading-relaxed">
-                        {pillar.description}
+                      <p className="mt-1 text-xs leading-relaxed font-medium text-zinc-600">
+                        <CmsText>{pillar.description}</CmsText>
                       </p>
                     </div>
                   </div>
@@ -149,7 +177,7 @@ export default function CsrPage() {
       </section>
 
       {/* Section 2: Outdoor 8x4 Ft Banner Showcase — 100% Complete Image Visible */}
-      <section className="bg-white py-8 border-t border-b border-zinc-200">
+      <section className="border-t border-b border-zinc-200 bg-white py-8">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-md sm:aspect-[2/1] md:rounded-3xl">
             <Image
@@ -164,22 +192,28 @@ export default function CsrPage() {
       </section>
 
       {/* Section 3: Community Initiatives & Vocational Skilling (Executive Editorial Row List - NO Cards) */}
-      <section className="bg-white py-16 md:py-24 border-b border-zinc-200">
+      <section className="border-b border-zinc-200 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b-2 border-zinc-900">
+          <div className="flex flex-col justify-between gap-6 border-b-2 border-zinc-900 pb-10 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <Reveal>
-                <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                  Action On The Ground
+                <span className="text-primary text-xs font-bold tracking-widest uppercase">
+                  <CmsText>Action On The Ground</CmsText>
                 </span>
-                <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
-                  Our active CSR programs in regional manufacturing hubs.
+                <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
+                  <CmsText>
+                    Our active CSR programs in regional manufacturing hubs.
+                  </CmsText>
                 </h2>
               </Reveal>
             </div>
             <Reveal delay={0.1}>
-              <p className="text-sm md:text-base text-zinc-600 max-w-lg leading-relaxed font-medium">
-                From structured technical apprenticeships for young diploma engineers to local environmental afforestation drives, here is how Casilica actively contributes back to society.
+              <p className="max-w-lg text-sm leading-relaxed font-medium text-zinc-600 md:text-base">
+                <CmsText>
+                  From structured technical apprenticeships for young diploma
+                  engineers to local environmental afforestation drives, here is
+                  how Casilica actively contributes back to society.
+                </CmsText>
               </p>
             </Reveal>
           </div>
@@ -189,25 +223,25 @@ export default function CsrPage() {
             {csrInitiatives.map((item) => (
               <div
                 key={item.number}
-                className="group relative flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8 px-4 sm:px-6 transition-all duration-300 hover:bg-zinc-50/80 border-l-4 border-transparent hover:border-zinc-900"
+                className="group relative flex flex-col justify-between gap-6 border-l-4 border-transparent px-4 py-8 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-50/80 sm:px-6 lg:flex-row lg:items-center"
               >
                 {/* Index & Category */}
-                <div className="flex items-center gap-4 lg:w-1/4 shrink-0">
-                  <span className="text-2xl font-black font-mono text-zinc-300 group-hover:text-zinc-900 transition-colors">
-                    {item.number}
+                <div className="flex shrink-0 items-center gap-4 lg:w-1/4">
+                  <span className="font-mono text-2xl font-black text-zinc-300 transition-colors group-hover:text-zinc-900">
+                    <CmsText>{item.number}</CmsText>
                   </span>
-                  <span className="inline-block rounded-full bg-zinc-100 border border-zinc-200 px-3 py-1 text-[11px] font-bold text-zinc-700 uppercase tracking-wider">
-                    {item.category}
+                  <span className="inline-block rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-[11px] font-bold tracking-wider text-zinc-700 uppercase">
+                    <CmsText>{item.category}</CmsText>
                   </span>
                 </div>
 
                 {/* Title & Narrative Explanation */}
                 <div className="lg:w-3/4">
-                  <h3 className="text-lg md:text-xl font-bold tracking-tight text-zinc-900 group-hover:text-primary transition-colors">
-                    {item.title}
+                  <h3 className="group-hover:text-primary text-lg font-bold tracking-tight text-zinc-900 transition-colors md:text-xl">
+                    <CmsText>{item.title}</CmsText>
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 font-medium">
-                    {item.description}
+                  <p className="mt-2 text-sm leading-relaxed font-medium text-zinc-600">
+                    <CmsText>{item.description}</CmsText>
                   </p>
                 </div>
               </div>
@@ -217,28 +251,31 @@ export default function CsrPage() {
       </section>
 
       {/* Section 4: Real Precision Engineering & Workplace Welfare (Cards with Complete Images) */}
-      <section className="bg-zinc-50 py-16 md:py-24 border-b border-zinc-200">
+      <section className="border-b border-zinc-200 bg-zinc-50 py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="max-w-3xl mb-12">
+          <div className="mb-12 max-w-3xl">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                Workforce First
+              <span className="text-primary text-xs font-bold tracking-widest uppercase">
+                <CmsText>Workforce First</CmsText>
               </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
-                Safe & Empowering Work Environments.
+              <h2 className="mt-3 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
+                <CmsText>Safe & Empowering Work Environments.</CmsText>
               </h2>
-              <p className="mt-3 text-base text-zinc-600 leading-relaxed font-medium">
-                We ensure clean, safe, and supportive factory conditions for all manufacturing personnel.
+              <p className="mt-3 text-base leading-relaxed font-medium text-zinc-600">
+                <CmsText>
+                  We ensure clean, safe, and supportive factory conditions for
+                  all manufacturing personnel.
+                </CmsText>
               </p>
             </Reveal>
           </div>
 
           {/* Cards Grid featuring Stretched Complete Images */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Card 1 */}
             <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-xl">
               <div>
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-100">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100">
                   <Image
                     src="/product/IMG_1235.JPG"
                     alt="Precision Shop Floor & Safety Standards"
@@ -248,11 +285,14 @@ export default function CsrPage() {
                   />
                 </div>
                 <div className="p-6 md:p-7">
-                  <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
-                    Workplace Safety
+                  <h3 className="text-lg font-bold tracking-tight text-zinc-900">
+                    <CmsText>Workplace Safety</CmsText>
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-600 font-medium">
-                    Strict PPE compliance and safety protocols across all shop floors.
+                  <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
+                    <CmsText>
+                      Strict PPE compliance and safety protocols across all shop
+                      floors.
+                    </CmsText>
                   </p>
                 </div>
               </div>
@@ -261,7 +301,7 @@ export default function CsrPage() {
             {/* Card 2 */}
             <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-xl">
               <div>
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-100">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100">
                   <Image
                     src="/product/IMG_1233.JPG"
                     alt="Technical Apprenticeships & Training"
@@ -271,11 +311,14 @@ export default function CsrPage() {
                   />
                 </div>
                 <div className="p-6 md:p-7">
-                  <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
-                    Technical Skilling
+                  <h3 className="text-lg font-bold tracking-tight text-zinc-900">
+                    <CmsText>Technical Skilling</CmsText>
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-600 font-medium">
-                    Hands-on training in CNC fabrication, piping, and equipment assembly.
+                  <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
+                    <CmsText>
+                      Hands-on training in CNC fabrication, piping, and
+                      equipment assembly.
+                    </CmsText>
                   </p>
                 </div>
               </div>
@@ -284,7 +327,7 @@ export default function CsrPage() {
             {/* Card 3 */}
             <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-xl">
               <div>
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-100">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100">
                   <Image
                     src="/product/IMG_1369.JPG"
                     alt="Worker Healthcare & Equal Opportunities"
@@ -294,11 +337,14 @@ export default function CsrPage() {
                   />
                 </div>
                 <div className="p-6 md:p-7">
-                  <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
-                    Healthcare & Welfare
+                  <h3 className="text-lg font-bold tracking-tight text-zinc-900">
+                    <CmsText>Healthcare & Welfare</CmsText>
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-600 font-medium">
-                    Medical coverage for workers and equal opportunity workplace policies.
+                  <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
+                    <CmsText>
+                      Medical coverage for workers and equal opportunity
+                      workplace policies.
+                    </CmsText>
                   </p>
                 </div>
               </div>
@@ -310,31 +356,38 @@ export default function CsrPage() {
       {/* Editorial Call-to-Action / CSR Committee Statement (Clean White Base, NO Black BG) */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="relative overflow-hidden rounded-3xl bg-zinc-50 border border-zinc-300 text-zinc-900 p-10 md:p-16 shadow-lg">
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-300 bg-zinc-50 p-10 text-zinc-900 shadow-lg md:p-16">
             <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-3 block">
-                Partnering For Social Impact
+              <span className="mb-3 block text-xs font-bold tracking-widest text-zinc-500 uppercase">
+                <CmsText>Partnering For Social Impact</CmsText>
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
-                Interested in collaborating on community initiatives or technical training programs?
+              <h2 className="text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
+                <CmsText>
+                  Interested in collaborating on community initiatives or
+                  technical training programs?
+                </CmsText>
               </h2>
-              <p className="mt-4 text-base text-zinc-600 leading-relaxed">
-                We welcome partnerships with educational institutions, vocational training centers, NGOs, and industry associations to expand our skill development and social welfare footprint.
+              <p className="mt-4 text-base leading-relaxed text-zinc-600">
+                <CmsText>
+                  We welcome partnerships with educational institutions,
+                  vocational training centers, NGOs, and industry associations
+                  to expand our skill development and social welfare footprint.
+                </CmsText>
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-primary-hover hover:scale-105"
+                  className="bg-primary hover:bg-primary-hover inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:scale-105"
                 >
-                  Contact CSR Committee
+                  <CmsText>Contact CSR Committee</CmsText>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-7 py-3.5 text-sm font-bold text-zinc-800 shadow-sm transition-all hover:bg-zinc-100"
                 >
-                  Learn About Our Facility
+                  <CmsText>Learn About Our Facility</CmsText>
                 </Link>
               </div>
             </div>

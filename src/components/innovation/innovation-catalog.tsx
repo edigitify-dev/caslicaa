@@ -1,11 +1,19 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import { useMemo, useState } from "react";
-import Image from "next/image";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Zap, SlidersHorizontal } from "lucide-react";
 
-import { innovations, innovationStatuses, type InnovationStatus } from "@/config/innovations";
+import {
+  innovations,
+  innovationStatuses,
+  type InnovationStatus,
+} from "@/config/innovations";
 
 const tabs = ["All", ...innovationStatuses] as const;
 
@@ -30,14 +38,15 @@ export function InnovationCatalog() {
       {/* Sticky Filter Header - Pure White Background */}
       <div className="sticky top-[68px] z-30 mb-8 w-full border-b border-zinc-200/80 bg-white/95 py-3 backdrop-blur-md md:top-[72px] md:mb-14 md:py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 sm:text-xs">
-            Filter Breakthroughs
+          <div className="text-[10px] font-extrabold tracking-wider text-zinc-400 uppercase sm:text-xs">
+            <CmsText>Filter Breakthroughs</CmsText>
           </div>
 
           <div className="scrollbar-hide flex w-full gap-2 overflow-x-auto sm:w-auto">
             {tabs.map((tab) => {
               const isActive = active === tab;
-              const count = tab === "All" ? innovations.length : (counts.get(tab) ?? 0);
+              const count =
+                tab === "All" ? innovations.length : (counts.get(tab) ?? 0);
 
               return (
                 <button
@@ -50,13 +59,15 @@ export function InnovationCatalog() {
                   }`}
                 >
                   <span>
-                    {tab}
+                    <CmsText>{tab}</CmsText>
                     <span
                       className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${
-                        isActive ? "bg-white/20 text-white" : "bg-zinc-200 text-zinc-600"
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-zinc-200 text-zinc-600"
                       }`}
                     >
-                      {count}
+                      <CmsText>{count}</CmsText>
                     </span>
                   </span>
                 </button>
@@ -80,7 +91,7 @@ export function InnovationCatalog() {
 
         {filtered.length === 0 && (
           <div className="py-20 text-center text-sm text-zinc-500">
-            No innovations found in this category.
+            <CmsText>No innovations found in this category.</CmsText>
           </div>
         )}
       </div>
@@ -99,7 +110,7 @@ function InnovationCard({ item }: { item: (typeof innovations)[number] }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl sm:p-6"
+      className="group hover:border-primary/40 relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-6"
     >
       <div>
         {/* Card Header Showcase Image */}
@@ -114,54 +125,58 @@ function InnovationCard({ item }: { item: (typeof innovations)[number] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/30 via-transparent to-transparent" />
 
           {/* Top Left Category Pill */}
-          <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-md">
-            <Icon className="h-3.5 w-3.5 text-primary" />
-            {item.category}
+          <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-md">
+            <Icon className="text-primary h-3.5 w-3.5" />
+            <CmsText>{item.category}</CmsText>
           </div>
 
           {/* Top Right Status Badge */}
-          <div className="absolute right-3 top-3">
+          <div className="absolute top-3 right-3">
             {proven ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Proven
+                <CmsText>Proven</CmsText>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md">
                 <Zap className="h-3.5 w-3.5" />
-                Launching
+                <CmsText>Launching</CmsText>
               </span>
             )}
           </div>
         </div>
 
         {/* Card Title & Description */}
-        <h3 className="text-xl font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-primary">
-          {item.title}
+        <h3 className="group-hover:text-primary text-xl font-bold tracking-tight text-zinc-900 transition-colors">
+          <CmsText>{item.title}</CmsText>
         </h3>
 
         <p className="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-          {item.description}
+          <CmsText>{item.description}</CmsText>
         </p>
 
         {/* Technical Note (if available) */}
         {item.technicalNote && (
           <div className="mt-4 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 text-xs text-zinc-600">
-            <span className="block font-bold text-zinc-900">Engineering Note:</span>
-            <span className="mt-0.5 block leading-relaxed">{item.technicalNote}</span>
+            <span className="block font-bold text-zinc-900">
+              <CmsText>Engineering Note:</CmsText>
+            </span>
+            <span className="mt-0.5 block leading-relaxed">
+              <CmsText>{item.technicalNote}</CmsText>
+            </span>
           </div>
         )}
       </div>
 
       {/* Card Bottom Impact Metric */}
       {item.stat && (
-        <div className="mt-5 rounded-xl border border-primary/10 bg-primary/5 p-3.5">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+        <div className="border-primary/10 bg-primary/5 mt-5 rounded-xl border p-3.5">
+          <div className="text-primary flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
             <Zap className="h-3 w-3" />
-            Measured Field Impact
+            <CmsText>Measured Field Impact</CmsText>
           </div>
           <span className="mt-1 block text-xs font-bold text-zinc-900 sm:text-sm">
-            {item.stat}
+            <CmsText>{item.stat}</CmsText>
           </span>
         </div>
       )}

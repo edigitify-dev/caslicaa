@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Preloader } from "@/components/preloader";
 import { SiteTranslator } from "@/components/layout/site-translator";
+import { SharedContentScope } from "@/components/cms/content";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -20,11 +21,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <>
       <SiteTranslator />
       <Preloader />
-      <Header />
+      <SharedContentScope>
+        <Header />
+      </SharedContentScope>
       <main className="flex min-h-screen flex-1 flex-col pt-[68px] md:pt-[72px]">
         {children}
       </main>
-      <Footer />
+      <SharedContentScope>
+        <Footer />
+      </SharedContentScope>
     </>
   );
 }

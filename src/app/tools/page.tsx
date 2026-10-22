@@ -1,3 +1,8 @@
+
+import { CmsText } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -12,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <section className="relative overflow-hidden bg-zinc-50 pb-14 pt-24 md:pb-24 md:pt-40">
+    <section className="relative overflow-hidden bg-zinc-50 pt-24 pb-14 md:pt-40 md:pb-24">
       {/* Grid Texture */}
       <div
         aria-hidden
@@ -23,27 +28,32 @@ export default function ToolsPage() {
           backgroundSize: "64px 64px",
           WebkitMaskImage:
             "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
+          maskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
         }}
       />
 
       {/* Background Glow */}
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/10 blur-[140px]" />
+      <div className="bg-primary/10 pointer-events-none absolute top-1/3 -left-40 h-[500px] w-[500px] rounded-full blur-[140px]" />
+      <div className="bg-primary-light/10 pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full blur-[140px]" />
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 md:px-12">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.15]">
-              Psychrometric{" "}
-              <span className="inline-block pr-1 text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">
-                Calculator
+            <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
+              <CmsText>Psychrometric</CmsText>
+              <CmsText> </CmsText>
+              <span className="from-primary to-primary-light inline-block bg-gradient-to-r bg-clip-text pr-1 text-transparent">
+                <CmsText>Calculator</CmsText>
               </span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-4 text-base lg:text-lg font-medium leading-relaxed text-zinc-600">
-              Convert temperature and humidity into dew point and moisture content to quickly estimate dehumidification needs.
+            <p className="mt-4 text-base leading-relaxed font-medium text-zinc-600 lg:text-lg">
+              <CmsText>
+                Convert temperature and humidity into dew point and moisture
+                content to quickly estimate dehumidification needs.
+              </CmsText>
             </p>
           </Reveal>
         </div>
@@ -54,9 +64,11 @@ export default function ToolsPage() {
 
         <Reveal delay={0.3}>
           <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-zinc-400">
-            Estimated using the Magnus-Tetens approximation at standard sea-level
-            pressure, accurate to roughly ±0.4°C, intended for scoping
-            purposes rather than certified design calculations.
+            <CmsText>
+              Estimated using the Magnus-Tetens approximation at standard
+              sea-level pressure, accurate to roughly ±0.4°C, intended for
+              scoping purposes rather than certified design calculations.
+            </CmsText>
           </p>
         </Reveal>
       </div>

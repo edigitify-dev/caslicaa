@@ -1,5 +1,6 @@
 "use client";
 
+import { CmsText } from "@/components/cms/content";
 import { Check, ChevronDown, Globe2 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
@@ -29,7 +30,11 @@ function subscribe(onChange: () => void) {
  * language only changes when an option is explicitly clicked / activated.
  */
 export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
-  const language = useSyncExternalStore<SiteLanguageCode>(subscribe, getStoredLanguage, () => "en");
+  const language = useSyncExternalStore<SiteLanguageCode>(
+    subscribe,
+    getStoredLanguage,
+    () => "en",
+  );
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +54,8 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
     };
   }, [open]);
 
-  const current = siteLanguages.find((item) => item.code === language) ?? siteLanguages[0];
+  const current =
+    siteLanguages.find((item) => item.code === language) ?? siteLanguages[0];
 
   function choose(code: SiteLanguageCode) {
     setOpen(false);
@@ -71,8 +77,16 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
         className={`flex h-10 cursor-pointer items-center gap-2 rounded-lg px-2 transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${mobile ? "w-full" : ""}`}
       >
         <Globe2 aria-hidden="true" className="h-4 w-4 shrink-0 text-white/60" />
-        <span className={mobile ? "max-w-48 truncate" : "min-w-5 text-center text-[11px] tracking-wider"}>
-          {mobile ? current.label : current.code.split("-")[0].toUpperCase()}
+        <span
+          className={
+            mobile
+              ? "max-w-48 truncate"
+              : "min-w-5 text-center text-[11px] tracking-wider"
+          }
+        >
+          <CmsText>
+            {mobile ? current.label : current.code.split("-")[0].toUpperCase()}
+          </CmsText>
         </span>
         <ChevronDown
           aria-hidden="true"
@@ -85,7 +99,7 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
           role="listbox"
           aria-label="Languages"
           className={`z-50 mt-3 overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-1.5 text-zinc-900 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.25)] ${
-            mobile ? "w-full" : "absolute right-0 top-full w-52"
+            mobile ? "w-full" : "absolute top-full right-0 w-52"
           }`}
         >
           {siteLanguages.map((item) => {
@@ -97,12 +111,16 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
                   role="option"
                   aria-selected={selected}
                   onClick={() => choose(item.code)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-primary ${
+                  className={`focus-visible:outline-primary flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-2 ${
                     selected ? "bg-primary/5 text-primary" : ""
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {selected && <Check aria-hidden="true" className="h-3.5 w-3.5" />}
+                  <span>
+                    <CmsText>{item.label}</CmsText>
+                  </span>
+                  {selected && (
+                    <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                  )}
                 </button>
               </li>
             );

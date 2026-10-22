@@ -1,6 +1,13 @@
+
+import { CmsText, CmsAnchor, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+
+
+
+
+
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { ProductsCatalog } from "@/components/products/products-catalog";
@@ -22,52 +29,62 @@ export default function ProductsPage() {
             className="flex items-center gap-2 pt-7 text-xs text-zinc-500 md:pt-9"
           >
             <Link href="/" className="hover:text-primary transition-colors">
-              Home
+              <CmsText>Home</CmsText>
             </Link>
             <ChevronRight aria-hidden="true" className="size-3" />
             <span aria-current="page" className="text-zinc-800">
-              Products
+              <CmsText>Products</CmsText>
             </span>
           </nav>
           <div className="grid items-center gap-10 pt-10 pb-12 md:gap-12 md:pt-12 md:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div>
               <p className="text-primary flex items-center gap-3 text-[10px] font-semibold tracking-[0.22em] uppercase sm:text-[11px]">
                 <span aria-hidden="true" className="bg-primary h-px w-7" />
-                The Casilica collection
+                <CmsText>The Casilica collection</CmsText>
               </p>
               <h1 className="mt-6 text-[clamp(2.75rem,4.8vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.055em] text-zinc-900">
-                Precision air.
+                <CmsText>Precision air.</CmsText>
                 <br />
-                <span className="text-primary">Purpose-built.</span>
+                <span className="text-primary">
+                  <CmsText>Purpose-built.</CmsText>
+                </span>
               </h1>
               <p className="mt-6 max-w-md text-sm leading-7 text-zinc-600 sm:text-base">
-                From precise humidity control to efficient air handling.
-                Discover equipment engineered around your process, your space,
-                and your performance goals.
+                <CmsText>
+                  From precise humidity control to efficient air handling.
+                  Discover equipment engineered around your process, your space,
+                  and your performance goals.
+                </CmsText>
               </p>
-              <a
+              <CmsAnchor
                 href="#catalogue"
                 className="bg-primary hover:bg-primary-dark focus-visible:outline-primary mt-8 inline-flex items-center gap-6 rounded-full px-6 py-3.5 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                Explore the range
+                <CmsText>Explore the range</CmsText>
                 <ArrowDown aria-hidden="true" className="size-4" />
-              </a>
+              </CmsAnchor>
               <div className="mt-10 flex gap-8 border-t border-zinc-300/60 pt-5 sm:gap-12">
                 <p className="flex items-baseline gap-2.5">
                   <span className="text-2xl font-medium tracking-tight text-zinc-900">
-                    {String(siteConfig.products.length).padStart(2, "0")}
+                    <CmsText>
+                      {String(siteConfig.products.length).padStart(2, "0")}
+                    </CmsText>
                   </span>
-                  <span className="text-xs text-zinc-500">Product lines</span>
+                  <span className="text-xs text-zinc-500">
+                    <CmsText>Product lines</CmsText>
+                  </span>
                 </p>
                 <p className="flex items-baseline gap-2.5">
                   <span className="text-2xl font-medium tracking-tight text-zinc-900">
-                    {String(siteConfig.productCategories.length - 1).padStart(
-                      2,
-                      "0",
-                    )}
+                    <CmsText>
+                      {String(siteConfig.productCategories.length - 1).padStart(
+                        2,
+                        "0",
+                      )}
+                    </CmsText>
                   </span>
                   <span className="text-xs text-zinc-500">
-                    Specialist categories
+                    <CmsText>Specialist categories</CmsText>
                   </span>
                 </p>
               </div>
@@ -89,10 +106,10 @@ export default function ProductsPage() {
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-7">
                 <div>
                   <p className="text-[10px] tracking-[0.18em] text-white/70 uppercase">
-                    Featured technology
+                    <CmsText>Featured technology</CmsText>
                   </p>
                   <p className="mt-2 text-xl font-medium tracking-tight">
-                    Desiccant dehumidification
+                    <CmsText>Desiccant dehumidification</CmsText>
                   </p>
                 </div>
                 <span className="group-hover:text-primary-dark flex size-10 shrink-0 items-center justify-center rounded-full border border-white/40 transition-colors group-hover:bg-white">

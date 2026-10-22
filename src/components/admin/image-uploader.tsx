@@ -10,7 +10,11 @@ interface ImageUploaderProps {
   label?: string;
 }
 
-export function ImageUploader({ value, onChange, label = "Image" }: ImageUploaderProps) {
+export function ImageUploader({
+  value,
+  onChange,
+  label = "Image",
+}: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +25,10 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: fd,
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Upload failed");
       onChange(data.url);
@@ -40,16 +47,31 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
 
   return (
     <div className="space-y-3">
-      <label className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
+      <label className="block text-[11px] font-semibold tracking-[0.24em] text-zinc-500 uppercase">
         {label}
       </label>
 
       {value ? (
         <div className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
           <div className="relative aspect-[16/9] w-full bg-zinc-100">
-            <Image src={value} alt="Preview" fill className="object-cover" />
+            <Image
+              src={value}
+              alt="Preview"
+              fill
+              className="object-cover"
+              unoptimized
+              sizes="600px"
+            />
           </div>
           <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100">
+            <button
+              type="button"
+              disabled={uploading}
+              onClick={() => inputRef.current?.click()}
+              className="mr-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-zinc-800 shadow-lg"
+            >
+              {uploading ? "Uploading…" : "Replace"}
+            </button>
             <button
               type="button"
               onClick={() => onChange("")}
@@ -65,19 +87,23 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
           onClick={() => inputRef.current?.click()}
-          className="flex aspect-[16/9] cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-zinc-300 bg-gradient-to-br from-zinc-50 to-white transition-all hover:border-primary hover:bg-primary/5"
+          className="hover:border-primary hover:bg-primary/5 flex aspect-[16/9] cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-zinc-300 bg-gradient-to-br from-zinc-50 to-white transition-all"
         >
           {uploading ? (
             <>
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <Loader2 className="text-primary h-8 w-8 animate-spin" />
               <p className="text-sm font-medium text-zinc-500">Uploading…</p>
             </>
           ) : (
             <>
               <Upload className="h-8 w-8 text-zinc-400" />
               <div className="text-center">
-                <p className="text-sm font-semibold text-zinc-700">Click or drag & drop</p>
-                <p className="text-xs text-zinc-500">PNG, JPG, WebP · max 10MB</p>
+                <p className="text-sm font-semibold text-zinc-700">
+                  Click or drag & drop
+                </p>
+                <p className="text-xs text-zinc-500">
+                  PNG, JPG, WebP · max 10MB
+                </p>
               </div>
             </>
           )}
@@ -98,11 +124,11 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
 
       {/* Also allow pasting a URL directly */}
       <input
-        type="url"
+        type="text"
         placeholder="Or paste an image URL…"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-700 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+        className="focus:border-primary focus:ring-primary/10 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-700 shadow-sm transition outline-none placeholder:text-zinc-400 focus:ring-4"
       />
 
       {error && <p className="text-xs text-red-500">{error}</p>}

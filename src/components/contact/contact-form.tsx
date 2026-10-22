@@ -1,5 +1,9 @@
 "use client";
 
+
+
+
+import { CmsText } from "@/components/cms/content";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -37,7 +41,7 @@ export function ContactForm() {
     ].filter(Boolean);
 
     const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      `[${topic}] Enquiry from ${name || "website"}`
+      `[${topic}] Enquiry from ${name || "website"}`,
     )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
     window.location.href = mailto;
@@ -47,8 +51,11 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-            Full Name
+          <label
+            htmlFor="name"
+            className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+          >
+            <CmsText>Full Name</CmsText>
           </label>
           <input
             id="name"
@@ -61,8 +68,11 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-            Email
+          <label
+            htmlFor="email"
+            className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+          >
+            <CmsText>Email</CmsText>
           </label>
           <input
             id="email"
@@ -78,8 +88,14 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="company" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-            Company <span className="normal-case text-zinc-400">(optional)</span>
+          <label
+            htmlFor="company"
+            className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+          >
+            <CmsText>Company </CmsText>
+            <span className="text-zinc-400 normal-case">
+              <CmsText>(optional)</CmsText>
+            </span>
           </label>
           <input
             id="company"
@@ -91,8 +107,14 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="phone" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-            Phone <span className="normal-case text-zinc-400">(optional)</span>
+          <label
+            htmlFor="phone"
+            className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+          >
+            <CmsText>Phone </CmsText>
+            <span className="text-zinc-400 normal-case">
+              <CmsText>(optional)</CmsText>
+            </span>
           </label>
           <input
             id="phone"
@@ -106,8 +128,11 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="topic" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          What&apos;s this about?
+        <label
+          htmlFor="topic"
+          className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+        >
+          <CmsText>What&apos;s this about?</CmsText>
         </label>
         <select
           id="topic"
@@ -117,15 +142,18 @@ export function ContactForm() {
         >
           {TOPICS.map((t) => (
             <option key={t} value={t}>
-              {t}
+              <CmsText>{t}</CmsText>
             </option>
           ))}
         </select>
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Message
+        <label
+          htmlFor="message"
+          className="mb-2 block text-xs font-bold tracking-wider text-zinc-500 uppercase"
+        >
+          <CmsText>Message</CmsText>
         </label>
         <textarea
           id="message"
@@ -140,13 +168,15 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-hover hover:shadow-primary/40 sm:w-auto"
+        className="group bg-primary shadow-primary/20 hover:bg-primary-hover hover:shadow-primary/40 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all sm:w-auto"
       >
-        Send Message
+        <CmsText>Send Message</CmsText>
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
       </button>
       <p className="text-xs text-zinc-400">
-        Opens your email client with this addressed to {siteConfig.email}.
+        <CmsText>Opens your email client with this addressed to </CmsText>
+        <CmsText>{siteConfig.email}</CmsText>
+        <CmsText>.</CmsText>
       </p>
     </form>
   );

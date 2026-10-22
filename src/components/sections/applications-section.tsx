@@ -1,9 +1,13 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import React from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -47,24 +51,29 @@ export function ApplicationsSection() {
     <section
       id="applications"
       className="relative overflow-hidden border-t py-16 md:py-20 lg:py-24"
-      style={{ background: "var(--crystal-50)", borderColor: "var(--crystal-200)" }}
+      style={{
+        background: "var(--crystal-50)",
+        borderColor: "var(--crystal-200)",
+      }}
     >
       <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="mb-10 max-w-4xl md:mb-14">
           <Reveal>
             <div className="text-primary mb-3 text-xs font-bold tracking-[0.2em] uppercase">
-              Applications
+              <CmsText>Applications</CmsText>
             </div>
             <h2 className="mb-4 text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
-              The root-cause problems we design for.
+              <CmsText>The root-cause problems we design for.</CmsText>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="max-w-2xl text-base leading-relaxed font-medium text-zinc-600 md:text-lg">
-              Nearly every humidity failure we&apos;re called in for traces back
-              to one of these. Explore each one below, or jump into the
-              interactive tool to match a cause to your industry.
+              <CmsText>
+                Nearly every humidity failure we&apos;re called in for traces
+                back to one of these. Explore each one below, or jump into the
+                interactive tool to match a cause to your industry.
+              </CmsText>
             </p>
           </Reveal>
         </div>
@@ -86,7 +95,12 @@ export function ApplicationsSection() {
                   delay: Math.min(index, 3) * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{ willChange: "transform, opacity", background: "linear-gradient(145deg, #ffffff 60%, var(--crystal-50) 100%)", borderColor: "var(--crystal-200)" }}
+                style={{
+                  willChange: "transform, opacity",
+                  background:
+                    "linear-gradient(145deg, #ffffff 60%, var(--crystal-50) 100%)",
+                  borderColor: "var(--crystal-200)",
+                }}
                 className={`group hover:border-primary/20 hover:shadow-primary/10 relative flex flex-col overflow-hidden rounded-[2rem] border shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${meta.className}`}
               >
                 {hasImage ? (
@@ -150,7 +164,7 @@ export function ApplicationsSection() {
                           hasImage ? "text-white" : "text-zinc-900"
                         }`}
                       >
-                        {app.title}
+                        <CmsText>{app.title}</CmsText>
                       </h4>
                     </div>
                   </div>
@@ -162,7 +176,7 @@ export function ApplicationsSection() {
                         hasImage ? "text-white" : "text-zinc-900"
                       }`}
                     >
-                      {app.title}
+                      <CmsText>{app.title}</CmsText>
                     </h4>
 
                     {!hasImage && (
@@ -177,16 +191,20 @@ export function ApplicationsSection() {
 
         {/* Footer CTA */}
         <Reveal delay={0.4}>
-          <div className="mt-10 flex flex-col items-center justify-center gap-8 border-t pt-20 text-center md:mt-18" style={{ borderColor: "var(--crystal-300)" }}>
+          <div
+            className="mt-10 flex flex-col items-center justify-center gap-8 border-t pt-20 text-center md:mt-18"
+            style={{ borderColor: "var(--crystal-300)" }}
+          >
             <p className="text-lg font-bold text-zinc-700 md:text-4xl">
-              Not seeing your specific problem?
+              <CmsText>Not seeing your specific problem?</CmsText>
             </p>
             <Link
               href="/contact"
               className="group border-primary/20 text-primary hover:bg-primary hover:shadow-primary/30 relative flex items-center gap-2 overflow-hidden rounded-full border bg-white px-9 py-5 text-lg font-bold shadow-sm transition-all hover:text-white hover:shadow-lg md:text-xl"
             >
               <span className="relative z-10 flex items-center gap-3">
-                Talk to our expert{" "}
+                <CmsText>Talk to our expert</CmsText>
+                <CmsText> </CmsText>
                 <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>

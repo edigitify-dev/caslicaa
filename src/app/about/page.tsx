@@ -1,5 +1,10 @@
+
+import { CmsText, CmsImage as Image } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
-import Image from "next/image";
+
 import {
   Award,
   BadgeCheck,
@@ -93,7 +98,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <Reveal>
                 <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-                  Engineered for decades, not just dispatch.
+                  <CmsText>Engineered for decades, not just dispatch.</CmsText>
                 </h1>
               </Reveal>
             </div>
@@ -101,9 +106,11 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <Reveal delay={0.1}>
                 <p className="text-base leading-relaxed font-medium text-zinc-600 md:text-lg">
-                  Casilica applies over four decades of group engineering
-                  heritage specifically to precision moisture control and
-                  desiccant dehumidification.
+                  <CmsText>
+                    Casilica applies over four decades of group engineering
+                    heritage specifically to precision moisture control and
+                    desiccant dehumidification.
+                  </CmsText>
                 </p>
               </Reveal>
             </div>
@@ -114,39 +121,47 @@ export default function AboutPage() {
             <div className="py-2">
               <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={12} />
-                <span className="text-primary">+ Years</span>
+                <span className="text-primary">
+                  <CmsText>+ Years</CmsText>
+                </span>
               </div>
               <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                Dedicated Casilica Brand
+                <CmsText>Dedicated Casilica Brand</CmsText>
               </p>
             </div>
 
             <div className="py-2 sm:pl-6">
               <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={40} />
-                <span className="text-primary">+ Years</span>
+                <span className="text-primary">
+                  <CmsText>+ Years</CmsText>
+                </span>
               </div>
               <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                Group Engineering Heritage
+                <CmsText>Group Engineering Heritage</CmsText>
               </p>
             </div>
 
             <div className="py-2 lg:pl-6">
               <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
                 <AnimatedCounter value={2} />
-                <span className="text-zinc-900"> Plants</span>
+                <span className="text-zinc-900">
+                  <CmsText> Plants</CmsText>
+                </span>
               </div>
               <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                Pre-Engineered Facilities
+                <CmsText>Pre-Engineered Facilities</CmsText>
               </p>
             </div>
 
             <div className="py-2 lg:pl-6">
               <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
-                <span>100%</span>
+                <span>
+                  <CmsText>100%</CmsText>
+                </span>
               </div>
               <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                In-House Manufacturing
+                <CmsText>In-House Manufacturing</CmsText>
               </p>
             </div>
           </div>
@@ -163,7 +178,7 @@ export default function AboutPage() {
                 sizes="(max-width: 1200px) 100vw, 1800px"
               />
               <div className="absolute top-4 left-4 rounded-full border border-zinc-200 bg-white/90 px-4 py-1.5 text-xs font-bold text-zinc-900 shadow-sm backdrop-blur-md sm:top-6 sm:left-6">
-                Delhi NCR Manufacturing Hub
+                <CmsText>Delhi NCR Manufacturing Hub</CmsText>
               </div>
             </div>
           </Reveal>
@@ -181,15 +196,17 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-32 lg:col-span-5">
               <Reveal>
                 <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                  Engineering Timeline
+                  <CmsText>Engineering Timeline</CmsText>
                 </span>
                 <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
-                  Evolution built on continuous discipline.
+                  <CmsText>Evolution built on continuous discipline.</CmsText>
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed font-medium text-zinc-600 md:text-base">
-                  From traditional ventilation and coil manufacturing to
-                  advanced desiccant rotors and ultra-low dew point systems, our
-                  timeline represents steady engineering progress.
+                  <CmsText>
+                    From traditional ventilation and coil manufacturing to
+                    advanced desiccant rotors and ultra-low dew point systems,
+                    our timeline represents steady engineering progress.
+                  </CmsText>
                 </p>
               </Reveal>
 
@@ -216,13 +233,13 @@ export default function AboutPage() {
 
                     <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-300 group-hover:border-zinc-300 group-hover:shadow-md">
                       <span className="mb-2 inline-block rounded-md bg-zinc-100 px-3 py-1 font-mono text-xs font-bold text-zinc-900">
-                        {m.year}
+                        <CmsText>{m.year}</CmsText>
                       </span>
                       <h3 className="text-lg font-bold tracking-tight text-zinc-900">
-                        {m.title}
+                        <CmsText>{m.title}</CmsText>
                       </h3>
                       <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600 md:text-sm">
-                        {m.description}
+                        <CmsText>{m.description}</CmsText>
                       </p>
                     </div>
                   </div>
@@ -239,14 +256,16 @@ export default function AboutPage() {
           <div className="mb-12 max-w-3xl">
             <Reveal>
               <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                Our Operating Ethos
+                <CmsText>Our Operating Ethos</CmsText>
               </span>
               <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
-                Four principles guiding every unit we design.
+                <CmsText>Four principles guiding every unit we design.</CmsText>
               </h2>
               <p className="mt-3 text-base leading-relaxed font-medium text-zinc-600">
-                Right-sizing, transparent engineering claims, and field-proven
-                reliability over marketing hype.
+                <CmsText>
+                  Right-sizing, transparent engineering claims, and field-proven
+                  reliability over marketing hype.
+                </CmsText>
               </p>
             </Reveal>
           </div>
@@ -263,14 +282,15 @@ export default function AboutPage() {
                     <p.icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
                   <span className="font-mono text-xs font-bold text-zinc-400">
-                    P-0{idx + 1}
+                    <CmsText>P-0</CmsText>
+                    <CmsText>{idx + 1}</CmsText>
                   </span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-zinc-900">
-                  {p.title}
+                  <CmsText>{p.title}</CmsText>
                 </h3>
                 <p className="mt-3 text-xs leading-relaxed font-medium text-zinc-600 md:text-sm">
-                  {p.description}
+                  <CmsText>{p.description}</CmsText>
                 </p>
               </div>
             ))}
@@ -284,13 +304,13 @@ export default function AboutPage() {
           <div className="mb-12 max-w-3xl">
             <Reveal>
               <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                Factory Infrastructure
+                <CmsText>Factory Infrastructure</CmsText>
               </span>
               <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
-                Two pre-engineered plants in Delhi NCR.
+                <CmsText>Two pre-engineered plants in Delhi NCR.</CmsText>
               </h2>
               <p className="mt-3 text-base leading-relaxed font-medium text-zinc-600">
-                {siteConfig.facility}
+                <CmsText>{siteConfig.facility}</CmsText>
               </p>
             </Reveal>
           </div>
@@ -309,15 +329,18 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold tracking-tight text-zinc-900">
-                  Heavy Structural Fabrication & Sheet Metal
+                  <CmsText>Heavy Structural Fabrication & Sheet Metal</CmsText>
                 </h3>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
-                  <MapPin className="text-primary h-3.5 w-3.5" /> NCR Plant 1
+                  <MapPin className="text-primary h-3.5 w-3.5" />
+                  <CmsText> NCR Plant 1</CmsText>
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
-                Dedicated CNC punching, double-skin casing fabrication, and
-                automatic powder-coating lines.
+                <CmsText>
+                  Dedicated CNC punching, double-skin casing fabrication, and
+                  automatic powder-coating lines.
+                </CmsText>
               </p>
             </div>
 
@@ -334,15 +357,18 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold tracking-tight text-zinc-900">
-                  Rotor Integration & Psychrometric Testing
+                  <CmsText>Rotor Integration & Psychrometric Testing</CmsText>
                 </h3>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
-                  <MapPin className="text-primary h-3.5 w-3.5" /> NCR Plant 2
+                  <MapPin className="text-primary h-3.5 w-3.5" />
+                  <CmsText> NCR Plant 2</CmsText>
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
-                Cleanroom assembly for desiccant rotors, refrigeration circuit
-                brazing, and pre-dispatch testing.
+                <CmsText>
+                  Cleanroom assembly for desiccant rotors, refrigeration circuit
+                  brazing, and pre-dispatch testing.
+                </CmsText>
               </p>
             </div>
           </div>
@@ -360,13 +386,13 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <span className="text-primary block text-[10px] font-bold tracking-wider uppercase">
-                    {q.subtitle}
+                    <CmsText>{q.subtitle}</CmsText>
                   </span>
                   <h4 className="text-sm font-bold tracking-tight text-zinc-900">
-                    {q.title}
+                    <CmsText>{q.title}</CmsText>
                   </h4>
                   <p className="mt-1 text-xs font-medium text-zinc-600">
-                    {q.text}
+                    <CmsText>{q.text}</CmsText>
                   </p>
                 </div>
               </div>

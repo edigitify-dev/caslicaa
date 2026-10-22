@@ -1,7 +1,19 @@
+
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
 import { ContentImage as Image } from "@/components/ui/content-image";
-import Link from "next/link";
-import { ArrowUpRight, BookOpen, Calendar, ChevronRight, Clock, User } from "lucide-react";
+
+import {
+  ArrowUpRight,
+  BookOpen,
+  Calendar,
+  ChevronRight,
+  Clock,
+  User,
+} from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { getBlogs } from "@/lib/data-fetchers";
@@ -16,21 +28,25 @@ export const metadata: Metadata = {
 export default async function BlogPage() {
   const blogPosts = await getBlogs();
   const featuredPost = blogPosts.find((post) => post.featured) ?? blogPosts[0];
-  const gridPosts = featuredPost ? blogPosts.filter((post) => post.slug !== featuredPost.slug) : blogPosts;
+  const gridPosts = featuredPost
+    ? blogPosts.filter((post) => post.slug !== featuredPost.slug)
+    : blogPosts;
 
   return (
-    <div className="bg-white text-zinc-900 min-h-screen">
+    <div className="min-h-screen bg-white text-zinc-900">
       {/* 1. Hero Header Section - Pure White Background */}
-      <section className="relative border-b border-zinc-200/80 bg-white pb-14 pt-28 md:pb-20 md:pt-36">
+      <section className="relative border-b border-zinc-200/80 bg-white pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation */}
           <Reveal>
             <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500">
               <Link href="/" className="transition-colors hover:text-zinc-900">
-                Home
+                <CmsText>Home</CmsText>
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
-              <span className="font-semibold text-primary">Engineering Blog &amp; Insights</span>
+              <span className="text-primary font-semibold">
+                <CmsText>Engineering Blog &amp; Insights</CmsText>
+              </span>
             </nav>
           </Reveal>
 
@@ -38,12 +54,18 @@ export default async function BlogPage() {
             <div className="max-w-3xl">
               <Reveal delay={0.05}>
                 <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl lg:leading-tight">
-                  Industrial Engineering Insights &amp; Technical Resources
+                  <CmsText>
+                    Industrial Engineering Insights &amp; Technical Resources
+                  </CmsText>
                 </h1>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="mt-4 text-base font-medium text-zinc-600 md:text-lg leading-relaxed">
-                  In-depth technical guides, thermodynamic analyses, cleanroom RH compliance standards, and energy-recovery breakthroughs written by Casilica engineering leads.
+                <p className="mt-4 text-base leading-relaxed font-medium text-zinc-600 md:text-lg">
+                  <CmsText>
+                    In-depth technical guides, thermodynamic analyses, cleanroom
+                    RH compliance standards, and energy-recovery breakthroughs
+                    written by Casilica engineering leads.
+                  </CmsText>
                 </p>
               </Reveal>
             </div>
@@ -51,12 +73,17 @@ export default async function BlogPage() {
             {/* Quick Metrics Badge */}
             <Reveal delay={0.15} className="shrink-0">
               <div className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 shadow-xs">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="bg-primary/10 text-primary flex h-12 w-12 items-center justify-center rounded-xl">
                   <BookOpen className="h-6 w-6" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-zinc-900">{blogPosts.length} Technical Guides</div>
-                  <div className="text-xs font-medium text-zinc-500">Free Engineering Knowledge</div>
+                  <div className="text-xl font-bold text-zinc-900">
+                    <CmsText>{blogPosts.length}</CmsText>
+                    <CmsText> Technical Guides</CmsText>
+                  </div>
+                  <div className="text-xs font-medium text-zinc-500">
+                    <CmsText>Free Engineering Knowledge</CmsText>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -66,19 +93,19 @@ export default async function BlogPage() {
 
       {/* 2. Featured Hero Blog Post */}
       {featuredPost && (
-        <section className="bg-zinc-50/70 py-12 md:py-16 border-b border-zinc-200">
+        <section className="border-b border-zinc-200 bg-zinc-50/70 py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="mb-4 text-xs font-bold uppercase tracking-wider text-primary">
-                Featured Engineering Analysis
+              <div className="text-primary mb-4 text-xs font-bold tracking-wider uppercase">
+                <CmsText>Featured Engineering Analysis</CmsText>
               </div>
             </Reveal>
 
             <Reveal delay={0.05}>
-              <div className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl transition-all duration-500 hover:border-primary/40">
+              <div className="group hover:border-primary/40 relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl transition-all duration-500">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Image Frame */}
-                  <div className="relative aspect-[16/10] lg:aspect-auto lg:col-span-7 overflow-hidden bg-zinc-950">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 lg:col-span-7 lg:aspect-auto">
                     <Image
                       src={featuredPost.image}
                       alt={featuredPost.title}
@@ -92,51 +119,59 @@ export default async function BlogPage() {
                   {/* Content Frame */}
                   <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
                     <div>
-                      <span className="block text-xs font-extrabold uppercase tracking-wider text-primary mb-2">
-                        {featuredPost.category}
+                      <span className="text-primary mb-2 block text-xs font-extrabold tracking-wider uppercase">
+                        <CmsText>{featuredPost.category}</CmsText>
                       </span>
 
-                      <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-3xl leading-snug group-hover:text-primary transition-colors">
+                      <h2 className="group-hover:text-primary text-2xl leading-snug font-bold tracking-tight text-zinc-900 transition-colors sm:text-3xl lg:text-3xl">
                         <Link href={`/blog/${featuredPost.slug}`}>
-                          {featuredPost.title}
+                          <CmsText>{featuredPost.title}</CmsText>
                         </Link>
                       </h2>
 
-                      <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-600 font-medium line-clamp-3">
-                        {featuredPost.excerpt}
+                      <p className="mt-4 line-clamp-3 text-sm leading-relaxed font-medium text-zinc-600 md:text-base">
+                        <CmsText>{featuredPost.excerpt}</CmsText>
                       </p>
                     </div>
 
                     {/* Author & Meta */}
-                    <div className="mt-8 pt-6 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-4">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-100 pt-6">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 font-bold text-xs">
-                          <User className="h-4 w-4 text-primary" />
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold text-zinc-700">
+                          <User className="text-primary h-4 w-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-zinc-900">{featuredPost.author.name}</div>
-                          <div className="text-[11px] text-zinc-500 font-medium">{featuredPost.author.role}</div>
+                          <div className="text-xs font-bold text-zinc-900">
+                            <CmsText>{featuredPost.author.name}</CmsText>
+                          </div>
+                          <div className="text-[11px] font-medium text-zinc-500">
+                            <CmsText>{featuredPost.author.role}</CmsText>
+                          </div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3 text-xs font-medium text-zinc-500">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5 text-zinc-400" />
-                          {featuredPost.publishedAt}
+                          <CmsText>{featuredPost.publishedAt}</CmsText>
                         </span>
-                        <span>•</span>
+                        <span>
+                          <CmsText>•</CmsText>
+                        </span>
                         <span className="flex items-center gap-1">
                           <Clock className="h-3.5 w-3.5 text-zinc-400" />
-                          {featuredPost.readTime}
+                          <CmsText>{featuredPost.readTime}</CmsText>
                         </span>
                       </div>
                     </div>
 
                     <Link
                       href={`/blog/${featuredPost.slug}`}
-                      className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-primary-hover active:scale-[0.99]"
+                      className="bg-primary hover:bg-primary-hover mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-[0.99]"
                     >
-                      <span>Read Technical Guide</span>
+                      <span>
+                        <CmsText>Read Technical Guide</CmsText>
+                      </span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                   </div>
@@ -148,15 +183,18 @@ export default async function BlogPage() {
       )}
 
       {/* 3. Articles Grid Section */}
-      <section className="py-16 md:py-24 bg-white border-b border-zinc-200">
+      <section className="border-b border-zinc-200 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                Latest Technical Articles
+                <CmsText>Latest Technical Articles</CmsText>
               </h2>
-              <p className="mt-1 text-sm text-zinc-600 font-medium">
-                Browse our collection of engineering guides across industrial dehumidification domains.
+              <p className="mt-1 text-sm font-medium text-zinc-600">
+                <CmsText>
+                  Browse our collection of engineering guides across industrial
+                  dehumidification domains.
+                </CmsText>
               </p>
             </div>
           </div>
@@ -167,7 +205,7 @@ export default async function BlogPage() {
               <Reveal key={post.slug} delay={index * 0.08}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl"
+                  className="group hover:border-primary/40 flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
                 >
                   <div>
                     {/* Cover Image */}
@@ -181,44 +219,46 @@ export default async function BlogPage() {
                       />
                     </div>
 
-                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-primary mb-1">
-                      {post.category}
+                    <span className="text-primary mb-1 block text-[11px] font-extrabold tracking-wider uppercase">
+                      <CmsText>{post.category}</CmsText>
                     </span>
 
                     {/* Metadata */}
                     <div className="mb-2 flex items-center justify-between text-xs font-semibold text-zinc-400">
                       <span className="flex items-center gap-1 text-zinc-500">
                         <Calendar className="h-3.5 w-3.5 text-zinc-400" />
-                        {post.publishedAt}
+                        <CmsText>{post.publishedAt}</CmsText>
                       </span>
                       <span className="flex items-center gap-1 text-zinc-500">
                         <Clock className="h-3.5 w-3.5 text-zinc-400" />
-                        {post.readTime}
+                        <CmsText>{post.readTime}</CmsText>
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg font-bold tracking-tight text-zinc-900 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                      {post.title}
+                    <h3 className="group-hover:text-primary line-clamp-2 text-lg leading-snug font-bold tracking-tight text-zinc-900 transition-colors">
+                      <CmsText>{post.title}</CmsText>
                     </h3>
 
                     {/* Excerpt */}
-                    <p className="mt-2 text-xs text-zinc-600 font-medium line-clamp-3 leading-relaxed">
-                      {post.excerpt}
+                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed font-medium text-zinc-600">
+                      <CmsText>{post.excerpt}</CmsText>
                     </p>
                   </div>
 
                   {/* Footer Author & CTA */}
-                  <div className="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between">
+                  <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 text-[10px] font-bold">
-                        <User className="h-3.5 w-3.5 text-primary" />
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 text-[10px] font-bold text-zinc-600">
+                        <User className="text-primary h-3.5 w-3.5" />
                       </div>
-                      <span className="text-xs font-bold text-zinc-700 line-clamp-1">{post.author.name}</span>
+                      <span className="line-clamp-1 text-xs font-bold text-zinc-700">
+                        <CmsText>{post.author.name}</CmsText>
+                      </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-primary group-hover:translate-x-0.5 transition-transform">
-                      Read Guide
+                    <span className="text-primary inline-flex items-center gap-1 text-xs font-bold transition-transform group-hover:translate-x-0.5">
+                      <CmsText>Read Guide</CmsText>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -231,27 +271,35 @@ export default async function BlogPage() {
 
       {/* 4. Consultation CTA Banner */}
       <section className="bg-zinc-50 py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-12 shadow-xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
-              Have a Specific Humidity Control Challenge?
+        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl sm:p-12">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+              <CmsText>Have a Specific Humidity Control Challenge?</CmsText>
             </h2>
-            <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base font-medium text-zinc-600 leading-relaxed">
-              Our engineering team provides custom psychrometric calculations, dry room sizing, and energy recovery assessments for industrial manufacturing facilities across India.
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed font-medium text-zinc-600 sm:text-base">
+              <CmsText>
+                Our engineering team provides custom psychrometric calculations,
+                dry room sizing, and energy recovery assessments for industrial
+                manufacturing facilities across India.
+              </CmsText>
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-hover"
+                className="group bg-primary shadow-primary/20 hover:bg-primary-hover inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all"
               >
-                <span>Talk to our expert</span>
+                <span>
+                  <CmsText>Talk to our expert</CmsText>
+                </span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
                 href="/tools"
                 className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-7 py-3.5 text-sm font-bold text-zinc-900 transition-all hover:bg-zinc-100"
               >
-                <span>Try Psychrometric Calculator</span>
+                <span>
+                  <CmsText>Try Psychrometric Calculator</CmsText>
+                </span>
               </Link>
             </div>
           </div>

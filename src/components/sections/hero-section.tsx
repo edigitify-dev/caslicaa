@@ -1,9 +1,13 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { Play } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -127,7 +131,7 @@ export function HeroSection() {
             >
               {backgroundImage}
               {slide.external && (
-                <span className="absolute right-16 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/15 p-5 backdrop-blur-sm transition-transform duration-300 hover:scale-110 lg:flex">
+                <span className="absolute top-1/2 right-16 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/15 p-5 backdrop-blur-sm transition-transform duration-300 hover:scale-110 lg:flex">
                   <Play className="h-6 w-6 fill-white text-white" />
                 </span>
               )}
@@ -153,18 +157,18 @@ export function HeroSection() {
               className="flex flex-col gap-4"
             >
               <span
-                className="text-xs font-bold uppercase tracking-[0.2em] text-white"
+                className="text-xs font-bold tracking-[0.2em] text-white uppercase"
                 style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
               >
-                {slide.eyebrow}
+                <CmsText>{slide.eyebrow}</CmsText>
               </span>
               <h1
-                className="text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl"
+                className="text-3xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
                 style={{ textShadow: "0 2px 16px rgba(0,0,0,0.65)" }}
               >
                 {slide.headline.map((line, i) => (
                   <span key={line}>
-                    {line}
+                    <CmsText>{line}</CmsText>
                     {i < slide.headline.length - 1 && <br />}
                   </span>
                 ))}
@@ -173,7 +177,7 @@ export function HeroSection() {
                 className="max-w-md text-sm leading-relaxed text-zinc-100 sm:text-base"
                 style={{ textShadow: "0 1px 8px rgba(0,0,0,0.55)" }}
               >
-                {slide.description}
+                <CmsText>{slide.description}</CmsText>
               </p>
             </motion.div>
           </AnimatePresence>
@@ -182,9 +186,12 @@ export function HeroSection() {
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="#products"
-                className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full sm:w-auto")}
+                className={cn(
+                  buttonVariants({ variant: "primary", size: "lg" }),
+                  "w-full sm:w-auto",
+                )}
               >
-                Explore Products
+                <CmsText>Explore Products</CmsText>
               </Link>
             </motion.div>
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
@@ -195,7 +202,7 @@ export function HeroSection() {
                   "w-full border-white text-white hover:bg-white/10 sm:w-auto",
                 )}
               >
-                Learn More
+                <CmsText>Learn More</CmsText>
               </Link>
             </motion.div>
           </div>
@@ -212,7 +219,9 @@ export function HeroSection() {
             aria-label={`Go to slide ${i + 1}`}
             className={cn(
               "h-1.5 rounded-full transition-all duration-300",
-              i === index ? "w-8 bg-white" : "w-1.5 bg-white/40 hover:bg-white/60",
+              i === index
+                ? "w-8 bg-white"
+                : "w-1.5 bg-white/40 hover:bg-white/60",
             )}
           />
         ))}

@@ -1,6 +1,11 @@
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -86,18 +91,18 @@ export default async function ApplicationDetailPage({
           <Reveal>
             <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-300 md:text-sm">
               <Link href="/" className="transition-colors hover:text-white">
-                Home
+                <CmsText>Home</CmsText>
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
               <Link
                 href="/applications"
                 className="transition-colors hover:text-white"
               >
-                Applications
+                <CmsText>Applications</CmsText>
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
               <span className="line-clamp-1 font-semibold text-white">
-                {application.title}
+                <CmsText>{application.title}</CmsText>
               </span>
             </nav>
           </Reveal>
@@ -110,7 +115,7 @@ export default async function ApplicationDetailPage({
                 className="group inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-                All Applications
+                <CmsText>All Applications</CmsText>
               </Link>
             </div>
           </Reveal>
@@ -119,7 +124,7 @@ export default async function ApplicationDetailPage({
           <div className="max-w-4xl">
             <Reveal delay={0.1}>
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
-                {application.title}
+                <CmsText>{application.title}</CmsText>
               </h1>
             </Reveal>
 
@@ -131,14 +136,14 @@ export default async function ApplicationDetailPage({
                   className="group bg-primary shadow-primary/30 hover:bg-primary-hover inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition-all"
                 >
                   <PhoneCall className="h-4 w-4" />
-                  Talk to our expert
+                  <CmsText>Talk to our expert</CmsText>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
                   href="#casilica-solution"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
                 >
-                  Explore Solution
+                  <CmsText>Explore Solution</CmsText>
                 </Link>
               </div>
             </Reveal>
@@ -158,11 +163,11 @@ export default async function ApplicationDetailPage({
                   <div className="flex items-center gap-3">
                     <span className="bg-primary h-7 w-1 rounded-full" />
                     <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                      Overview & Moisture Impact
+                      <CmsText>Overview & Moisture Impact</CmsText>
                     </h2>
                   </div>
                   <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                    {application.whyItHappens}
+                    <CmsText>{application.whyItHappens}</CmsText>
                   </p>
                 </div>
               </Reveal>
@@ -176,13 +181,16 @@ export default async function ApplicationDetailPage({
                     <div className="flex items-center gap-3">
                       <span className="bg-primary h-7 w-1 rounded-full" />
                       <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                        Effects of Uncontrolled Humidity
+                        <CmsText>Effects of Uncontrolled Humidity</CmsText>
                       </h3>
                     </div>
                     <p className="text-sm font-medium text-zinc-500">
-                      When relative humidity is left unmonitored during{" "}
-                      {application.title.toLowerCase()} operations, key risks
-                      arise:
+                      <CmsText>
+                        When relative humidity is left unmonitored during
+                      </CmsText>
+                      <CmsText> </CmsText>
+                      <CmsText>{application.title.toLowerCase()}</CmsText>
+                      <CmsText> operations, key risks arise:</CmsText>
                     </p>
 
                     <div className="divide-y divide-zinc-100">
@@ -192,10 +200,12 @@ export default async function ApplicationDetailPage({
                           className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                         >
                           <span className="bg-primary/10 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">
-                            {String(idx + 1).padStart(2, "0")}
+                            <CmsText>
+                              {String(idx + 1).padStart(2, "0")}
+                            </CmsText>
                           </span>
                           <p className="pt-0.5 text-base leading-relaxed font-semibold text-zinc-800">
-                            {effect}
+                            <CmsText>{effect}</CmsText>
                           </p>
                         </div>
                       ))}
@@ -213,11 +223,13 @@ export default async function ApplicationDetailPage({
                       <div className="flex items-center gap-3">
                         <span className="bg-primary h-7 w-1 rounded-full" />
                         <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                          Causes of Uncontrolled Humidity
+                          <CmsText>Causes of Uncontrolled Humidity</CmsText>
                         </h3>
                       </div>
                       <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                        {application.causesOfUncontrolledHumidity}
+                        <CmsText>
+                          {application.causesOfUncontrolledHumidity}
+                        </CmsText>
                       </p>
                     </div>
                   </Reveal>
@@ -230,13 +242,13 @@ export default async function ApplicationDetailPage({
                   <div className="border-primary my-8 rounded-r-2xl border-l-4 bg-zinc-50 p-6 md:p-8">
                     <div className="text-primary flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
                       <Gauge className="h-4 w-4" />
-                      Target Specification
+                      <CmsText>Target Specification</CmsText>
                     </div>
                     <h4 className="mt-2 text-xl font-bold text-zinc-900">
-                      General Recommendation
+                      <CmsText>General Recommendation</CmsText>
                     </h4>
                     <p className="mt-3 text-base leading-relaxed font-medium text-zinc-800 md:text-lg">
-                      {application.generalRecommendation}
+                      <CmsText>{application.generalRecommendation}</CmsText>
                     </p>
                   </div>
                 </Reveal>
@@ -250,11 +262,11 @@ export default async function ApplicationDetailPage({
                   <div className="flex items-center gap-3">
                     <span className="bg-primary h-7 w-1 rounded-full" />
                     <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                      Casilica Dehumidification Solution
+                      <CmsText>Casilica Dehumidification Solution</CmsText>
                     </h3>
                   </div>
                   <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                    {application.howWeAddressIt}
+                    <CmsText>{application.howWeAddressIt}</CmsText>
                   </p>
                 </div>
               </Reveal>
@@ -268,13 +280,15 @@ export default async function ApplicationDetailPage({
                   <div className="bg-primary-dark rounded-2xl p-6 text-white shadow-xl md:p-8">
                     <div className="text-primary-light mb-2 flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase">
                       <Sliders className="h-3.5 w-3.5" />
-                      engineering Support
+                      <CmsText>engineering Support</CmsText>
                     </div>
                     <h4 className="text-lg leading-snug font-extrabold text-white sm:text-xl">
-                      Need help selecting the right dehumidification system?
+                      <CmsText>
+                        Need help selecting the right dehumidification system?
+                      </CmsText>
                     </h4>
                     <p className="mt-3 text-xs leading-relaxed font-medium text-emerald-100 sm:text-sm">
-                      {application.cta}
+                      <CmsText>{application.cta}</CmsText>
                     </p>
 
                     <div className="mt-6">
@@ -282,7 +296,7 @@ export default async function ApplicationDetailPage({
                         href="/contact"
                         className="group bg-primary-light inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-white"
                       >
-                        Talk to our expert
+                        <CmsText>Talk to our expert</CmsText>
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>
@@ -292,7 +306,7 @@ export default async function ApplicationDetailPage({
                   <div className="space-y-4 border-t border-zinc-200 pt-6">
                     <h4 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-400 uppercase">
                       <Layers className="h-3.5 w-3.5" />
-                      Where This Shows Up
+                      <CmsText>Where This Shows Up</CmsText>
                     </h4>
                     <ul className="space-y-3">
                       {application.whereItShowsUp.map((item, idx) => (
@@ -301,7 +315,9 @@ export default async function ApplicationDetailPage({
                           className="flex items-start gap-2.5 text-sm font-semibold text-zinc-800"
                         >
                           <CheckCircle2 className="text-primary mt-0.5 h-4 w-4 shrink-0" />
-                          <span>{item}</span>
+                          <span>
+                            <CmsText>{item}</CmsText>
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -310,7 +326,7 @@ export default async function ApplicationDetailPage({
                   {/* Related Applications */}
                   <div className="space-y-4 border-t border-zinc-200 pt-6">
                     <h4 className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
-                      Related Sector Applications
+                      <CmsText>Related Sector Applications</CmsText>
                     </h4>
                     <div className="space-y-2">
                       {relatedApps.map((rel) => {
@@ -323,7 +339,9 @@ export default async function ApplicationDetailPage({
                           >
                             <div className="flex items-center gap-2.5">
                               <RelIcon className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-colors" />
-                              <span className="line-clamp-1">{rel.title}</span>
+                              <span className="line-clamp-1">
+                                <CmsText>{rel.title}</CmsText>
+                              </span>
                             </div>
                             <ChevronRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
                           </Link>
@@ -345,14 +363,16 @@ export default async function ApplicationDetailPage({
             <Reveal>
               <div className="mb-12">
                 <span className="text-primary mb-2 block text-xs font-bold tracking-widest uppercase">
-                  Casilica Equipment Lineup
+                  <CmsText>Casilica Equipment Lineup</CmsText>
                 </span>
                 <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
-                  Recommended Products For This Application
+                  <CmsText>Recommended Products For This Application</CmsText>
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm font-medium text-zinc-600 sm:text-base">
-                  Heavy-duty desiccant dehumidifiers and air handling systems
-                  configured for precision relative humidity control.
+                  <CmsText>
+                    Heavy-duty desiccant dehumidifiers and air handling systems
+                    configured for precision relative humidity control.
+                  </CmsText>
                 </p>
               </div>
             </Reveal>
@@ -370,17 +390,17 @@ export default async function ApplicationDetailPage({
                       />
                     </div>
                     <h3 className="group-hover:text-primary text-base font-bold text-zinc-900 transition-colors">
-                      {prod.title}
+                      <CmsText>{prod.title}</CmsText>
                     </h3>
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-                      {prod.description}
+                      <CmsText>{prod.description}</CmsText>
                     </p>
                     <div className="mt-6 border-t border-zinc-100 pt-4">
                       <Link
                         href={prod.href}
                         className="text-primary inline-flex items-center gap-1.5 text-xs font-bold transition-all hover:gap-2"
                       >
-                        View Specifications
+                        <CmsText>View Specifications</CmsText>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
@@ -401,26 +421,32 @@ export default async function ApplicationDetailPage({
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Require Custom RH Control Parameters For Your Facility?
+              <CmsText>
+                Require Custom RH Control Parameters For Your Facility?
+              </CmsText>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-emerald-100 sm:text-base">
-              Get in touch with Casilica design engineers to calculate exact air
-              volume, moisture load, and rotor specifications for{" "}
-              {application.title}.
+              <CmsText>
+                Get in touch with Casilica design engineers to calculate exact
+                air volume, moisture load, and rotor specifications for
+              </CmsText>
+              <CmsText> </CmsText>
+              <CmsText>{application.title}</CmsText>
+              <CmsText>.</CmsText>
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
                 className="group bg-primary-light inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition-all hover:bg-white"
               >
-                Contact Application Engineer
+                <CmsText>Contact Application Engineer</CmsText>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
               >
-                Explore Product Range
+                <CmsText>Explore Product Range</CmsText>
               </Link>
             </div>
           </Reveal>

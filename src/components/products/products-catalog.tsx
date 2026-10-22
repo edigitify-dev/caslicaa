@@ -1,7 +1,11 @@
 "use client";
 
+
+
+
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 
 import { EnquiryModal } from "@/components/products/enquiry-modal";
@@ -49,16 +53,18 @@ export function ProductsCatalog() {
       <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
         <div>
           <p className="text-primary text-[11px] font-medium tracking-[0.16em] uppercase">
-            Equipment, with purpose
+            <CmsText>Equipment, with purpose</CmsText>
           </p>
           <h2
             id="catalogue-heading"
             className="mt-3 text-3xl font-medium tracking-[-0.045em] text-zinc-900 sm:text-4xl lg:text-[42px]"
           >
-            Explore our engineering.
+            <CmsText>Explore our engineering.</CmsText>
           </h2>
           <p className="mt-4 max-w-lg text-sm leading-7 text-zinc-500">
-            Nine product lines. Each built to solve a specific air challenge.
+            <CmsText>
+              Nine product lines. Each built to solve a specific air challenge.
+            </CmsText>
           </p>
         </div>
         <div className="relative w-full sm:w-64 lg:w-72">
@@ -103,7 +109,11 @@ export function ProductsCatalog() {
               onClick={() => setActive(category)}
               className={`focus-visible:outline-primary relative flex min-h-14 min-w-0 items-center justify-between gap-2 border-b px-3 py-3 text-left text-[11px] transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-4 sm:text-xs lg:min-h-16 xl:px-3 2xl:px-4 ${isActive ? "border-primary text-primary-dark after:bg-primary bg-[#f1f4ef] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-px" : "hover:text-primary border-zinc-200 text-zinc-500 hover:bg-zinc-50"}`}
             >
-              <span>{category === "Show All" ? "All products" : category}</span>
+              <span>
+                <CmsText>
+                  {category === "Show All" ? "All products" : category}
+                </CmsText>
+              </span>
             </button>
           );
         })}
@@ -118,11 +128,16 @@ export function ProductsCatalog() {
             className="text-xs text-zinc-500"
           >
             <span className="font-medium text-zinc-800">
-              {String(filtered.length).padStart(2, "0")}
-            </span>{" "}
-            {filtered.length === 1 ? "product" : "products"}
-            {active !== "Show All" ? ` in ${active}` : " in the collection"}
-            {query.trim() ? ` matching “${query.trim()}”` : ""}
+              <CmsText>{String(filtered.length).padStart(2, "0")}</CmsText>
+            </span>
+            <CmsText> </CmsText>
+            <CmsText>{filtered.length === 1 ? "product" : "products"}</CmsText>
+            <CmsText>
+              {active !== "Show All" ? ` in ${active}` : " in the collection"}
+            </CmsText>
+            <CmsText>
+              {query.trim() ? ` matching “${query.trim()}”` : ""}
+            </CmsText>
           </p>
           {active !== "Show All" || query ? (
             <button
@@ -130,12 +145,12 @@ export function ProductsCatalog() {
               onClick={resetFilters}
               className="text-primary focus-visible:outline-primary inline-flex min-h-9 items-center gap-2 text-xs hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              Reset filters
+              <CmsText>Reset filters</CmsText>
               <X aria-hidden="true" className="size-3" />
             </button>
           ) : (
             <span className="hidden text-[11px] text-zinc-400 sm:block">
-              Designed around your process.
+              <CmsText>Designed around your process.</CmsText>
             </span>
           )}
         </div>
@@ -153,17 +168,19 @@ export function ProductsCatalog() {
         {filtered.length === 0 && (
           <div className="border-y border-zinc-200 py-20 text-center">
             <h3 className="text-xl font-medium tracking-tight text-zinc-800">
-              No matching products
+              <CmsText>No matching products</CmsText>
             </h3>
             <p className="mt-3 text-sm text-zinc-500">
-              Try another search or explore the full collection.
+              <CmsText>
+                Try another search or explore the full collection.
+              </CmsText>
             </p>
             <button
               type="button"
               onClick={resetFilters}
               className="text-primary focus-visible:outline-primary mt-5 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              View all products
+              <CmsText>View all products</CmsText>
               <ArrowRight aria-hidden="true" className="size-4" />
             </button>
           </div>
@@ -173,14 +190,16 @@ export function ProductsCatalog() {
       <div className="mt-16 grid gap-8 border-t border-zinc-300 pt-10 md:mt-24 md:grid-cols-[1fr_auto] md:items-center md:gap-14 md:pt-12">
         <div>
           <p className="text-primary text-[11px] font-medium tracking-[0.14em] uppercase">
-            A conversation with our engineers
+            <CmsText>A conversation with our engineers</CmsText>
           </p>
           <h2 className="mt-3 max-w-2xl text-2xl leading-tight font-medium tracking-[-0.035em] text-zinc-900 sm:text-3xl">
-            Your process deserves the right system.
+            <CmsText>Your process deserves the right system.</CmsText>
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-500">
-            Share your humidity target, airflow, and space. We’ll help you
-            specify the equipment around it.
+            <CmsText>
+              Share your humidity target, airflow, and space. We’ll help you
+              specify the equipment around it.
+            </CmsText>
           </p>
         </div>
         <button
@@ -188,7 +207,7 @@ export function ProductsCatalog() {
           onClick={() => openEnquiry()}
           className="bg-primary hover:bg-primary-dark focus-visible:outline-primary inline-flex min-h-13 items-center justify-center gap-8 justify-self-start px-6 py-4 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          Discuss your project
+          <CmsText>Discuss your project</CmsText>
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </button>
       </div>
@@ -233,13 +252,13 @@ function ProductCard({
     <article className="group flex min-w-0 flex-col border-t border-zinc-300">
       <div className="flex items-center justify-between gap-4 py-3.5">
         <span className="text-[10px] font-medium tracking-[0.13em] text-zinc-500 uppercase">
-          {product.category}
+          <CmsText>{product.category}</CmsText>
         </span>
         <span
           aria-hidden="true"
           className="font-mono text-[10px] text-zinc-400"
         >
-          {String(number).padStart(2, "0")}
+          <CmsText>{String(number).padStart(2, "0")}</CmsText>
         </span>
       </div>
       <Link
@@ -265,11 +284,11 @@ function ProductCard({
             href={`/products/${productSlug}`}
             className="hover:text-primary focus-visible:outline-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            {displayTitles[productSlug] ?? product.title}
+            <CmsText>{displayTitles[productSlug] ?? product.title}</CmsText>
           </Link>
         </h3>
         <p className="mt-3 text-[13px] leading-6 text-zinc-500">
-          {product.description}
+          <CmsText>{product.description}</CmsText>
         </p>
         <div className="mt-auto pt-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-zinc-200 pb-2">
@@ -277,7 +296,7 @@ function ProductCard({
               href={`/products/${productSlug}`}
               className="hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center gap-3 text-xs font-medium text-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              View specifications
+              <CmsText>View specifications</CmsText>
               <ArrowUpRight
                 aria-hidden="true"
                 className="size-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
@@ -289,7 +308,7 @@ function ProductCard({
               aria-label={`Enquire about ${product.title}`}
               className="hover:text-primary hover:decoration-primary focus-visible:outline-primary min-h-11 text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              Enquire
+              <CmsText>Enquire</CmsText>
             </button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { CmsText } from "@/components/cms/content";
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { BadgeCheck, ClipboardCheck, Clock, Wrench } from "lucide-react";
@@ -83,21 +84,17 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex h-full flex-col justify-between rounded-3xl border border-primary/10 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all hover:bg-white"
+      className="group border-primary/10 relative flex h-full flex-col justify-between rounded-3xl border bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all hover:bg-white"
     >
       {/* Glow Effect */}
-      <div
-        className="pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-primary opacity-0 blur-xl transition-all duration-500 group-hover:opacity-10"
-      />
+      <div className="bg-primary pointer-events-none absolute -inset-px -z-10 rounded-3xl opacity-0 blur-xl transition-all duration-500 group-hover:opacity-10" />
 
       <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
-        <div
-          className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20"
-        >
+        <div className="bg-primary shadow-primary/20 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg">
           <feature.icon className="h-6 w-6" strokeWidth={1.5} />
         </div>
 
-        <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-primary/70">
+        <span className="text-primary/70 mb-1.5 block text-[10px] font-bold tracking-wider uppercase">
           {feature.category}
         </span>
         <h3 className="mb-2 text-lg font-bold tracking-tight text-zinc-900">
@@ -108,8 +105,11 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
         </p>
       </div>
 
-      <div className="relative z-10 mt-8" style={{ transform: "translateZ(30px)" }}>
-        <div className="h-[2px] w-12 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full group-hover:bg-primary" />
+      <div
+        className="relative z-10 mt-8"
+        style={{ transform: "translateZ(30px)" }}
+      >
+        <div className="group-hover:bg-primary h-[2px] w-12 rounded-full bg-zinc-200 transition-all duration-500 group-hover:w-full" />
       </div>
     </motion.div>
   );
@@ -117,7 +117,7 @@ const FeatureCard = ({ feature, index }: { feature: any; index: number }) => {
 
 export function WhyUsSection() {
   return (
-    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-16 md:px-12 md:py-20 lg:px-24 lg:py-24 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem]">
+    <section className="relative z-10 overflow-hidden rounded-t-[2.5rem] border-t border-black/5 bg-white px-6 py-16 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.15)] sm:rounded-t-[4rem] md:px-12 md:py-20 lg:px-24 lg:py-24">
       {/* Animated Background Blobs */}
       <motion.div
         animate={{
@@ -129,7 +129,7 @@ export function WhyUsSection() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[128px]"
+        className="bg-primary/10 pointer-events-none absolute top-0 -left-40 h-[500px] w-[500px] rounded-full blur-[128px]"
       />
       <motion.div
         animate={{
@@ -142,20 +142,24 @@ export function WhyUsSection() {
           ease: "easeInOut",
           delay: 1,
         }}
-        className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-dark/10 blur-[128px]"
+        className="bg-primary-dark/10 pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full blur-[128px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1800px]">
-        <Reveal className="mb-12 md:mb-14 text-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
-            Why Choose{" "}
+        <Reveal className="mb-12 text-center md:mb-14">
+          <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+            <CmsText>Why Choose</CmsText>
+            <CmsText> </CmsText>
             <span className="text-primary">
-              Casilica
+              <CmsText>Casilica</CmsText>
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-600">
-            Built on decades of engineering discipline, pioneering energy
-            efficiency, and a commitment to world-class manufacturing standards.
+            <CmsText>
+              Built on decades of engineering discipline, pioneering energy
+              efficiency, and a commitment to world-class manufacturing
+              standards.
+            </CmsText>
           </p>
         </Reveal>
 

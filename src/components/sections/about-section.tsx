@@ -1,8 +1,12 @@
 "use client";
 
-import Image from "next/image";
+
+
+
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+
 
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
@@ -34,13 +38,15 @@ export function AboutSection() {
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <Reveal delay={0.1}>
             <h2 className="mb-5 text-3xl leading-[1.15] font-black tracking-tight text-white [text-shadow:_0_2px_16px_rgba(0,0,0,0.85)] sm:text-4xl lg:text-5xl">
-              Engineered for Efficiency, Built for Climate Reliability
+              <CmsText>
+                Engineered for Efficiency, Built for Climate Reliability
+              </CmsText>
             </h2>
           </Reveal>
 
           <Reveal delay={0.2}>
             <p className="mb-8 max-w-3xl text-base leading-relaxed font-bold text-zinc-100 [text-shadow:_0_2px_12px_rgba(0,0,0,0.85)] sm:text-lg">
-              {siteConfig.about}
+              <CmsText>{siteConfig.about}</CmsText>
             </p>
           </Reveal>
 
@@ -49,7 +55,9 @@ export function AboutSection() {
               href="/about"
               className="group bg-primary hover:bg-primary-hover inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-bold text-white shadow-xl transition-all duration-300 hover:scale-[1.02] sm:text-base"
             >
-              <span>Explore Our Engineering Heritage</span>
+              <span>
+                <CmsText>Explore Our Engineering Heritage</CmsText>
+              </span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </Reveal>

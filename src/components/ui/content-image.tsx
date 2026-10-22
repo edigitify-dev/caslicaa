@@ -1,4 +1,5 @@
-import Image, { type ImageProps } from "next/image";
+import { CmsImage as Image } from "@/components/cms/content";
+import { type ImageProps } from "next/image";
 
 /**
  * Drop-in replacement for next/image used for DB-backed content (products,
@@ -9,6 +10,7 @@ import Image, { type ImageProps } from "next/image";
  * and still get optimized normally.
  */
 export function ContentImage(props: ImageProps) {
-  const isRemote = typeof props.src === "string" && /^https?:\/\//.test(props.src);
+  const isRemote =
+    typeof props.src === "string" && /^https?:\/\//.test(props.src);
   return <Image {...props} unoptimized={isRemote || props.unoptimized} />;
 }

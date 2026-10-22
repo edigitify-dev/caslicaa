@@ -6,6 +6,7 @@ import {
   timestamp,
   json,
   varchar,
+  integer,
 } from "drizzle-orm/pg-core";
 
 // ─── Blogs ────────────────────────────────────────────────────────────────────
@@ -16,7 +17,9 @@ export const blogs = pgTable("blogs", {
   title: text("title").notNull(),
   excerpt: text("excerpt").notNull(),
   category: varchar("category", { length: 100 }).notNull(),
-  readTime: varchar("read_time", { length: 50 }).notNull().default("5 min read"),
+  readTime: varchar("read_time", { length: 50 })
+    .notNull()
+    .default("5 min read"),
   publishedAt: varchar("published_at", { length: 50 }).notNull(),
   featured: boolean("featured").default(false),
   authorName: varchar("author_name", { length: 255 }).notNull(),
@@ -60,7 +63,10 @@ export const jobs = pgTable("jobs", {
   location: varchar("location", { length: 255 }).notNull(),
   type: varchar("type", { length: 100 }).notNull().default("Full-time"),
   summary: text("summary").notNull(),
-  responsibilities: json("responsibilities").$type<string[]>().notNull().default([]),
+  responsibilities: json("responsibilities")
+    .$type<string[]>()
+    .notNull()
+    .default([]),
   requirements: json("requirements").$type<string[]>().notNull().default([]),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -93,7 +99,9 @@ export const caseStudies = pgTable("case_studies", {
     .default([]),
   testimonial: json("testimonial")
     .$type<{ quote: string; author: string; role?: string }>()
-    .$default(() => null as unknown as { quote: string; author: string; role?: string }),
+    .$default(
+      () => null as unknown as { quote: string; author: string; role?: string },
+    ),
   cta: text("cta").notNull().default("Request a Site Assessment"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -114,3 +122,16 @@ export const adminUsers = pgTable("admin_users", {
 
 export type AdminUser = typeof adminUsers.$inferSelect;
 export type NewAdminUser = typeof adminUsers.$inferInsert;
+
+// Drafts and published content are kept separate so saving never changes the live site.
+export const websitePages = pgTable("website_pages", {
+  id: varchar("id", { length: 255 }).primaryKey(),
+  draft: json("draft").$type<Record<string, string>>().notNull().default({}),
+  published: json("published")
+    .$type<Record<string, string>>()
+    .notNull()
+    .default({}),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  publishedAt: timestamp("published_at"),
+});

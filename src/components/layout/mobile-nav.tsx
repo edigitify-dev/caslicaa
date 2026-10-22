@@ -1,9 +1,13 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
@@ -83,7 +87,7 @@ export function MobileNav() {
                     onClick={() => setOpen(false)}
                     className="rounded-xl px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                   >
-                    {item.label}
+                    <CmsText>{item.label}</CmsText>
                   </Link>
                 );
               }
@@ -100,7 +104,7 @@ export function MobileNav() {
                       onClick={() => setOpen(false)}
                       className="hover:text-primary-light transition-colors"
                     >
-                      {item.label}
+                      <CmsText>{item.label}</CmsText>
                     </Link>
                     <button
                       type="button"
@@ -225,7 +229,7 @@ export function MobileNav() {
               onClick={() => setOpen(false)}
               className="text-primary-dark mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold shadow-sm transition-colors hover:bg-emerald-50"
             >
-              Get in Touch
+              <CmsText>Get in Touch</CmsText>
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </motion.div>

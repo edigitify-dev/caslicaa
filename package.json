@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "cms:manifest": "node --import tsx scripts/build-content-manifest.ts",
+    "cms:migrate": "node scripts/migrate-website-pages.mjs",
+    "cms:test": "node --import tsx --test scripts/cms-validation.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -41,6 +44,7 @@
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "packageManager": "bun@1.3.5"

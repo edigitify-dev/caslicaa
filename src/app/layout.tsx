@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 
 import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/config/site";
+import { WebsiteContentProvider } from "@/components/cms/content";
+import { getSafePublishedWebsiteContent } from "@/lib/cms";
 
 import "./globals.css";
 
@@ -58,14 +60,17 @@ export const viewport: Viewport = {
   themeColor: "#39ad48",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const content = await getSafePublishedWebsiteContent();
   return (
     <html
       lang="en"
       className={`${satoshi.variable} ${sourceSans3.variable} ${geistMono.variable} notranslate h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
-        <SiteShell>{children}</SiteShell>
+        <WebsiteContentProvider pages={content}>
+          <SiteShell>{children}</SiteShell>
+        </WebsiteContentProvider>
       </body>
     </html>
   );

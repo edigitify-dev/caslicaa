@@ -1,8 +1,12 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+
+
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight, Factory, ChevronRight } from "lucide-react";
@@ -119,7 +123,9 @@ export function Header() {
                 {isActive && (
                   <span className="bg-primary-light absolute bottom-1 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full" />
                 )}
-                <span className="relative">{item.label}</span>
+                <span className="relative">
+                  <CmsText>{item.label}</CmsText>
+                </span>
                 {children && (
                   <ChevronDown
                     aria-hidden="true"
@@ -196,7 +202,7 @@ export function Header() {
             href="/contact"
             className="group/contact text-primary-dark inline-flex h-10 items-center gap-2 rounded-full bg-white pr-2 pl-5 text-[13px] font-semibold whitespace-nowrap shadow-sm transition-all hover:bg-emerald-50 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            Get in touch
+            <CmsText>Get in touch</CmsText>
             <span className="bg-primary-dark flex h-6 w-6 items-center justify-center rounded-full text-white transition-transform duration-200 group-hover/contact:translate-x-0.5">
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
@@ -229,7 +235,7 @@ function ProductsMenu({
       <div className="grid grid-cols-12 gap-5 p-5">
         <div className="col-span-9">
           <p className="mb-2 px-2 text-xs font-semibold text-zinc-400">
-            Equipment & systems
+            <CmsText>Equipment & systems</CmsText>
           </p>
           <div className="grid grid-cols-2 gap-1">
             {items.map((child) => {
@@ -310,11 +316,11 @@ function ProductsMenu({
           </div>
           <div className="relative mt-3 border-t border-zinc-200 pt-3">
             <h4 className="line-clamp-1 text-sm font-bold text-zinc-900">
-              {preview.label}
+              <CmsText>{preview.label}</CmsText>
             </h4>
             {preview.description && (
               <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-zinc-500">
-                {preview.description}
+                <CmsText>{preview.description}</CmsText>
               </p>
             )}
           </div>
@@ -323,13 +329,15 @@ function ProductsMenu({
 
       <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50 px-7 py-3">
         <p className="text-xs text-zinc-500">
-          Not sure which system fits? Our engineers can size it for you.
+          <CmsText>
+            Not sure which system fits? Our engineers can size it for you.
+          </CmsText>
         </p>
         <Link
           href={allHref}
           className="text-primary hover:text-primary-hover flex items-center gap-1 text-xs font-semibold"
         >
-          View all products
+          <CmsText>View all products</CmsText>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
@@ -357,7 +365,7 @@ function IndustriesMenu({
         {/* Industries list */}
         <div className="col-span-4 border-r border-zinc-200/80 bg-zinc-50 p-2.5">
           <p className="mb-2 px-3 pt-1 text-xs font-semibold text-zinc-400">
-            Industries
+            <CmsText>Industries</CmsText>
           </p>
           <div className="custom-scrollbar flex max-h-[420px] flex-col gap-0.5 overflow-y-auto pr-1">
             {industries.map((ind) => {
@@ -387,7 +395,7 @@ function IndustriesMenu({
                     />
                   )}
                   <span className="relative truncate text-[13px] font-medium">
-                    {ind.title}
+                    <CmsText>{ind.title}</CmsText>
                   </span>
                   <ChevronRight
                     className={`relative h-3.5 w-3.5 shrink-0 transition-opacity ${
@@ -406,16 +414,17 @@ function IndustriesMenu({
         <div className="col-span-8 p-5">
           <div className="mb-3 flex items-baseline justify-between border-b border-zinc-100 pb-3">
             <h3 className="text-base font-bold text-zinc-900">
-              {activeInd.title}
+              <CmsText>{activeInd.title}</CmsText>
               <span className="ml-2 text-xs font-medium text-zinc-400">
-                {activeInd.subApplications.length} applications
+                <CmsText>{activeInd.subApplications.length}</CmsText>
+                <CmsText> applications</CmsText>
               </span>
             </h3>
             <Link
               href={`/industries#${activeInd.slug}`}
               className="text-primary hover:text-primary-hover flex items-center gap-1 text-xs font-semibold"
             >
-              View all
+              <CmsText>View all</CmsText>
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -428,7 +437,9 @@ function IndustriesMenu({
                 className="group/link hover:text-primary hover:bg-primary/5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-zinc-600 transition-colors"
               >
                 <span className="group-hover/link:bg-primary h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-300 transition-colors" />
-                <span className="line-clamp-2 leading-snug">{subApp}</span>
+                <span className="line-clamp-2 leading-snug">
+                  <CmsText>{subApp}</CmsText>
+                </span>
               </Link>
             ))}
           </div>
@@ -437,13 +448,15 @@ function IndustriesMenu({
 
       <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50 px-7 py-3">
         <p className="text-xs text-zinc-500">
-          Don&apos;t see your industry? We build custom systems.
+          <CmsText>
+            Don&apos;t see your industry? We build custom systems.
+          </CmsText>
         </p>
         <Link
           href={allHref}
           className="text-primary hover:text-primary-hover flex items-center gap-1 text-xs font-semibold"
         >
-          Browse all industries
+          <CmsText>Browse all industries</CmsText>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>

@@ -1,7 +1,12 @@
 "use client";
 
+
+
+
+
+import { CmsText, CmsAnchor, CmsLink as Link } from "@/components/cms/content";
 import { useState } from "react";
-import Link from "next/link";
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -56,14 +61,14 @@ export function ProductDetailView({
               className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-zinc-500"
             >
               <Link href="/" className={`hover:text-primary ${focus}`}>
-                Home
+                <CmsText>Home</CmsText>
               </Link>
               <ChevronRight
                 aria-hidden="true"
                 className="size-3 shrink-0 text-zinc-400"
               />
               <Link href="/products" className={`hover:text-primary ${focus}`}>
-                Products
+                <CmsText>Products</CmsText>
               </Link>
               <ChevronRight
                 aria-hidden="true"
@@ -73,7 +78,7 @@ export function ProductDetailView({
                 aria-current="page"
                 className="max-w-[65vw] text-zinc-700 sm:max-w-none"
               >
-                {product.title}
+                <CmsText>{product.title}</CmsText>
               </span>
             </nav>
             <Link
@@ -81,7 +86,7 @@ export function ProductDetailView({
               className={`hover:text-primary hidden min-h-9 items-center gap-2 text-xs text-zinc-500 transition-colors sm:inline-flex ${focus}`}
             >
               <ArrowLeft aria-hidden="true" className="size-3.5" />
-              All products
+              <CmsText>All products</CmsText>
             </Link>
           </div>
           <div className="grid items-start gap-9 pt-8 pb-12 md:gap-12 md:pt-10 md:pb-16 lg:grid-cols-[1.12fr_1fr] lg:gap-12 xl:gap-20">
@@ -90,28 +95,28 @@ export function ProductDetailView({
             </div>
             <div className="order-1 min-w-0 lg:order-2 lg:pt-2">
               <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                {product.category}
+                <CmsText>{product.category}</CmsText>
               </p>
               <h1 className="mt-5 text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[1.08] text-balance">
-                {product.title}
+                <CmsText>{product.title}</CmsText>
               </h1>
               <p className="mt-4 text-sm text-zinc-500">
-                {product.modelSeries}
+                <CmsText>{product.modelSeries}</CmsText>
               </p>
               <p className="mt-6 max-w-lg text-base leading-7 text-zinc-600 lg:text-lg lg:leading-8">
-                {product.subtitle}
+                <CmsText>{product.subtitle}</CmsText>
               </p>
               <p className="border-primary/35 text-primary-dark mt-5 border-l-2 pl-3 text-sm leading-6">
-                {product.dewPointRating}
+                <CmsText>{product.dewPointRating}</CmsText>
               </p>
               <dl className="mt-7 grid grid-cols-2 gap-5 border-y border-zinc-300/60 py-5 lg:mt-8 lg:py-6">
                 {product.specifications.slice(0, 2).map((spec) => (
                   <div key={spec.label} className="min-w-0">
                     <dt className="text-xs leading-5 text-zinc-500">
-                      {spec.label}
+                      <CmsText>{spec.label}</CmsText>
                     </dt>
                     <dd className="mt-2 text-base leading-6 font-medium text-zinc-800">
-                      {spec.value}
+                      <CmsText>{spec.value}</CmsText>
                     </dd>
                   </div>
                 ))}
@@ -122,22 +127,22 @@ export function ProductDetailView({
                   onClick={() => setEnquiryOpen(true)}
                   className={`bg-primary hover:bg-primary-dark inline-flex min-h-13 items-center justify-center gap-7 px-6 py-4 text-sm font-medium text-white transition-colors ${focus}`}
                 >
-                  Request a quote
+                  <CmsText>Request a quote</CmsText>
                   <ArrowUpRight aria-hidden="true" className="size-4" />
                 </button>
-                <a
+                <CmsAnchor
                   href="#specifications"
                   className={`hover:text-primary inline-flex min-h-11 items-center gap-3 text-sm text-zinc-700 transition-colors ${focus}`}
                 >
-                  View specifications
+                  <CmsText>View specifications</CmsText>
                   <ArrowRight aria-hidden="true" className="size-3.5" />
-                </a>
+                </CmsAnchor>
               </div>
               <Link
                 href="/tools"
                 className={`hover:text-primary mt-5 inline-flex min-h-10 items-center gap-2 text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors ${focus}`}
               >
-                Open psychrometric calculator
+                <CmsText>Open psychrometric calculator</CmsText>
                 <ArrowUpRight aria-hidden="true" className="size-3" />
               </Link>
             </div>
@@ -154,13 +159,13 @@ export function ProductDetailView({
             className={`grid ${sections.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}
           >
             {sections.map((section) => (
-              <a
+              <CmsAnchor
                 key={section.id}
                 href={`#${section.id}`}
                 className={`hover:border-primary hover:text-primary focus-visible:outline-primary flex min-h-12 min-w-0 items-center justify-center border-b-2 border-transparent px-2 py-3 text-center text-xs text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 sm:min-h-15 sm:text-sm`}
               >
-                {section.label}
-              </a>
+                <CmsText>{section.label}</CmsText>
+              </CmsAnchor>
             ))}
           </div>
         </div>
@@ -176,21 +181,21 @@ export function ProductDetailView({
         >
           <div>
             <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              The engineering
+              <CmsText>The engineering</CmsText>
             </p>
             <h2
               id="overview-heading"
               className="mt-4 max-w-xs text-3xl leading-[1.15] sm:text-4xl"
             >
-              A closer look.
+              <CmsText>A closer look.</CmsText>
             </h2>
           </div>
           <div className="min-w-0">
             <p className="max-w-3xl text-lg leading-8 text-zinc-800 sm:text-xl sm:leading-9">
-              {product.description}
+              <CmsText>{product.description}</CmsText>
             </p>
             <p className="mt-5 max-w-3xl text-base leading-8 text-zinc-500">
-              {product.overview}
+              <CmsText>{product.overview}</CmsText>
             </p>
             <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-12">
               {product.features.map((feature) => (
@@ -199,10 +204,10 @@ export function ProductDetailView({
                   className="border-t border-zinc-300 pt-5"
                 >
                   <h3 className="text-lg leading-snug tracking-tight text-zinc-900 sm:text-xl">
-                    {feature.title}
+                    <CmsText>{feature.title}</CmsText>
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-zinc-500">
-                    {feature.description}
+                    <CmsText>{feature.description}</CmsText>
                   </p>
                 </div>
               ))}
@@ -221,27 +226,30 @@ export function ProductDetailView({
         >
           <div>
             <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              Technical data
+              <CmsText>Technical data</CmsText>
             </p>
             <h2
               id="specifications-heading"
               className="mt-4 max-w-xs text-3xl leading-[1.15] sm:text-4xl"
             >
-              The details that matter.
+              <CmsText>The details that matter.</CmsText>
             </h2>
-            <p className="mt-5 text-sm text-zinc-500">{product.modelSeries}</p>
+            <p className="mt-5 text-sm text-zinc-500">
+              <CmsText>{product.modelSeries}</CmsText>
+            </p>
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
               className={`text-primary decoration-primary/30 hover:decoration-primary mt-6 inline-flex min-h-11 items-center gap-3 text-sm underline underline-offset-4 ${focus}`}
             >
-              Request a data sheet
+              <CmsText>Request a data sheet</CmsText>
               <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </button>
           </div>
           <table className="w-full table-fixed border-t border-zinc-400/60 text-left">
             <caption className="sr-only">
-              Technical specifications for {product.title}
+              <CmsText>Technical specifications for </CmsText>
+              <CmsText>{product.title}</CmsText>
             </caption>
             <tbody>
               {product.specifications.map((spec) => (
@@ -250,10 +258,10 @@ export function ProductDetailView({
                     scope="row"
                     className="w-[43%] py-5 pr-5 align-top text-[13px] leading-6 font-normal break-words text-zinc-500 sm:w-[42%] sm:pr-8 sm:text-sm"
                   >
-                    {spec.label}
+                    <CmsText>{spec.label}</CmsText>
                   </th>
                   <td className="py-5 align-top text-sm leading-6 font-medium break-words text-zinc-800 sm:text-base">
-                    {spec.value}
+                    <CmsText>{spec.value}</CmsText>
                   </td>
                 </tr>
               ))}
@@ -272,20 +280,20 @@ export function ProductDetailView({
             <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
               <div>
                 <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                  Built for real environments
+                  <CmsText>Built for real environments</CmsText>
                 </p>
                 <h2
                   id="applications-heading"
                   className="mt-4 text-3xl leading-[1.15] sm:text-4xl"
                 >
-                  Where it works.
+                  <CmsText>Where it works.</CmsText>
                 </h2>
               </div>
               <Link
                 href="/industries"
                 className={`hover:text-primary inline-flex min-h-11 items-center gap-3 text-sm text-zinc-500 ${focus}`}
               >
-                All industries
+                <CmsText>All industries</CmsText>
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
@@ -307,7 +315,7 @@ export function ProductDetailView({
                   </div>
                   <div className="flex items-start justify-between gap-5 border-b border-zinc-200 py-5">
                     <h3 className="group-hover:text-primary text-xl leading-snug tracking-tight text-zinc-800 transition-colors">
-                      {application.title}
+                      <CmsText>{application.title}</CmsText>
                     </h3>
                     <ArrowUpRight
                       aria-hidden="true"
@@ -315,7 +323,7 @@ export function ProductDetailView({
                     />
                   </div>
                   <p className="mt-3 text-xs text-zinc-500">
-                    Explore application
+                    <CmsText>Explore application</CmsText>
                   </p>
                 </Link>
               ))}
@@ -333,20 +341,20 @@ export function ProductDetailView({
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
             <div>
               <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                The wider range
+                <CmsText>The wider range</CmsText>
               </p>
               <h2
                 id="related-heading"
                 className="mt-4 text-3xl leading-[1.15] sm:text-4xl"
               >
-                Explore other equipment.
+                <CmsText>Explore other equipment.</CmsText>
               </h2>
             </div>
             <Link
               href="/products"
               className={`hover:text-primary inline-flex min-h-11 items-center gap-3 text-sm text-zinc-500 ${focus}`}
             >
-              View the collection
+              <CmsText>View the collection</CmsText>
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -358,7 +366,7 @@ export function ProductDetailView({
                 className={`group flex min-w-0 flex-col border-t border-zinc-300 ${focus}`}
               >
                 <p className="py-3.5 text-[10px] tracking-[0.13em] text-zinc-500 uppercase">
-                  {related.category}
+                  <CmsText>{related.category}</CmsText>
                 </p>
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#f3f4f0]">
                   <Image
@@ -370,14 +378,14 @@ export function ProductDetailView({
                   />
                 </div>
                 <h3 className="group-hover:text-primary mt-5 text-xl leading-snug tracking-tight transition-colors">
-                  {related.title}
+                  <CmsText>{related.title}</CmsText>
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-zinc-500">
-                  {related.subtitle}
+                  <CmsText>{related.subtitle}</CmsText>
                 </p>
                 <div className="mt-auto pt-6">
                   <span className="flex min-h-11 items-center justify-between gap-3 border-b border-zinc-200 pb-3 text-xs text-zinc-700">
-                    Explore product
+                    <CmsText>Explore product</CmsText>
                     <ArrowUpRight
                       aria-hidden="true"
                       className="text-primary size-3.5"
@@ -396,14 +404,17 @@ export function ProductDetailView({
         >
           <div>
             <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              Let’s work through your requirements
+              <CmsText>Let’s work through your requirements</CmsText>
             </p>
             <h2 className="mt-4 max-w-2xl text-3xl leading-[1.15] sm:text-4xl">
-              The right specification starts here.
+              <CmsText>The right specification starts here.</CmsText>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-zinc-500">
-              Tell us about your process, operating conditions, and available
-              space. Our engineers will help you select the right configuration.
+              <CmsText>
+                Tell us about your process, operating conditions, and available
+                space. Our engineers will help you select the right
+                configuration.
+              </CmsText>
             </p>
           </div>
           <button
@@ -411,7 +422,7 @@ export function ProductDetailView({
             onClick={() => setEnquiryOpen(true)}
             className={`bg-primary hover:bg-primary-dark inline-flex min-h-13 items-center justify-center gap-7 justify-self-start px-6 py-4 text-sm font-medium text-white transition-colors ${focus}`}
           >
-            Talk to an engineer
+            <CmsText>Talk to an engineer</CmsText>
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </button>
         </div>

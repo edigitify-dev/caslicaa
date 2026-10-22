@@ -1,7 +1,8 @@
 "use client";
 
+import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import React from "react";
-import Image from "next/image";
+
 import { Reveal } from "@/components/motion/reveal";
 
 const allClients = [
@@ -99,7 +100,8 @@ function MarqueeRow({
 export function ClientSection() {
   return (
     <section className="relative overflow-hidden bg-white py-14 md:py-16 lg:py-20">
-      <style>{`
+      <style>
+        {`
         @keyframes client-marquee-left {
           from { transform: translate3d(0, 0, 0); }
           to   { transform: translate3d(-50%, 0, 0); }
@@ -119,7 +121,8 @@ export function ClientSection() {
         @media (prefers-reduced-motion: reduce) {
           .client-marquee-track { animation: none; }
         }
-      `}</style>
+      `}
+      </style>
 
       {/* soft background wash (top-right), swap for a building image if you have one */}
       <div
@@ -146,19 +149,24 @@ export function ClientSection() {
               <div className="mb-5 flex items-center gap-4">
                 <span className="bg-primary h-px w-10" />
                 <span className="text-primary text-[11px] font-medium tracking-[0.25em] uppercase">
-                  Our Clients
+                  <CmsText>Our Clients</CmsText>
                 </span>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mb-5 text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-                Trusted across India&apos;s largest enterprises
+                <CmsText>
+                  Trusted across India&apos;s largest enterprises
+                </CmsText>
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="max-w-md text-sm leading-relaxed text-zinc-600 md:text-base">
-                From global banks to Fortune 500 manufacturers, enterprises rely
-                on us to deliver PAN-India climate control infrastructure.
+                <CmsText>
+                  From global banks to Fortune 500 manufacturers, enterprises
+                  rely on us to deliver PAN-India climate control
+                  infrastructure.
+                </CmsText>
               </p>
             </Reveal>
           </div>
@@ -167,16 +175,20 @@ export function ClientSection() {
             <div className="flex items-center gap-8 md:gap-12 lg:pr-4">
               <div>
                 <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
-                  2,300+
+                  <CmsText>2,300+</CmsText>
                 </div>
-                <div className="text-sm text-zinc-500">Enterprises served</div>
+                <div className="text-sm text-zinc-500">
+                  <CmsText>Enterprises served</CmsText>
+                </div>
               </div>
               <div className="h-14 w-px bg-zinc-200" />
               <div>
                 <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
-                  250+
+                  <CmsText>250+</CmsText>
                 </div>
-                <div className="text-sm text-zinc-500">Technology experts</div>
+                <div className="text-sm text-zinc-500">
+                  <CmsText>Technology experts</CmsText>
+                </div>
               </div>
             </div>
           </Reveal>

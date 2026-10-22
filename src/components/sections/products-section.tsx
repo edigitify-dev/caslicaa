@@ -1,9 +1,13 @@
 "use client";
 
+
+
+
+import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
-import Image from "next/image";
+
 
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
@@ -13,67 +17,91 @@ export function ProductsSection() {
   const [showAll, setShowAll] = useState(false);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start start", "end end"],
   });
 
-  const displayedProducts = showAll ? siteConfig.products : siteConfig.products.slice(0, 4);
+  const displayedProducts = showAll
+    ? siteConfig.products
+    : siteConfig.products.slice(0, 4);
 
   return (
-    <section id="products" className="relative border-t py-16 md:py-20 lg:py-24" style={{ background: "var(--crystal-50)", borderColor: "var(--crystal-200)" }} ref={containerRef}>
-      
+    <section
+      id="products"
+      className="relative border-t py-16 md:py-20 lg:py-24"
+      style={{
+        background: "var(--crystal-50)",
+        borderColor: "var(--crystal-200)",
+      }}
+      ref={containerRef}
+    >
       {/* Background Decor */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute left-[5%] top-[10%] h-[800px] w-[800px] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute right-[5%] bottom-[10%] h-[600px] w-[600px] rounded-full bg-primary-light/5 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="bg-primary/5 absolute top-[10%] left-[5%] h-[800px] w-[800px] rounded-full blur-[120px]" />
+        <div className="bg-primary-light/5 absolute right-[5%] bottom-[10%] h-[600px] w-[600px] rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-        
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 relative items-start">
-          
+        <div className="relative flex flex-col items-start gap-10 lg:flex-row lg:gap-16">
           {/* Sticky Left Column */}
-          <div className="w-full lg:w-[40%] lg:sticky lg:top-32 shrink-0 z-20">
+          <div className="z-20 w-full shrink-0 lg:sticky lg:top-32 lg:w-[40%]">
             <Reveal>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
-                Engineered <br className="hidden lg:block"/><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Solutions</span>
+              <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+                <CmsText>Engineered </CmsText>
+                <br className="hidden lg:block" />
+                <span className="from-primary to-primary-light bg-gradient-to-r bg-clip-text text-transparent">
+                  <CmsText>Solutions</CmsText>
+                </span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.2} className="mt-6 max-w-md">
-               <p className="text-base lg:text-lg text-zinc-600 font-medium leading-relaxed">
-                Explore our comprehensive range of customized climate control equipment, engineered for maximum efficiency and precision.
+              <p className="text-base leading-relaxed font-medium text-zinc-600 lg:text-lg">
+                <CmsText>
+                  Explore our comprehensive range of customized climate control
+                  equipment, engineered for maximum efficiency and precision.
+                </CmsText>
               </p>
             </Reveal>
 
             {/* Custom Progress Indicator for the side */}
-            <div className="hidden lg:block mt-10">
-              <div className="h-[250px] w-1.5 bg-zinc-200/80 rounded-full relative overflow-hidden shadow-inner">
-                <motion.div 
-                  className="absolute top-0 left-0 w-full bg-gradient-to-b from-primary to-primary-light rounded-full shadow-[0_0_15px_rgba(49,103,91,0.5)]"
-                  style={{ height: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
+            <div className="mt-10 hidden lg:block">
+              <div className="relative h-[250px] w-1.5 overflow-hidden rounded-full bg-zinc-200/80 shadow-inner">
+                <motion.div
+                  className="from-primary to-primary-light absolute top-0 left-0 w-full rounded-full bg-gradient-to-b shadow-[0_0_15px_rgba(49,103,91,0.5)]"
+                  style={{
+                    height: useTransform(
+                      scrollYProgress,
+                      [0, 1],
+                      ["0%", "100%"],
+                    ),
+                  }}
                 />
               </div>
             </div>
           </div>
 
           {/* Scrolling Right Column (Cards) */}
-          <div className="w-full lg:w-[60%] flex flex-col gap-8 lg:gap-12 relative z-10 pb-12">
+          <div className="relative z-10 flex w-full flex-col gap-8 pb-12 lg:w-[60%] lg:gap-12">
             {displayedProducts.map((product, index) => (
-              <ProductCard 
-                key={product.title} 
-                product={product} 
-                index={index} 
+              <ProductCard
+                key={product.title}
+                product={product}
+                index={index}
               />
             ))}
 
             {/* View More Button */}
             {siteConfig.products.length > 4 && (
-              <div className="flex justify-center mt-4">
+              <div className="mt-4 flex justify-center">
                 <button
                   onClick={() => setShowAll(!showAll)}
-                  className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-6 py-3 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
+                  className="group border-primary/20 text-primary hover:bg-primary hover:shadow-primary/25 inline-flex items-center gap-2 rounded-full border bg-white px-6 py-3 text-sm font-bold shadow-sm transition-all duration-300 hover:scale-105 hover:text-white hover:shadow-lg"
                 >
-                  <span>{showAll ? "View Less" : "View All Products"}</span>
+                  <span>
+                    <CmsText>
+                      {showAll ? "View Less" : "View All Products"}
+                    </CmsText>
+                  </span>
                   {showAll ? (
                     <ChevronUp className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-1" />
                   ) : (
@@ -83,7 +111,6 @@ export function ProductsSection() {
               </div>
             )}
           </div>
-
         </div>
       </div>
     </section>
@@ -92,46 +119,55 @@ export function ProductsSection() {
 
 function ProductCard({ product, index }: any) {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 150, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-150px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 hover:-translate-y-2"
-      style={{ background: "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)", borderColor: "var(--crystal-200)" }}
+      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2"
+      style={{
+        background:
+          "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)",
+        borderColor: "var(--crystal-200)",
+      }}
     >
       {/* Content Top */}
-      <div className="p-6 lg:p-8 pb-4 lg:pb-4 relative z-10">
-        <div className="flex items-center justify-between mb-4">
-          <span className="rounded-md bg-zinc-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-primary border border-zinc-200/60">
+      <div className="relative z-10 p-6 pb-4 lg:p-8 lg:pb-4">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="text-primary rounded-md border border-zinc-200/60 bg-zinc-100 px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase">
             {product.category}
           </span>
-          <div className="text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 group-hover:text-primary/20 select-none pointer-events-none font-mono">
-            0{index + 1}
+          <div className="group-hover:text-primary/20 pointer-events-none font-mono text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 select-none">
+            <CmsText>0</CmsText>
+            {index + 1}
           </div>
         </div>
 
-        <h3 className="text-xl lg:text-2xl font-bold tracking-tight text-zinc-900 leading-tight">
+        <h3 className="text-xl leading-tight font-bold tracking-tight text-zinc-900 lg:text-2xl">
           {product.title}
         </h3>
-        <p className="mt-3 text-sm lg:text-base leading-relaxed text-zinc-600">
+        <p className="mt-3 text-sm leading-relaxed text-zinc-600 lg:text-base">
           {product.description}
         </p>
 
-        <div className="mt-6 flex items-center gap-2 text-sm font-bold text-primary transition-colors">
+        <div className="text-primary mt-6 flex items-center gap-2 text-sm font-bold transition-colors">
           <span className="relative overflow-hidden">
-            <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Ask about this</span>
-            <span className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-primary-light">Ask about this</span>
+            <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">
+              <CmsText>Ask about this</CmsText>
+            </span>
+            <span className="text-primary-light absolute top-0 left-0 inline-block translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+              <CmsText>Ask about this</CmsText>
+            </span>
           </span>
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary-light" />
+          <ArrowUpRight className="group-hover:text-primary-light h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
         </div>
       </div>
 
       {/* Image Bottom */}
-      <div className="relative h-48 lg:h-64 w-full bg-zinc-50 border-t border-zinc-100 overflow-hidden group-hover:bg-zinc-100 transition-colors duration-500 flex items-center justify-center p-6">
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-t border-zinc-100 bg-zinc-50 p-6 transition-colors duration-500 group-hover:bg-zinc-100 lg:h-64">
         {product.image && (
-          <div className="relative w-full h-full z-10 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-4">
-            <Image 
+          <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
+            <Image
               src={product.image}
               alt={product.title}
               fill
@@ -141,9 +177,9 @@ function ProductCard({ product, index }: any) {
           </div>
         )}
       </div>
-      
+
       {/* Hover Gradient Overlay over the whole card */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-primary/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 mix-blend-multiply pointer-events-none z-20" />
+      <div className="to-primary/5 pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-transparent via-transparent opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-100" />
     </motion.div>
   );
 }

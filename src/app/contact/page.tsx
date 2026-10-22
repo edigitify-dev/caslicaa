@@ -1,3 +1,8 @@
+
+import { CmsText, CmsAnchor } from "@/components/cms/content";
+
+
+
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
@@ -36,7 +41,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
+      <section className="bg-primary-dark relative overflow-hidden border-b border-white/5 pt-24 pb-14 pb-16 md:pt-40 md:pb-20">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -53,25 +58,29 @@ export default function ContactPage() {
         />
 
         {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary-light/20 blur-[140px]" />
+        <div className="bg-primary/20 pointer-events-none absolute top-1/3 -left-40 h-[500px] w-[500px] rounded-full blur-[140px]" />
+        <div className="bg-primary-light/20 pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full blur-[140px]" />
 
         <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="max-w-3xl">
             <Reveal>
-              <div className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-primary-light">
-                GET IN TOUCH
+              <div className="text-primary-light mb-4 text-xs font-black tracking-[0.2em] uppercase">
+                <CmsText>GET IN TOUCH</CmsText>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                Let&apos;s talk about your humidity challenge.
+              <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <CmsText>
+                  Let&apos;s talk about your humidity challenge.
+                </CmsText>
               </h1>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-6 text-base lg:text-lg font-medium leading-relaxed text-zinc-400">
-                Share your RH target and load requirements. Our engineering
-                team responds directly, typically within one working day.
+              <p className="mt-6 text-base leading-relaxed font-medium text-zinc-400 lg:text-lg">
+                <CmsText>
+                  Share your RH target and load requirements. Our engineering
+                  team responds directly, typically within one working day.
+                </CmsText>
               </p>
             </Reveal>
           </div>
@@ -87,7 +96,7 @@ export default function ContactPage() {
               <Reveal>
                 <div className="rounded-[2rem] border border-black/5 bg-zinc-50 p-6 md:p-10">
                   <h2 className="mb-6 text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
-                    Send us a message
+                    <CmsText>Send us a message</CmsText>
                   </h2>
                   <ContactForm />
                 </div>
@@ -99,21 +108,23 @@ export default function ContactPage() {
               <Reveal delay={0.1}>
                 <div className="space-y-3">
                   {contactCards.map((card) => {
-                    const Wrapper = card.href ? "a" : "div";
+                    const Wrapper = card.href ? CmsAnchor : "div";
                     return (
                       <Wrapper
                         key={card.label}
                         {...(card.href ? { href: card.href } : {})}
-                        className="group flex items-center gap-4 rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg"
+                        className="group hover:border-primary/20 flex items-center gap-4 rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+                        <div className="bg-primary/10 text-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110">
                           <card.icon className="h-5 w-5" strokeWidth={1.75} />
                         </div>
                         <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                            {card.label}
+                          <div className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+                            <CmsText>{card.label}</CmsText>
                           </div>
-                          <div className="mt-0.5 text-sm font-bold text-zinc-900">{card.value}</div>
+                          <div className="mt-0.5 text-sm font-bold text-zinc-900">
+                            <CmsText>{card.value}</CmsText>
+                          </div>
                         </div>
                       </Wrapper>
                     );
@@ -123,9 +134,11 @@ export default function ContactPage() {
 
               <Reveal delay={0.2}>
                 <div className="mt-6 rounded-2xl border border-black/5 bg-zinc-50 p-6 md:p-7">
-                  <div className="mb-5 flex items-center gap-2 text-primary">
+                  <div className="text-primary mb-5 flex items-center gap-2">
                     <Clock className="h-4 w-4" strokeWidth={2} />
-                    <span className="text-xs font-bold uppercase tracking-wider">What happens next</span>
+                    <span className="text-xs font-bold tracking-wider uppercase">
+                      <CmsText>What happens next</CmsText>
+                    </span>
                   </div>
                   <ol className="space-y-4">
                     {[
@@ -133,11 +146,14 @@ export default function ContactPage() {
                       "An engineer reaches out directly, typically within one working day.",
                       "We scope the right system, no generic quotes.",
                     ].map((step, index) => (
-                      <li key={step} className="flex items-start gap-3 text-sm font-medium leading-relaxed text-zinc-600">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                          {index + 1}
+                      <li
+                        key={step}
+                        className="flex items-start gap-3 text-sm leading-relaxed font-medium text-zinc-600"
+                      >
+                        <span className="bg-primary/10 text-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                          <CmsText>{index + 1}</CmsText>
                         </span>
-                        {step}
+                        <CmsText>{step}</CmsText>
                       </li>
                     ))}
                   </ol>

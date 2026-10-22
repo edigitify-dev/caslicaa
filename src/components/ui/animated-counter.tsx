@@ -8,6 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useContent } from "@/components/cms/content";
 
 export function AnimatedCounter({
   value,
@@ -16,6 +17,9 @@ export function AnimatedCounter({
   value: number;
   className?: string;
 }) {
+  const editableValue = useContent(String(value));
+  const parsedValue = Number(editableValue);
+  const targetValue = Number.isFinite(parsedValue) ? parsedValue : value;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const count = useMotionValue(0);
@@ -23,9 +27,12 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (!inView) return;
-    const controls = animate(count, value, { duration: 1.2, ease: "easeOut" });
+    const controls = animate(count, targetValue, {
+      duration: 1.2,
+      ease: "easeOut",
+    });
     return controls.stop;
-  }, [inView, value, count]);
+  }, [inView, targetValue, count]);
 
   return (
     <motion.span ref={ref} className={className}>

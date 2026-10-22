@@ -1,6 +1,5 @@
 import { getSession } from "@/lib/auth";
 import { AdminSidebar } from "@/components/admin/sidebar";
-import { siteConfig } from "@/config/site";
 
 export default async function AdminLayout({
   children,
@@ -19,8 +18,8 @@ export default async function AdminLayout({
 
       <AdminSidebar />
 
-      <main className="relative min-h-screen pl-72">
-        <div className="w-full px-8 py-8 lg:px-12">
+      <main className="relative min-h-screen lg:pl-72">
+        <div className="w-full px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
           <div className="pb-12">{children}</div>
         </div>
       </main>

@@ -1,5 +1,9 @@
 "use client";
 
+
+
+
+import { CmsText } from "@/components/cms/content";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
@@ -71,13 +75,17 @@ export function ProductGallery({
           </button>
         </div>
         <figcaption className="flex min-h-14 items-start justify-between gap-5 pt-4 text-xs leading-5 text-zinc-500">
-          <span id="product-image-caption">{active.caption}</span>
+          <span id="product-image-caption">
+            <CmsText>{active.caption}</CmsText>
+          </span>
           <span
             aria-label={`Image ${selected + 1} of ${images.length}`}
             className="shrink-0 text-[11px] text-zinc-400 tabular-nums"
           >
-            {String(selected + 1).padStart(2, "0")} /{" "}
-            {String(images.length).padStart(2, "0")}
+            <CmsText>{String(selected + 1).padStart(2, "0")}</CmsText>
+            <CmsText> /</CmsText>
+            <CmsText> </CmsText>
+            <CmsText>{String(images.length).padStart(2, "0")}</CmsText>
           </span>
         </figcaption>
       </figure>
@@ -132,7 +140,9 @@ export function ProductGallery({
         className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-[#101d18]/98 p-5 text-white backdrop:bg-[#101d18] open:flex open:flex-col sm:p-8 lg:px-14"
       >
         <div className="flex items-center justify-between gap-5 pb-5">
-          <p className="max-w-[80%] text-sm text-white/75">{title}</p>
+          <p className="max-w-[80%] text-sm text-white/75">
+            <CmsText>{title}</CmsText>
+          </p>
           <button
             autoFocus
             type="button"
@@ -170,10 +180,12 @@ export function ProductGallery({
             aria-atomic="true"
           >
             <p className="text-xs leading-5 text-white/75 sm:text-sm">
-              {active.caption}
+              <CmsText>{active.caption}</CmsText>
             </p>
             <p className="mt-1 text-[11px] text-white/45 tabular-nums">
-              {selected + 1} / {images.length}
+              <CmsText>{selected + 1}</CmsText>
+              <CmsText> / </CmsText>
+              <CmsText>{images.length}</CmsText>
             </p>
           </div>
           <button
