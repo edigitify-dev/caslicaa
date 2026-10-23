@@ -1,7 +1,4 @@
-
 import { CmsText, CmsImage as Image } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 
@@ -17,12 +14,11 @@ import {
   Layers,
   MapPin,
   ShieldCheck,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { AboutHero } from "@/components/sections/about-hero";
 import { ProductsCarousel } from "@/components/sections/products-carousel";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
@@ -90,100 +86,7 @@ const qualityGuarantees = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-zinc-900">
-      {/* Ultra-Clean Architectural Hero Section */}
-      <section className="relative border-b border-zinc-200 bg-white pt-24 pb-16 md:pt-36">
-        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          {/* Header & Subtitle Grid */}
-          <div className="grid grid-cols-1 items-end gap-8 border-b border-zinc-200 pb-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-                  <CmsText>Engineered for decades, not just dispatch.</CmsText>
-                </h1>
-              </Reveal>
-            </div>
-
-            <div className="lg:col-span-5">
-              <Reveal delay={0.1}>
-                <p className="text-base leading-relaxed font-medium text-zinc-600 md:text-lg">
-                  <CmsText>
-                    Casilica applies over four decades of group engineering
-                    heritage specifically to precision moisture control and
-                    desiccant dehumidification.
-                  </CmsText>
-                </p>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* Minimalist Live Impact Ticker Bar */}
-          <div className="my-10 grid grid-cols-2 gap-6 divide-y divide-zinc-200 rounded-2xl border-b border-zinc-200 bg-zinc-50/60 px-6 py-8 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-            <div className="py-2">
-              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
-                <AnimatedCounter value={12} />
-                <span className="text-primary">
-                  <CmsText>+ Years</CmsText>
-                </span>
-              </div>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                <CmsText>Dedicated Casilica Brand</CmsText>
-              </p>
-            </div>
-
-            <div className="py-2 sm:pl-6">
-              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
-                <AnimatedCounter value={40} />
-                <span className="text-primary">
-                  <CmsText>+ Years</CmsText>
-                </span>
-              </div>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                <CmsText>Group Engineering Heritage</CmsText>
-              </p>
-            </div>
-
-            <div className="py-2 lg:pl-6">
-              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
-                <AnimatedCounter value={2} />
-                <span className="text-zinc-900">
-                  <CmsText> Plants</CmsText>
-                </span>
-              </div>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                <CmsText>Pre-Engineered Facilities</CmsText>
-              </p>
-            </div>
-
-            <div className="py-2 lg:pl-6">
-              <div className="text-3xl font-bold tracking-tight text-zinc-900 lg:text-4xl">
-                <span>
-                  <CmsText>100%</CmsText>
-                </span>
-              </div>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                <CmsText>In-House Manufacturing</CmsText>
-              </p>
-            </div>
-          </div>
-
-          {/* Full-Width Panoramic Equipment Frame */}
-          <Reveal delay={0.15}>
-            <div className="relative aspect-[21/9] min-h-[320px] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-xl sm:min-h-[420px]">
-              <Image
-                src="/new/factory.png"
-                alt="Casilica Heavy Industrial Dehumidifier Unit Assembly"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1200px) 100vw, 1800px"
-              />
-              <div className="absolute top-4 left-4 rounded-full border border-zinc-200 bg-white/90 px-4 py-1.5 text-xs font-bold text-zinc-900 shadow-sm backdrop-blur-md sm:top-6 sm:left-6">
-                <CmsText>Delhi NCR Manufacturing Hub</CmsText>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <AboutHero />
 
       {/* 2. Products Showcase Carousel */}
       <ProductsCarousel />
@@ -283,7 +186,7 @@ export default function AboutPage() {
                   </div>
                   <span className="font-mono text-xs font-bold text-zinc-400">
                     <CmsText>P-0</CmsText>
-                    <CmsText>{idx + 1}</CmsText>
+                    {idx + 1}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-zinc-900">

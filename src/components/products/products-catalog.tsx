@@ -128,7 +128,7 @@ export function ProductsCatalog() {
             className="text-xs text-zinc-500"
           >
             <span className="font-medium text-zinc-800">
-              <CmsText>{String(filtered.length).padStart(2, "0")}</CmsText>
+              {String(filtered.length).padStart(2, "0")}
             </span>
             <CmsText> </CmsText>
             <CmsText>{filtered.length === 1 ? "product" : "products"}</CmsText>
@@ -258,7 +258,7 @@ function ProductCard({
           aria-hidden="true"
           className="font-mono text-[10px] text-zinc-400"
         >
-          <CmsText>{String(number).padStart(2, "0")}</CmsText>
+          {String(number).padStart(2, "0")}
         </span>
       </div>
       <Link

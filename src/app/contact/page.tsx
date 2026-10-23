@@ -151,7 +151,7 @@ export default function ContactPage() {
                         className="flex items-start gap-3 text-sm leading-relaxed font-medium text-zinc-600"
                       >
                         <span className="bg-primary/10 text-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold">
-                          <CmsText>{index + 1}</CmsText>
+                          {index + 1}
                         </span>
                         <CmsText>{step}</CmsText>
                       </li>

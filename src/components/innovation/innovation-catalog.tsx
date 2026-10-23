@@ -67,7 +67,7 @@ export function InnovationCatalog() {
                           : "bg-zinc-200 text-zinc-600"
                       }`}
                     >
-                      <CmsText>{count}</CmsText>
+                      {count}
                     </span>
                   </span>
                 </button>

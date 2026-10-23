@@ -162,7 +162,7 @@ export function Footer() {
           <div className="flex flex-col items-center justify-between border-t border-white/10 pt-6 text-xs font-medium text-zinc-500 md:flex-row">
             <p>
               <CmsText>&copy; </CmsText>
-              <CmsText>{new Date().getFullYear()}</CmsText>{" "}
+              {new Date().getFullYear()}{" "}
               <CmsText>{siteConfig.name}</CmsText>
               <CmsText>. All rights reserved.</CmsText>
             </p>

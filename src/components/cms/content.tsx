@@ -240,6 +240,10 @@ export function useContent(value: string, kind: ContentKind = "text") {
   return content[contentKey(value, kind)] ?? value;
 }
 
+export function useVisualEditing() {
+  return useContext(VisualContext).enabled;
+}
+
 export function CmsText({
   children,
 }: {

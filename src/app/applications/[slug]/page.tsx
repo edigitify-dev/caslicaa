@@ -200,9 +200,7 @@ export default async function ApplicationDetailPage({
                           className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                         >
                           <span className="bg-primary/10 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">
-                            <CmsText>
-                              {String(idx + 1).padStart(2, "0")}
-                            </CmsText>
+                            {String(idx + 1).padStart(2, "0")}
                           </span>
                           <p className="pt-0.5 text-base leading-relaxed font-semibold text-zinc-800">
                             <CmsText>{effect}</CmsText>

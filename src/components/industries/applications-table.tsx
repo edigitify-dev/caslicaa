@@ -120,7 +120,7 @@ export function ApplicationsTable() {
                         }`}
                       >
                         <CmsText>0</CmsText>
-                        <CmsText>{index + 1}</CmsText>
+                        {index + 1}
                       </span>
                       <span className="text-primary text-[11px] font-bold tracking-wider uppercase">
                         <CmsText>{app.category}</CmsText>
@@ -191,7 +191,7 @@ export function ApplicationsTable() {
                     {app.whereItShowsUp.length > 3 && (
                       <span className="py-0.5 text-[10px] font-bold text-zinc-400">
                         <CmsText>+</CmsText>
-                        <CmsText>{app.whereItShowsUp.length - 3}</CmsText>
+                        {app.whereItShowsUp.length - 3}
                         <CmsText> more</CmsText>
                       </span>
                     )}

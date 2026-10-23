@@ -50,6 +50,35 @@ test("only known fields and bounded strings can be saved", () => {
   assert.throws(() => validatePageValues(page, []));
 });
 
+test("statistic numbers, suffixes and card details are available to the editor", () => {
+  const expected: Record<string, string[]> = {
+    about: ["12", "40", "2", "100", "+", "%", "Years", "Plants", "In-house"],
+    home: ["12", "40", "+", "View All Products"],
+    sustainability: ["7", "4", "0", "%"],
+    innovation: ["All", "Up to 35% reduction in reactivation energy input"],
+    products: [
+      "All products",
+      "Refrigerant Dehumidifiers",
+      "VOC Abatement & Recovery",
+    ],
+    contact: ["Request a Quote", "Technical / Engineering Question"],
+    shared: ["©"],
+  };
+  for (const [id, values] of Object.entries(expected)) {
+    const page = (pages as WebsitePage[]).find((entry) => entry.id === id)!;
+    for (const value of values) {
+      const key = contentKey(value);
+      assert.ok(
+        page.fields.some((field) => field.key === key),
+        `${id}: ${value}`,
+      );
+      assert.deepEqual(validatePageValues(page, { [key]: "Updated copy" }), {
+        [key]: "Updated copy",
+      });
+    }
+  }
+});
+
 test("image and link fields reject executable and external protocol-relative URLs", () => {
   for (const url of [
     "javascript:alert(1)",

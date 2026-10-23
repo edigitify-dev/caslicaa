@@ -72,7 +72,7 @@ export default async function CaseStudiesPage() {
               <div className="flex divide-x divide-zinc-200 rounded-2xl border border-zinc-200 bg-zinc-50/70 shadow-xs">
                 <div className="px-6 py-4 text-center sm:text-left md:px-8 md:py-5">
                   <div className="text-2xl font-black text-zinc-900 lg:text-3xl">
-                    <CmsText>{caseStudies.length}</CmsText>
+                    {caseStudies.length}
                   </div>
                   <div className="mt-1 text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
                     <CmsText>Documented Installations</CmsText>

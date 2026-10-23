@@ -66,9 +66,7 @@ export default function ProductsPage() {
               <div className="mt-10 flex gap-8 border-t border-zinc-300/60 pt-5 sm:gap-12">
                 <p className="flex items-baseline gap-2.5">
                   <span className="text-2xl font-medium tracking-tight text-zinc-900">
-                    <CmsText>
-                      {String(siteConfig.products.length).padStart(2, "0")}
-                    </CmsText>
+                    {String(siteConfig.products.length).padStart(2, "0")}
                   </span>
                   <span className="text-xs text-zinc-500">
                     <CmsText>Product lines</CmsText>

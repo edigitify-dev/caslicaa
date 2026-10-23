@@ -151,7 +151,7 @@ export default async function CareersPage() {
                 <CmsText>OPEN POSITIONS</CmsText>
               </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                <CmsText>{jobOpenings.length}</CmsText>
+                {jobOpenings.length}
                 <CmsText> roles open right now.</CmsText>
               </h2>
             </div>

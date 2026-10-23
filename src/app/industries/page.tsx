@@ -105,7 +105,7 @@ export default function IndustriesPage() {
               </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 <CmsText>The </CmsText>
-                <CmsText>{applications.length}</CmsText>
+                {applications.length}
                 <CmsText> root-cause problems we design for.</CmsText>
               </h2>
             </div>

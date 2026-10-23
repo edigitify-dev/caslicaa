@@ -78,7 +78,7 @@ export default async function BlogPage() {
                 </div>
                 <div>
                   <div className="text-xl font-bold text-zinc-900">
-                    <CmsText>{blogPosts.length}</CmsText>
+                    {blogPosts.length}
                     <CmsText> Technical Guides</CmsText>
                   </div>
                   <div className="text-xs font-medium text-zinc-500">

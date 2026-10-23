@@ -416,7 +416,7 @@ function IndustriesMenu({
             <h3 className="text-base font-bold text-zinc-900">
               <CmsText>{activeInd.title}</CmsText>
               <span className="ml-2 text-xs font-medium text-zinc-400">
-                <CmsText>{activeInd.subApplications.length}</CmsText>
+                {activeInd.subApplications.length}
                 <CmsText> applications</CmsText>
               </span>
             </h3>

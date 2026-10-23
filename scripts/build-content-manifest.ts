@@ -12,7 +12,8 @@ import {
   type ContentKind,
   type WebsitePage,
 } from "../src/lib/cms-shared";
-import { detailedProducts } from "../src/config/products";
+import { detailedProducts, getRelatedProducts } from "../src/config/products";
+import { industries } from "../src/config/industries";
 import {
   applications,
   getAllSubApplicationSlugs,
@@ -32,7 +33,7 @@ const readable = (value: string) =>
     .replace(/\b\w/g, (c) => c.toUpperCase());
 const decode = (value: string) =>
   value.replace(
-    /&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,
+    /&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp|copy|ldquo|rdquo);/gi,
     (match, entity: string) => {
       if (entity.startsWith("#x"))
         return String.fromCodePoint(parseInt(entity.slice(2), 16));
@@ -47,18 +48,29 @@ const decode = (value: string) =>
             quot: '"',
             apos: "'",
             nbsp: " ",
+            copy: "©",
+            ldquo: "“",
+            rdquo: "”",
           } as Record<string, string>
         )[entity] ?? match
       );
     },
   );
 const textProperties =
-  /^(title|subtitle|description|summary|overview|label|text|value|name|email|phone|address|location|about|facility|alt|caption|eyebrow|headline|heading|quote|author|role|year|number|category|code|modelSeries|dewPointRating|intro|conclusion|content|challenge|solution|cta|excerpt|readTime|publishedAt|authorName|authorRole|bulletPoints|keyTakeaways|keyIssues|results|solutionDetails|whyItHappens|howWeAddressIt|whereItShowsUp|effectsOfUncontrolledHumidity|causesOfUncontrolledHumidity|generalRecommendation|subApplications|benefits|features|responsibilities|requirements)$/i;
+  /^(title|subtitle|description|summary|overview|label|text|value|unit|suffix|name|email|phone|address|location|about|facility|alt|caption|eyebrow|headline|heading|quote|author|role|year|number|category|status|stat|technicalNote|client|industry|department|type|callout|code|modelSeries|dewPointRating|intro|conclusion|content|challenge|solution|cta|excerpt|readTime|publishedAt|authorName|authorRole|bulletPoints|keyTakeaways|keyIssues|results|solutionDetails|whyItHappens|howWeAddressIt|whereItShowsUp|effectsOfUncontrolledHumidity|causesOfUncontrolledHumidity|generalRecommendation|subApplications|benefits|features|responsibilities|requirements)$/i;
 const files = new Map<
   string,
   { fields: ContentField[]; dependencies: string[] }
 >();
 const identifierCounts = new Map<string, Map<string, number>>();
+const generatedRoutes: Record<string, string[]> = {
+  "/products/": detailedProducts.map((item) => item.slug),
+  "/applications/": [
+    ...applications.map((item) => item.slug),
+    ...getAllSubApplicationSlugs(),
+  ],
+  "/industries/": industries.map((item) => item.slug),
+};
 function countsFor(source: ts.SourceFile) {
   const existing = identifierCounts.get(source.fileName);
   if (existing) return existing;
@@ -92,13 +104,7 @@ function scan(
   );
   function add(value: string, label: string, kind: ContentKind = "text") {
     const normalized = normalizeContent(value);
-    if (
-      !normalized ||
-      (kind === "text" &&
-        label !== "Statistic value" &&
-        /^(\W|\d{1,2})$/.test(normalized))
-    )
-      return;
+    if (!normalized) return;
     const key = contentKey(value, kind);
     fields.set(key, {
       key,
@@ -108,7 +114,91 @@ function scan(
       defaultValue: normalized,
     });
   }
+  // Follow constants used by rendered copy. Conditional labels, asserted
+  // lists and lookup maps otherwise disappear from the heuristic catalog.
+  function renderedValues(
+    node: ts.Node,
+    label: string,
+    kind: ContentKind = "text",
+    seen = new Set<ts.Node>(),
+  ) {
+    if (seen.has(node)) return;
+    seen.add(node);
+    const follow = (child: ts.Node) => renderedValues(child, label, kind, seen);
+    if (ts.isStringLiteralLike(node) || ts.isNumericLiteral(node)) {
+      add(node.text, label, kind);
+    } else if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node)) {
+      follow(node.expression);
+    } else if (ts.isConditionalExpression(node)) {
+      follow(node.whenTrue);
+      follow(node.whenFalse);
+    } else if (
+      ts.isBinaryExpression(node) &&
+      [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(
+        node.operatorToken.kind,
+      )
+    ) {
+      follow(node.left);
+      follow(node.right);
+    } else if (ts.isArrayLiteralExpression(node)) {
+      node.elements.forEach(follow);
+    } else if (ts.isObjectLiteralExpression(node)) {
+      for (const property of node.properties)
+        if (ts.isPropertyAssignment(property)) follow(property.initializer);
+    } else if (ts.isElementAccessExpression(node)) {
+      follow(node.expression);
+    } else if (
+      ts.isPropertyAccessExpression(node) &&
+      node.name.text === "length"
+    ) {
+      let symbol = checker.getSymbolAtLocation(node.expression);
+      if (symbol?.flags && symbol.flags & ts.SymbolFlags.Alias)
+        symbol = checker.getAliasedSymbol(symbol);
+      for (const declaration of symbol?.declarations ?? []) {
+        if (
+          !ts.isVariableDeclaration(declaration) &&
+          !ts.isPropertyAssignment(declaration)
+        )
+          continue;
+        let value = declaration.initializer;
+        while (
+          value &&
+          (ts.isAsExpression(value) || ts.isParenthesizedExpression(value))
+        )
+          value = value.expression;
+        if (
+          value &&
+          ts.isArrayLiteralExpression(value) &&
+          !value.elements.some(ts.isSpreadElement)
+        )
+          add(String(value.elements.length), "Statistic value");
+      }
+    } else if (ts.isIdentifier(node) || ts.isPropertyAccessExpression(node)) {
+      let symbol = checker.getSymbolAtLocation(node);
+      if (symbol?.flags && symbol.flags & ts.SymbolFlags.Alias)
+        symbol = checker.getAliasedSymbol(symbol);
+      for (const declaration of symbol?.declarations ?? [])
+        if (
+          (ts.isVariableDeclaration(declaration) ||
+            ts.isPropertyAssignment(declaration)) &&
+          declaration.initializer
+        )
+          follow(declaration.initializer);
+    }
+  }
   function visit(node: ts.Node) {
+    if (
+      ts.isPropertyAssignment(node) &&
+      node.name.getText(source) === "value" &&
+      ts.isNumericLiteral(node.initializer) &&
+      ts.isObjectLiteralExpression(node.parent) &&
+      node.parent.properties.some(
+        (property) =>
+          ts.isPropertyAssignment(property) &&
+          ["caption", "label"].includes(property.name.getText(source)),
+      )
+    )
+      add(node.initializer.text, "Statistic value");
     if (
       ts.isJsxElement(node) &&
       ["style", "script", "title"].includes(
@@ -154,16 +244,42 @@ function scan(
       }
     }
     if (
+      ts.isJsxExpression(node) &&
+      node.expression &&
+      ts.isJsxElement(node.parent) &&
+      node.parent.openingElement.tagName.getText(source) === "CmsText"
+    )
+      renderedValues(node.expression, "Text");
+    if (
       ts.isJsxAttribute(node) &&
       node.name.getText(source) === "value" &&
       ts.isJsxSelfClosingElement(node.parent.parent) &&
       node.parent.parent.tagName.getText(source) === "AnimatedCounter" &&
       node.initializer &&
       ts.isJsxExpression(node.initializer) &&
-      node.initializer.expression &&
-      ts.isNumericLiteral(node.initializer.expression)
+      node.initializer.expression
     )
-      add(node.initializer.expression.text, "Statistic value");
+      renderedValues(node.initializer.expression, "Statistic value");
+    if (
+      ts.isJsxAttribute(node) &&
+      node.name.getText(source) === "href" &&
+      node.initializer &&
+      ts.isJsxExpression(node.initializer) &&
+      node.initializer.expression &&
+      ts.isTemplateExpression(node.initializer.expression)
+    ) {
+      const prefix = node.initializer.expression.head.text;
+      const slugs =
+        prefix === "/applications/" &&
+        filename.endsWith("/app/applications/[slug]/page.tsx")
+          ? []
+          : prefix === "/applications/" &&
+              filename.includes("/components/sections/")
+            ? applications.map((item) => item.slug)
+            : (generatedRoutes[prefix] ?? []);
+      for (const slug of slugs)
+        add(`${prefix}${slug}`, "Link destination", "link");
+    }
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const parent = node.parent;
       if (ts.isJsxAttribute(parent)) {
@@ -187,6 +303,16 @@ function scan(
             ? property.name.getText(source)
             : "";
         if (
+          ts.isPropertyAssignment(parent) &&
+          /\.(png|jpg|jpeg|webp|svg|gif)(\?.*)?$/i.test(node.text)
+        )
+          add(node.text, "Image", "image");
+        else if (
+          ts.isArrayLiteralExpression(parent) &&
+          /\.(png|jpg|jpeg|webp|svg|gif)(\?.*)?$/i.test(node.text)
+        )
+          add(node.text, "Image", "image");
+        else if (
           /^(image|mainImage|heroImage|url|src)$/i.test(prop) &&
           /\.(png|jpg|jpeg|webp|svg|gif)(\?.*)?$/i.test(node.text)
         )
@@ -195,16 +321,23 @@ function scan(
         else if (textProperties.test(prop)) add(node.text, prop);
         else if (
           ts.isArrayLiteralExpression(parent) &&
-          parent.elements.every((element) => ts.isStringLiteral(element))
+          parent.elements.every(
+            (element) =>
+              ts.isStringLiteral(element) || ts.isSpreadElement(element),
+          )
         ) {
-          const owner = parent.parent;
+          let owner = parent.parent;
+          while (
+            ts.isAsExpression(owner) ||
+            ts.isParenthesizedExpression(owner)
+          )
+            owner = owner.parent;
           // Inline display lists, such as contact guidance and client names.
           if (
             ts.isJsxExpression(owner) ||
             ts.isCallExpression(owner) ||
             ts.isPropertyAccessExpression(owner) ||
             (ts.isVariableDeclaration(owner) &&
-              /^[A-Z_]+$/.test(owner.name.getText(source)) &&
               !/EASE/.test(owner.name.getText(source)))
           )
             add(node.text, "List item");
@@ -232,7 +365,11 @@ function scan(
               ts.TypeFlags.Null)
           ),
       );
-      if (isText && parentTag !== "CmsText") {
+      if (
+        isText &&
+        parentTag !== "CmsText" &&
+        !(ts.isStringLiteral(node.expression) && !node.expression.text.trim())
+      ) {
         edits.push({
           start: node.getStart(source),
           end: node.end,
@@ -601,6 +738,27 @@ for (const [configName, template, category] of [
         );
     }
     flatten(item);
+    if (configName === "products")
+      for (const related of getRelatedProducts(item.slug, 3)) {
+        for (const key of ["title", "subtitle", "category"] as const)
+          flatten(related[key], key, "Related equipment");
+        flatten(related.mainImage, "mainImage", "Related equipment");
+      }
+    else {
+      // These four related cards are rendered independently of the current
+      // application's details, including on generated sub-application pages.
+      for (const related of applications
+        .filter((entry) => entry.slug !== item.slug)
+        .slice(0, 4)) {
+        flatten(related.title, "title", "Related applications");
+        flatten(
+          `/applications/${related.slug}`,
+          "href",
+          "Related applications",
+        );
+      }
+      flatten(item.title.toLowerCase(), "title", "Risk introduction");
+    }
     pages.push({
       id: `${template}-${item.slug}`,
       title: item.title,

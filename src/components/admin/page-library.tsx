@@ -15,7 +15,6 @@ import {
   List,
   Search,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from "lucide-react";
 import type { WebsitePage } from "@/lib/cms-shared";
@@ -95,19 +94,14 @@ export function PageLibrary({
       <section className="relative overflow-hidden rounded-3xl bg-[#153e35] p-6 text-white sm:p-8">
         <div className="pointer-events-none absolute -top-24 -right-16 h-80 w-80 rounded-full border-[55px] border-white/5" />
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div className="flex gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-              <Sparkles className="h-5 w-5 text-emerald-200" />
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">
-                A little edit. A fresh impression.
-              </h2>
-              <p className="mt-2 max-w-md text-xs leading-6 text-emerald-100/65">
-                Choose a page below, make it yours, and preview the result. Save
-                a draft any time; publish to bring your changes to life.
-              </p>
-            </div>
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight">
+              A little edit. A fresh impression.
+            </h2>
+            <p className="mt-2 max-w-md text-xs leading-6 text-emerald-100/65">
+              Choose a page below, make it yours, and preview the result. Save
+              a draft any time; publish to bring your changes to life.
+            </p>
           </div>
           <div className="grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/5 py-5">
             {[

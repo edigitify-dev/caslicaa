@@ -82,10 +82,10 @@ export function ProductGallery({
             aria-label={`Image ${selected + 1} of ${images.length}`}
             className="shrink-0 text-[11px] text-zinc-400 tabular-nums"
           >
-            <CmsText>{String(selected + 1).padStart(2, "0")}</CmsText>
+            {String(selected + 1).padStart(2, "0")}
             <CmsText> /</CmsText>
             <CmsText> </CmsText>
-            <CmsText>{String(images.length).padStart(2, "0")}</CmsText>
+            {String(images.length).padStart(2, "0")}
           </span>
         </figcaption>
       </figure>
@@ -183,9 +183,9 @@ export function ProductGallery({
               <CmsText>{active.caption}</CmsText>
             </p>
             <p className="mt-1 text-[11px] text-white/45 tabular-nums">
-              <CmsText>{selected + 1}</CmsText>
+              {selected + 1}
               <CmsText> / </CmsText>
-              <CmsText>{images.length}</CmsText>
+              {images.length}
             </p>
           </div>
           <button

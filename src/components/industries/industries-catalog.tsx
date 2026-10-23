@@ -81,7 +81,7 @@ export function IndustriesCatalog() {
                     className={`ml-1.5 ${isActive ? "text-white/70" : "text-zinc-400"}`}
                   >
                     <CmsText>(</CmsText>
-                    <CmsText>{count}</CmsText>
+                    {count}
                     <CmsText>)</CmsText>
                   </span>
                 </span>
@@ -162,7 +162,7 @@ function IndustryCard({
         </div>
 
         <span className="hidden shrink-0 text-xs font-semibold text-zinc-400 md:inline-block">
-          <CmsText>{industry.subApplications.length}</CmsText>
+          {industry.subApplications.length}
           <CmsText> application</CmsText>
           <CmsText>{industry.subApplications.length === 1 ? "" : "s"}</CmsText>
         </span>

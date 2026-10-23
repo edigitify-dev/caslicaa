@@ -379,7 +379,7 @@ export function ApplicationsTabsSection() {
                       border: "1px solid var(--crystal-300)",
                     }}
                   >
-                    <CmsText>{relatedIndustries.length}</CmsText>{" "}
+                    {relatedIndustries.length}{" "}
                     <CmsText>
                       {relatedIndustries.length === 1
                         ? "industry"

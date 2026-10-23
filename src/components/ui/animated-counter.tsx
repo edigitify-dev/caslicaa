@@ -8,7 +8,11 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { useContent } from "@/components/cms/content";
+import {
+  CmsText,
+  useContent,
+  useVisualEditing,
+} from "@/components/cms/content";
 
 export function AnimatedCounter({
   value,
@@ -18,21 +22,30 @@ export function AnimatedCounter({
   className?: string;
 }) {
   const editableValue = useContent(String(value));
-  const parsedValue = Number(editableValue);
-  const targetValue = Number.isFinite(parsedValue) ? parsedValue : value;
+  const visual = useVisualEditing();
+  // Give the editor a stable original key and keep its text outside Motion's
+  // DOM updates. Saved copy (including decimals, commas or units) stays exact.
+  const showEditableText = visual || editableValue !== String(value);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => Math.round(latest));
 
   useEffect(() => {
-    if (!inView) return;
-    const controls = animate(count, targetValue, {
+    if (!inView || showEditableText) return;
+    const controls = animate(count, value, {
       duration: 1.2,
       ease: "easeOut",
     });
     return controls.stop;
-  }, [inView, targetValue, count]);
+  }, [inView, value, count, showEditableText]);
+
+  if (showEditableText)
+    return (
+      <span ref={ref} className={className}>
+        <CmsText>{value}</CmsText>
+      </span>
+    );
 
   return (
     <motion.span ref={ref} className={className}>
