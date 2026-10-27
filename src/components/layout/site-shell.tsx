@@ -24,7 +24,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SharedContentScope>
         <Header />
       </SharedContentScope>
-      <main className="flex min-h-screen flex-1 flex-col pt-[68px] md:pt-[72px]">
+      <main
+        className={`flex min-h-screen flex-1 flex-col ${
+          pathname === "/" ? "" : "pt-(--site-header-height)"
+        }`}
+      >
         {children}
       </main>
       <SharedContentScope>

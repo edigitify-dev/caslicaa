@@ -108,11 +108,11 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative flex min-h-[calc(100svh-68px)] w-full items-center overflow-hidden py-12 md:min-h-[calc(100svh-72px)] md:py-16"
+      className="bg-primary-dark relative flex min-h-svh w-full items-center overflow-hidden pt-[calc(var(--site-header-height)+3rem)] pb-12 md:pt-[calc(var(--site-header-height)+4rem)] md:pb-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         <motion.div
           key={slide.image}
           initial={{ opacity: 0 }}

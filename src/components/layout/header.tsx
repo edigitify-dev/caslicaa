@@ -52,7 +52,7 @@ export function Header() {
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
           ? "bg-primary-dark/85 h-[60px] border-white/10 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.6)] backdrop-blur-xl md:h-[64px]"
-          : "bg-primary-dark h-[68px] border-white/[0.08] md:h-[76px]"
+          : "bg-primary-dark h-(--site-header-height) border-white/[0.08]"
       }`}
     >
       <div className="relative mx-auto flex h-full w-full max-w-[1800px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8 2xl:gap-10 2xl:px-12">

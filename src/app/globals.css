@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --site-header-height: 68px;
 
   --font-body-family: var(--font-source-sans-3), Arial, Helvetica, sans-serif;
   --font-heading-family: var(--font-satoshi), var(--font-body-family);
@@ -18,6 +19,12 @@
   --crystal-100: #F2F4F7;   /* softest silver-gray */
   --crystal-200: #E8ECF1;   /* light-border gray */
   --crystal-300: #D8DDE6;   /* medium divider */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --site-header-height: 76px;
+  }
 }
 
 @theme inline {
