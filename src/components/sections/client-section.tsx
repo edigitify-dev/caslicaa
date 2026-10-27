@@ -158,14 +158,6 @@ export function ClientSection() {
       <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-24">
         <div className="mb-10 flex flex-col gap-8 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <Reveal>
-              <div className="mb-5 flex items-center gap-4">
-                <span className="bg-primary h-px w-10" />
-                <span className="text-primary text-[11px] font-medium tracking-[0.25em] uppercase">
-                  <CmsText>Our Clients</CmsText>
-                </span>
-              </div>
-            </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mb-5 text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
                 <CmsText>

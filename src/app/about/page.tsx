@@ -19,6 +19,7 @@ import {
 
 import { Reveal } from "@/components/motion/reveal";
 import { AboutHero } from "@/components/sections/about-hero";
+import { AboutGallery } from "@/components/sections/about-gallery";
 import { ProductsCarousel } from "@/components/sections/products-carousel";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
@@ -98,9 +99,6 @@ export default function AboutPage() {
             {/* Left Header */}
             <div className="lg:sticky lg:top-32 lg:col-span-5">
               <Reveal>
-                <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                  <CmsText>Engineering Timeline</CmsText>
-                </span>
                 <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
                   <CmsText>Evolution built on continuous discipline.</CmsText>
                 </h2>
@@ -158,9 +156,6 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="mb-12 max-w-3xl">
             <Reveal>
-              <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                <CmsText>Our Operating Ethos</CmsText>
-              </span>
               <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
                 <CmsText>Four principles guiding every unit we design.</CmsText>
               </h2>
@@ -206,9 +201,6 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="mb-12 max-w-3xl">
             <Reveal>
-              <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                <CmsText>Factory Infrastructure</CmsText>
-              </span>
               <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
                 <CmsText>Two pre-engineered plants in Delhi NCR.</CmsText>
               </h2>
@@ -232,12 +224,8 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold tracking-tight text-zinc-900">
-                  <CmsText>Heavy Structural Fabrication & Sheet Metal</CmsText>
+                  <CmsText>NCR Plant 1</CmsText>
                 </h3>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
-                  <MapPin className="text-primary h-3.5 w-3.5" />
-                  <CmsText> NCR Plant 1</CmsText>
-                </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
                 <CmsText>
@@ -260,12 +248,8 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold tracking-tight text-zinc-900">
-                  <CmsText>Rotor Integration & Psychrometric Testing</CmsText>
+                  <CmsText>NCR Plant 2</CmsText>
                 </h3>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 uppercase">
-                  <MapPin className="text-primary h-3.5 w-3.5" />
-                  <CmsText> NCR Plant 2</CmsText>
-                </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600">
                 <CmsText>
@@ -303,6 +287,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* 7. Gallery */}
+      <AboutGallery />
     </div>
   );
 }

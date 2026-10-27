@@ -1,11 +1,11 @@
 "use client";
 
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 import { useState } from "react";
-
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -57,26 +57,53 @@ const industryCardBackgrounds: Record<string, string> = {
 type IndustryExtras = { image?: string };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Industry card — fixed 240px height so the grid never reflows
+// Grid layout helper — splits n cards into rows of max 3 and returns a
+// 12-column span per card, so every row is fully filled (no empty space).
+//   1 → 12          2 → 6+6          3 → 4+4+4
+//   4 → 6+6 / 6+6   5 → 4+4+4 / 6+6  7 → 4+4+4 / 6+6 / 6+6
 // ─────────────────────────────────────────────────────────────────────────────
-function IndustryCard({ industry }: { industry: (typeof industries)[0] }) {
+function getGridLayout(n: number) {
+  const rows = Math.max(1, Math.ceil(n / 3));
+  const base = Math.floor(n / rows);
+  const extra = n % rows;
+  const spans: number[] = [];
+  for (let r = 0; r < rows; r++) {
+    const count = base + (r < extra ? 1 : 0);
+    for (let c = 0; c < count; c++) spans.push(12 / count);
+  }
+  return { rows, spans };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Industry card — fills its grid cell on sm+, fixed 240px height on mobile
+// ─────────────────────────────────────────────────────────────────────────────
+function IndustryCard({
+  industry,
+  span,
+}: {
+  industry: (typeof industries)[0];
+  span: number;
+}) {
   const extras = industry as typeof industry & IndustryExtras;
   const bg = industryCardBackgrounds[industry.slug] || extras.image;
 
   return (
     <Link
       href={`/industries/${industry.slug}`}
-      className={`group focus-visible:outline-primary relative flex h-60 overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 ${
+      className={`group focus-visible:outline-primary relative flex h-60 overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 sm:[grid-column:span_var(--span)] sm:h-full ${
         bg ? "border-transparent" : "hover:border-primary/20"
       }`}
       style={
-        bg
-          ? undefined
-          : {
-              background:
-                "linear-gradient(135deg,#ffffff 55%,var(--crystal-50) 100%)",
-              borderColor: "var(--crystal-200)",
-            }
+        {
+          "--span": span,
+          ...(bg
+            ? {}
+            : {
+                background:
+                  "linear-gradient(135deg,#ffffff 55%,var(--crystal-50) 100%)",
+                borderColor: "var(--crystal-200)",
+              }),
+        } as React.CSSProperties
       }
     >
       {/* Background */}
@@ -154,14 +181,6 @@ export function ApplicationsTabsSection() {
       <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
         {/* ── Section header ── */}
         <div className="mb-12 md:mb-16">
-          <Reveal>
-            <div className="mb-3 flex items-center gap-2.5">
-              <div className="bg-primary h-[3px] w-8 rounded-full" />
-              <span className="text-primary text-[11px] font-bold tracking-[0.22em] uppercase">
-                <CmsText>Industries</CmsText>
-              </span>
-            </div>
-          </Reveal>
           <Reveal delay={0.1}>
             <h2
               id="industries-heading"
@@ -425,13 +444,25 @@ export function ApplicationsTabsSection() {
                       </div>
                     </div>
                   ) : (
-                    <div
-                      className={`grid gap-4 ${relatedIndustries.length <= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}
-                    >
-                      {relatedIndustries.map((industry) => (
-                        <IndustryCard key={industry.slug} industry={industry} />
-                      ))}
-                    </div>
+                    (() => {
+                      const { rows, spans } = getGridLayout(
+                        relatedIndustries.length,
+                      );
+                      return (
+                        <div
+                          className="grid grid-cols-1 gap-4 sm:min-h-full sm:grid-cols-12 sm:[grid-template-rows:repeat(var(--rows),minmax(180px,1fr))]"
+                          style={{ "--rows": rows } as React.CSSProperties}
+                        >
+                          {relatedIndustries.map((industry, i) => (
+                            <IndustryCard
+                              key={industry.slug}
+                              industry={industry}
+                              span={spans[i]}
+                            />
+                          ))}
+                        </div>
+                      );
+                    })()
                   )}
                 </motion.div>
               </AnimatePresence>

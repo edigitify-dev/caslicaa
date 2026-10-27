@@ -94,9 +94,6 @@ export function ProductDetailView({
               <ProductGallery images={gallery} title={product.title} />
             </div>
             <div className="order-1 min-w-0 lg:order-2 lg:pt-2">
-              <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                <CmsText>{product.category}</CmsText>
-              </p>
               <h1 className="mt-5 text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[1.08] text-balance">
                 <CmsText>{product.title}</CmsText>
               </h1>
@@ -180,9 +177,6 @@ export function ProductDetailView({
           className={`${container} grid items-start gap-8 lg:grid-cols-[0.7fr_2fr] lg:gap-20`}
         >
           <div>
-            <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              <CmsText>The engineering</CmsText>
-            </p>
             <h2
               id="overview-heading"
               className="mt-4 max-w-xs text-3xl leading-[1.15] sm:text-4xl"
@@ -225,9 +219,6 @@ export function ProductDetailView({
           className={`${container} grid items-start gap-8 lg:grid-cols-[0.7fr_2fr] lg:gap-20`}
         >
           <div>
-            <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              <CmsText>Technical data</CmsText>
-            </p>
             <h2
               id="specifications-heading"
               className="mt-4 max-w-xs text-3xl leading-[1.15] sm:text-4xl"
@@ -279,9 +270,6 @@ export function ProductDetailView({
           <div className={container}>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
               <div>
-                <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                  <CmsText>Built for real environments</CmsText>
-                </p>
                 <h2
                   id="applications-heading"
                   className="mt-4 text-3xl leading-[1.15] sm:text-4xl"
@@ -340,9 +328,6 @@ export function ProductDetailView({
         <div className={container}>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
             <div>
-              <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-                <CmsText>The wider range</CmsText>
-              </p>
               <h2
                 id="related-heading"
                 className="mt-4 text-3xl leading-[1.15] sm:text-4xl"
@@ -403,9 +388,6 @@ export function ProductDetailView({
           className={`${container} grid items-center gap-7 md:grid-cols-[1fr_auto] md:gap-14`}
         >
           <div>
-            <p className="text-primary text-[10px] font-medium tracking-[0.17em] uppercase sm:text-[11px]">
-              <CmsText>Let’s work through your requirements</CmsText>
-            </p>
             <h2 className="mt-4 max-w-2xl text-3xl leading-[1.15] sm:text-4xl">
               <CmsText>The right specification starts here.</CmsText>
             </h2>

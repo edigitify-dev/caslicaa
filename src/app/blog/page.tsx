@@ -95,11 +95,6 @@ export default async function BlogPage() {
       {featuredPost && (
         <section className="border-b border-zinc-200 bg-zinc-50/70 py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="text-primary mb-4 text-xs font-bold tracking-wider uppercase">
-                <CmsText>Featured Engineering Analysis</CmsText>
-              </div>
-            </Reveal>
 
             <Reveal delay={0.05}>
               <div className="group hover:border-primary/40 relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl transition-all duration-500">

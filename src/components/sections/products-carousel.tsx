@@ -107,9 +107,6 @@ export function ProductsCarousel() {
                 </div>
 
                 {/* Product Info */}
-                <span className="text-primary block text-[10px] font-extrabold tracking-wider uppercase">
-                  <CmsText>{product.category}</CmsText>
-                </span>
                 <h3 className="group-hover:text-primary mt-1 line-clamp-1 text-base font-bold tracking-tight text-zinc-900 transition-colors">
                   <CmsText>{product.title}</CmsText>
                 </h3>

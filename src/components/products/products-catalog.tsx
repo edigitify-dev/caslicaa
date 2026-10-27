@@ -1,8 +1,5 @@
 "use client";
 
-
-
-
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import { useMemo, useState } from "react";
 
@@ -43,6 +40,16 @@ export function ProductsCatalog() {
     );
   }, [active, query]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      "Show All": siteConfig.products.length,
+    };
+    for (const product of siteConfig.products) {
+      counts[product.category] = (counts[product.category] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
+
   const resetFilters = () => {
     setActive("Show All");
     setQuery("");
@@ -50,27 +57,33 @@ export function ProductsCatalog() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
-      <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
+      {/* Heading + search */}
+      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div>
-          <p className="text-primary text-[11px] font-medium tracking-[0.16em] uppercase">
+          <p className="text-primary inline-flex items-center gap-2.5 text-sm font-medium">
+            <span
+              aria-hidden="true"
+              className="bg-primary size-1.5 rounded-full"
+            />
             <CmsText>Equipment, with purpose</CmsText>
           </p>
           <h2
             id="catalogue-heading"
-            className="mt-3 text-3xl font-medium tracking-[-0.045em] text-zinc-900 sm:text-4xl lg:text-[42px]"
+            className="mt-4 text-4xl font-medium tracking-[-0.05em] text-zinc-900 sm:text-5xl"
           >
             <CmsText>Explore our engineering.</CmsText>
           </h2>
-          <p className="mt-4 max-w-lg text-sm leading-7 text-zinc-500">
+          <p className="mt-4 max-w-lg text-base leading-7 text-zinc-500">
             <CmsText>
               Nine product lines. Each built to solve a specific air challenge.
             </CmsText>
           </p>
         </div>
-        <div className="relative w-full sm:w-64 lg:w-72">
+
+        <div className="relative w-full lg:w-80">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-zinc-400"
           />
           <input
             type="search"
@@ -78,14 +91,14 @@ export function ProductsCatalog() {
             placeholder="Find a product"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="focus:border-primary focus-visible:outline-primary h-12 w-full border-b border-zinc-300 bg-transparent pr-9 pl-7 text-sm text-zinc-800 transition-colors outline-none placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-search-cancel-button]:appearance-none"
+            className="focus:border-primary focus:ring-primary/15 h-12 w-full rounded-full border border-zinc-200 bg-zinc-50 pr-11 pl-11 text-sm text-zinc-800 transition-all outline-none placeholder:text-zinc-400 focus:bg-white focus:ring-4 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="hover:text-primary focus-visible:outline-primary absolute top-1/2 right-0 flex size-9 -translate-y-1/2 items-center justify-center text-zinc-500 focus-visible:outline-2"
+              className="hover:text-primary focus-visible:outline-primary absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 focus-visible:outline-2"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
@@ -93,10 +106,11 @@ export function ProductsCatalog() {
         </div>
       </div>
 
+      {/* Category filters */}
       <div
         role="group"
         aria-label="Filter products by category"
-        className="mt-9 grid grid-cols-2 border-t border-zinc-200 sm:mt-11 sm:grid-cols-4 xl:grid-cols-8"
+        className="-mx-5 mt-10 flex scrollbar-none gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
       >
         {siteConfig.productCategories.map((category) => {
           const isActive = active === category;
@@ -107,27 +121,42 @@ export function ProductsCatalog() {
               aria-pressed={isActive}
               aria-controls="product-results"
               onClick={() => setActive(category)}
-              className={`focus-visible:outline-primary relative flex min-h-14 min-w-0 items-center justify-between gap-2 border-b px-3 py-3 text-left text-[11px] transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-4 sm:text-xs lg:min-h-16 xl:px-3 2xl:px-4 ${isActive ? "border-primary text-primary-dark after:bg-primary bg-[#f1f4ef] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-px" : "hover:text-primary border-zinc-200 text-zinc-500 hover:bg-zinc-50"}`}
+              className={`focus-visible:outline-primary inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border py-2 pr-3 pl-4 text-sm whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isActive
+                  ? "border-[#152d26] bg-[#152d26] font-medium text-white shadow-[0_8px_20px_-10px] shadow-[#152d26]"
+                  : "hover:border-primary/50 hover:text-primary border-zinc-200 bg-white text-zinc-600"
+              }`}
             >
               <span>
                 <CmsText>
                   {category === "Show All" ? "All products" : category}
                 </CmsText>
               </span>
+              <span
+                aria-hidden="true"
+                className={`min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] leading-4 tabular-nums ${
+                  isActive
+                    ? "bg-white/15 text-white"
+                    : "bg-zinc-100 text-zinc-500"
+                }`}
+              >
+                {categoryCounts[category] ?? 0}
+              </span>
             </button>
           );
         })}
       </div>
 
+      {/* Results */}
       <div id="product-results" className="min-w-0">
-        <div className="flex min-h-20 flex-wrap items-center justify-between gap-x-5 gap-y-1 py-5 md:min-h-24">
+        <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-5 gap-y-1 py-5">
           <p
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            className="text-xs text-zinc-500"
+            className="text-sm text-zinc-500"
           >
-            <span className="font-medium text-zinc-800">
+            <span className="font-semibold text-zinc-900">
               {String(filtered.length).padStart(2, "0")}
             </span>
             <CmsText> </CmsText>
@@ -143,34 +172,37 @@ export function ProductsCatalog() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-primary focus-visible:outline-primary inline-flex min-h-9 items-center gap-2 text-xs hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="text-primary focus-visible:outline-primary hover:bg-primary/5 inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <CmsText>Reset filters</CmsText>
-              <X aria-hidden="true" className="size-3" />
+              <X aria-hidden="true" className="size-3.5" />
             </button>
           ) : (
-            <span className="hidden text-[11px] text-zinc-400 sm:block">
+            <span className="hidden text-xs text-zinc-400 sm:block">
               <CmsText>Designed around your process.</CmsText>
             </span>
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16 xl:gap-x-10">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {filtered.map((product) => (
             <ProductCard
               key={product.title}
               product={product}
-              number={siteConfig.products.indexOf(product) + 1}
               onAskAboutThis={() => openEnquiry(product.title)}
             />
           ))}
         </div>
+
         {filtered.length === 0 && (
-          <div className="border-y border-zinc-200 py-20 text-center">
-            <h3 className="text-xl font-medium tracking-tight text-zinc-800">
+          <div className="rounded-3xl border border-dashed border-zinc-300 bg-zinc-50/60 px-6 py-20 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-white text-zinc-400 shadow-sm ring-1 ring-zinc-200">
+              <Search aria-hidden="true" className="size-5" />
+            </div>
+            <h3 className="mt-5 text-xl font-medium tracking-tight text-zinc-800">
               <CmsText>No matching products</CmsText>
             </h3>
-            <p className="mt-3 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-500">
               <CmsText>
                 Try another search or explore the full collection.
               </CmsText>
@@ -178,7 +210,7 @@ export function ProductsCatalog() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-primary focus-visible:outline-primary mt-5 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="bg-primary hover:bg-primary-dark focus-visible:outline-primary mt-6 inline-flex min-h-11 items-center gap-3 rounded-full px-6 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <CmsText>View all products</CmsText>
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -187,30 +219,54 @@ export function ProductsCatalog() {
         )}
       </div>
 
-      <div className="mt-16 grid gap-8 border-t border-zinc-300 pt-10 md:mt-24 md:grid-cols-[1fr_auto] md:items-center md:gap-14 md:pt-12">
-        <div>
-          <p className="text-primary text-[11px] font-medium tracking-[0.14em] uppercase">
-            <CmsText>A conversation with our engineers</CmsText>
-          </p>
-          <h2 className="mt-3 max-w-2xl text-2xl leading-tight font-medium tracking-[-0.035em] text-zinc-900 sm:text-3xl">
-            <CmsText>Your process deserves the right system.</CmsText>
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-500">
-            <CmsText>
-              Share your humidity target, airflow, and space. We’ll help you
-              specify the equipment around it.
-            </CmsText>
-          </p>
+      {/* Closing call to action */}
+      <div className="relative isolate mt-20 overflow-hidden rounded-[28px] bg-[#152d26] px-6 py-12 text-white sm:px-10 md:mt-28 md:px-14 md:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage:
+              "radial-gradient(ellipse 70% 100% at 100% 0%, black 20%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 100% at 100% 0%, black 20%, transparent 75%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="bg-primary/30 pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full blur-3xl"
+        />
+
+        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center md:gap-14">
+          <div>
+            <p className="text-sm font-medium text-white/60">
+              <CmsText>A conversation with our engineers</CmsText>
+            </p>
+            <h2 className="mt-3 max-w-2xl text-3xl leading-[1.1] font-medium tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
+              <CmsText>Your process deserves the right system.</CmsText>
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/70">
+              <CmsText>
+                Share your humidity target, airflow, and space. We’ll help you
+                specify the equipment around it.
+              </CmsText>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openEnquiry()}
+            className="group inline-flex min-h-14 items-center justify-center gap-5 justify-self-start rounded-full bg-white py-3 pr-3 pl-7 text-sm font-medium text-[#152d26] transition-all hover:bg-[#eef3ec] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <CmsText>Discuss your project</CmsText>
+            <span className="bg-primary flex size-9 items-center justify-center rounded-full text-white transition-transform duration-300 motion-safe:group-hover:rotate-45">
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => openEnquiry()}
-          className="bg-primary hover:bg-primary-dark focus-visible:outline-primary inline-flex min-h-13 items-center justify-center gap-8 justify-self-start px-6 py-4 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <CmsText>Discuss your project</CmsText>
-          <ArrowUpRight aria-hidden="true" className="size-4" />
-        </button>
       </div>
+
       <EnquiryModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -238,36 +294,26 @@ function getProductSlug(title: string): string {
 
 function ProductCard({
   product,
-  number,
   onAskAboutThis,
 }: {
   product: CatalogProduct;
-  number: number;
   onAskAboutThis: () => void;
 }) {
   const productSlug = getProductSlug(product.title);
   const isPhotograph = product.image === "/products/5.png";
 
   return (
-    <article className="group flex min-w-0 flex-col border-t border-zinc-300">
-      <div className="flex items-center justify-between gap-4 py-3.5">
-        <span className="text-[10px] font-medium tracking-[0.13em] text-zinc-500 uppercase">
-          <CmsText>{product.category}</CmsText>
-        </span>
-        <span
-          aria-hidden="true"
-          className="font-mono text-[10px] text-zinc-400"
-        >
-          {String(number).padStart(2, "0")}
-        </span>
-      </div>
+    <article className="group hover:border-primary/30 flex min-w-0 flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 transition-all duration-300 hover:shadow-[0_24px_48px_-28px] hover:shadow-[#152d26]/40">
       <Link
         href={`/products/${productSlug}`}
         aria-label={`Explore ${product.title}`}
-        className="focus-visible:outline-primary relative block aspect-[4/3] overflow-hidden bg-[#f3f4f0] focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="focus-visible:outline-primary relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef1ea_75%)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
+        <span className="absolute top-3 left-3 z-10 rounded-full border border-zinc-200/80 bg-white/90 px-3 py-1 text-[11px] font-medium text-zinc-600 backdrop-blur">
+          <CmsText>{product.category}</CmsText>
+        </span>
         <div
-          className={`absolute transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035] ${isPhotograph ? "inset-0" : "inset-x-[9%] inset-y-[12%]"}`}
+          className={`absolute transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04] ${isPhotograph ? "inset-0" : "inset-x-[9%] inset-y-[12%]"}`}
         >
           <Image
             src={product.image}
@@ -278,39 +324,39 @@ function ProductCard({
           />
         </div>
       </Link>
-      <div className="flex flex-1 flex-col pt-5 md:pt-6">
-        <h3 className="text-xl leading-[1.3] font-medium tracking-[-0.035em] text-zinc-900 xl:text-[22px]">
+
+      <div className="flex flex-1 flex-col px-3 pt-6 pb-2">
+        <h3 className="text-xl leading-[1.25] font-medium tracking-[-0.03em] text-zinc-900 xl:text-[22px]">
           <Link
             href={`/products/${productSlug}`}
-            className="hover:text-primary focus-visible:outline-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="hover:text-primary focus-visible:outline-primary rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <CmsText>{displayTitles[productSlug] ?? product.title}</CmsText>
           </Link>
         </h3>
-        <p className="mt-3 text-[13px] leading-6 text-zinc-500">
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-zinc-500">
           <CmsText>{product.description}</CmsText>
         </p>
-        <div className="mt-auto pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-zinc-200 pb-2">
-            <Link
-              href={`/products/${productSlug}`}
-              className="hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center gap-3 text-xs font-medium text-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <CmsText>View specifications</CmsText>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-              />
-            </Link>
-            <button
-              type="button"
-              onClick={onAskAboutThis}
-              aria-label={`Enquire about ${product.title}`}
-              className="hover:text-primary hover:decoration-primary focus-visible:outline-primary min-h-11 text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <CmsText>Enquire</CmsText>
-            </button>
-          </div>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+          <Link
+            href={`/products/${productSlug}`}
+            className="bg-primary/8 text-primary-dark group-hover:bg-primary hover:bg-primary-dark focus-visible:outline-primary inline-flex min-h-11 items-center gap-2.5 rounded-full py-2 pr-3 pl-5 text-sm font-medium transition-colors group-hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <CmsText>View specifications</CmsText>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={onAskAboutThis}
+            aria-label={`Enquire about ${product.title}`}
+            className="hover:text-primary hover:decoration-primary focus-visible:outline-primary min-h-11 rounded px-2 text-sm text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <CmsText>Enquire</CmsText>
+          </button>
         </div>
       </div>
     </article>

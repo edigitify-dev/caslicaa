@@ -1,14 +1,14 @@
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
-
-
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 
 import type { Metadata } from "next";
 
+import { ArrowRight, Leaf } from "lucide-react";
 
-import { ArrowRight } from "lucide-react";
-
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { sdgGoals, sustainabilityPractices } from "@/config/sustainability";
 import { siteConfig } from "@/config/site";
@@ -19,7 +19,69 @@ export const metadata: Metadata = {
     "Efficiency is the sustainability strategy: how Casilica designs for the least energy per kilogram of moisture removed.",
 };
 
+type Practice = (typeof sustainabilityPractices)[number];
+
+/**
+ * One pill-shaped practice card.
+ * - `side` decides which edge the connector dot / curve sits on (desktop only)
+ * - `position` decides the curve direction for the left/right stacks
+ */
+function PracticeCard({
+  practice,
+  side,
+}: {
+  practice: Practice;
+  side?: "left" | "right";
+}) {
+  const Icon = practice.icon;
+
+  return (
+    <div className="group relative flex h-full items-center gap-4 rounded-3xl border border-zinc-100 bg-white px-5 py-5 shadow-[0_12px_40px_-14px_rgba(20,70,45,0.22)] transition-shadow duration-300 hover:shadow-[0_16px_48px_-12px_rgba(20,70,45,0.3)] sm:gap-5 sm:px-6 lg:h-[150px] lg:rounded-[2.5rem]">
+      {/* Icon */}
+      <div className="bg-primary/10 text-primary flex h-14 w-14 shrink-0 items-center justify-center rounded-full sm:h-16 sm:w-16">
+        <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.5} />
+      </div>
+
+      {/* Divider */}
+      <div className="hidden h-14 w-px shrink-0 bg-zinc-200 sm:block" />
+
+      {/* Copy */}
+      <div className="min-w-0 flex-1">
+        <h3 className="text-[15px] leading-snug font-semibold tracking-tight text-zinc-900 sm:text-base">
+          <CmsText>{practice.title}</CmsText>
+        </h3>
+        <p className="mt-1 text-[13px] leading-relaxed text-zinc-500 sm:text-sm lg:line-clamp-3">
+          <CmsText>{practice.description}</CmsText>
+        </p>
+      </div>
+
+      {/* Arrow button */}
+      {/* <span
+        aria-hidden
+        className="group-hover:bg-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-zinc-800 shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-colors duration-300 group-hover:text-white"
+      >
+        <ArrowRight className="h-4 w-4" />
+      </span> */}
+
+      {/* Connector dot (desktop only) */}
+      {side && (
+        <span
+          aria-hidden
+          className={`bg-primary pointer-events-none absolute top-1/2 hidden h-2 w-2 -translate-y-1/2 rounded-full lg:block ${
+            side === "left" ? "-right-1" : "-left-1"
+          }`}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function SustainabilityPage() {
+  // Layout order: 0–2 → left column, 3–5 → right column, 6 → bottom centre
+  const leftPractices = sustainabilityPractices.slice(0, 3);
+  const rightPractices = sustainabilityPractices.slice(3, 6);
+  const bottomPractice = sustainabilityPractices[6];
+
   return (
     <div className="min-h-screen bg-white text-zinc-900">
       {/* Editorial Hero Section */}
@@ -128,9 +190,6 @@ export default function SustainabilityPage() {
             {/* Right: Copy */}
             <div className="flex flex-col justify-center lg:col-span-6">
               <Reveal>
-                <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                  <CmsText>Our Philosophy</CmsText>
-                </span>
                 <h2 className="mt-2 text-2xl leading-snug font-bold tracking-tight text-zinc-900 sm:text-3xl">
                   <CmsText>
                     The most sustainable machine is the one that wastes nothing.
@@ -199,69 +258,169 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      {/* Section 2: Design Practices — Magazine Typographic Grid */}
-      <section className="border-b border-zinc-200 bg-zinc-50 py-16 md:py-24">
-        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          {/* Section Header */}
-          <div className="mb-16">
-            <Reveal>
-              <span className="text-primary text-xs font-bold tracking-widest uppercase">
-                <CmsText>How It Shows Up</CmsText>
-              </span>
-              <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-                <CmsText>Seven ways efficiency becomes sustainability.</CmsText>
-              </h2>
-            </Reveal>
-          </div>
+      {/* Section 2: Seven ways — radial infographic */}
+      <section className="relative overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white via-emerald-50/40 to-white py-16 md:py-24">
+        {/* Soft blurred leaf decorations (add images later) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <Image
+            src="/leaf-blur-top-left.png"
+            alt=""
+            width={520}
+            height={520}
+            className="absolute -top-10 -left-16 hidden w-[380px] opacity-70 sm:block"
+          />
+          <Image
+            src="/leaf-blur-top-right.png"
+            alt=""
+            width={520}
+            height={520}
+            className="absolute -top-10 -right-16 hidden w-[380px] opacity-70 sm:block"
+          />
+          <Image
+            src="/leaf-blur-bottom-left.png"
+            alt=""
+            width={520}
+            height={520}
+            className="absolute -bottom-16 -left-12 hidden w-[360px] opacity-80 sm:block"
+          />
+        </div>
 
-          {/* Typographic Grid */}
-          <div className="grid grid-cols-1 gap-px bg-zinc-200 md:grid-cols-2 lg:grid-cols-3">
-            {sustainabilityPractices.map((practice, i) => {
-              const isLast = i === sustainabilityPractices.length - 1;
-              const totalItems = sustainabilityPractices.length;
-              const cols = 3;
-              const remainder = totalItems % cols;
-              const spanFull = isLast && remainder === 1;
-              return (
-                <Reveal
-                  key={practice.number}
-                  className={spanFull ? "lg:col-span-3" : ""}
-                >
-                  <div className="group relative flex h-full flex-col gap-6 overflow-hidden bg-zinc-50 p-8 transition-colors duration-300 hover:bg-white md:p-10">
-                    {/* Giant decorative number */}
+        <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-16">
+          {/* Section Header */}
+          <Reveal>
+            <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+
+              <h2 className="mt-5 font-serif text-4xl leading-[1.05] font-medium tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
+                <CmsText>Seven ways efficiency</CmsText>
+                <br />
+                <span className="text-primary">
+                  <CmsText>becomes sustainability.</CmsText>
+                </span>
+              </h2>
+
+              <div className="mt-5 flex items-center gap-3">
+                <span className="bg-primary/50 h-px w-12" />
+                <Leaf className="text-primary h-4 w-4" strokeWidth={1.5} />
+                <span className="bg-primary/50 h-px w-12" />
+              </div>
+
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-zinc-500 sm:text-base">
+                <CmsText>
+                  Smarter systems. Lower emissions. A cleaner tomorrow — built
+                  into every step of what we do.
+                </CmsText>
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Infographic */}
+          <div className="relative mt-12 lg:mt-14 lg:h-[640px]">
+            {/* Connector lines — drawn on top of the illustration, each ending at its own point */}
+            <svg
+              aria-hidden
+              viewBox="0 0 560 640"
+              fill="none"
+              className="text-primary/70 pointer-events-none absolute top-0 left-1/2 z-20 hidden h-[640px] w-[560px] -translate-x-1/2 lg:block"
+            >
+              {/* Each line ends at its own point on the illustration */}
+              {/* left cards */}
+              <path
+                d="M0 75 C 90 75, 110 125, 175 195"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="175" cy="125" r="3" fill="currentColor" /> */}
+              <path
+                d="M0 245 C 60 245, 90 285, 135 285"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="135" cy="285" r="3" fill="currentColor" /> */}
+              <path
+                d="M0 415 C 100 415, 130 375, 195 325"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="195" cy="375" r="3" fill="currentColor" /> */}
+              {/* right cards */}
+              <path
+                d="M560 75 C 470 75, 450 110, 340 210"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="395" cy="110" r="3" fill="currentColor" /> */}
+              <path
+                d="M560 245 C 500 245, 480 215, 440 265"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="440" cy="215" r="3" fill="currentColor" /> */}
+              <path
+                d="M560 415 C 470 415, 440 355, 385 345"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="385" cy="355" r="3" fill="currentColor" /> */}
+              {/* bottom card */}
+              <path
+                d="M280 490 C 280 460, 300 440, 300 365"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* <circle cx="300" cy="415" r="3" fill="currentColor" /> */}
+            </svg>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)_minmax(0,1fr)] lg:gap-x-10">
+              {/* Left column */}
+              <div className="flex flex-col gap-5">
+                {leftPractices.map((practice, i) => (
+                  <Reveal key={practice.title} delay={i * 0.08}>
+                    <PracticeCard practice={practice} side="left" />
+                  </Reveal>
+                ))}
+              </div>
+
+              {/* Centre illustration */}
+              <Reveal className="relative z-10 order-first lg:order-none">
+                <div className="relative mx-auto aspect-square w-full max-w-[420px] lg:aspect-auto lg:h-[540px] lg:max-w-none">
+                  <Image
+                    src="/plant-illustration.png"
+                    alt="Casilica solar-powered, green-certified manufacturing plant"
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 1024px) 80vw, 480px"
+                  />
+                </div>
+              </Reveal>
+
+              {/* Right column */}
+              <div className="flex flex-col gap-5">
+                {rightPractices.map((practice, i) => (
+                  <Reveal key={practice.title} delay={i * 0.08}>
+                    <PracticeCard practice={practice} side="right" />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom centre card */}
+            {bottomPractice && (
+              <div className="mt-5 flex justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
+                <Reveal className="w-full max-w-[460px] lg:pointer-events-auto">
+                  <div className="relative h-full">
+                    <PracticeCard practice={bottomPractice} />
+                    {/* Vertical connector up to the illustration */}
+                    {/* <span
+                      aria-hidden
+                      className="bg-primary/70 pointer-events-none absolute bottom-full left-1/2 hidden h-6 w-px lg:block"
+                    /> */}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -top-4 -right-2 text-[9rem] leading-none font-black text-zinc-100 transition-colors duration-500 select-none group-hover:text-zinc-200"
-                    >
-                      <CmsText>{practice.number}</CmsText>
-                    </span>
-
-                    {/* Icon */}
-                    <div className="group-hover:border-primary/30 relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 group-hover:shadow-md">
-                      <practice.icon
-                        className="group-hover:text-primary h-5 w-5 text-zinc-700 transition-colors duration-300"
-                        strokeWidth={1.5}
-                      />
-                    </div>
-
-                    {/* Content */}
-                    <div className="relative z-10 mt-auto flex flex-col gap-2">
-                      <h3 className="group-hover:text-primary text-base leading-snug font-bold tracking-tight text-zinc-900 transition-colors duration-200">
-                        <CmsText>{practice.title}</CmsText>
-                      </h3>
-                      <p
-                        className={`text-sm leading-relaxed font-medium text-zinc-500 ${spanFull ? "lg:max-w-xl" : ""}`}
-                      >
-                        <CmsText>{practice.description}</CmsText>
-                      </p>
-                    </div>
-
-                    {/* Bottom accent line */}
-                    <div className="bg-primary absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-500 group-hover:w-full" />
+                      className="bg-primary pointer-events-none absolute top-0 left-1/2 hidden h-2 w-2 -translate-x-1/2 rounded-full lg:block"
+                    />
                   </div>
                 </Reveal>
-              );
-            })}
+              </div>
+            )}
           </div>
         </div>
       </section>

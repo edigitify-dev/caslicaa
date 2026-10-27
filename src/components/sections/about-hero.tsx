@@ -71,15 +71,6 @@ export function AboutHero() {
       />
 
       <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-        {/* Eyebrow */}
-        <Reveal>
-          <div className="mb-6 flex items-center gap-5">
-            <span className="bg-primary h-px w-14" />
-            <span className="text-primary text-xs font-semibold tracking-[0.3em] uppercase">
-              <CmsText>Our Legacy</CmsText>
-            </span>
-          </div>
-        </Reveal>
 
         {/* Heading + intro */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">

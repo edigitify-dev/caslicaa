@@ -360,9 +360,6 @@ export default async function ApplicationDetailPage({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="mb-12">
-                <span className="text-primary mb-2 block text-xs font-bold tracking-widest uppercase">
-                  <CmsText>Casilica Equipment Lineup</CmsText>
-                </span>
                 <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
                   <CmsText>Recommended Products For This Application</CmsText>
                 </h2>

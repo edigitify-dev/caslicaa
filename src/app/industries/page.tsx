@@ -100,9 +100,6 @@ export default function IndustriesPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-8 max-w-2xl md:mb-10">
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>Applications</CmsText>
-              </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 <CmsText>The </CmsText>
                 {applications.length}
@@ -121,9 +118,6 @@ export default function IndustriesPage() {
         <div className="mx-auto mb-8 max-w-[1800px] px-5 sm:px-6 md:mb-10 md:px-12 lg:px-24">
           <Reveal>
             <div className="max-w-2xl">
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>Industries</CmsText>
-              </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 <CmsText>Where each application shows up.</CmsText>
               </h2>

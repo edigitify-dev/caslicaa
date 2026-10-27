@@ -29,7 +29,8 @@ export const siteConfig = {
           label: "Desiccant Dehumidifier",
           href: "/products/desiccant-dehumidifiers",
           image: "/products/5.png",
-          description: "Ultra-low dew point rotor systems for pharma & dry rooms.",
+          description:
+            "Ultra-low dew point rotor systems for pharma & dry rooms.",
         },
         {
           label: "Refrigerant Dehumidifier – Ceiling & Floor",
@@ -95,25 +96,43 @@ export const siteConfig = {
       children: [
         { label: "Food Processing", href: "/industries#food-processing" },
         { label: "Pharmaceutical", href: "/industries#pharmaceutical" },
-        { label: "Lithium Battery Dry Rooms", href: "/industries#lithium-battery-dry-rooms" },
+        {
+          label: "Lithium Battery Dry Rooms",
+          href: "/industries#lithium-battery-dry-rooms",
+        },
         { label: "Automotive", href: "/industries#automotive" },
-        { label: "Electronics & Electrical", href: "/industries#electronics-electrical" },
-        { label: "IT, Data Centres & Telecom", href: "/industries#it-data-centres-telecom" },
+        {
+          label: "Electronics & Electrical",
+          href: "/industries#electronics-electrical",
+        },
+        {
+          label: "IT, Data Centres & Telecom",
+          href: "/industries#it-data-centres-telecom",
+        },
         { label: "Power", href: "/industries#power" },
         { label: "Leather & Garments", href: "/industries#leather-garments" },
         { label: "Aviation & Defence", href: "/industries#aviation-defence" },
-        { label: "Fertilizer & Chemicals", href: "/industries#fertilizer-chemicals" },
+        {
+          label: "Fertilizer & Chemicals",
+          href: "/industries#fertilizer-chemicals",
+        },
         { label: "Seed Storage", href: "/industries#seed-storage" },
         { label: "Ice Cream", href: "/industries#ice-cream" },
         { label: "Chocolate", href: "/industries#chocolate" },
         { label: "Spices", href: "/industries#spices" },
-        { label: "Submarine, Naval & Marine", href: "/industries#submarine-naval-marine" },
+        {
+          label: "Submarine, Naval & Marine",
+          href: "/industries#submarine-naval-marine",
+        },
         { label: "Tyre & Creel Room", href: "/industries#tyre-creel-room" },
-        { label: "Indoor Swimming Pools", href: "/industries#indoor-swimming-pools" },
+        {
+          label: "Indoor Swimming Pools",
+          href: "/industries#indoor-swimming-pools",
+        },
       ],
     },
     { label: "Case Studies", href: "/case-studies" },
-    { label: "Blog", href: "/blog" },
+    // { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
   ],
   productCategories: [

@@ -60,9 +60,6 @@ export function ApplicationsSection() {
         {/* Header */}
         <div className="mb-10 max-w-4xl md:mb-14">
           <Reveal>
-            <div className="text-primary mb-3 text-xs font-bold tracking-[0.2em] uppercase">
-              <CmsText>Applications</CmsText>
-            </div>
             <h2 className="mb-4 text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
               <CmsText>The root-cause problems we design for.</CmsText>
             </h2>

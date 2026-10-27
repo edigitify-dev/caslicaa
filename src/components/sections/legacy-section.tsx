@@ -119,14 +119,6 @@ export function LegacySection() {
         {/* Header */}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <Reveal>
-              <div className="mb-5 flex items-center gap-4">
-                <span className="bg-primary h-px w-8" />
-                <span className="text-primary text-xs font-semibold tracking-[0.25em] uppercase">
-                  <CmsText>Our Journey</CmsText>
-                </span>
-              </div>
-            </Reveal>
             <Reveal delay={0.1}>
               <h2 className="text-3xl leading-[1.15] font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
                 <CmsText>We&apos;re building a</CmsText>

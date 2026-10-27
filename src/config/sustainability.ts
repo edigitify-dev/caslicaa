@@ -41,14 +41,15 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
   {
     number: "03",
     title: "Heat recovery where it fits",
-    description: "Energy recovery options reduce the net load a system needs to condition air.",
+    description:
+      "Energy recovery options reduce the net load a system needs to condition air.",
     icon: Recycle,
   },
   {
     number: "04",
     title: "Lower carbon footprint by design",
     description:
-      "Every kilowatt-hour saved through efficient regeneration and right-sizing is a kilowatt-hour of emissions avoided downstream. Carbon reduction isn't a separate initiative for us, it's what efficient engineering already produces.",
+      "Every kilowatt-hour saved through efficient regeneration and right-sizing is a kilowatt-hour.",
     icon: Leaf,
   },
   {
@@ -61,13 +62,15 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
   {
     number: "06",
     title: "Solar-powered, green-certified plant",
-    description: "Our manufacturing facility runs on solar power and holds green building certification.",
+    description:
+      "Our manufacturing facility runs on solar power and holds green building certification.",
     icon: Sun,
   },
   {
     number: "07",
     title: "Rainwater harvesting",
-    description: "Water conservation is built into the plant, not bolted on after the fact.",
+    description:
+      "Water conservation is built into the plant, not bolted on after the fact.",
     icon: Droplets,
   },
 ];

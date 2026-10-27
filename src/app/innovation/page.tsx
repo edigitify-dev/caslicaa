@@ -52,9 +52,6 @@ export default function InnovationPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-12 max-w-none">
-              <span className="border-primary/20 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold tracking-wider uppercase">
-                <CmsText>Engineering Framework</CmsText>
-              </span>
               <h2 className="mt-4 text-xl leading-tight font-extrabold tracking-tight whitespace-nowrap text-zinc-900 sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
                 <CmsText>Four Pillars of Casilica Desiccant Efficiency</CmsText>
               </h2>

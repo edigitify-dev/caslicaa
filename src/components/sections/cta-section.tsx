@@ -1,9 +1,8 @@
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
-
-
-
-
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 
 import { ArrowUpRight } from "lucide-react";
 
@@ -54,7 +53,7 @@ export function CtaSection() {
               href="/contact"
               className="group inline-flex min-h-14 items-center gap-5 rounded-full bg-white py-2 pr-2 pl-6 text-sm font-semibold text-[#102c26] transition-colors hover:bg-[#e2eee7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <CmsText>Talk to an engineer</CmsText>
+              <CmsText>Explore the selection tool</CmsText>
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#102c26] text-white">
                 <ArrowUpRight
                   aria-hidden="true"
@@ -67,7 +66,7 @@ export function CtaSection() {
               href="https://casilica.com/casix/public/login"
               className="inline-flex min-h-11 items-center gap-2 border-b border-white/25 text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <CmsText>Explore the selection tool</CmsText>
+              <CmsText>Talk to an engineer</CmsText>
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>

@@ -113,9 +113,6 @@ export default async function CareersPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>WHY CASILICA</CmsText>
-              </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 <CmsText>Technical work, built for the long term.</CmsText>
               </h2>
@@ -147,9 +144,6 @@ export default async function CareersPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>OPEN POSITIONS</CmsText>
-              </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 {jobOpenings.length}
                 <CmsText> roles open right now.</CmsText>
@@ -198,9 +192,6 @@ export default async function CareersPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
-              <div className="text-primary mb-3 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>WHERE YOU&apos;D WORK</CmsText>
-              </div>
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 <CmsText>
                   Every open role sits within one of five functions.

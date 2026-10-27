@@ -1,12 +1,11 @@
-
-import { CmsText, CmsAnchor, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
-
-
-
-
+import {
+  CmsText,
+  CmsAnchor,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 
 import type { Metadata } from "next";
-
 
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 
@@ -19,109 +18,163 @@ export const metadata: Metadata = {
     "Explore Casilica's full range of engineered dehumidification, air handling, and heat recovery equipment.",
 };
 
+// Faint engineering-paper grid, faded out toward the edges.
+const gridBackground = {
+  backgroundImage:
+    "linear-gradient(to right, rgb(21 45 38 / 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgb(21 45 38 / 0.055) 1px, transparent 1px)",
+  backgroundSize: "56px 56px",
+  maskImage:
+    "radial-gradient(ellipse 80% 90% at 70% 40%, black 30%, transparent 85%)",
+  WebkitMaskImage:
+    "radial-gradient(ellipse 80% 90% at 70% 40%, black 30%, transparent 85%)",
+} as const;
+
 export default function ProductsPage() {
+  const productLines = String(siteConfig.products.length).padStart(2, "0");
+  const categories = String(siteConfig.productCategories.length - 1).padStart(
+    2,
+    "0",
+  );
+
   return (
     <>
-      <section className="overflow-hidden border-b border-zinc-200/80 bg-[#f5f6f2]">
+      <section className="relative isolate overflow-hidden border-b border-zinc-200/80 bg-[#f4f6f1]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={gridBackground}
+        />
+        <div
+          aria-hidden="true"
+          className="bg-primary/10 pointer-events-none absolute -top-40 -right-40 -z-10 size-[520px] rounded-full blur-3xl"
+        />
+
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-2 pt-7 text-xs text-zinc-500 md:pt-9"
           >
-            <Link href="/" className="hover:text-primary transition-colors">
+            <Link
+              href="/"
+              className="hover:text-primary rounded transition-colors"
+            >
               <CmsText>Home</CmsText>
             </Link>
-            <ChevronRight aria-hidden="true" className="size-3" />
-            <span aria-current="page" className="text-zinc-800">
+            <ChevronRight aria-hidden="true" className="size-3 text-zinc-400" />
+            <span aria-current="page" className="font-medium text-zinc-800">
               <CmsText>Products</CmsText>
             </span>
           </nav>
-          <div className="grid items-center gap-10 pt-10 pb-12 md:gap-12 md:pt-12 md:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+
+          <div className="grid items-center gap-12 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16 xl:gap-24">
             <div>
-              <p className="text-primary flex items-center gap-3 text-[10px] font-semibold tracking-[0.22em] uppercase sm:text-[11px]">
-                <span aria-hidden="true" className="bg-primary h-px w-7" />
+              <p className="text-primary border-primary/20 bg-primary/5 inline-flex items-center gap-2.5 rounded-full border py-1.5 pr-4 pl-3 text-xs font-medium">
+                <span
+                  aria-hidden="true"
+                  className="bg-primary size-1.5 rounded-full"
+                />
                 <CmsText>The Casilica collection</CmsText>
               </p>
-              <h1 className="mt-6 text-[clamp(2.75rem,4.8vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.055em] text-zinc-900">
+
+              <h1 className="mt-7 text-[clamp(3rem,5.4vw,5.25rem)] leading-[1.02] font-medium tracking-[-0.06em] text-balance text-zinc-900">
                 <CmsText>Precision air.</CmsText>
                 <br />
-                <span className="text-primary">
-                  <CmsText>Purpose-built.</CmsText>
-                </span>
+                <CmsText>Purpose-built.</CmsText>
               </h1>
-              <p className="mt-6 max-w-md text-sm leading-7 text-zinc-600 sm:text-base">
+
+              <p className="mt-7 max-w-[34rem] text-base leading-8 text-zinc-600 sm:text-lg">
                 <CmsText>
                   From precise humidity control to efficient air handling.
                   Discover equipment engineered around your process, your space,
                   and your performance goals.
                 </CmsText>
               </p>
-              <CmsAnchor
-                href="#catalogue"
-                className="bg-primary hover:bg-primary-dark focus-visible:outline-primary mt-8 inline-flex items-center gap-6 rounded-full px-6 py-3.5 text-sm font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                <CmsText>Explore the range</CmsText>
-                <ArrowDown aria-hidden="true" className="size-4" />
-              </CmsAnchor>
-              <div className="mt-10 flex gap-8 border-t border-zinc-300/60 pt-5 sm:gap-12">
-                <p className="flex items-baseline gap-2.5">
-                  <span className="text-2xl font-medium tracking-tight text-zinc-900">
-                    {String(siteConfig.products.length).padStart(2, "0")}
+
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <CmsAnchor
+                  href="#catalogue"
+                  className="bg-primary hover:bg-primary-dark focus-visible:outline-primary group inline-flex items-center gap-4 rounded-full py-3.5 pr-3.5 pl-7 text-sm font-medium text-white shadow-[0_10px_30px_-12px] shadow-[#152d26]/60 transition-all hover:shadow-[0_14px_34px_-12px] focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <CmsText>Explore the range</CmsText>
+                  <span className="flex size-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 motion-safe:group-hover:translate-y-0.5">
+                    <ArrowDown aria-hidden="true" className="size-4" />
                   </span>
-                  <span className="text-xs text-zinc-500">
+                </CmsAnchor>
+                <Link
+                  href="/products/desiccant-dehumidifiers"
+                  className="hover:text-primary focus-visible:outline-primary rounded text-sm font-medium text-zinc-800 underline decoration-zinc-300 underline-offset-[6px] transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <CmsText>See desiccant technology</CmsText>
+                </Link>
+              </div>
+
+              <dl className="mt-12 grid max-w-md grid-cols-2 divide-x divide-zinc-300/70 border-t border-zinc-300/70 pt-6">
+                <div className="pr-6">
+                  <dd className="text-4xl font-medium tracking-[-0.04em] text-zinc-900 tabular-nums">
+                    {productLines}
+                  </dd>
+                  <dt className="mt-1 text-xs text-zinc-500">
                     <CmsText>Product lines</CmsText>
-                  </span>
-                </p>
-                <p className="flex items-baseline gap-2.5">
-                  <span className="text-2xl font-medium tracking-tight text-zinc-900">
-                    <CmsText>
-                      {String(siteConfig.productCategories.length - 1).padStart(
-                        2,
-                        "0",
-                      )}
-                    </CmsText>
-                  </span>
-                  <span className="text-xs text-zinc-500">
-                    <CmsText>Specialist categories</CmsText>
-                  </span>
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/products/desiccant-dehumidifiers"
-              aria-label="Explore desiccant dehumidifiers"
-              className="group focus-visible:outline-primary relative isolate block aspect-[5/4] overflow-hidden rounded-2xl bg-[#e3e8e2] focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              <Image
-                src="/product/hero.png"
-                alt="Casilica industrial dehumidifiers lined up outside the manufacturing facility"
-                fill
-                preload
-                sizes="(max-width: 1023px) 100vw, 46vw"
-                className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#152d26]/85 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-7">
-                <div>
-                  <p className="text-[10px] tracking-[0.18em] text-white/70 uppercase">
-                    <CmsText>Featured technology</CmsText>
-                  </p>
-                  <p className="mt-2 text-xl font-medium tracking-tight">
-                    <CmsText>Desiccant dehumidification</CmsText>
-                  </p>
+                  </dt>
                 </div>
-                <span className="group-hover:text-primary-dark flex size-10 shrink-0 items-center justify-center rounded-full border border-white/40 transition-colors group-hover:bg-white">
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </span>
-              </div>
-            </Link>
+                <div className="pl-6">
+                  <dd className="text-4xl font-medium tracking-[-0.04em] text-zinc-900 tabular-nums">
+                    <CmsText>{categories}</CmsText>
+                  </dd>
+                  <dt className="mt-1 text-xs text-zinc-500">
+                    <CmsText>Specialist categories</CmsText>
+                  </dt>
+                </div>
+              </dl>
+            </div>
+
+            <div className="relative">
+              {/* Offset frame behind the image for depth */}
+              <div
+                aria-hidden="true"
+                className="border-primary/20 absolute -right-3 -bottom-3 hidden size-full rounded-[28px] border sm:block"
+              />
+              <Link
+                href="/products/desiccant-dehumidifiers"
+                aria-label="Explore desiccant dehumidifiers"
+                className="group focus-visible:outline-primary relative isolate block aspect-[5/4] overflow-hidden rounded-[28px] bg-[#e3e8e2] shadow-[0_30px_60px_-30px] shadow-[#152d26]/50 focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                <Image
+                  src="/product/hero.png"
+                  alt="Casilica industrial dehumidifiers lined up outside the manufacturing facility"
+                  fill
+                  preload
+                  sizes="(max-width: 1023px) 100vw, 46vw"
+                  className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#152d26]/70 via-transparent to-transparent" />
+
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 text-white backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
+                  <div>
+                    <p className="text-xs text-white/70">
+                      <CmsText>Featured technology</CmsText>
+                    </p>
+                    <p className="mt-1 text-lg font-medium tracking-tight sm:text-xl">
+                      <CmsText>Desiccant dehumidification</CmsText>
+                    </p>
+                  </div>
+                  <span className="group-hover:text-primary-dark flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-zinc-900 transition-colors">
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-5 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
       <section
         id="catalogue"
         aria-labelledby="catalogue-heading"
-        className="scroll-mt-24 bg-white py-12 md:py-16 lg:py-20"
+        className="scroll-mt-24 bg-white py-16 md:py-20 lg:py-24"
       >
         <ProductsCatalog />
       </section>
