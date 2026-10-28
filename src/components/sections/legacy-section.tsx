@@ -17,10 +17,10 @@ import {
 // Drop the photos into /public/legacy/ - if one is missing, a soft gradient
 // is shown instead of a broken image.
 const timeline = [
-  { image: "/legacy/1.png" },
-  { image: "/legacy/2.png" },
-  { image: "/legacy/3.png" },
-  { image: "/legacy/4.png" },
+  { image: "/home/1.png" },
+  { image: "/home/2.png" },
+  { image: "/home/3.png" },
+  { image: "/home/4.png" },
 ];
 
 function TimelineCard({

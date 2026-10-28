@@ -1,12 +1,11 @@
 "use client";
 
-
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 import { ArrowUpRight } from "lucide-react";
-
 
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
@@ -21,7 +20,7 @@ export function AboutSection() {
       <div className="absolute inset-0 z-0 [clip-path:inset(0)]">
         <div className="fixed inset-0 h-screen w-full">
           <Image
-            src="/product/hero.png"
+            src="/home/backdrop.png"
             alt="Casilica industrial climate control manufacturing facility"
             fill
             sizes="100vw"

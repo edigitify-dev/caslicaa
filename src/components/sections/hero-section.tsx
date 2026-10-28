@@ -1,12 +1,12 @@
 "use client";
 
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-
 
 import { Play } from "lucide-react";
 
@@ -32,7 +32,7 @@ type HeroSlide = {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    image: "/images/hero.png",
+    image: "/home/hero.png",
     alt: "Casilica dehumidification units staged for dispatch at the manufacturing facility",
     objectPosition: "object-[75%_center]",
     href: "/products",

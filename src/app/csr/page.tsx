@@ -12,6 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { csrPillars } from "@/config/csr";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Community & Corporate Social Responsibility | ${siteConfig.name}`,
@@ -329,19 +330,19 @@ export default function CsrPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {[
               {
-                src: "/product/IMG_1235.JPG",
+                src: "/csr/safety.png",
                 alt: "Precision Shop Floor & Safety Standards",
                 title: "Workplace Safety",
                 text: "Strict PPE compliance and safety protocols across all shop floors.",
               },
               {
-                src: "/product/IMG_1233.JPG",
+                src: "/csr/training.png",
                 alt: "Technical Apprenticeships & Training",
                 title: "Technical Skilling",
                 text: "Hands-on training in CNC fabrication, piping, and equipment assembly.",
               },
               {
-                src: "/product/IMG_1369.JPG",
+                src: "/csr/blood.png",
                 alt: "Worker Healthcare & Equal Opportunities",
                 title: "Healthcare & Welfare",
                 text: "Medical coverage for workers and equal opportunity workplace policies.",
@@ -377,7 +378,7 @@ export default function CsrPage() {
       </section>
 
       {/* CTA / CSR Committee Statement */}
-      <section className="bg-white py-16 md:py-24">
+      {/* <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative overflow-hidden rounded-3xl border border-zinc-300 bg-zinc-50 p-10 text-zinc-900 shadow-lg md:p-16">
             <div className="max-w-3xl">
@@ -416,7 +417,9 @@ export default function CsrPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <CtaSection />
     </div>
   );
 }

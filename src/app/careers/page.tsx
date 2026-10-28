@@ -1,9 +1,4 @@
-
 import { CmsText, CmsAnchor, CmsLink as Link } from "@/components/cms/content";
-
-
-
-
 
 import type { Metadata } from "next";
 
@@ -14,6 +9,7 @@ import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { careerDepartments, careerValues } from "@/config/careers";
 import { getJobs } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Careers | ${siteConfig.name}`,
@@ -239,7 +235,7 @@ export default async function CareersPage() {
           </div>
 
           {/* Footer CTA */}
-          <Reveal delay={0.3}>
+          {/* <Reveal delay={0.3}>
             <div className="mt-10 flex flex-col items-center gap-6 rounded-[2rem] border border-black/5 bg-white px-6 py-10 text-center shadow-sm md:mt-14 md:px-12 md:py-12">
               <div className="bg-primary/10 text-primary flex h-12 w-12 items-center justify-center rounded-2xl">
                 <Mail className="h-6 w-6" strokeWidth={1.5} />
@@ -265,7 +261,10 @@ export default async function CareersPage() {
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </CmsAnchor>
             </div>
-          </Reveal>
+          </Reveal> */}
+        </div>
+        <div className="mt-10">
+          <CtaSection />
         </div>
       </section>
     </>

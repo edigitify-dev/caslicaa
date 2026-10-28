@@ -220,7 +220,7 @@ export function ProductsCatalog() {
       </div>
 
       {/* Closing call to action */}
-      <div className="relative isolate mt-20 overflow-hidden rounded-[28px] bg-[#152d26] px-6 py-12 text-white sm:px-10 md:mt-28 md:px-14 md:py-16">
+      {/* <div className="relative isolate mt-20 overflow-hidden rounded-[28px] bg-[#152d26] px-6 py-12 text-white sm:px-10 md:mt-28 md:px-14 md:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-60"
@@ -265,7 +265,7 @@ export function ProductsCatalog() {
             </span>
           </button>
         </div>
-      </div>
+      </div> */}
 
       <EnquiryModal
         open={modalOpen}

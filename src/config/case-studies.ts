@@ -49,8 +49,9 @@ export const caseStudies: CaseStudy[] = [
     industry: "Energy & EV · Dry Room",
     category: "Energy & EV",
     icon: Battery,
-    image: "/new/lithium.png",
-    title: "Lithium-Ion Battery Production: Ultra-Low Dew Point & Humidity Control Solution",
+    image: "/caseStudies/lithium.png",
+    title:
+      "Lithium-Ion Battery Production: Ultra-Low Dew Point & Humidity Control Solution",
     summary:
       "Advanced desiccant dehumidification maintaining ultra-low humidity levels in dry rooms to prevent component corrosion, extend battery lifespan, and cut scrap rates.",
     location: "India",
@@ -86,7 +87,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Agriculture · Seed Processing",
     category: "Agriculture",
     icon: Wheat,
-    image: "/new/product drying.png",
+    image: "/caseStudies/product-drying.png",
     title: "Seed Drying & Storage Moisture Control Solutions",
     summary:
       "Desiccant dehumidifiers protecting seed viability, preventing mold and fungal growth, and maximizing crop germination yields.",
@@ -123,7 +124,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Manufacturing · Specialty Glass",
     category: "Manufacturing",
     icon: ShieldAlert,
-    image: "/new/glass.png",
+    image: "/caseStudies/glass.png",
     title: "Specialty Glass Lamination Humidity Control & Bonding Optimization",
     summary:
       "Reliable, energy-efficient desiccant dehumidification maintaining low-dew point conditions to prevent PVB interlayer moisture defects and seasonal lamination failure.",
@@ -160,8 +161,9 @@ export const caseStudies: CaseStudy[] = [
     industry: "Tobacco & Katha Manufacturing",
     category: "Food & Consumer Goods",
     icon: Leaf,
-    image: "/new/moisture.png",
-    title: "Humidity Control for Rajnigandha's Katha & Tobacco Storage & Processing",
+    image: "/caseStudies/rajnigandha.png",
+    title:
+      "Humidity Control for Rajnigandha's Katha & Tobacco Storage & Processing",
     summary:
       "Site-engineered desiccant dehumidifier system protecting Katha and tobacco products from moisture absorption, aroma loss, and spoilage.",
     location: "India",
@@ -197,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Cold Chain · Food & Pharma Storage",
     category: "Cold Storage",
     icon: Snowflake,
-    image: "/new/condensation prevention.png",
+    image: "/caseStudies/condensation-prevention.png",
     title: "Sub-Zero Cold Storage Dehumidification & Frost Elimination",
     summary:
       "Casilica low-temperature desiccant dehumidifiers maintaining target RH in cold rooms, eliminating ice formation on cooling coils and reducing refrigeration energy costs.",
@@ -240,7 +242,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Warehousing · Pharma, Food & Consumer Goods",
     category: "Logistics & Warehousing",
     icon: Package,
-    image: "/new/corrosion and rust.png",
+    image: "/caseStudies/warehouse.png",
     title: "Warehouse Bulk Storage Humidity & Moisture Preservation",
     summary:
       "Large-space desiccant dehumidification preventing inventory spoilage, carton softening, and financial losses across pharmaceutical and food warehouses.",
@@ -277,7 +279,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Packaging · Cleanrooms & Packing Halls",
     category: "Pharmaceutical",
     icon: Building2,
-    image: "/new/lithium.png",
+    image: "/caseStudies/packing.png",
     title: "Packing Hall Environmental Control & Packaging Seal Preservation",
     summary:
       "Custom desiccant dehumidification delivering dry air to packing suites, preventing raw material clumping, packaging seal failures, and machinery downtime.",
@@ -314,8 +316,9 @@ export const caseStudies: CaseStudy[] = [
     industry: "Pharma · Cephalosporin & Antibiotics",
     category: "Pharmaceutical",
     icon: Activity,
-    image: "/new/mould and fungus.png",
-    title: "Cephalosporin Powder Manufacturing Moisture Control & Yield Optimization",
+    image: "/caseStudies/mouldFungus.png",
+    title:
+      "Cephalosporin Powder Manufacturing Moisture Control & Yield Optimization",
     summary:
       "Targeted desiccant dehumidification holding strict RH parameters during antibiotic synthesis, eliminating powder degradation, machine downtime, and batch rejection.",
     location: "India",
@@ -351,7 +354,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "IT Infrastructure · Server Halls",
     category: "Infrastructure & Technology",
     icon: Server,
-    image: "/applications/corrosion.jpg",
+    image: "/caseStudies/corrosion.jpg",
     title: "Data Center & Live Server Hall Corrosion Control",
     summary:
       "Desiccant dehumidification preventing micro-corrosion on circuit boards, copper busbars, and server racks while optimizing overall cooling PUE efficiency.",
@@ -388,7 +391,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Pharma · Effervescent Formulations",
     category: "Pharmaceutical",
     icon: FlaskConical,
-    image: "/app6.jpeg",
+    image: "/caseStudies/effervescent.png",
     title: "Effervescent Tablet & Powder Manufacturing RH Control",
     summary:
       "Ultra-low RH desiccant environmental control preventing premature effervescent reaction, tablet press jamming, and regulatory non-compliance.",
@@ -425,7 +428,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Chemicals · Fertilizer Manufacturing",
     category: "Chemical Processing",
     icon: Factory,
-    image: "/applications/drying.jpg",
+    image: "/caseStudies/drying.jpg",
     title: "Ammonium Nitrate Fertilizer Drying & Caking Prevention",
     summary:
       "High-capacity desiccant dehumidification accelerating prill drying cycles, preventing material caking, and lowering thermal drying energy costs.",
@@ -462,7 +465,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Food & Consumer Goods · Drying Lines",
     category: "Food & Consumer Goods",
     icon: Leaf,
-    image: "/banner/banner1.png",
+    image: "/caseStudies/tobacco.png",
     title: "Tobacco & Katha Process Drying Streamlining (DS Group)",
     summary:
       "Automated desiccant drying platform eliminating moisture variability, manual process bottlenecks, and operational inefficiency in tobacco and Katha processing.",
@@ -499,7 +502,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Healthcare · Diagnostic Manufacturing",
     category: "Medical & Healthcare",
     icon: Stethoscope,
-    image: "/app7.jpeg",
+    image: "/caseStudies/diagnostic.png",
     title: "Medical Diagnostic Kit Manufacturing Environmental Control",
     summary:
       "Continuous low-dew point desiccant dehumidification protecting moisture-sensitive reagents, test strips, and cleanroom assembly suites.",
@@ -536,7 +539,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Energy Infrastructure · HVDC Converter Hall",
     category: "Infrastructure & Energy",
     icon: Zap,
-    image: "/banner/Outdoor_23x8-01-01-01.jpg",
+    image: "/caseStudies/grid.png",
     title: "High-Voltage Direct Current (HVDC) Valve Hall Dehumidification",
     summary:
       "Industrial desiccant dehumidifiers preventing insulation breakdown, component corrosion, and flashover failures inside high-voltage converter halls.",

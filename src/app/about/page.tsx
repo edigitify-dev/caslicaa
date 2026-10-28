@@ -1,8 +1,10 @@
 import { CmsText, CmsImage as Image } from "@/components/cms/content";
 
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import {
+  ArrowUpRight,
   Award,
   BadgeCheck,
   CheckCircle2,
@@ -23,6 +25,7 @@ import { AboutGallery } from "@/components/sections/about-gallery";
 import { ProductsCarousel } from "@/components/sections/products-carousel";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `About Us | ${siteConfig.name}`,
@@ -82,6 +85,14 @@ const qualityGuarantees = [
     subtitle: "Field Support",
     text: "Local spares stock & SLA response.",
   },
+];
+
+// Per-card visuals + links for the principles section (matched by index to legacyPrinciples)
+const principleCards = [
+  { image: "/about/img1.png", href: "/contact", featured: false },
+  { image: "/about/img2.png", href: "/contact", featured: true },
+  { image: "/about/img3.png", href: "/contact", featured: false },
+  { image: "/about/img4.png", href: "/contact", featured: false },
 ];
 
 export default function AboutPage() {
@@ -151,15 +162,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Engineering Principles Matrix (Asymmetric 2x2 Grid) */}
-      <section className="border-b border-zinc-200 bg-white py-16 md:py-24">
+      {/* 4. Engineering Principles — image cards (2x2) */}
+      <section className="relative overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white via-emerald-50/30 to-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="mb-12 max-w-3xl">
             <Reveal>
-              <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl">
-                <CmsText>Four principles guiding every unit we design.</CmsText>
+              <h2 className="mt-6 text-4xl leading-[1.08] font-normal tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
+                <CmsText>Four principles guiding</CmsText>
+                <br />
+                <span className="font-bold text-[#24493d]">
+                  <CmsText>every unit we design.</CmsText>
+                </span>
               </h2>
-              <p className="mt-3 text-base leading-relaxed font-medium text-zinc-600">
+              <p className="mt-5 text-base leading-relaxed text-zinc-600">
                 <CmsText>
                   Right-sizing, transparent engineering claims, and field-proven
                   reliability over marketing hype.
@@ -168,30 +183,95 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          {/* 2x2 Asymmetric Grid with Left-Border Accents */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {legacyPrinciples.map((p, idx) => (
-              <div
-                key={p.title}
-                className="rounded-r-2xl border-t border-r border-b border-l-4 border-zinc-200 border-zinc-900 bg-zinc-50 p-8 transition-all duration-300 hover:bg-zinc-100/60"
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-sm">
-                    <p.icon className="h-5 w-5" strokeWidth={1.75} />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {legacyPrinciples.map((p, idx) => {
+              const card = principleCards[idx] ?? principleCards[0];
+              const dark = card.featured;
+
+              return (
+                <Reveal key={p.title} delay={idx * 0.08} className="h-full">
+                  <div
+                    className={`group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border shadow-[0_8px_30px_-12px_rgba(20,50,40,0.25)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_-14px_rgba(20,50,40,0.35)] sm:block sm:min-h-[330px] ${
+                      dark
+                        ? "border-[#1f3d33] bg-[#264a3e] text-white"
+                        : "border-zinc-200 bg-[#f6f8f6] text-zinc-900"
+                    }`}
+                  >
+                    {/* Text side */}
+                    <div className="relative z-10 flex h-full flex-col p-7 sm:w-[58%] md:p-8">
+                      {/* Number */}
+                      <div className="w-fit">
+                        <span
+                          className={`font-mono text-xs ${
+                            dark ? "text-white/70" : "text-zinc-500"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className={`mt-1 block h-px w-5 ${
+                            dark ? "bg-white/50" : "bg-zinc-400"
+                          }`}
+                        />
+                      </div>
+
+                      {/* Icon tile */}
+                      <div
+                        className={`mt-5 flex h-12 w-12 items-center justify-center rounded-xl ${
+                          dark
+                            ? "bg-[#1b362d] text-white"
+                            : "bg-emerald-100/70 text-[#24493d]"
+                        }`}
+                      >
+                        <p.icon className="h-5 w-5" strokeWidth={1.6} />
+                      </div>
+
+                      <h3
+                        className={`mt-5 text-xl font-bold tracking-tight md:text-2xl ${
+                          dark ? "text-white" : "text-zinc-900"
+                        }`}
+                      >
+                        <CmsText>{p.title}</CmsText>
+                      </h3>
+                      <p
+                        className={`mt-2 text-sm leading-relaxed ${
+                          dark ? "text-white/75" : "text-zinc-600"
+                        }`}
+                      >
+                        <CmsText>{p.description}</CmsText>
+                      </p>
+
+                      {/* Learn more */}
+                      <Link
+                        href={card.href}
+                        className={`mt-auto inline-flex w-fit items-center gap-2 border-b pt-5 pb-1 text-sm font-medium transition-colors ${
+                          dark
+                            ? "border-white/40 text-white hover:border-white"
+                            : "border-zinc-400 text-[#24493d] hover:border-[#24493d]"
+                        }`}
+                      >
+                        <CmsText>Learn more</CmsText>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                        />
+                      </Link>
+                    </div>
+
+                    {/* Image side — fades into the card */}
+                    <div className="pointer-events-none relative h-48 w-full [mask-image:linear-gradient(to_bottom,transparent,black_35%)] sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[56%] sm:[mask-image:linear-gradient(to_right,transparent,black_30%)]">
+                      <Image
+                        src={card.image}
+                        alt={p.title}
+                        fill
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 30vw"
+                      />
+                    </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-zinc-400">
-                    <CmsText>P-0</CmsText>
-                    {idx + 1}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-zinc-900">
-                  <CmsText>{p.title}</CmsText>
-                </h3>
-                <p className="mt-3 text-xs leading-relaxed font-medium text-zinc-600 md:text-sm">
-                  <CmsText>{p.description}</CmsText>
-                </p>
-              </div>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -290,6 +370,9 @@ export default function AboutPage() {
 
       {/* 7. Gallery */}
       <AboutGallery />
+
+      {/* CTA */}
+      <CtaSection />
     </div>
   );
 }

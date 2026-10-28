@@ -21,6 +21,7 @@ export type SustainabilityPractice = {
   title: string;
   description: string;
   icon: LucideIcon;
+  image: string;
 };
 
 export const sustainabilityPractices: SustainabilityPractice[] = [
@@ -30,6 +31,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Rotor and heater bank sizing tuned to minimise reactivation energy, not just capacity.",
     icon: Thermometer,
+    image: "/about/regenerationEfficiency.png",
   },
   {
     number: "02",
@@ -37,6 +39,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "The selection tool prevents oversized systems that waste power running below their efficient band.",
     icon: Ruler,
+    image: "/about/sizing.png",
   },
   {
     number: "03",
@@ -44,6 +47,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Energy recovery options reduce the net load a system needs to condition air.",
     icon: Recycle,
+    image: "/about/heatRecovery.png",
   },
   {
     number: "04",
@@ -51,6 +55,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Every kilowatt-hour saved through efficient regeneration and right-sizing is a kilowatt-hour.",
     icon: Leaf,
+    image: "/about/carbonFootprint.png",
   },
   {
     number: "05",
@@ -58,6 +63,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Documented, serviceable systems stay efficient over their lifetime instead of degrading quietly.",
     icon: Wrench,
+    image: "/about/service.png",
   },
   {
     number: "06",
@@ -65,6 +71,7 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Our manufacturing facility runs on solar power and holds green building certification.",
     icon: Sun,
+    image: "/about/solorPowered.png",
   },
   {
     number: "07",
@@ -72,5 +79,6 @@ export const sustainabilityPractices: SustainabilityPractice[] = [
     description:
       "Water conservation is built into the plant, not bolted on after the fact.",
     icon: Droplets,
+    image: "/about/rainwaterHarvesting.png",
   },
 ];

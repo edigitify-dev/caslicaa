@@ -1,10 +1,10 @@
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
-
-
+import {
+  CmsText,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 
 import type { Metadata } from "next";
-
 
 import { notFound } from "next/navigation";
 import {
@@ -25,6 +25,7 @@ import {
   getAllSubApplicationSlugs,
 } from "@/config/applications";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export function generateStaticParams() {
   const rootSlugs = applications.map((app) => ({ slug: app.slug }));
@@ -408,12 +409,12 @@ export default async function ApplicationDetailPage({
       )}
 
       {/* 4. Bottom Contact Banner */}
-      <section className="bg-primary-dark relative overflow-hidden py-16 text-white md:py-20">
+      <section className="bg-primary-dark relative overflow-hidden text-white">
         <div className="pointer-events-none absolute inset-0 opacity-15">
           <div className="absolute inset-0 bg-[radial-gradient(#32b699_1px,transparent_1px)] [background-size:24px_24px]" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        {/* <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
               <CmsText>
@@ -445,7 +446,10 @@ export default async function ApplicationDetailPage({
               </Link>
             </div>
           </Reveal>
-        </div>
+        </div> */}
+
+        {/* CTA */}
+        <CtaSection />
       </section>
     </>
   );

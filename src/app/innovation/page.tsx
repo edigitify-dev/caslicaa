@@ -25,6 +25,7 @@ import {
 import { Reveal } from "@/components/motion/reveal";
 import { InnovationCatalog } from "@/components/innovation/innovation-catalog";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `R&D & Engineering Innovation | ${siteConfig.name}`,
@@ -192,14 +193,14 @@ export default function InnovationPage() {
                       className="h-full w-full object-contain sm:absolute sm:inset-0 sm:left-6 sm:scale-125"
                       sizes="(min-width: 1024px) 25vw, 50vw"
                     />
-                    <FloatingStat
+                    {/* <FloatingStat
                       value="-60°C"
                       label="Lower activation temperature"
                       icon={
                         <ArrowDown className="h-3.5 w-3.5 text-emerald-700" />
                       }
                       className="bottom-2 left-0 sm:-left-6"
-                    />
+                    /> */}
                   </div>
                 </div>
 
@@ -228,7 +229,7 @@ export default function InnovationPage() {
                     </div>
                   </div>
                 </div>
-                <PillarFooter left="MOF Matrix Tech" right="R80 Series" />
+                {/* <PillarFooter left="MOF Matrix Tech" right="R80 Series" /> */}
               </article>
             </Reveal>
 
@@ -261,14 +262,14 @@ export default function InnovationPage() {
                       className="h-full w-full object-contain sm:absolute sm:inset-0 sm:scale-110"
                       sizes="(min-width: 1024px) 25vw, 50vw"
                     />
-                    <FloatingStat
+                    {/* <FloatingStat
                       value="40%"
                       label="Thermal Energy Saved"
                       icon={
                         <ArrowUpRight className="h-3.5 w-3.5 text-emerald-700" />
                       }
                       className="top-0 right-0"
-                    />
+                    /> */}
                   </div>
                 </div>
 
@@ -285,11 +286,11 @@ export default function InnovationPage() {
                       <CmsText>40% Thermal Saved</CmsText>
                     </span>
                   </div>
-                  <div className="mt-2 text-xs text-zinc-500">
+                  {/* <div className="mt-2 text-xs text-zinc-500">
                     <CmsText>Fresh energy</CmsText>
-                  </div>
+                  </div> */}
                 </div>
-                <PillarFooter left="Heat Recapture" right="VD 2.0 Loop" />
+                {/* <PillarFooter left="Heat Recapture" right="VD 2.0 Loop" /> */}
               </article>
             </Reveal>
 
@@ -401,9 +402,9 @@ export default function InnovationPage() {
                           strokeWidth="3"
                         />
                       </svg>
-                      <span className="absolute top-0 left-[58%] -translate-x-1/2 -translate-y-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-emerald-800 shadow-sm">
+                      {/* <span className="absolute top-0 left-[58%] -translate-x-1/2 -translate-y-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-emerald-800 shadow-sm">
                         <CmsText>No Overshoot</CmsText>
-                      </span>
+                      </span> */}
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-zinc-500">
                       <span className="flex items-center gap-2">
@@ -429,7 +430,7 @@ export default function InnovationPage() {
                     <CmsText>Smooth Operation</CmsText>
                   </Chip>
                 </div>
-                <PillarFooter left="Stepless PID Control" right="Solid-State" />
+                {/* <PillarFooter left="Stepless PID Control" right="Solid-State" /> */}
               </article>
             </Reveal>
 
@@ -477,10 +478,10 @@ export default function InnovationPage() {
                     <CmsText>Food drying</CmsText>
                   </Chip>
                 </div>
-                <PillarFooter
+                {/* <PillarFooter
                   left="Zero Thermal Mismatch"
                   right="Process-Fit"
-                />
+                /> */}
               </article>
             </Reveal>
           </div>
@@ -492,7 +493,7 @@ export default function InnovationPage() {
         <InnovationCatalog />
 
         {/* Consultation callout */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal delay={0.2}>
             <div className="relative mt-16 overflow-hidden rounded-3xl bg-zinc-900 px-6 py-12 text-center sm:px-12 sm:py-16 md:mt-20">
               <div
@@ -525,7 +526,10 @@ export default function InnovationPage() {
               </div>
             </div>
           </Reveal>
-        </div>
+        </div> */}
+
+        {/* CTA */}
+        <CtaSection />
       </section>
     </>
   );

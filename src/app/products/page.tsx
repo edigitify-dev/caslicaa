@@ -11,6 +11,7 @@ import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { ProductsCatalog } from "@/components/products/products-catalog";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Products | ${siteConfig.name}`,
@@ -68,14 +69,6 @@ export default function ProductsPage() {
 
           <div className="grid items-center gap-12 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16 xl:gap-24">
             <div>
-              <p className="text-primary border-primary/20 bg-primary/5 inline-flex items-center gap-2.5 rounded-full border py-1.5 pr-4 pl-3 text-xs font-medium">
-                <span
-                  aria-hidden="true"
-                  className="bg-primary size-1.5 rounded-full"
-                />
-                <CmsText>The Casilica collection</CmsText>
-              </p>
-
               <h1 className="mt-7 text-[clamp(3rem,5.4vw,5.25rem)] leading-[1.02] font-medium tracking-[-0.06em] text-balance text-zinc-900">
                 <CmsText>Precision air.</CmsText>
                 <br />
@@ -178,6 +171,9 @@ export default function ProductsPage() {
       >
         <ProductsCatalog />
       </section>
+
+      {/* CTA */}
+      <CtaSection />
     </>
   );
 }

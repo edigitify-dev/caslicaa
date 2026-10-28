@@ -1,8 +1,5 @@
 "use client";
 
-
-
-
 import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import { useMemo, useState } from "react";
 
@@ -125,10 +122,10 @@ function InnovationCard({ item }: { item: (typeof innovations)[number] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/30 via-transparent to-transparent" />
 
           {/* Top Left Category Pill */}
-          <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-md">
+          {/* <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-md">
             <Icon className="text-primary h-3.5 w-3.5" />
             <CmsText>{item.category}</CmsText>
-          </div>
+          </div> */}
 
           {/* Top Right Status Badge */}
           <div className="absolute top-3 right-3">

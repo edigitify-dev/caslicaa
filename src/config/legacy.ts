@@ -1,4 +1,10 @@
-import { Activity, Factory, FileCheck2, ShieldCheck, type LucideIcon } from "lucide-react";
+import {
+  Activity,
+  Factory,
+  FileCheck2,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 
 export type LegacyPrinciple = {
   icon: LucideIcon;
@@ -29,7 +35,7 @@ export const legacyPrinciples: LegacyPrinciple[] = [
     icon: Factory,
     title: "Young company, no shortcuts",
     description:
-      "Some of the names we compete with have been at this for sixty years. Casilica itself is twelve, and we're not going to claim otherwise. But the engineering instincts here didn't start from zero: the promoter group behind Casilica has been building air-treatment equipment for over four decades. We just intend to earn the rest of that trust faster, the only way it's ever actually earned: one honest project at a time.",
+      "Some of the names we compete with have been at this for sixty years. Casilica itself is twelve, and we're not going to claim otherwise.",
   },
 ];
 

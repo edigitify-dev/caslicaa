@@ -33,25 +33,23 @@ const rootCauseIcons: Record<string, Icon> = {
 };
 
 const industryCardBackgrounds: Record<string, string> = {
-  pharmaceutical: "/applications/cards/industry-pharmaceutical.png",
-  "lithium-battery-dry-rooms":
-    "/applications/cards/industry-lithium-battery.png",
-  automotive: "/applications/cards/industry-automotive.png",
-  "aviation-defence": "/applications/cards/industry-aviation-defence.png",
-  "fertilizer-chemicals":
-    "/applications/cards/industry-fertilizer-chemicals.png",
-  "food-processing": "/applications/cards/industry-food-processing.png",
-  "seed-storage": "/applications/cards/industry-seed-storage.png",
-  "ice-cream": "/applications/cards/industry-ice-cream.png",
-  chocolate: "/applications/cards/industry-chocolate.png",
-  spices: "/applications/cards/industry-spices.png",
-  "submarine-naval-marine": "/applications/cards/industry-marine.png",
-  "tyre-creel-room": "/applications/cards/industry-tyre-creel.png",
-  "indoor-swimming-pools": "/applications/cards/industry-swimming-pools.png",
-  "leather-garments": "/applications/cards/industry-leather-garments.png",
-  power: "/applications/cards/industry-power.png",
-  "it-data-centres-telecom": "/applications/cards/industry-data-centres.png",
-  "electronics-electrical": "/applications/cards/industry-data-centres.png",
+  pharmaceutical: "/home/industry-pharmaceutical.png",
+  "lithium-battery-dry-rooms": "/home/industry-lithium-battery.png",
+  automotive: "/home/industry-automotive.png",
+  "aviation-defence": "/home/industry-aviation-defence.png",
+  "fertilizer-chemicals": "/home/industry-fertilizer-chemicals.png",
+  "food-processing": "/home/industry-food-processing.png",
+  "seed-storage": "/home/industry-seed-storage.png",
+  "ice-cream": "/home/industry-ice-cream.png",
+  chocolate: "/home/industry-chocolate.png",
+  spices: "/home/industry-spices.png",
+  "submarine-naval-marine": "/home/industry-marine.png",
+  "tyre-creel-room": "/home/industry-tyre-creel.png",
+  "indoor-swimming-pools": "/home/industry-swimming-pools.png",
+  "leather-garments": "/home/industry-leather-garments.png",
+  power: "/home/industry-power.png",
+  "it-data-centres-telecom": "/home/industry-data-centres.png",
+  "electronics-electrical": "/home/industry-data-centres.png",
 };
 
 type IndustryExtras = { image?: string };

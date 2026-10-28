@@ -1,7 +1,4 @@
-
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -16,6 +13,7 @@ import {
 import { Reveal } from "@/components/motion/reveal";
 import { getCaseStudies } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Industrial Case Studies | ${siteConfig.name}`,
@@ -158,7 +156,7 @@ export default async function CaseStudiesPage() {
           </div>
 
           {/* Bottom Consultation CTA Box */}
-          <Reveal delay={0.2}>
+          {/* <Reveal delay={0.2}>
             <div className="mt-16 rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center sm:p-12 md:mt-20">
               <h3 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl">
                 <CmsText>
@@ -181,7 +179,10 @@ export default async function CaseStudiesPage() {
                 </Link>
               </div>
             </div>
-          </Reveal>
+          </Reveal> */}
+        </div>
+        <div className="mt-10">
+          <CtaSection />
         </div>
       </section>
     </>

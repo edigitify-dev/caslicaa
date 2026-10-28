@@ -12,6 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { sdgGoals, sustainabilityPractices } from "@/config/sustainability";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Sustainability | ${siteConfig.name}`,
@@ -19,34 +20,67 @@ export const metadata: Metadata = {
     "Efficiency is the sustainability strategy: how Casilica designs for the least energy per kilogram of moisture removed.",
 };
 
-type Practice = (typeof sustainabilityPractices)[number];
+type Practice = (typeof sustainabilityPractices)[number] & { image?: string };
 
 /**
- * One pill-shaped practice card.
- * - `side` decides which edge the connector dot / curve sits on (desktop only)
- * - `position` decides the curve direction for the left/right stacks
+ * One practice card with a faded image on one side and text on the other.
+ * - `side` decides which edge the connector dot sits on (desktop only)
+ * - `imageSide` decides which side the image sits on
  */
 function PracticeCard({
   practice,
   side,
+  imageSide = "left",
 }: {
   practice: Practice;
   side?: "left" | "right";
+  imageSide?: "left" | "right";
 }) {
   const Icon = practice.icon;
+  const imageLeft = imageSide === "left";
 
   return (
-    <div className="group relative flex h-full items-center gap-4 rounded-3xl border border-zinc-100 bg-white px-5 py-5 shadow-[0_12px_40px_-14px_rgba(20,70,45,0.22)] transition-shadow duration-300 hover:shadow-[0_16px_48px_-12px_rgba(20,70,45,0.3)] sm:gap-5 sm:px-6 lg:h-[150px] lg:rounded-[2.5rem]">
-      {/* Icon */}
-      <div className="bg-primary/10 text-primary flex h-14 w-14 shrink-0 items-center justify-center rounded-full sm:h-16 sm:w-16">
-        <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.5} />
+    <div className="group relative h-full min-h-[140px] rounded-3xl border border-zinc-100 bg-white shadow-[0_12px_40px_-14px_rgba(20,70,45,0.22)] transition-shadow duration-300 hover:shadow-[0_16px_48px_-12px_rgba(20,70,45,0.3)] lg:h-[150px] lg:rounded-[2.5rem]">
+      {/* Image layer (clipped to the card shape) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+        <div
+          className={`absolute inset-y-0 w-[48%] ${
+            imageLeft ? "left-0" : "right-0"
+          }`}
+        >
+          {practice.image ? (
+            <Image
+              src={practice.image}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 40vw, 240px"
+            />
+          ) : (
+            <div className="from-primary/10 flex h-full w-full items-center justify-center bg-gradient-to-br to-emerald-50">
+              <Icon
+                className="text-primary h-10 w-10 opacity-70"
+                strokeWidth={1.25}
+              />
+            </div>
+          )}
+          {/* Fade into the white card */}
+          <div
+            className={`absolute inset-0 ${
+              imageLeft
+                ? "bg-gradient-to-r from-transparent via-white/60 to-white"
+                : "bg-gradient-to-l from-transparent via-white/60 to-white"
+            }`}
+          />
+        </div>
       </div>
 
-      {/* Divider */}
-      <div className="hidden h-14 w-px shrink-0 bg-zinc-200 sm:block" />
-
       {/* Copy */}
-      <div className="min-w-0 flex-1">
+      <div
+        className={`relative flex h-full min-w-0 flex-col justify-center py-5 ${
+          imageLeft ? "pr-5 pl-[42%] sm:pr-6" : "pr-[42%] pl-5 sm:pl-6"
+        }`}
+      >
         <h3 className="text-[15px] leading-snug font-semibold tracking-tight text-zinc-900 sm:text-base">
           <CmsText>{practice.title}</CmsText>
         </h3>
@@ -54,14 +88,6 @@ function PracticeCard({
           <CmsText>{practice.description}</CmsText>
         </p>
       </div>
-
-      {/* Arrow button */}
-      {/* <span
-        aria-hidden
-        className="group-hover:bg-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-zinc-800 shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-colors duration-300 group-hover:text-white"
-      >
-        <ArrowRight className="h-4 w-4" />
-      </span> */}
 
       {/* Connector dot (desktop only) */}
       {side && (
@@ -289,7 +315,6 @@ export default function SustainabilityPage() {
           {/* Section Header */}
           <Reveal>
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-
               <h2 className="mt-5 font-serif text-4xl leading-[1.05] font-medium tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
                 <CmsText>Seven ways efficiency</CmsText>
                 <br />
@@ -374,7 +399,11 @@ export default function SustainabilityPage() {
               <div className="flex flex-col gap-5">
                 {leftPractices.map((practice, i) => (
                   <Reveal key={practice.title} delay={i * 0.08}>
-                    <PracticeCard practice={practice} side="left" />
+                    <PracticeCard
+                      practice={practice}
+                      side="left"
+                      imageSide={i % 2 === 0 ? "left" : "right"}
+                    />
                   </Reveal>
                 ))}
               </div>
@@ -396,7 +425,11 @@ export default function SustainabilityPage() {
               <div className="flex flex-col gap-5">
                 {rightPractices.map((practice, i) => (
                   <Reveal key={practice.title} delay={i * 0.08}>
-                    <PracticeCard practice={practice} side="right" />
+                    <PracticeCard
+                      practice={practice}
+                      side="right"
+                      imageSide={i % 2 === 0 ? "right" : "left"}
+                    />
                   </Reveal>
                 ))}
               </div>
@@ -407,7 +440,7 @@ export default function SustainabilityPage() {
               <div className="mt-5 flex justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
                 <Reveal className="w-full max-w-[460px] lg:pointer-events-auto">
                   <div className="relative h-full">
-                    <PracticeCard practice={bottomPractice} />
+                    <PracticeCard practice={bottomPractice} imageSide="left" />
                     {/* Vertical connector up to the illustration */}
                     {/* <span
                       aria-hidden
@@ -426,7 +459,7 @@ export default function SustainabilityPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-white py-16 md:py-24">
+      {/* <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative overflow-hidden rounded-3xl border border-zinc-300 bg-zinc-50 p-10 text-zinc-900 shadow-lg md:p-16">
             <div className="max-w-3xl">
@@ -466,7 +499,9 @@ export default function SustainabilityPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <CtaSection />
     </div>
   );
 }

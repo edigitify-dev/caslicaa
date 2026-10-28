@@ -36,19 +36,22 @@ export const defaultRecommendedProducts = [
     title: "Desiccant Dehumidifier – CRD & R80 Series",
     href: "/products#desiccant",
     image: "/products/5 (1).png",
-    description: "Ultra-low dew point sorption rotors engineered for pharma, dry rooms & precise RH control.",
+    description:
+      "Ultra-low dew point sorption rotors engineered for pharma, dry rooms & precise RH control.",
   },
   {
     title: "FBD-AirMaXX – AHU for Process Applications",
     href: "/products#fbd-airmaxx",
     image: "/products/4 (1).png",
-    description: "Purpose-built air handling unit for fluid bed dryers, matched airflow & thermal profiling.",
+    description:
+      "Purpose-built air handling unit for fluid bed dryers, matched airflow & thermal profiling.",
   },
   {
     title: "Modular Air Handling Units (AHU)",
     href: "/products#air-handling-units",
     image: "/products/3 (1).png",
-    description: "Custom modular filtration, cooling, heating, and airflow control systems.",
+    description:
+      "Custom modular filtration, cooling, heating, and airflow control systems.",
   },
 ];
 
@@ -60,8 +63,8 @@ export const applications: Application[] = [
     summary:
       "Protect cold storage, AHU ductwork, and cold rooms from moisture forming below dew points.",
     icon: Droplets,
-    image: "/new/condensation prevention.png",
-    heroImage: "/new/condensation prevention.png",
+    image: "/home/condensation-prevention.png",
+    heroImage: "/home/condensation-prevention.png",
     whyItHappens:
       "Condensation forms when warm, moist air contacts a surface below its dew point: cold pipes, chilled product, ante-room doorways, AHU ductwork. Left unmanaged, it leads to dripping, slip hazards, mould growth and product spoilage in cold-chain environments.",
     howWeAddressIt:
@@ -91,8 +94,8 @@ export const applications: Application[] = [
     summary:
       "Prevent oxidation in electrical panels, aviation components, and marine compartments.",
     icon: ShieldAlert,
-    image: "/new/corrosion and rust.png",
-    heroImage: "/new/corrosion and rust.png",
+    image: "/home/corrosion-prevention.png",
+    heroImage: "/home/corrosion-prevention.png",
     whyItHappens:
       "Moisture in the air accelerates oxidation of exposed metal: machinery, electrical panels, stored components, structural steel. In enclosed or poorly ventilated spaces this can progress quickly, especially in coastal or high-humidity regions of India.",
     howWeAddressIt:
@@ -122,8 +125,8 @@ export const applications: Application[] = [
     summary:
       "Controlled drying to exact moisture targets for food, pharma, and chemical products.",
     icon: Wind,
-    image: "/new/product drying.png",
-    heroImage: "/new/product drying.png",
+    image: "/home/product-drying.png",
+    heroImage: "/home/product-drying.png",
     whyItHappens:
       "Many products (food, pharmaceutical, chemical, industrial) require controlled drying to a target moisture content, not just heat. Over-drying wastes energy and can damage the product; under-drying leaves it vulnerable to microbial growth or degradation in storage.",
     howWeAddressIt:
@@ -153,8 +156,8 @@ export const applications: Application[] = [
     summary:
       "Eliminate the moisture needed for fungus to establish in archival and food storage.",
     icon: Microscope,
-    image: "/new/mould and fungus.png",
-    heroImage: "/new/mould and fungus.png",
+    image: "/home/mould-fungus.png",
+    heroImage: "/home/mould-fungus.png",
     whyItHappens:
       "Mould and fungus need moisture to establish. Once RH stays above roughly 65–70% for sustained periods, especially with organic material present, growth can start within days.",
     howWeAddressIt:
@@ -184,8 +187,8 @@ export const applications: Application[] = [
     summary:
       "Protect hygroscopic materials like cocoa and spices after initial drying.",
     icon: Package,
-    image: "/new/moisture.png",
-    heroImage: "/new/moisture.png",
+    image: "/home/moisture-regain.png",
+    heroImage: "/home/moisture-regain.png",
     whyItHappens:
       "Hygroscopic materials (cocoa, sugar, spices, tobacco, textiles, seeds) reabsorb moisture from the air even after drying, if stored in uncontrolled conditions. This causes caking, clumping, texture change and reduced shelf life.",
     howWeAddressIt:
@@ -216,13 +219,16 @@ export const applications: Application[] = [
     summary:
       "Sustained −40°C dew points for lithium battery and dry room assembly.",
     icon: Snowflake,
-    image: "/new/lithium.png",
-    heroImage: "/new/lithium.png",
+    image: "/home/dew-point.png",
+    heroImage: "/home/dew-point.png",
     whyItHappens:
       "Some processes need air drier than standard desiccant dehumidification typically delivers: dew points down in the −35°C to −40°C range, sustained continuously. Lithium-ion cell manufacturing is the clearest example, but the same underlying need shows up anywhere trace moisture directly affects product safety or performance.",
     howWeAddressIt:
       "For this tier of requirement, Casilica draws on the R80 rotor platform (MOF-based, 80°C regeneration) developed in partnership with Seibu Giken DST (Sweden), paired with Casilica's own dry-room envelope, air distribution and controls engineering for the Indian market.",
-    whereItShowsUp: ["Lithium battery cell manufacturing", "Dry room assembly areas"],
+    whereItShowsUp: [
+      "Lithium battery cell manufacturing",
+      "Dry room assembly areas",
+    ],
     effectsOfUncontrolledHumidity: [
       "Hydrofluoric acid (HF) formation inside lithium cell electrolyte filling rooms",
       "Lithium metal corrosion causing battery internal shorts and thermal runaway risk",
@@ -379,7 +385,8 @@ export function getApplicationBySlug(slug: string): Application | undefined {
   if (rootApp) {
     return {
       ...rootApp,
-      recommendedProducts: rootApp.recommendedProducts || defaultRecommendedProducts,
+      recommendedProducts:
+        rootApp.recommendedProducts || defaultRecommendedProducts,
     };
   }
 
@@ -408,8 +415,11 @@ export function getApplicationBySlug(slug: string): Application | undefined {
       howWeAddressIt:
         custom.howWeAddressIt ||
         `Casilica desiccant dehumidification systems maintain precise environmental parameters, delivering continuous low-dew point dry air to protect product integrity.`,
-      whereItShowsUp:
-        custom.whereItShowsUp || ["Process lines", "Packaging suites", "Storage areas"],
+      whereItShowsUp: custom.whereItShowsUp || [
+        "Process lines",
+        "Packaging suites",
+        "Storage areas",
+      ],
       effectsOfUncontrolledHumidity: custom.effectsOfUncontrolledHumidity || [
         `Moisture absorption causing product softening, clumping, or degradation`,
         `Surface condensation leading to hygiene risk or equipment corrosion`,
@@ -425,7 +435,8 @@ export function getApplicationBySlug(slug: string): Application | undefined {
       cta:
         custom.cta ||
         "Speak to a Casilica design engineer about RH specifications for your facility.",
-      recommendedProducts: custom.recommendedProducts || defaultRecommendedProducts,
+      recommendedProducts:
+        custom.recommendedProducts || defaultRecommendedProducts,
     };
   }
 
@@ -457,7 +468,9 @@ export function getApplicationBySlug(slug: string): Application | undefined {
           ],
           causesOfUncontrolledHumidity: `Exposure to ambient humid air during production, transfer, cooling, or warehousing.`,
           generalRecommendation: `Maintain relative humidity between 30% and 35% RH at ambient room temperatures.`,
-          cta: ind.cta || `Contact Casilica engineers to discuss RH parameters for ${subApp}.`,
+          cta:
+            ind.cta ||
+            `Contact Casilica engineers to discuss RH parameters for ${subApp}.`,
           recommendedProducts: defaultRecommendedProducts,
         };
       }

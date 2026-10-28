@@ -1,7 +1,4 @@
-
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 
@@ -14,6 +11,7 @@ import { ApplicationsTable } from "@/components/industries/applications-table";
 import { applications } from "@/config/applications";
 import { industries, industryCategories } from "@/config/industries";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
   title: `Industries & Applications | ${siteConfig.name}`,
@@ -126,7 +124,7 @@ export default function IndustriesPage() {
         </div>
         <IndustriesCatalog />
 
-        <div className="mx-auto mt-16 max-w-[1800px] px-5 sm:px-6 md:mt-20 md:px-12 lg:px-24">
+        {/* <div className="mx-auto mt-16 max-w-[1800px] px-5 sm:px-6 md:mt-20 md:px-12 lg:px-24">
           <Reveal>
             <div className="flex flex-col items-center gap-6 rounded-[2rem] border border-black/5 bg-white px-6 py-10 text-center shadow-sm md:px-12 md:py-12">
               <div>
@@ -149,7 +147,10 @@ export default function IndustriesPage() {
               </Link>
             </div>
           </Reveal>
-        </div>
+        </div> */}
+
+        {/* CTA */}
+        <CtaSection />
       </section>
     </>
   );
