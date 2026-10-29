@@ -214,8 +214,8 @@ export default function CsrPage() {
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-md sm:aspect-[2/1] md:rounded-3xl">
             <Image
-              src="/banner/csr_banner_bottom.jpg"
-              alt="Casilica CSR Apprenticeship & Community Training"
+              src="/banner/csr-training-india-v1.webp"
+              alt="Indian apprentices learning industrial automation with an instructor in a technical training workshop"
               fill
               className="object-cover"
               sizes="(max-width: 1200px) 100vw, 1800px"

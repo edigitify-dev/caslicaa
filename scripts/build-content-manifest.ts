@@ -751,13 +751,13 @@ for (const [configName, template, category] of [
         .filter((entry) => entry.slug !== item.slug)
         .slice(0, 4)) {
         flatten(related.title, "title", "Related applications");
+        flatten(related.category, "category", "Related applications");
         flatten(
           `/applications/${related.slug}`,
           "href",
           "Related applications",
         );
       }
-      flatten(item.title.toLowerCase(), "title", "Risk introduction");
     }
     pages.push({
       id: `${template}-${item.slug}`,

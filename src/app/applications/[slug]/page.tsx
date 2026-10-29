@@ -1,36 +1,30 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
+  CmsAnchor,
   CmsText,
   CmsImage as Image,
   CmsLink as Link,
 } from "@/components/cms/content";
-
-import type { Metadata } from "next";
-
-import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
-  PhoneCall,
-  Gauge,
-  Sliders,
-  Layers,
-} from "lucide-react";
-
-import { Reveal } from "@/components/motion/reveal";
 import {
   applications,
   getApplicationBySlug,
   getAllSubApplicationSlugs,
 } from "@/config/applications";
 import { siteConfig } from "@/config/site";
-import { CtaSection } from "@/components/sections/cta-section";
+
+const container =
+  "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20";
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+const eyebrowClassName = "text-[11px] font-medium tracking-[0.12em] uppercase";
 
 export function generateStaticParams() {
-  const rootSlugs = applications.map((app) => ({ slug: app.slug }));
-  const subSlugs = getAllSubApplicationSlugs().map((slug) => ({ slug }));
-  return [...rootSlugs, ...subSlugs];
+  return [
+    ...applications.map((application) => ({ slug: application.slug })),
+    ...getAllSubApplicationSlugs().map((slug) => ({ slug })),
+  ];
 }
 
 export async function generateMetadata({
@@ -40,9 +34,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const application = getApplicationBySlug(slug);
-
   if (!application) return {};
-
   return {
     title: `${application.title} | ${siteConfig.name}`,
     description: application.summary,
@@ -56,401 +48,438 @@ export default async function ApplicationDetailPage({
 }) {
   const { slug } = await params;
   const application = getApplicationBySlug(slug);
-
   if (!application) notFound();
 
-  const Icon = application.icon;
-  const heroImg = application.heroImage || "/banner/banner1.png";
-  const effects = application.effectsOfUncontrolledHumidity || [];
-  const recommendedProducts = application.recommendedProducts || [];
-
-  // Related applications in same sector or overall
+  const effects = application.effectsOfUncontrolledHumidity ?? [];
+  const recommendedProducts = application.recommendedProducts ?? [];
   const relatedApps = applications
-    .filter((app) => app.slug !== application.slug)
+    .filter((item) => item.slug !== application.slug)
     .slice(0, 4);
+  const sections = [
+    { href: "#the-challenge", title: "The challenge" },
+    { href: "#casilica-solution", title: "Our approach" },
+    ...(recommendedProducts.length
+      ? [{ href: "#recommended-equipment", title: "Equipment" }]
+      : []),
+    { href: "#related-applications", title: "More applications" },
+  ];
 
   return (
-    <>
-      {/* 1. Hero Banner with Image Background */}
-      <section className="relative min-h-[440px] overflow-hidden bg-zinc-950 pt-28 pb-16 text-white md:min-h-[500px] md:pt-36 md:pb-24">
-        {/* Hero Background Image with Neutral Dark Overlay (No Green Gradients) */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={heroImg}
-            alt={application.title}
-            fill
-            priority
-            className="object-cover object-center brightness-90 filter transition-all duration-700 hover:scale-105"
-          />
-          {/* Neutral Scrim Overlays for Text Legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/75 to-zinc-950/40" />
-          <div className="absolute inset-0 bg-zinc-950/30" />
-        </div>
+    <div className="bg-[#fafaf7] text-[#293c35]">
+      <section aria-labelledby="application-heading" className="pb-8 md:pb-12">
+        <div className={container}>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#dce1d9] py-5 text-xs text-zinc-500 md:py-6"
+          >
+            <Link href="/" className={`hover:text-primary ${focus}`}>
+              <CmsText>Home</CmsText>
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/industries" className={`hover:text-primary ${focus}`}>
+              <CmsText>Industries & applications</CmsText>
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-[#293c35]">
+              <CmsText>{application.title}</CmsText>
+            </span>
+          </nav>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb Navigation */}
-          <Reveal>
-            <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-300 md:text-sm">
-              <Link href="/" className="transition-colors hover:text-white">
-                <CmsText>Home</CmsText>
-              </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-              <Link
-                href="/applications"
-                className="transition-colors hover:text-white"
+          <div className="grid gap-7 pt-10 pb-9 md:pt-14 md:pb-12 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-8">
+              <h1
+                id="application-heading"
+                className="max-w-4xl text-[clamp(2.65rem,5.6vw,5.5rem)] leading-[1.04] font-medium tracking-[-0.055em] text-balance [overflow-wrap:anywhere]"
               >
-                <CmsText>Applications</CmsText>
-              </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-              <span className="line-clamp-1 font-semibold text-white">
-                <CmsText>{application.title}</CmsText>
-              </span>
-            </nav>
-          </Reveal>
-
-          {/* Back Link */}
-          <Reveal delay={0.05}>
-            <div className="mb-4 flex items-center justify-between">
-              <Link
-                href="/applications"
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-                <CmsText>All Applications</CmsText>
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Hero Main Heading & Summary */}
-          <div className="max-w-4xl">
-            <Reveal delay={0.1}>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
                 <CmsText>{application.title}</CmsText>
               </h1>
-            </Reveal>
+            </div>
+            <div className="flex flex-col items-start justify-end lg:col-span-4 lg:pb-1">
+              <p className="max-w-md text-base leading-7 text-zinc-600 md:text-lg md:leading-8">
+                <CmsText>{application.summary}</CmsText>
+              </p>
+              <Link
+                href="/contact"
+                className={`group border-primary/40 text-primary hover:border-primary mt-6 inline-flex min-h-11 items-center gap-5 border-b pb-1 text-sm font-medium transition-colors ${focus}`}
+              >
+                <CmsText>Discuss your application</CmsText>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </div>
+          </div>
 
-            {/* Quick Action Buttons */}
-            <Reveal delay={0.2}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="grid gap-3 lg:grid-cols-12">
+            <figure className="min-w-0 lg:col-span-9">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#e5e9e1] sm:aspect-[16/9] lg:aspect-[2/1]">
+                <Image
+                  src={
+                    application.heroImage ||
+                    application.image ||
+                    "/banner/banner1.png"
+                  }
+                  alt={application.heroAlt || application.title}
+                  fill
+                  preload
+                  sizes="(max-width: 1023px) 100vw, 70vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-3 text-[11px] text-zinc-500">
+                <span>
+                  <CmsText>{application.title}</CmsText>
+                </span>
+                {application.heroCredit ? (
+                  <CmsAnchor
+                    href={application.heroCredit.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`hover:text-primary underline decoration-zinc-300 underline-offset-3 transition-colors ${focus}`}
+                  >
+                    <CmsText>Photo: </CmsText>
+                    <CmsText>{application.heroCredit.name}</CmsText>
+                    <CmsText> / Unsplash</CmsText>
+                  </CmsAnchor>
+                ) : (
+                  <span>
+                    <CmsText>Humidity control by Casilica</CmsText>
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+            <aside
+              aria-labelledby="application-environments"
+              className="flex flex-col justify-between rounded-sm bg-[#e9eee3] p-6 sm:p-7 lg:col-span-3 lg:mb-7 lg:p-7 xl:p-8"
+            >
+              <div>
+                <h2
+                  id="application-environments"
+                  className={`${eyebrowClassName} text-primary mb-5`}
+                >
+                  <CmsText>Where it matters</CmsText>
+                </h2>
+                <ul className="divide-primary/15 border-primary/15 divide-y border-t">
+                  {application.whereItShowsUp.map((item) => (
+                    <li
+                      key={item}
+                      className="py-3.5 text-sm leading-6 xl:text-base"
+                    >
+                      <CmsText>{item}</CmsText>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <CmsAnchor
+                href="#casilica-solution"
+                className={`border-primary/20 text-primary mt-5 inline-flex min-h-11 items-center justify-between gap-4 border-t pt-4 text-xs font-medium ${focus}`}
+              >
+                <CmsText>Explore our approach</CmsText>
+                <ArrowDown aria-hidden="true" className="size-4" />
+              </CmsAnchor>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <nav
+        aria-label="On this page"
+        className="sticky top-[60px] z-30 border-y border-[#dce1d9] bg-[#fafaf7]/95 backdrop-blur-md md:top-16"
+      >
+        <div className={container}>
+          <div className="flex gap-7 overflow-x-auto sm:gap-10 md:gap-14">
+            {sections.map((section, index) => (
+              <CmsAnchor
+                key={section.href}
+                href={section.href}
+                className={`group hover:border-primary hover:text-primary inline-flex min-h-16 shrink-0 items-center gap-3 border-b-2 border-transparent text-xs text-zinc-600 transition-colors sm:text-sm ${focus}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[10px] text-zinc-400"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <CmsText>{section.title}</CmsText>
+              </CmsAnchor>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      <section
+        id="the-challenge"
+        aria-labelledby="challenge-heading"
+        className="scroll-mt-16 py-14 md:py-20 lg:py-24"
+      >
+        <div className={`${container} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+          <div className="lg:col-span-3">
+            <h2
+              id="challenge-heading"
+              className="max-w-xs text-3xl leading-[1.15] tracking-tight sm:text-4xl"
+            >
+              <CmsText>The challenge.</CmsText>
+            </h2>
+          </div>
+          <div className="min-w-0 lg:col-span-9">
+            <p className="max-w-4xl text-xl leading-8 tracking-[-0.015em] md:text-2xl md:leading-10">
+              <CmsText>{application.whyItHappens}</CmsText>
+            </p>
+            <div
+              className={`mt-10 grid gap-8 border-t border-[#dce1d9] pt-8 md:mt-12 md:gap-12 ${effects.length && application.causesOfUncontrolledHumidity ? "md:grid-cols-2" : ""}`}
+            >
+              {application.causesOfUncontrolledHumidity && (
+                <div>
+                  <h3 className="mb-4 text-lg font-medium">
+                    <CmsText>How moisture enters the process</CmsText>
+                  </h3>
+                  <p className="text-base leading-7 text-zinc-600">
+                    <CmsText>
+                      {application.causesOfUncontrolledHumidity}
+                    </CmsText>
+                  </p>
+                </div>
+              )}
+              {effects.length > 0 && (
+                <div>
+                  <h3 className="mb-4 text-lg font-medium">
+                    <CmsText>What is at risk</CmsText>
+                  </h3>
+                  <ul className="space-y-4">
+                    {effects.map((effect) => (
+                      <li
+                        key={effect}
+                        className="flex items-start gap-3 text-sm leading-6 text-zinc-600"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="bg-primary/60 mt-2.5 h-px w-3 shrink-0"
+                        />
+                        <span>
+                          <CmsText>{effect}</CmsText>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="casilica-solution"
+        aria-labelledby="solution-heading"
+        className="scroll-mt-16 border-y border-[#dce1d9] bg-[#edf1e8] py-14 md:py-20 lg:py-24"
+      >
+        <div className={container}>
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-3">
+              <h2
+                id="solution-heading"
+                className="max-w-xs text-3xl leading-[1.15] tracking-tight sm:text-4xl"
+              >
+                <CmsText>The Casilica approach.</CmsText>
+              </h2>
+            </div>
+            <div
+              className={`grid min-w-0 gap-9 lg:col-span-9 ${application.generalRecommendation ? "xl:grid-cols-[1.2fr_1fr] xl:gap-12" : ""}`}
+            >
+              <div>
+                <p className="text-lg leading-8 md:text-xl md:leading-9">
+                  <CmsText>{application.howWeAddressIt}</CmsText>
+                </p>
                 <Link
                   href="/contact"
-                  className="group bg-primary shadow-primary/30 hover:bg-primary-hover inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition-all"
+                  className={`group text-primary mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-medium ${focus}`}
                 >
-                  <PhoneCall className="h-4 w-4" />
-                  <CmsText>Talk to our expert</CmsText>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  href="#casilica-solution"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
-                >
-                  <CmsText>Explore Solution</CmsText>
+                  <CmsText>Speak with an application engineer</CmsText>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
                 </Link>
               </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Main Content Editorial Layout */}
-      <section className="relative bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-            {/* Left Main Editorial Column */}
-            <div className="space-y-12 lg:col-span-8">
-              {/* Overview & Moisture Impact */}
-              <Reveal>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-primary h-7 w-1 rounded-full" />
-                    <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                      <CmsText>Overview & Moisture Impact</CmsText>
-                    </h2>
-                  </div>
-                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                    <CmsText>{application.whyItHappens}</CmsText>
-                  </p>
-                </div>
-              </Reveal>
-
-              <hr className="border-zinc-200/80" />
-
-              {/* Effects of Uncontrolled Humidity */}
-              {effects.length > 0 && (
-                <Reveal delay={0.05}>
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                      <span className="bg-primary h-7 w-1 rounded-full" />
-                      <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                        <CmsText>Effects of Uncontrolled Humidity</CmsText>
-                      </h3>
-                    </div>
-                    <p className="text-sm font-medium text-zinc-500">
-                      <CmsText>
-                        When relative humidity is left unmonitored during
-                      </CmsText>
-                      <CmsText> </CmsText>
-                      <CmsText>{application.title.toLowerCase()}</CmsText>
-                      <CmsText> operations, key risks arise:</CmsText>
-                    </p>
-
-                    <div className="divide-y divide-zinc-100">
-                      {effects.map((effect, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
-                        >
-                          <span className="bg-primary/10 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <p className="pt-0.5 text-base leading-relaxed font-semibold text-zinc-800">
-                            <CmsText>{effect}</CmsText>
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              )}
-
-              {/* Causes of Uncontrolled Humidity */}
-              {application.causesOfUncontrolledHumidity && (
-                <>
-                  <hr className="border-zinc-200/80" />
-                  <Reveal delay={0.1}>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3">
-                        <span className="bg-primary h-7 w-1 rounded-full" />
-                        <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                          <CmsText>Causes of Uncontrolled Humidity</CmsText>
-                        </h3>
-                      </div>
-                      <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                        <CmsText>
-                          {application.causesOfUncontrolledHumidity}
-                        </CmsText>
-                      </p>
-                    </div>
-                  </Reveal>
-                </>
-              )}
-
-              {/* General Recommendation Specification Box */}
               {application.generalRecommendation && (
-                <Reveal delay={0.15}>
-                  <div className="border-primary my-8 rounded-r-2xl border-l-4 bg-zinc-50 p-6 md:p-8">
-                    <div className="text-primary flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-                      <Gauge className="h-4 w-4" />
-                      <CmsText>Target Specification</CmsText>
-                    </div>
-                    <h4 className="mt-2 text-xl font-bold text-zinc-900">
-                      <CmsText>General Recommendation</CmsText>
-                    </h4>
-                    <p className="mt-3 text-base leading-relaxed font-medium text-zinc-800 md:text-lg">
-                      <CmsText>{application.generalRecommendation}</CmsText>
-                    </p>
-                  </div>
-                </Reveal>
-              )}
-
-              <hr className="border-zinc-200/80" />
-
-              {/* Casilica Solution */}
-              <Reveal delay={0.2}>
-                <div id="casilica-solution" className="scroll-mt-28 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-primary h-7 w-1 rounded-full" />
-                    <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                      <CmsText>Casilica Dehumidification Solution</CmsText>
-                    </h3>
-                  </div>
-                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
-                    <CmsText>{application.howWeAddressIt}</CmsText>
+                <aside
+                  aria-labelledby="conditions-heading"
+                  className="border-primary self-start border-t-2 bg-[#fafbf7] p-6 sm:p-8"
+                >
+                  <h3
+                    id="conditions-heading"
+                    className={`${eyebrowClassName} text-primary`}
+                  >
+                    <CmsText>Recommended conditions</CmsText>
+                  </h3>
+                  <p className="mt-5 text-xl leading-8 font-medium tracking-tight">
+                    <CmsText>{application.generalRecommendation}</CmsText>
                   </p>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Sidebar Editorial Column */}
-            <div className="space-y-10 lg:col-span-4">
-              <Reveal delay={0.1}>
-                <div className="space-y-8 lg:sticky lg:top-28">
-                  {/* engineer Consultation Box */}
-                  <div className="bg-primary-dark rounded-2xl p-6 text-white shadow-xl md:p-8">
-                    <div className="text-primary-light mb-2 flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase">
-                      <Sliders className="h-3.5 w-3.5" />
-                      <CmsText>engineering Support</CmsText>
-                    </div>
-                    <h4 className="text-lg leading-snug font-extrabold text-white sm:text-xl">
-                      <CmsText>
-                        Need help selecting the right dehumidification system?
-                      </CmsText>
-                    </h4>
-                    <p className="mt-3 text-xs leading-relaxed font-medium text-emerald-100 sm:text-sm">
-                      <CmsText>{application.cta}</CmsText>
-                    </p>
-
-                    <div className="mt-6">
-                      <Link
-                        href="/contact"
-                        className="group bg-primary-light inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-white"
-                      >
-                        <CmsText>Talk to our expert</CmsText>
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
-                    </div>
+                  <div className="border-primary/15 mt-7 border-t pt-5">
+                    <Link
+                      href="/tools"
+                      className={`text-primary inline-flex min-h-10 items-center gap-3 text-xs ${focus}`}
+                    >
+                      <CmsText>Open psychrometric calculator</CmsText>
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                    </Link>
                   </div>
-
-                  {/* Where This Shows Up */}
-                  <div className="space-y-4 border-t border-zinc-200 pt-6">
-                    <h4 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-400 uppercase">
-                      <Layers className="h-3.5 w-3.5" />
-                      <CmsText>Where This Shows Up</CmsText>
-                    </h4>
-                    <ul className="space-y-3">
-                      {application.whereItShowsUp.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-sm font-semibold text-zinc-800"
-                        >
-                          <CheckCircle2 className="text-primary mt-0.5 h-4 w-4 shrink-0" />
-                          <span>
-                            <CmsText>{item}</CmsText>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Related Applications */}
-                  <div className="space-y-4 border-t border-zinc-200 pt-6">
-                    <h4 className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
-                      <CmsText>Related Sector Applications</CmsText>
-                    </h4>
-                    <div className="space-y-2">
-                      {relatedApps.map((rel) => {
-                        const RelIcon = rel.icon;
-                        return (
-                          <Link
-                            key={rel.slug}
-                            href={`/applications/${rel.slug}`}
-                            className="group hover:text-primary flex items-center justify-between py-2 text-sm font-semibold text-zinc-800 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <RelIcon className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-colors" />
-                              <span className="line-clamp-1">
-                                <CmsText>{rel.title}</CmsText>
-                              </span>
-                            </div>
-                            <ChevronRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
+                </aside>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Recommended Products Section (Editorial Grid) */}
       {recommendedProducts.length > 0 && (
-        <section className="border-t border-zinc-200 bg-zinc-50/60 py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="mb-12">
-                <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
-                  <CmsText>Recommended Products For This Application</CmsText>
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm font-medium text-zinc-600 sm:text-base">
-                  <CmsText>
-                    Heavy-duty desiccant dehumidifiers and air handling systems
-                    configured for precision relative humidity control.
-                  </CmsText>
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {recommendedProducts.map((prod, idx) => (
-                <Reveal key={prod.title} delay={idx * 0.08}>
-                  <div className="group hover:border-primary/40 flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div className="relative mb-5 h-48 w-full overflow-hidden rounded-xl border border-zinc-200/60 bg-zinc-100/90">
-                      <Image
-                        src={prod.image}
-                        alt={prod.title}
-                        fill
-                        className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <h3 className="group-hover:text-primary text-base font-bold text-zinc-900 transition-colors">
-                      <CmsText>{prod.title}</CmsText>
-                    </h3>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-                      <CmsText>{prod.description}</CmsText>
-                    </p>
-                    <div className="mt-6 border-t border-zinc-100 pt-4">
-                      <Link
-                        href={prod.href}
-                        className="text-primary inline-flex items-center gap-1.5 text-xs font-bold transition-all hover:gap-2"
-                      >
-                        <CmsText>View Specifications</CmsText>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
+        <section
+          id="recommended-equipment"
+          aria-labelledby="equipment-heading"
+          className="scroll-mt-16 py-14 md:py-20 lg:py-24"
+        >
+          <div className={container}>
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <h2
+                id="equipment-heading"
+                className="max-w-xl text-3xl leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl"
+              >
+                <CmsText>Engineered for the job.</CmsText>
+              </h2>
+              <Link
+                href="/products"
+                className={`text-primary inline-flex min-h-11 items-center gap-3 text-sm ${focus}`}
+              >
+                <CmsText>All equipment</CmsText>
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+            <div className="mt-9 grid gap-x-7 gap-y-10 md:mt-12 md:grid-cols-3 lg:gap-x-10">
+              {recommendedProducts.map((product) => (
+                <Link
+                  key={product.title}
+                  href={product.href}
+                  className={`group flex min-w-0 flex-col ${focus}`}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#eef0e9]">
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      sizes="(max-width: 767px) 90vw, 30vw"
+                      className="object-contain p-8 transition-transform duration-500 motion-safe:group-hover:scale-[1.04] sm:p-10"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="border-primary/20 text-primary group-hover:bg-primary absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border bg-[#fafaf7] transition-colors group-hover:text-white"
+                    >
+                      <ArrowUpRight className="size-4" />
+                    </span>
                   </div>
-                </Reveal>
+                  <div className="flex flex-1 flex-col border-b border-[#dce1d9] pt-5 pb-6">
+                    <h3 className="group-hover:text-primary max-w-sm text-xl leading-7 font-medium tracking-tight transition-colors">
+                      <CmsText>{product.title}</CmsText>
+                    </h3>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-600">
+                      <CmsText>{product.description}</CmsText>
+                    </p>
+                    <span className="text-primary mt-auto flex items-center gap-3 pt-5 text-xs font-medium">
+                      <CmsText>View specifications</CmsText>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-3.5 transition-transform motion-safe:group-hover:translate-x-1"
+                      />
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Bottom Contact Banner */}
-      <section className="bg-primary-dark relative overflow-hidden text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-15">
-          <div className="absolute inset-0 bg-[radial-gradient(#32b699_1px,transparent_1px)] [background-size:24px_24px]" />
-        </div>
-
-        {/* <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              <CmsText>
-                Require Custom RH Control Parameters For Your Facility?
-              </CmsText>
+      <section
+        id="related-applications"
+        aria-labelledby="related-heading"
+        className="scroll-mt-16 border-t border-[#dce1d9] bg-white py-14 md:py-20"
+      >
+        <div className={`${container} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+          <div className="lg:col-span-4">
+            <h2
+              id="related-heading"
+              className="max-w-xs text-3xl leading-[1.15] tracking-tight sm:text-4xl"
+            >
+              <CmsText>Different processes. The same precision.</CmsText>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-emerald-100 sm:text-base">
-              <CmsText>
-                Get in touch with Casilica design engineers to calculate exact
-                air volume, moisture load, and rotor specifications for
-              </CmsText>
-              <CmsText> </CmsText>
-              <CmsText>{application.title}</CmsText>
-              <CmsText>.</CmsText>
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/industries"
+              className={`text-primary mt-6 inline-flex min-h-11 items-center gap-3 text-sm ${focus}`}
+            >
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              <CmsText>All industries & applications</CmsText>
+            </Link>
+          </div>
+          <div className="border-t border-[#dce1d9] lg:col-span-8">
+            {relatedApps.map((related, index) => (
               <Link
-                href="/contact"
-                className="group bg-primary-light inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition-all hover:bg-white"
+                key={related.slug}
+                href={`/applications/${related.slug}`}
+                className={`group hover:text-primary grid grid-cols-[1.5rem_1fr_1.5rem] items-center gap-3 border-b border-[#dce1d9] py-5 transition-colors sm:gap-6 sm:py-6 ${focus}`}
               >
-                <CmsText>Contact Application Engineer</CmsText>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[10px] text-zinc-400"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <p className="mb-1 text-[11px] text-zinc-500">
+                    <CmsText>{related.category}</CmsText>
+                  </p>
+                  <h3 className="text-lg leading-snug font-medium tracking-tight sm:text-2xl">
+                    <CmsText>{related.title}</CmsText>
+                  </h3>
+                </div>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                />
               </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
-              >
-                <CmsText>Explore Product Range</CmsText>
-              </Link>
-            </div>
-          </Reveal>
-        </div> */}
-
-        {/* CTA */}
-        <CtaSection />
+            ))}
+          </div>
+        </div>
       </section>
-    </>
+
+      <section
+        aria-labelledby="application-contact-heading"
+        className="border-t border-[#dce1d9] bg-[#e9eee3] py-14 md:py-20"
+      >
+        <div
+          className={`${container} flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-20`}
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="application-contact-heading"
+              className="max-w-xl text-3xl leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              <CmsText>Tell us what your process needs.</CmsText>
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-7 text-zinc-600">
+              <CmsText>{application.cta}</CmsText>
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className={`group bg-primary hover:bg-primary-dark inline-flex min-h-14 shrink-0 items-center gap-8 rounded-full py-4 pr-5 pl-7 text-sm font-medium text-white transition-colors ${focus}`}
+          >
+            <CmsText>Talk to our engineers</CmsText>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+            />
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

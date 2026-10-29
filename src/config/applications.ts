@@ -7,6 +7,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { getApplicationHero } from "./application-hero-images";
 
 export type Application = {
   slug: string;
@@ -16,6 +17,8 @@ export type Application = {
   icon: LucideIcon;
   image?: string;
   heroImage?: string;
+  heroAlt?: string;
+  heroCredit?: { name: string; href: string };
   whyItHappens: string;
   howWeAddressIt: string;
   whereItShowsUp: string[];
@@ -34,21 +37,21 @@ export type Application = {
 export const defaultRecommendedProducts = [
   {
     title: "Desiccant Dehumidifier – CRD & R80 Series",
-    href: "/products#desiccant",
-    image: "/products/5 (1)-1.png",
+    href: "/products/desiccant-dehumidifiers",
+    image: "/products/5.png",
     description:
       "Ultra-low dew point sorption rotors engineered for pharma, dry rooms & precise RH control.",
   },
   {
     title: "FBD-AirMaXX – AHU for Process Applications",
-    href: "/products#fbd-airmaxx",
+    href: "/products/fbd-airmaxx-ahu-process",
     image: "/products/4 (1).png",
     description:
       "Purpose-built air handling unit for fluid bed dryers, matched airflow & thermal profiling.",
   },
   {
     title: "Modular Air Handling Units (AHU)",
-    href: "/products#air-handling-units",
+    href: "/products/air-handling-units",
     image: "/products/3 (1).png",
     description:
       "Custom modular filtration, cooling, heating, and airflow control systems.",
@@ -385,6 +388,7 @@ export function getApplicationBySlug(slug: string): Application | undefined {
   if (rootApp) {
     return {
       ...rootApp,
+      ...getApplicationHero(rootApp.slug),
       recommendedProducts:
         rootApp.recommendedProducts || defaultRecommendedProducts,
     };
@@ -409,6 +413,7 @@ export function getApplicationBySlug(slug: string): Application | undefined {
         `Targeted humidity and moisture control for ${resolvedTitle}.`,
       icon: custom.icon || Factory,
       heroImage: custom.heroImage || "/banner/banner1.png",
+      ...getApplicationHero(slug, "pharmaceutical"),
       whyItHappens:
         custom.whyItHappens ||
         `Moisture ingress and ambient RH fluctuations in this process lead to product degradation, quality loss, and operational downtime.`,
@@ -452,6 +457,7 @@ export function getApplicationBySlug(slug: string): Application | undefined {
           summary: `High-precision moisture and relative humidity (RH) control for ${subApp} in ${ind.title} applications.`,
           icon: IconComp,
           heroImage: "/banner/banner1.png",
+          ...getApplicationHero(slug, ind.slug),
           whyItHappens: `In ${ind.title} operations, ${subApp} is highly sensitive to relative humidity. Moisture ingress, ambient RH spikes, and surface condensation can cause product degradation, clumping, corrosion, or process failure.`,
           howWeAddressIt: `Casilica engineered desiccant dehumidifiers and environmental control units deliver continuous dry air to maintain targeted RH tolerances for ${subApp}, optimizing product quality and throughput.`,
           whereItShowsUp: [

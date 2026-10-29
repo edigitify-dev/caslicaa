@@ -1,0 +1,205 @@
+{
+  "product-drying": {
+    "src": "/applications/heroes/food-drying-racks.webp",
+    "alt": "Rows of drying persimmons on racks",
+    "photographer": "Winston Chen",
+    "source": "https://unsplash.com/photos/rows-of-drying-persimmons-on-racks-qhTVWxIL1YA",
+    "license": "https://unsplash.com/license"
+  },
+  "corrosion": {
+    "src": "/applications/heroes/corrosion.webp",
+    "alt": "Rusty metal industrial background with bolts",
+    "photographer": "T",
+    "source": "https://unsplash.com/photos/rusty-metal-industrial-background-with-bolts-CdZRqo7zRZI",
+    "license": "https://unsplash.com/license"
+  },
+  "grain-storage": {
+    "src": "/applications/heroes/grain-storage.webp",
+    "alt": "An agricultural silo stands in a field",
+    "photographer": "Roger Starnes Sr",
+    "source": "https://unsplash.com/photos/an-agricultural-silo-stands-in-a-field-j-aiaqxtTAk",
+    "license": "https://unsplash.com/license"
+  },
+  "condensation": {
+    "src": "/applications/heroes/condensation.webp",
+    "alt": "Water droplets on a window pane",
+    "photographer": "Sebastian Schuster",
+    "source": "https://unsplash.com/photos/water-droplets-on-a-window-pane-E1-65YgOXHY",
+    "license": "https://unsplash.com/license"
+  },
+  "spices": {
+    "src": "/applications/heroes/spices.webp",
+    "alt": "a variety of spices on a white table",
+    "photographer": "Ratul Ghosh",
+    "source": "https://unsplash.com/photos/a-variety-of-spices-on-a-white-table-NPrWYa69Mz0",
+    "license": "https://unsplash.com/license"
+  },
+  "battery": {
+    "src": "/applications/heroes/battery.webp",
+    "alt": "person holding black and green electronic device",
+    "photographer": "Kumpan Electric",
+    "source": "https://unsplash.com/photos/person-holding-black-and-green-electronic-device-30D7430ywf4",
+    "license": "https://unsplash.com/license"
+  },
+  "pharmaceutical": {
+    "src": "/applications/heroes/pharmaceutical.webp",
+    "alt": "A scientist in a white lab coat using a laptop in a laboratory",
+    "photographer": "ThisisEngineering",
+    "source": "https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ",
+    "license": "https://unsplash.com/license"
+  },
+  "capsules": {
+    "src": "/applications/heroes/capsules.webp",
+    "alt": "a pile of fish oil capsules sitting on top of a table",
+    "photographer": "Olga Kovalski",
+    "source": "https://unsplash.com/photos/a-pile-of-fish-oil-capsules-sitting-on-top-of-a-table-lDM9Y-bSkZg",
+    "license": "https://unsplash.com/license"
+  },
+  "tablets": {
+    "src": "/applications/heroes/tablets.webp",
+    "alt": "Two silver blister packs with white pills on a grey surface",
+    "photographer": "Miles Burke",
+    "source": "https://unsplash.com/photos/blister-packs-with-white-pills-4W-cqCMZdOg",
+    "license": "https://unsplash.com/license"
+  },
+  "automotive": {
+    "src": "/applications/heroes/automotive.webp",
+    "alt": "Robotic arms assembling a car chassis on a factory line",
+    "photographer": "Lilian Do Khac",
+    "source": "https://unsplash.com/photos/robotic-arms-assembling-a-car-chassis-on-a-factory-line-EyqUxJuOb1Q",
+    "license": "https://unsplash.com/license"
+  },
+  "vial-filling": {
+    "src": "/applications/heroes/vial-filling.webp",
+    "alt": "Four metal needles dispensing liquid into small plastic vials in a laboratory",
+    "photographer": "National Cancer Institute",
+    "source": "https://unsplash.com/photos/laboratory-needles-dispensing-into-vials-2fyeLhUeYpg",
+    "license": "https://unsplash.com/license"
+  },
+  "aviation": {
+    "src": "/applications/heroes/aviation.webp",
+    "alt": "Close-up of a powerful jet engine on an airplane",
+    "photographer": "Anthony Maw",
+    "source": "https://unsplash.com/photos/close-up-of-a-powerful-jet-engine-on-an-airplane-kMzMxjJ5LHM",
+    "license": "https://unsplash.com/license"
+  },
+  "chemical": {
+    "src": "/applications/heroes/chemical.webp",
+    "alt": "Vast industrial complex with pipes, tanks, and buildings",
+    "photographer": "Hazel J",
+    "source": "https://unsplash.com/photos/vast-industrial-complex-with-pipes-tanks-and-buildings-9KeG7W4cI5U",
+    "license": "https://unsplash.com/license"
+  },
+  "chocolate": {
+    "src": "/applications/heroes/chocolate.webp",
+    "alt": "a close up of a tray of chocolates",
+    "photographer": "Büşra Salkım",
+    "source": "https://unsplash.com/photos/a-close-up-of-a-tray-of-chocolates-muuoJdNhuYQ",
+    "license": "https://unsplash.com/license"
+  },
+  "marine": {
+    "src": "/applications/heroes/marine.webp",
+    "alt": "Cargo ship with cranes docked at a busy port",
+    "photographer": "PortCalls Asia",
+    "source": "https://unsplash.com/photos/cargo-ship-with-cranes-docked-at-a-busy-port-JgwB6bcSiGE",
+    "license": "https://unsplash.com/license"
+  },
+  "textile": {
+    "src": "/applications/heroes/textile.webp",
+    "alt": "Rows of white spools of thread on a rack",
+    "photographer": "Thảo Phạm",
+    "source": "https://unsplash.com/photos/rows-of-white-spools-of-thread-on-a-rack-b5ivLh4eD0A",
+    "license": "https://unsplash.com/license"
+  },
+  "swimming-pool": {
+    "src": "/applications/heroes/swimming-pool.webp",
+    "alt": "An indoor swimming pool with blue water",
+    "photographer": "Mariusz Smenzyk",
+    "source": "https://unsplash.com/photos/an-indoor-swimming-pool-with-blue-water-xs9r8fPUats",
+    "license": "https://unsplash.com/license"
+  },
+  "power": {
+    "src": "/applications/heroes/power.webp",
+    "alt": "Electrical substation with power lines against blue sky",
+    "photographer": "janilson furtado",
+    "source": "https://unsplash.com/photos/electrical-substation-with-power-lines-against-blue-sky-XmpGqQsJxxU",
+    "license": "https://unsplash.com/license"
+  },
+  "data-centre": {
+    "src": "/applications/heroes/data-centre.webp",
+    "alt": "a rack of servers in a server room",
+    "photographer": "Kevin Ache",
+    "source": "https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0",
+    "license": "https://unsplash.com/license"
+  },
+  "garments": {
+    "src": "/applications/heroes/garments.webp",
+    "alt": "Clothing racks with various shirts and tops in a bright retail store",
+    "photographer": "Sabhyata Sahu",
+    "source": "https://unsplash.com/photos/clothing-racks-in-retail-store-3Dxi5ydu4Zg",
+    "license": "https://unsplash.com/license"
+  },
+  "cold-storage": {
+    "src": "/applications/heroes/cold-storage.webp",
+    "alt": "assorted food in silver commercial refrigerator",
+    "photographer": "Eduardo Soares",
+    "source": "https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk",
+    "license": "https://unsplash.com/license"
+  },
+  "electronics": {
+    "src": "/applications/heroes/electronics.webp",
+    "alt": "green and black circuit board",
+    "photographer": "Vishnu Mohanan",
+    "source": "https://unsplash.com/photos/green-and-black-circuit-board-uXFKr39XNBM",
+    "license": "https://unsplash.com/license"
+  },
+  "seafood": {
+    "src": "/applications/heroes/seafood.webp",
+    "alt": "Frozen fish is stacked in metal storage containers",
+    "photographer": "Bastian Ragas",
+    "source": "https://unsplash.com/photos/frozen-fish-is-stacked-in-metal-storage-containers--rmA0xZAdhY",
+    "license": "https://unsplash.com/license"
+  },
+  "tea": {
+    "src": "/applications/heroes/tea.webp",
+    "alt": "Close-up of dried green tea leaves",
+    "photographer": "Invisible",
+    "source": "https://unsplash.com/photos/close-up-of-dried-green-tea-leaves-UBCAhGHa4r0",
+    "license": "https://unsplash.com/license"
+  },
+  "mushrooms": {
+    "src": "/applications/heroes/mushrooms.webp",
+    "alt": "bunch of mushrooms on tray",
+    "photographer": "Annie Spratt",
+    "source": "https://unsplash.com/photos/bunch-of-mushrooms-on-tray-eF4zd09O4b8",
+    "license": "https://unsplash.com/license"
+  },
+  "honey": {
+    "src": "/applications/heroes/honey.webp",
+    "alt": "honey jar with honey comb",
+    "photographer": "Arwin Neil Baichoo",
+    "source": "https://unsplash.com/photos/honey-jar-with-honey-comb-yQzrDgU-KAI",
+    "license": "https://unsplash.com/license"
+  },
+  "coffee": {
+    "src": "/applications/heroes/coffee.webp",
+    "alt": "Roasted coffee beans cooling in a stainless steel drum of a roasting machine",
+    "photographer": "Christian",
+    "source": "https://unsplash.com/photos/coffee-beans-in-roasting-machine-PAbPeUeGS0Q",
+    "license": "https://unsplash.com/license"
+  },
+  "cheese": {
+    "src": "/applications/heroes/cheese.webp",
+    "alt": "Blocks of cheese aging on wooden shelves in a dark stone cellar",
+    "photographer": "Diego Romeo",
+    "source": "https://unsplash.com/photos/cheese-aging-on-wooden-cellar-shelves-jlWR7KSBAzo",
+    "license": "https://unsplash.com/license"
+  },
+  "bakery": {
+    "src": "/applications/heroes/bakery.webp",
+    "alt": "Christmas jammy dodger and snowy speculoos biscuits",
+    "photographer": "T",
+    "source": "https://unsplash.com/photos/christmas-jammy-dodger-and-snowy-speculoos-biscuits-YoF3wXImcoo",
+    "license": "https://unsplash.com/license"
+  }
+}
