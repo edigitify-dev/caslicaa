@@ -215,17 +215,6 @@ export default function AboutPage() {
                         />
                       </div>
 
-                      {/* Icon tile */}
-                      <div
-                        className={`mt-5 flex h-12 w-12 items-center justify-center rounded-xl ${
-                          dark
-                            ? "bg-[#1b362d] text-white"
-                            : "bg-emerald-100/70 text-[#24493d]"
-                        }`}
-                      >
-                        <p.icon className="h-5 w-5" strokeWidth={1.6} />
-                      </div>
-
                       <h3
                         className={`mt-5 text-xl font-bold tracking-tight md:text-2xl ${
                           dark ? "text-white" : "text-zinc-900"
@@ -295,8 +284,8 @@ export default function AboutPage() {
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
               <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
                 <Image
-                  src="/product/IMG_1156.png"
-                  alt="Industrial Dehumidification Assembly Bay"
+                  src="/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png"
+                  alt="Casilica NCR Plant 1 factory exterior"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -319,8 +308,8 @@ export default function AboutPage() {
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
               <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
                 <Image
-                  src="/product/IMG_1296.png"
-                  alt="Desiccant Rotor & Refrigeration Testing Bay"
+                  src="/new/factory.png"
+                  alt="Casilica NCR Plant 2 industrial campus"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

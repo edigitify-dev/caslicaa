@@ -1,6 +1,5 @@
 import { CmsText } from "@/components/cms/content";
 import { CmsImage as Image } from "@/components/cms/content";
-import { MapPin } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -215,15 +214,6 @@ export function AboutHero() {
               sizes="(max-width: 1200px) 100vw, 1800px"
             />
 
-            <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-white/60 bg-white/90 px-4 py-2 text-xs font-semibold text-zinc-900 shadow-sm backdrop-blur-md sm:top-6 sm:left-6">
-              <MapPin className="text-primary h-3.5 w-3.5" />
-              <CmsText>Delhi NCR Manufacturing Hub</CmsText>
-            </div>
-
-            <div className="absolute top-4 right-4 hidden items-center gap-4 rounded-full border border-white/15 bg-zinc-900/70 px-7 py-3.5 text-[11px] font-medium tracking-[0.25em] text-white uppercase backdrop-blur-md sm:top-6 sm:right-6 md:flex">
-              <span className="h-px w-8 bg-white/50" />
-              <CmsText>Built for a cleaner, drier tomorrow</CmsText>
-            </div>
           </div>
         </Reveal>
       </div>

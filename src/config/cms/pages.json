@@ -3623,18 +3623,18 @@
         "defaultValue": "Casilica has a world-class, state of the art facility across two pre-engineered factories in Delhi NCR, India."
       },
       {
-        "key": "image-b9x2a61k1m3d2",
+        "key": "image-1xyx4rd9s0lwt",
         "label": "Image",
-        "group": "Gallery",
+        "group": "Page Content",
         "kind": "image",
-        "defaultValue": "/product/IMG_1156.png"
+        "defaultValue": "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png"
       },
       {
-        "key": "text-nvlf401pmysxu",
+        "key": "text-1upe5vptwapal",
         "label": "Image Description",
         "group": "Page Content",
         "kind": "text",
-        "defaultValue": "Industrial Dehumidification Assembly Bay"
+        "defaultValue": "Casilica NCR Plant 1 factory exterior"
       },
       {
         "key": "text-o94if2e1wwoc",
@@ -3651,18 +3651,18 @@
         "defaultValue": "Dedicated CNC punching, double-skin casing fabrication, and automatic powder-coating lines."
       },
       {
-        "key": "image-1tzhpvz6mkibt",
+        "key": "image-1s7ugtk1yod1cq",
         "label": "Image",
-        "group": "Gallery",
+        "group": "About Hero",
         "kind": "image",
-        "defaultValue": "/product/IMG_1296.png"
+        "defaultValue": "/new/factory.png"
       },
       {
-        "key": "text-1ilb6vc16lhjp8",
+        "key": "text-1ky4dq6d1rpqm",
         "label": "Image Description",
         "group": "Page Content",
         "kind": "text",
-        "defaultValue": "Desiccant Rotor & Refrigeration Testing Bay"
+        "defaultValue": "Casilica NCR Plant 2 industrial campus"
       },
       {
         "key": "text-nz4wq3e1wwof",
@@ -3749,13 +3749,6 @@
         "defaultValue": "Pre-Engineered Facilities"
       },
       {
-        "key": "image-1s7ugtk1yod1cq",
-        "label": "Image",
-        "group": "About Hero",
-        "kind": "image",
-        "defaultValue": "/new/factory.png"
-      },
-      {
         "key": "text-smuzdo374cr8",
         "label": "Statistic Value",
         "group": "About Hero",
@@ -3826,20 +3819,6 @@
         "defaultValue": "Casilica Heavy Industrial Dehumidifier Unit Assembly"
       },
       {
-        "key": "text-ybnjpz17whts9",
-        "label": "Text",
-        "group": "About Hero",
-        "kind": "text",
-        "defaultValue": "Delhi NCR Manufacturing Hub"
-      },
-      {
-        "key": "text-1xfjccc1pxlx1q",
-        "label": "Text",
-        "group": "About Hero",
-        "kind": "text",
-        "defaultValue": "Built for a cleaner, drier tomorrow"
-      },
-      {
         "key": "text-bo0mse3szu",
         "label": "Text",
         "group": "About Gallery",
@@ -3882,6 +3861,13 @@
         "defaultValue": "Industries We Serve"
       },
       {
+        "key": "image-b9x2a61k1m3d2",
+        "label": "Image",
+        "group": "Gallery",
+        "kind": "image",
+        "defaultValue": "/product/IMG_1156.png"
+      },
+      {
         "key": "text-z06zmob0p8ki",
         "label": "Alt",
         "group": "Gallery",
@@ -3901,6 +3887,13 @@
         "group": "Gallery",
         "kind": "text",
         "defaultValue": "facilities"
+      },
+      {
+        "key": "image-1tzhpvz6mkibt",
+        "label": "Image",
+        "group": "Gallery",
+        "kind": "image",
+        "defaultValue": "/product/IMG_1296.png"
       },
       {
         "key": "text-k27qs3kxokc1",
