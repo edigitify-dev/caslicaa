@@ -380,14 +380,26 @@ export function CmsImage(props: ImageProps) {
   const src = useContent(original, "image");
   const alt = useContent(props.alt);
   const changed = original !== src;
+  const resolvedSrc = original ? src || original : props.src;
+  const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
+  const unoptimized = changed || props.unoptimized || failedSrc === resolvedSrc;
   const visual = useContext(VisualContext);
   const key = contentKey(original, "image");
   return (
     <Image
       {...props}
-      src={original ? src || original : props.src}
+      src={resolvedSrc}
       alt={alt}
-      unoptimized={changed || props.unoptimized}
+      unoptimized={unoptimized}
+      onError={(event) => {
+        // Retry the public source if the image optimization service is unavailable.
+        // Matching the failed source keeps a new image eligible for optimization.
+        if (!unoptimized) {
+          setFailedSrc(resolvedSrc);
+          return;
+        }
+        props.onError?.(event);
+      }}
       data-cms-key={visual.enabled ? key : undefined}
       data-cms-alt-key={visual.enabled ? contentKey(props.alt) : undefined}
       data-cms-selected={

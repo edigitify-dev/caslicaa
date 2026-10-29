@@ -35,7 +35,7 @@ export const defaultRecommendedProducts = [
   {
     title: "Desiccant Dehumidifier – CRD & R80 Series",
     href: "/products#desiccant",
-    image: "/products/5 (1).png",
+    image: "/products/5 (1)-1.png",
     description:
       "Ultra-low dew point sorption rotors engineered for pharma, dry rooms & precise RH control.",
   },

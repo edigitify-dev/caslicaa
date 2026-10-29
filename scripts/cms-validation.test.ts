@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import pages from "../src/config/cms/pages.json";
 import { contentKey, type WebsitePage } from "../src/lib/cms-shared";
@@ -6,6 +8,26 @@ import {
   isSafeContentUrl,
   validatePageValues,
 } from "../src/lib/cms-validation";
+
+test("local catalog images exist in public before deployment", () => {
+  const publicDirectory = path.resolve("public");
+  for (const page of pages as WebsitePage[]) {
+    const images = [
+      page.image,
+      ...page.fields
+        .filter((field) => field.kind === "image")
+        .map((field) => field.defaultValue),
+    ];
+    for (const src of new Set(images)) {
+      if (!src.startsWith("/") || src.startsWith("//")) continue;
+      const pathname = new URL(src, "https://example.com").pathname;
+      assert.ok(
+        existsSync(path.join(publicDirectory, decodeURIComponent(pathname))),
+        `${page.path}: missing image ${src}`,
+      );
+    }
+  }
+});
 
 test("the page catalog has unique routes and keys tied to its original content", () => {
   assert.equal(new Set(pages.map((page) => page.id)).size, pages.length);
