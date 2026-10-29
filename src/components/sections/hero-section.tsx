@@ -43,7 +43,7 @@ const HERO_SLIDES: HeroSlide[] = [
       "From desiccant and refrigerant dehumidifiers to humidifiers, AHUs, and drying systems, we engineer complete humidity-control solutions that keep your processes exactly where they need to be.",
   },
   // {
-  //   image: "/product/IMG_1149.JPG",
+  //   image: "/product/IMG_1149.png",
   //   alt: "Casilica dehumidification systems in production — watch the video",
   //   href: YOUTUBE_HREF,
   //   external: true,
@@ -54,7 +54,7 @@ const HERO_SLIDES: HeroSlide[] = [
   //     "A quick look at how Casilica systems come together, from fabrication to final testing before dispatch.",
   // },
   // {
-  //   image: "/product/IMG_1233.JPG",
+  //   image: "/product/IMG_1233.png",
   //   alt: "Casilica manufacturing facility floor",
   //   eyebrow: "Manufacturing",
   //   headline: ["Built in-house,", "end to end."],
@@ -62,7 +62,7 @@ const HERO_SLIDES: HeroSlide[] = [
   //     "Every unit is fabricated, assembled and tested at our own facility, so quality stays in our hands from the first weld to final dispatch.",
   // },
   // {
-  //   image: "/product/IMG_1296.JPG",
+  //   image: "/product/IMG_1296.png",
   //   alt: "Casilica engineering and assembly line",
   //   eyebrow: "Engineering",
   //   headline: ["Engineered for", "the room you have."],
@@ -70,7 +70,7 @@ const HERO_SLIDES: HeroSlide[] = [
   //     "No off-the-shelf guesswork. Every system is sized and configured for your facility's actual load, layout and process.",
   // },
   // {
-  //   image: "/product/IMG_1369.JPG",
+  //   image: "/product/IMG_1369.png",
   //   alt: "Casilica dehumidification equipment ready for deployment",
   //   eyebrow: "Ready to Deploy",
   //   headline: ["From our floor", "to your facility."],

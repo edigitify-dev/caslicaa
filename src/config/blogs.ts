@@ -50,7 +50,7 @@ export const blogPosts: BlogPost[] = [
       name: "Dr. Rajesh Sharma",
       role: "Principal Desiccant R&D Specialist",
     },
-    image: "/new/lithium.png",
+    image: "/caseStudies/lithium.png",
     tags: ["Lithium Batteries", "Dry Room", "Desiccant Dehumidification", "R80 Rotor", "MOF Chemistry"],
     keyTakeaways: [
       "Lithium metal reacts violently with ambient moisture to form hydrofluoric acid (HF) and hydrogen gas.",
@@ -120,7 +120,7 @@ export const blogPosts: BlogPost[] = [
       name: "Amitabh Verma",
       role: "Senior HVAC Application Engineer",
     },
-    image: "/new/condensation prevention.png",
+    image: "/caseStudies/condensation-prevention.png",
     tags: ["Cold Storage", "Condensation Prevention", "AHU Ductwork", "Ice Buildup", "Logistics"],
     keyTakeaways: [
       "Condensation forms whenever room air dew point rises above surface temperatures of cold doors, pipes, or evaporator coils.",
@@ -176,7 +176,7 @@ export const blogPosts: BlogPost[] = [
       name: "Suresh Menon",
       role: "Industrial Protection Specialist",
     },
-    image: "/new/corrosion and rust.png",
+    image: "/home/corrosion-prevention.png",
     tags: ["Corrosion Control", "Rust Prevention", "Switchgear", "Marine Vaults", "RH Control"],
     keyTakeaways: [
       "Electrochemical oxidation of steel and copper accelerates exponentially when RH exceeds 50%.",
@@ -232,7 +232,7 @@ export const blogPosts: BlogPost[] = [
       name: "Dr. Rajesh Sharma",
       role: "Principal Desiccant R&D Specialist",
     },
-    image: "/new/moisture.png",
+    image: "/home/moisture-regain.png",
     tags: ["Pharma Cleanroom", "Tablet Press", "cGMP", "Fluid Bed Dryer", "FBD-AirMax"],
     keyTakeaways: [
       "Hygroscopic active pharmaceutical ingredients (APIs) absorb moisture rapidly during milling and tableting.",
@@ -288,7 +288,7 @@ export const blogPosts: BlogPost[] = [
       name: "Vikramaditya Roy",
       role: "Thermal Systems & Energy Director",
     },
-    image: "/new/glass.png",
+    image: "/caseStudies/glass.png",
     tags: ["Energy Efficiency", "Heat Recovery", "Thyristor Control", "Desiccant Rotor", "Sustainability"],
     keyTakeaways: [
       "Reactivation heating accounts for over 75% of total operating power in desiccant dehumidifiers.",
@@ -344,7 +344,7 @@ export const blogPosts: BlogPost[] = [
       name: "Amitabh Verma",
       role: "Senior HVAC Application Engineer",
     },
-    image: "/new/product drying.png",
+    image: "/caseStudies/product-drying.png",
     tags: ["Food Processing", "Product Drying", "Spices", "Confectionery", "Dehydration"],
     keyTakeaways: [
       "High-temperature drying causes case hardening, trapping moisture inside food products.",

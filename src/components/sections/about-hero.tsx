@@ -20,14 +20,14 @@ const heroStats: HeroStat[] = [
     suffix: "+",
     unit: "Years",
     caption: "Dedicated Casilica Brand",
-    image: "/new/glass.png",
+    image: "/caseStudies/glass.png",
   },
   {
     value: 40,
     suffix: "+",
     unit: "Years",
     caption: "Group Engineering Heritage",
-    image: "/new/lithium.png",
+    image: "/caseStudies/lithium.png",
   },
   {
     value: 2,
@@ -41,7 +41,7 @@ const heroStats: HeroStat[] = [
     suffix: "%",
     unit: "In-house",
     caption: "Manufacturing",
-    image: "/new/moisture.png",
+    image: "/home/moisture-regain.png",
   },
 ];
 

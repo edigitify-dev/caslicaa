@@ -116,7 +116,7 @@ export function FacilitySection() {
             </div>
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 shadow-lg">
               <Image
-                src="/new/glass.png"
+                src="/caseStudies/glass.png"
                 alt="Precision Engineering & Air Systems Assembly Floor"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

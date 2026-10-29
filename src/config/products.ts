@@ -57,19 +57,19 @@ export const detailedProducts: ProductDetail[] = [
           "Manufacturing Floor — Assembly of High-CFM Desiccant Chambers",
       },
       {
-        url: "/product/IMG_1233.JPG",
+        url: "/product/IMG_1233.png",
         alt: "Casilica Silica Gel Rotor Fabrication",
         caption:
           "Internal Rotor View — Honeycombed Desiccant Adsorption Matrix",
       },
       {
-        url: "/product/IMG_1296.JPG",
+        url: "/product/IMG_1296.png",
         alt: "Casilica Pre-Dispatch Testing Facility",
         caption:
           "Quality Assurance — Pre-Dispatch Shop Testing at Delhi NCR Facility",
       },
       {
-        url: "/new/lithium.png",
+        url: "/caseStudies/lithium.png",
         alt: "Lithium Battery Dry Room Installation",
         caption:
           "Field Installation — Ultra-Low Dew Point System in Dry Room Suite",
@@ -121,17 +121,17 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Lithium-Ion Battery Dry Rooms",
         href: "/applications/ultra-low-dew-point-drying",
-        image: "/new/lithium.png",
+        image: "/caseStudies/lithium.png",
       },
       {
         title: "Pharmaceutical Cleanrooms",
         href: "/applications/moisture-regain-prevention",
-        image: "/new/moisture.png",
+        image: "/home/moisture-regain.png",
       },
       {
         title: "Seed Storage & Product Drying",
         href: "/applications/product-drying",
-        image: "/new/product drying.png",
+        image: "/caseStudies/product-drying.png",
       },
     ],
   },
@@ -156,17 +156,17 @@ export const detailedProducts: ProductDetail[] = [
           "Studio Cutout View — Industrial Ceiling & Floor Refrigerant Unit",
       },
       {
-        url: "/product/IMG_1149.JPG",
+        url: "/product/IMG_1149.png",
         alt: "Casilica Cooling Coil Assembly",
         caption: "Internal Component — AHRI Certified High-Heat-Exchange Coils",
       },
       {
-        url: "/product/IMG_1358.JPG",
+        url: "/product/IMG_1358.png",
         alt: "Casilica Compressor Staging Line",
         caption: "Manufacturing Floor — Sealed Scroll Compressor Installation",
       },
       {
-        url: "/new/condensation prevention.png",
+        url: "/caseStudies/condensation-prevention.png",
         alt: "Cold Storage Ante-Room Installation",
         caption:
           "Field Installation — Condensation Control in Cold Logistics ante-room",
@@ -212,17 +212,17 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Cold Storage Ante-Rooms",
         href: "/applications/condensation-prevention",
-        image: "/new/condensation prevention.png",
+        image: "/caseStudies/condensation-prevention.png",
       },
       {
         title: "Electrical Control Panel Rooms",
         href: "/applications/corrosion-rust-control",
-        image: "/new/corrosion and rust.png",
+        image: "/home/corrosion-prevention.png",
       },
       {
         title: "Warehouse Storage",
         href: "/applications/mould-mildew-fungus-prevention",
-        image: "/new/mould and fungus.png",
+        image: "/caseStudies/mouldFungus.png",
       },
     ],
   },
@@ -246,17 +246,17 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — FBD-AirMaXX Process Air Conditioner",
       },
       {
-        url: "/product/IMG_1369.JPG",
+        url: "/product/IMG_1369.png",
         alt: "FBD-AirMaXX Testing Bay",
         caption: "Manufacturing Floor — Staged FBD Air Handling System",
       },
       {
-        url: "/product/IMG_1235.JPG",
+        url: "/product/IMG_1235.png",
         alt: "High-Pressure Blower Assembly",
         caption: "Internal Component — Plug Fan Blower with VFD Speed Control",
       },
       {
-        url: "/new/glass.png",
+        url: "/caseStudies/glass.png",
         alt: "Pharmaceutical Process Installation",
         caption:
           "Cleanroom Installation — Connected to Fluid Bed Dryer Granulation Suite",
@@ -311,12 +311,12 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Pharmaceutical Tablet Granulation",
         href: "/applications/moisture-regain-prevention",
-        image: "/new/moisture.png",
+        image: "/home/moisture-regain.png",
       },
       {
         title: "Chemical & Spice Drying",
         href: "/applications/product-drying",
-        image: "/new/product drying.png",
+        image: "/caseStudies/product-drying.png",
       },
     ],
   },
@@ -340,13 +340,13 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — Isothermal Steam Generator",
       },
       {
-        url: "/product/IMG_1156.JPG",
+        url: "/product/IMG_1156.png",
         alt: "Steam Injection Cylinder",
         caption:
           "Internal Component — Stainless Steel Boiling Cylinder & Electrodes",
       },
       {
-        url: "/product/IMG_1398.JPG",
+        url: "/product/IMG_1398.png",
         alt: "Casilica Humidification Assembly",
         caption: "Manufacturing Floor — Control Panel & Steam Manifold Wiring",
       },
@@ -392,7 +392,7 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Pharma Cleanrooms & Testing Labs",
         href: "/applications/moisture-regain-prevention",
-        image: "/new/moisture.png",
+        image: "/home/moisture-regain.png",
       },
     ],
   },
@@ -416,7 +416,7 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — Ultrasonic Atomizing Humidifier",
       },
       {
-        url: "/product/IMG_1190.JPG",
+        url: "/product/IMG_1190.png",
         alt: "Piezoelectric Transducer Bank",
         caption: "Internal Component — Ceramic Piezoelectric Transducers",
       },
@@ -447,7 +447,7 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Textile & Yarn Storage Rooms",
         href: "/applications/product-drying",
-        image: "/new/product drying.png",
+        image: "/caseStudies/product-drying.png",
       },
     ],
   },
@@ -477,7 +477,7 @@ export const detailedProducts: ProductDetail[] = [
           "Manufacturing Floor — Extruded Aluminum Thermal Frame Assembly",
       },
       {
-        url: "/product/IMG_1399.JPG",
+        url: "/product/IMG_1399.png",
         alt: "Internal Blower Section",
         caption: "Internal Component — Direct Drive Backward Curved Plug Fan",
       },
@@ -512,12 +512,12 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Pharmaceutical Manufacturing",
         href: "/applications/moisture-regain-prevention",
-        image: "/new/moisture.png",
+        image: "/home/moisture-regain.png",
       },
       {
         title: "Industrial Manufacturing",
         href: "/applications/corrosion-rust-control",
-        image: "/new/corrosion and rust.png",
+        image: "/home/corrosion-prevention.png",
       },
     ],
   },
@@ -541,7 +541,7 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio Cutout View — Industrial VOC Concentrator Unit",
       },
       {
-        url: "/product/IMG_1356.JPG",
+        url: "/product/IMG_1356.png",
         alt: "Zeolite Rotor Assembly",
         caption: "Internal Component — Hydrophobic Zeolite Adsorption Matrix",
       },
@@ -568,7 +568,7 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "Automotive Coating & Paint Booths",
         href: "/applications/corrosion-rust-control",
-        image: "/new/corrosion and rust.png",
+        image: "/home/corrosion-prevention.png",
       },
     ],
   },
@@ -592,7 +592,7 @@ export const detailedProducts: ProductDetail[] = [
         caption: "Studio View — Honeycomb Sorption Rotor Wheel",
       },
       {
-        url: "/product/IMG_1233.JPG",
+        url: "/product/IMG_1233.png",
         alt: "Rotor Flange & Perimeter Seals",
         caption:
           "Internal View — Teflon Perimeter Air Seals and Perimeter Gear Drive",
@@ -651,7 +651,7 @@ export const detailedProducts: ProductDetail[] = [
           "Studio Cutout View — Aluminum Cross-Flow Heat Exchanger Block",
       },
       {
-        url: "/product/IMG_1358.JPG",
+        url: "/product/IMG_1358.png",
         alt: "Exchanger Staging Line",
         caption:
           "Manufacturing Floor — Sealed Plate Edge & Pressure Frame Fabrication",
@@ -688,7 +688,7 @@ export const detailedProducts: ProductDetail[] = [
       {
         title: "HVAC Energy Recovery Systems",
         href: "/applications/condensation-prevention",
-        image: "/new/condensation prevention.png",
+        image: "/caseStudies/condensation-prevention.png",
       },
     ],
   },

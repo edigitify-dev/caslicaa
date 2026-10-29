@@ -62,7 +62,7 @@ export const innovations: Innovation[] = [
       "Purpose-built Air Handling Unit specifically tailored for pharmaceutical Fluid Bed Dryers (FBD), precisely matching variable drying airflow demand and strict RH specifications.",
     stat: "Minimum 40% energy savings vs standard AHU setups",
     technicalNote: "Integrated dual-wheel dehumidification with high-efficiency EC fan matrices.",
-    image: "/applications/drying.jpg",
+    image: "/caseStudies/drying.jpg",
     icon: Wind,
   },
   {

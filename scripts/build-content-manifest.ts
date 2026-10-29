@@ -568,7 +568,7 @@ const definitions = [
     "/",
     "Main pages",
     "Your first impression. Hero, company story, products and calls to action.",
-    "/images/hero.png",
+    "/home/hero.png",
   ],
   [
     "about",
@@ -640,7 +640,7 @@ const definitions = [
     "/blog",
     "Collections",
     "Editorial page headings and the introduction to your insights.",
-    "/images/hero.png",
+    "/home/hero.png",
   ],
   [
     "case-studies",
@@ -648,7 +648,7 @@ const definitions = [
     "/case-studies",
     "Collections",
     "Case study page introduction and consultation calls to action.",
-    "/product/IMG_1156.JPG",
+    "/product/IMG_1156.png",
   ],
   [
     "tools",

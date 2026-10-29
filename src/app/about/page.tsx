@@ -125,7 +125,7 @@ export default function AboutPage() {
               <Reveal delay={0.1} className="mt-8">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-md">
                   <Image
-                    src="/new/glass.png"
+                    src="/caseStudies/glass.png"
                     alt="Casilica Precision Systems Assembly Floor"
                     fill
                     className="object-cover"
@@ -295,7 +295,7 @@ export default function AboutPage() {
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
               <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
                 <Image
-                  src="/product/IMG_1156.JPG"
+                  src="/product/IMG_1156.png"
                   alt="Industrial Dehumidification Assembly Bay"
                   fill
                   className="object-cover"
@@ -319,7 +319,7 @@ export default function AboutPage() {
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
               <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
                 <Image
-                  src="/product/IMG_1296.JPG"
+                  src="/product/IMG_1296.png"
                   alt="Desiccant Rotor & Refrigeration Testing Bay"
                   fill
                   className="object-cover"

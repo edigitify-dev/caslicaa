@@ -203,7 +203,7 @@ export default function SustainabilityPage() {
               <Reveal className="h-full w-full">
                 <div className="relative h-full min-h-[320px] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
                   <Image
-                    src="/product/IMG_1356.JPG"
+                    src="/product/IMG_1356.png"
                     alt="Casilica Solar-Powered Manufacturing Plant"
                     fill
                     className="object-cover"
