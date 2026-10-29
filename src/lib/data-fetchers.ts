@@ -4,7 +4,11 @@ import { desc, eq } from "drizzle-orm";
 
 import { blogPosts as staticBlogs, type BlogPost } from "@/config/blogs";
 import { jobOpenings as staticJobs, type JobOpening } from "@/config/jobs";
-import { caseStudies as staticCaseStudies, type CaseStudy } from "@/config/case-studies";
+import {
+  caseStudies as staticCaseStudies,
+  resolveCaseStudyImage,
+  type CaseStudy,
+} from "@/config/case-studies";
 import { Wrench } from "lucide-react"; // Default icon for DB case studies
 
 // ─── Map DB Models to Static Types ────────────────────────────────────────────
@@ -28,6 +32,7 @@ function mapBlog(dbBlog: any): BlogPost {
 function mapCaseStudy(dbCs: any): CaseStudy {
   return {
     ...dbCs,
+    image: resolveCaseStudyImage(dbCs.slug, dbCs.image),
     icon: Wrench, // fallback since DB doesn't store component references
     keyIssues: dbCs.keyIssues || undefined,
     solutionDetails: dbCs.solutionDetails || undefined,

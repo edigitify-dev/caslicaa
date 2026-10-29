@@ -87,7 +87,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Agriculture · Seed Processing",
     category: "Agriculture",
     icon: Wheat,
-    image: "/caseStudies/product-drying.png",
+    image: "/caseStudies/seed-drying.webp",
     title: "Seed Drying & Storage Moisture Control Solutions",
     summary:
       "Desiccant dehumidifiers protecting seed viability, preventing mold and fungal growth, and maximizing crop germination yields.",
@@ -316,7 +316,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Pharma · Cephalosporin & Antibiotics",
     category: "Pharmaceutical",
     icon: Activity,
-    image: "/caseStudies/mouldFungus.png",
+    image: "/caseStudies/cephalosporin-manufacturing.webp",
     title:
       "Cephalosporin Powder Manufacturing Moisture Control & Yield Optimization",
     summary:
@@ -428,7 +428,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Chemicals · Fertilizer Manufacturing",
     category: "Chemical Processing",
     icon: Factory,
-    image: "/caseStudies/drying.jpg",
+    image: "/caseStudies/fertilizer-drying.webp",
     title: "Ammonium Nitrate Fertilizer Drying & Caking Prevention",
     summary:
       "High-capacity desiccant dehumidification accelerating prill drying cycles, preventing material caking, and lowering thermal drying energy costs.",
@@ -574,4 +574,42 @@ export const caseStudies: CaseStudy[] = [
 
 export function getCaseStudyBySlug(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
+}
+
+// Older database seeds referenced shared or retired assets. Resolve only those
+// known defaults so images uploaded later through the admin panel still win.
+const legacyCaseStudyImages: Record<string, string[]> = {
+  "li-ion-battery-production": ["/new/lithium.png"],
+  "seed-drying-solutions": [
+    "/new/product drying.png",
+    "/caseStudies/product-drying.png",
+  ],
+  "glass-lamination-dehumidification": [
+    "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png",
+  ],
+  "rajnigandha-tobacco-katha": ["/new/moisture.png"],
+  "cold-storage-integrity": ["/new/condensation prevention.png"],
+  "warehouse-profit-preservation": ["/new/corrosion and rust.png"],
+  "packing-hall-humidity-control": ["/new/lithium.png"],
+  "cephalosporin-manufacturing": [
+    "/new/mould and fungus.png",
+    "/caseStudies/mouldFungus.png",
+  ],
+  "data-center-corrosion-prevention": ["/applications/corrosion.jpg"],
+  "effervescent-powder-production": ["/app6.jpeg"],
+  "ammonium-nitrate-drying": [
+    "/applications/drying.jpg",
+    "/caseStudies/drying.jpg",
+  ],
+  "tobacco-katha-drying-dsgroup": ["/banner/banner1.png"],
+  "diagnostic-kit-manufacturing": ["/app7.jpeg"],
+  "hvdc-hall-dehumidification": ["/banner/Outdoor_23x8-01-01-01.jpg"],
+};
+
+export function resolveCaseStudyImage(slug: string, image: string): string {
+  const study = getCaseStudyBySlug(slug);
+  if (study && (!image || legacyCaseStudyImages[slug]?.includes(image))) {
+    return study.image;
+  }
+  return image;
 }

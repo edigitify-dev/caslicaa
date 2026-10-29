@@ -5,13 +5,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
-  CheckCircle2,
   ChevronRight,
   Quote,
   Sliders,
-  AlertTriangle,
-  Wrench,
-  Trophy,
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -50,10 +46,6 @@ export default async function CaseStudyDetailPage({
   if (!study) notFound();
 
   const caseStudies = await getCaseStudies();
-  // If the fetched case study doesn't have an icon yet (DB case studies won't until we do a schema change),
-  // we default to Wrench or similar, but let's just ignore the icon requirement from DB for now
-  // For DB cases, we'll gracefully fallback in rendering if Icon is undefined
-  const Icon = study.icon || Wrench;
   const related = caseStudies
     .filter((item) => item.slug !== study.slug)
     .slice(0, 3);
@@ -144,16 +136,6 @@ export default async function CaseStudyDetailPage({
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 className="object-cover object-center brightness-95"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-white backdrop-blur-md bg-slate-950/40 p-4 rounded-2xl border border-white/10 sm:bottom-6 sm:left-6 sm:right-6">
-                <span className="flex items-center gap-2 font-bold text-white">
-                  <Icon className="h-4 w-4 text-primary-light" />
-                  {study.client} — {study.industry}
-                </span>
-                <span className="text-zinc-300">
-                  Engineered Installation Case Study
-                </span>
-              </div>
             </div>
           </Reveal>
         </div>
@@ -188,9 +170,8 @@ export default async function CaseStudyDetailPage({
                         {study.keyIssues.map((issue, idx) => (
                           <div
                             key={idx}
-                            className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+                            className="py-3 first:pt-0 last:pb-0"
                           >
-                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                             <span className="text-sm font-semibold text-zinc-800 leading-snug">
                               {issue}
                             </span>
@@ -226,9 +207,8 @@ export default async function CaseStudyDetailPage({
                         {study.solutionDetails.map((detail, idx) => (
                           <div
                             key={idx}
-                            className="flex items-start gap-3 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5 text-sm font-medium text-zinc-800"
+                            className="rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5 text-sm font-medium text-zinc-800"
                           >
-                            <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                             <span>{detail}</span>
                           </div>
                         ))}
@@ -254,12 +234,9 @@ export default async function CaseStudyDetailPage({
                     {study.results.map((result, idx) => (
                       <div
                         key={idx}
-                        className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
+                        className="py-4 first:pt-0 last:pb-0"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <Trophy className="h-4 w-4" />
-                        </div>
-                        <p className="text-base text-zinc-800 leading-relaxed font-semibold pt-1">
+                        <p className="text-base text-zinc-800 leading-relaxed font-semibold">
                           {result}
                         </p>
                       </div>
@@ -324,9 +301,8 @@ export default async function CaseStudyDetailPage({
                       {study.results.map((item, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2.5 text-xs font-semibold text-zinc-800 sm:text-sm"
+                          className="text-xs font-semibold text-zinc-800 sm:text-sm"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -340,22 +316,16 @@ export default async function CaseStudyDetailPage({
                         Other Industry Case Studies
                       </h4>
                       <div className="space-y-2.5">
-                        {related.map((item) => {
-                          const RelatedIcon = item.icon;
-                          return (
-                            <Link
-                              key={item.slug}
-                              href={`/case-studies/${item.slug}`}
-                              className="group flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/70 p-3 text-xs font-semibold text-zinc-800 transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
-                            >
-                              <div className="flex items-center gap-2.5">
-                                <RelatedIcon className="h-4 w-4 text-zinc-500 transition-colors group-hover:text-primary" />
-                                <span className="line-clamp-1">{item.client}</span>
-                              </div>
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-                            </Link>
-                          );
-                        })}
+                        {related.map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/case-studies/${item.slug}`}
+                            className="group flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/70 p-3 text-xs font-semibold text-zinc-800 transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                          >
+                            <span className="line-clamp-1">{item.client}</span>
+                            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                          </Link>
+                        ))}
                       </div>
                     </div>
                   )}

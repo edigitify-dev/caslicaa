@@ -1,0 +1,16 @@
+# Generated case study imagery
+
+Generated with the built-in imagegen tool on 2026-10-29, then encoded as WebP for the website. These are illustrative industry scenes, not photographs of a named client's installation.
+
+## public/caseStudies/seed-drying.webp
+
+Create one photorealistic industrial editorial image for an agricultural seed drying and storage case study on an engineering website. Wide landscape 3:2 aspect ratio. Foreground: a stainless steel shallow drying tray with clearly recognizable wheat seeds and maize kernels, realistic seed textures. Background: a clean modern agricultural seed processing facility with drying racks, stainless drying equipment, and neatly stacked unbranded seed sacks. Gentle natural industrial daylight, neutral colors, authentic practical machinery, high-end commercial photography, sharp focal details, no people, no text, no logos, no watermarks. Show viable dry agricultural seeds, not cooked food, fruit, or a kitchen. Keep main subject in middle band for a 16:10 website card crop. Save the result as a local file and provide its absolute path for incorporation into the project.
+
+## public/caseStudies/cephalosporin-manufacturing.webp
+
+Create one photorealistic industrial editorial image for a cephalosporin antibiotic manufacturing humidity-control case study on an engineering website. Landscape 3:2 aspect ratio. An authentic pharmaceutical cleanroom containing a stainless steel powder processing isolator, sealed powder transfer ports and small neatly arranged trays of clear glass antibiotic vials with blue crimp caps. One cleanroom operator wearing full white cleanroom coveralls, mask and gloves works behind a glass barrier in the background. Focus on sterile antibiotic powder processing equipment and glass vials, pristine cool neutral lighting, credible scale and machinery, restrained high-end commercial photography, detailed brushed stainless steel, no logos, no text, no watermark, no plants, no cardboard warehouse boxes. Different composition from a generic packaging conveyor. Keep principal equipment in middle of frame for 16:10 website crop. Save as local file and provide its absolute path for project use.
+
+## public/caseStudies/fertilizer-drying.webp
+
+Create one photorealistic industrial editorial photograph for an ammonium nitrate fertilizer drying and anti-caking humidity-control case study. Landscape 3:2 aspect ratio. Close three-quarter view of a stainless steel industrial vibrating fluid-bed drying conveyor filled with many small uniform white and off-white spherical fertilizer prills, clearly inorganic mineral granules, in a clean large fertilizer processing plant. Background shows substantial ductwork, a rotary drying drum and metal catwalks in soft focus. Authentic industrial engineering equipment with believable pipework and machine guards. Bright neutral daylight, natural restrained colors, crisp detail on dry free-flowing white prills, commercial industrial photography, no people, no logos, no labels, no readable text, no watermarks, no food, no coffee beans, no tobacco, no crops. Main subject centered for a 16:10 case study card crop. Save as local file and provide absolute path for incorporation into project.
+
