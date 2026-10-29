@@ -26,11 +26,6 @@ export function CtaSection() {
         </div>
 
         <div className="relative flex min-h-[460px] flex-col items-start px-7 pt-[62%] pb-9 sm:px-10 lg:w-[62%] lg:justify-center lg:px-16 lg:py-16">
-          <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold tracking-[0.24em] text-[#b8d4c9] uppercase sm:text-[11px]">
-            <span aria-hidden="true" className="h-px w-7 bg-[#b8d4c9]/60" />
-            <CmsText>Your next project</CmsText>
-          </p>
-
           <h2
             id="cta-heading"
             className="text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.05em] text-white"
