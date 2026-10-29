@@ -272,11 +272,11 @@ export function ProductDetailView({
         </div>
       </section>
 
-      {/* ───────── Specifications (dark band) ───────── */}
+      {/* ───────── Specifications ───────── */}
       <section
         id="specifications"
         aria-labelledby="specifications-heading"
-        className="scroll-mt-44 bg-zinc-950 py-14 text-white sm:scroll-mt-36 md:py-20 lg:py-28"
+        className="scroll-mt-44 bg-[#f0f5ed] py-14 text-zinc-800 sm:scroll-mt-36 md:py-20 lg:py-28"
       >
         <div
           className={`${container} grid items-start gap-10 lg:grid-cols-[0.7fr_2fr] lg:gap-20`}
@@ -284,24 +284,24 @@ export function ProductDetailView({
           <div className="lg:sticky lg:top-40">
             <h2
               id="specifications-heading"
-              className="max-w-xs text-3xl leading-[1.12] font-medium tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="text-primary-dark max-w-xs text-3xl leading-[1.12] font-medium tracking-tight sm:text-4xl lg:text-5xl"
             >
               <CmsText>The details that matter.</CmsText>
             </h2>
-            <p className="mt-5 text-sm text-zinc-400">
+            <p className="mt-5 text-sm text-zinc-600">
               <CmsText>{product.modelSeries}</CmsText>
             </p>
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className={`mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10 ${focus}`}
+              className={`border-primary/25 text-primary-dark hover:border-primary/50 hover:bg-primary/5 mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-full border bg-white px-5 text-sm font-medium transition-colors ${focus}`}
             >
               <FileText aria-hidden="true" className="size-4" />
               <CmsText>Request a data sheet</CmsText>
             </button>
           </div>
 
-          <div className="overflow-hidden rounded-3xl bg-white/[0.04] ring-1 ring-white/10">
+          <div className="ring-primary/15 overflow-hidden rounded-3xl bg-white ring-1">
             <table className="w-full table-fixed text-left">
               <caption className="sr-only">
                 <CmsText>Technical specifications for </CmsText>
@@ -311,19 +311,19 @@ export function ProductDetailView({
                 {product.specifications.map((spec, index) => (
                   <tr
                     key={spec.label}
-                    className={`transition-colors hover:bg-white/[0.04] ${
+                    className={`hover:bg-primary/5 transition-colors ${
                       index !== product.specifications.length - 1
-                        ? "border-b border-white/10"
+                        ? "border-b border-zinc-200"
                         : ""
                     }`}
                   >
                     <th
                       scope="row"
-                      className="w-[43%] px-5 py-5 align-top text-[13px] leading-6 font-normal break-words text-zinc-400 sm:w-[42%] sm:px-8 sm:text-sm"
+                      className="w-[43%] px-5 py-5 align-top text-[13px] leading-6 font-normal break-words text-zinc-600 sm:w-[42%] sm:px-8 sm:text-sm"
                     >
                       <CmsText>{spec.label}</CmsText>
                     </th>
-                    <td className="py-5 pr-5 align-top text-sm leading-6 font-medium break-words text-white sm:pr-8 sm:text-base">
+                    <td className="py-5 pr-5 align-top text-sm leading-6 font-medium break-words text-zinc-800 sm:pr-8 sm:text-base">
                       <CmsText>{spec.value}</CmsText>
                     </td>
                   </tr>
