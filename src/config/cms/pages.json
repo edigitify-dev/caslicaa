@@ -8886,7 +8886,7 @@
       },
       {
         "key": "text-vz2fqr15x1hbl",
-        "label": "Text",
+        "label": "Heading",
         "group": "Page Content",
         "kind": "text",
         "defaultValue": "UN SDG Alignment"
@@ -8897,13 +8897,6 @@
         "group": "Sustainability",
         "kind": "text",
         "defaultValue": "SDG 7"
-      },
-      {
-        "key": "text-1degdiu3swi",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "·"
       },
       {
         "key": "text-1fmcclo1n2sl92",
@@ -9579,20 +9572,6 @@
         "group": "Page Content",
         "kind": "text",
         "defaultValue": "Hazardous Effluent Release"
-      },
-      {
-        "key": "image-1oi7dd8dejbes",
-        "label": "Image",
-        "group": "Page Content",
-        "kind": "image",
-        "defaultValue": "/product/IMG_1356.png"
-      },
-      {
-        "key": "text-a4e61c17pjmcq",
-        "label": "Image Description",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "Assembly of Casilica Dehumidifier Equipment"
       },
       {
         "key": "text-ulfr2k1mc5j2w",

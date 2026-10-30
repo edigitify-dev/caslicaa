@@ -240,29 +240,34 @@ export default function SustainabilityPage() {
                 </p>
               </Reveal>
 
-              {/* SDG Tags */}
+              {/* SDG alignment — editorial list */}
               <Reveal delay={0.15}>
-                <div className="mt-8">
-                  <span className="mb-3 block text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                <section
+                  aria-labelledby="sdg-alignment-heading"
+                  className="mt-8"
+                >
+                  <h3
+                    id="sdg-alignment-heading"
+                    className="text-[11px] font-semibold tracking-[0.16em] text-zinc-500 uppercase"
+                  >
                     <CmsText>UN SDG Alignment</CmsText>
-                  </span>
-                  <div className="flex flex-wrap gap-2">
+                  </h3>
+                  <ul className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                     {sdgGoals.map((goal) => (
-                      <span
+                      <li
                         key={goal.code}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-bold text-zinc-700"
+                        className="border-t border-[#dce4dc] py-5"
                       >
-                        <span className="text-primary">
+                        <p className="text-primary text-xl leading-none font-medium tracking-tight sm:text-2xl">
                           <CmsText>{goal.code}</CmsText>
-                        </span>
-                        <span className="text-zinc-400">
-                          <CmsText>·</CmsText>
-                        </span>
-                        <CmsText>{goal.title}</CmsText>
-                      </span>
+                        </p>
+                        <p className="mt-2.5 max-w-60 text-sm leading-6 text-zinc-600">
+                          <CmsText>{goal.title}</CmsText>
+                        </p>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                </section>
               </Reveal>
             </div>
           </div>

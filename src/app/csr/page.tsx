@@ -155,56 +155,51 @@ export default function CsrPage() {
         </div>
       </section>
 
-      {/* Section 1: Responsible Manufacturing in Action */}
-      <section className="bg-white py-16 md:py-24">
+      {/* Section 1: Four commitments, presented as an editorial index */}
+      <section
+        aria-labelledby="csr-pillars-heading"
+        className="border-b border-[#dfe5dc] bg-[#f7f9f5] py-16 md:py-24"
+      >
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="relative flex h-full min-h-[320px] flex-col lg:col-span-6 lg:min-h-[500px]">
-              <Reveal className="h-full w-full">
-                <div className="relative h-full min-h-[320px] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-lg lg:min-h-[500px]">
-                  <Image
-                    src="/product/IMG_1356.png"
-                    alt="Assembly of Casilica Dehumidifier Equipment"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                </div>
-              </Reveal>
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16 xl:gap-24">
+            <div className="lg:sticky lg:top-28 lg:col-span-5">
+              <h2
+                id="csr-pillars-heading"
+                className="max-w-lg text-4xl leading-[1.1] font-medium tracking-[-0.04em] text-[#24493d] sm:text-5xl xl:text-[3.5rem]"
+              >
+                <CmsText>Serving People, Partners & Communities.</CmsText>
+              </h2>
+              <p className="mt-6 max-w-sm text-base leading-8 text-[#697368]">
+                <CmsText>
+                  Built around four core pillars: technical skilling, community
+                  welfare, environmental stewardship, and workplace safety.
+                </CmsText>
+              </p>
             </div>
 
-            <div className="flex flex-col justify-center lg:col-span-6">
-              <Reveal>
-                <h2 className="mt-2 text-2xl leading-snug font-bold tracking-tight text-zinc-900 sm:text-3xl">
-                  <CmsText>Serving People, Partners & Communities.</CmsText>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed font-medium text-zinc-600">
-                  <CmsText>
-                    Built around four core pillars: technical skilling,
-                    community welfare, environmental stewardship, and workplace
-                    safety.
-                  </CmsText>
-                </p>
-              </Reveal>
-
-              <div className="mt-8 flex flex-col gap-6">
-                {csrPillars.map((pillar) => (
-                  <div key={pillar.title} className="flex items-start gap-4">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-900">
-                      <pillar.icon className="h-5 w-5" strokeWidth={1.75} />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold tracking-tight text-zinc-900">
-                        <CmsText>{pillar.title}</CmsText>
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed font-medium text-zinc-600">
-                        <CmsText>{pillar.description}</CmsText>
-                      </p>
-                    </div>
+            <ol className="border-t border-[#cad5c6] lg:col-span-7">
+              {csrPillars.map((pillar, index) => (
+                <li
+                  key={pillar.title}
+                  className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-4 border-b border-[#cad5c6] py-6 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-5 sm:py-7"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-primary pt-1 font-mono text-[11px] leading-6"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-xl leading-snug font-medium tracking-tight text-[#263c31] sm:text-[22px]">
+                      <CmsText>{pillar.title}</CmsText>
+                    </h3>
+                    <p className="mt-2.5 max-w-xl text-sm leading-7 text-[#697368]">
+                      <CmsText>{pillar.description}</CmsText>
+                    </p>
                   </div>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
