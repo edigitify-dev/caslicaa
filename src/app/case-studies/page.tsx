@@ -3,12 +3,7 @@ import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import type { Metadata } from "next";
 import { ContentImage as Image } from "@/components/ui/content-image";
 
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Sliders,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { getCaseStudies } from "@/lib/data-fetchers";
@@ -103,8 +98,8 @@ export default async function CaseStudiesPage() {
                     className="group hover:border-primary/40 relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-6"
                   >
                     <div>
-                      {/* Card Image Showcase - CLEAN WITHOUT OVERLAY CAPSULES */}
-                      <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950">
+                      {/* Card Image Showcase */}
+                      <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100">
                         <Image
                           src={study.image}
                           alt={study.title}
@@ -114,40 +109,21 @@ export default async function CaseStudiesPage() {
                         />
                       </div>
 
-                      {/* Client Name & Title */}
-                      <span className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
-                        <CmsText>{study.client}</CmsText>
-                      </span>
-                      <h2 className="group-hover:text-primary mt-1.5 text-lg leading-snug font-bold tracking-tight text-zinc-900 transition-colors">
-                        <CmsText>{study.title}</CmsText>
+                      <h2 className="text-base font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-primary sm:text-lg">
+                        <CmsText>{study.title.includes(":") ? study.title.split(":")[0].trim() : study.title}</CmsText>
                       </h2>
 
                       {/* Summary */}
-                      <p className="mt-2.5 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-500 sm:text-sm">
                         <CmsText>{study.summary}</CmsText>
                       </p>
                     </div>
 
-                    {/* Bottom Metrics & Action */}
-                    <div>
-                      {study.metrics?.[0] && (
-                        <div className="mt-5 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5">
-                          <span className="block text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                            <CmsText>{study.metrics[0].label}</CmsText>
-                          </span>
-                          <span className="mt-0.5 block text-xs font-bold text-emerald-950 sm:text-sm">
-                            <CmsText>{study.metrics[0].value}</CmsText>
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="text-primary mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-bold">
-                        <span className="flex items-center gap-1">
-                          <CheckCircle2 className="text-primary h-3.5 w-3.5" />
-                          <CmsText>Read Case Study</CmsText>
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                      </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-zinc-900 transition-colors group-hover:text-primary">
+                      <span>
+                        <CmsText>Read Case Study</CmsText>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
                     </div>
                   </Link>
                 </Reveal>

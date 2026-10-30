@@ -700,9 +700,26 @@ export function getDetailedProductBySlug(
   return detailedProducts.find((p) => p.slug === slug);
 }
 
+export function getProductSlug(title: string): string {
+  if (title.includes("Desiccant Dehumidifiers"))
+    return "desiccant-dehumidifiers";
+  if (title.includes("Refrigerant Dehumidifier"))
+    return "refrigerant-dehumidifier";
+  if (title.includes("FBD-AirMaXX")) return "fbd-airmaxx-ahu-process";
+  if (title.includes("Steam Humidifier")) return "steam-humidifier";
+  if (title.includes("Ultrasonic Humidifier")) return "ultrasonic-humidifier";
+  if (title.includes("Air Handling Units")) return "air-handling-units";
+  if (title.includes("VOC Abatement")) return "voc-abatement-system";
+  if (title.includes("Desiccant Rotor")) return "desiccant-rotor";
+  if (title.includes("Plate Type Heat Exchanger"))
+    return "plate-type-heat-exchanger";
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 export function getRelatedProducts(
   currentSlug: string,
   count = 3,
 ): ProductDetail[] {
   return detailedProducts.filter((p) => p.slug !== currentSlug).slice(0, count);
 }
+

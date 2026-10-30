@@ -3,13 +3,14 @@
 
 
 
-import { CmsText, CmsImage as Image } from "@/components/cms/content";
+import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 
 
 import { Reveal } from "@/components/motion/reveal";
+import { getProductSlug } from "@/config/products";
 import { siteConfig } from "@/config/site";
 
 export function ProductsSection() {
@@ -118,34 +119,37 @@ export function ProductsSection() {
 }
 
 function ProductCard({ product, index }: any) {
+  const slug = getProductSlug(product.title);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 150, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-150px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2"
+      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2 cursor-pointer"
       style={{
         background:
           "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)",
         borderColor: "var(--crystal-200)",
       }}
     >
+      <Link
+        href={`/products/${slug}`}
+        className="absolute inset-0 z-30"
+        aria-label={`View details for ${product.title}`}
+      />
       {/* Content Top */}
       <div className="relative z-10 p-6 pb-4 lg:p-8 lg:pb-4">
-        <div className="mb-4 flex items-center justify-between">
-          <span className="text-primary rounded-md border border-zinc-200/60 bg-zinc-100 px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase">
-            {product.category}
-          </span>
-          <div className="group-hover:text-primary/20 pointer-events-none font-mono text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 select-none">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl leading-tight font-bold tracking-tight text-zinc-900 lg:text-2xl">
+            {product.title}
+          </h3>
+          <div className="group-hover:text-primary/20 pointer-events-none shrink-0 font-mono text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 select-none">
             <CmsText>0</CmsText>
             {index + 1}
           </div>
         </div>
-
-        <h3 className="text-xl leading-tight font-bold tracking-tight text-zinc-900 lg:text-2xl">
-          {product.title}
-        </h3>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 lg:text-base">
           {product.description}
         </p>
