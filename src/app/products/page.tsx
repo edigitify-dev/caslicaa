@@ -39,7 +39,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-zinc-200/80 bg-[#f4f6f1]">
+      <section className="relative isolate overflow-hidden border-b border-zinc-200/80 bg-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
@@ -167,8 +167,26 @@ export default function ProductsPage() {
       <section
         id="catalogue"
         aria-labelledby="catalogue-heading"
-        className="scroll-mt-24 bg-white py-16 md:py-20 lg:py-24"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-white py-14 md:py-16 lg:py-20"
       >
+        {/* Soft silver glow + glass shard, top-right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[460px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 100% at 100% 0%, rgba(214,226,221,0.6), transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 -z-10 hidden h-[320px] w-[40%] opacity-70 lg:block"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(205,221,214,0.55) 100%)",
+            clipPath: "polygon(30% 0, 100% 0, 100% 75%)",
+          }}
+        />
         <ProductsCatalog />
       </section>
 

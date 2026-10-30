@@ -1,13 +1,12 @@
 "use client";
 
-
-
-
-
-import { CmsText, CmsAnchor, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import {
+  CmsText,
+  CmsAnchor,
+  CmsImage as Image,
+  CmsLink as Link,
+} from "@/components/cms/content";
 import { useState } from "react";
-
-
 
 import { DealerModal } from "@/components/layout/dealer-modal";
 import { siteConfig } from "@/config/site";
@@ -100,6 +99,7 @@ export function Footer() {
                     { label: "Blog", href: "/blog" },
                     { label: "Sustainability", href: "/sustainability" },
                     { label: "Our Facility", href: "/about#facility" },
+                    { label: "Gallery", href: "/gallery" },
                     { label: "Careers", href: "/careers" },
                     { label: "Contact", href: "/contact" },
                   ].map((link) => (
@@ -162,8 +162,7 @@ export function Footer() {
           <div className="flex flex-col items-center justify-between border-t border-white/10 pt-6 text-xs font-medium text-zinc-500 md:flex-row">
             <p>
               <CmsText>&copy; </CmsText>
-              {new Date().getFullYear()}{" "}
-              <CmsText>{siteConfig.name}</CmsText>
+              {new Date().getFullYear()} <CmsText>{siteConfig.name}</CmsText>
               <CmsText>. All rights reserved.</CmsText>
             </p>
             <div className="mt-4 flex items-center gap-6 md:mt-0">

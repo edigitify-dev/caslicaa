@@ -7,6 +7,7 @@ export type GalleryItem = {
   src: string;
   alt: string;
   caption: string;
+  subtitle?: string; // optional small line under the caption (e.g. "Plant 1")
   category: string; // must match a GalleryCategory.slug
   featured?: boolean; // featured items appear in the "Highlights" mosaic (first 5 are used)
 };
@@ -23,14 +24,16 @@ export const galleryItems: GalleryItem[] = [
   {
     src: "/product/IMG_1156.png",
     alt: "Industrial dehumidification assembly bay",
-    caption: "Heavy structural fabrication & sheet metal, NCR Plant 1",
+    caption: "Heavy structural fabrication & sheet metal, NCR",
+    subtitle: "Plant 1",
     category: "facilities",
     featured: true,
   },
   {
     src: "/product/IMG_1296.png",
     alt: "Desiccant rotor and refrigeration testing bay",
-    caption: "Rotor integration & psychrometric testing, NCR Plant 2",
+    caption: "Rotor integration & psychrometric testing, NCR",
+    subtitle: "Plant 2",
     category: "facilities",
     featured: true,
   },

@@ -1,11 +1,8 @@
 "use client";
 
-
-
-
 import { CmsText } from "@/components/cms/content";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { ContentImage as Image } from "@/components/ui/content-image";
 import type { ProductGalleryItem } from "@/config/products";
@@ -13,6 +10,11 @@ import type { ProductGalleryItem } from "@/config/products";
 export function isProductCutout(url: string) {
   return url.startsWith("/products/") && url !== "/products/5.png";
 }
+
+const VISIBLE_THUMBS = 4;
+
+const arrowButton =
+  "focus-visible:outline-primary absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white text-zinc-800 shadow-[0_8px_24px_-8px_rgba(21,45,38,0.35)] transition-all hover:bg-[#152d26] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95";
 
 export function ProductGallery({
   images,
@@ -45,80 +47,105 @@ export function ProductGallery({
   if (!active) return null;
 
   return (
-    <div className="min-w-0">
-      <figure>
-        <div className="relative aspect-[5/4] overflow-hidden bg-[#eef0eb]">
-          <Image
-            key={active.url}
-            src={active.url}
-            alt={active.alt}
-            fill
-            preload={selected === 0}
-            sizes="(max-width: 1023px) 100vw, (max-width: 1599px) 52vw, 760px"
-            className={
-              isProductCutout(active.url)
-                ? "object-contain p-8 sm:p-12"
-                : "object-cover"
-            }
-          />
-          <button
-            type="button"
-            onClick={() => setExpanded(true)}
-            aria-label="Expand product image"
-            className="hover:bg-primary focus-visible:outline-primary absolute right-4 bottom-4 flex size-11 items-center justify-center bg-white/95 text-zinc-700 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <Maximize2
-              aria-hidden="true"
-              className="size-4"
-              strokeWidth={1.5}
-            />
-          </button>
-        </div>
-        <figcaption className="flex min-h-14 items-start justify-between gap-5 pt-4 text-xs leading-5 text-zinc-500">
-          <span id="product-image-caption">
-            <CmsText>{active.caption}</CmsText>
-          </span>
-          <span
-            aria-label={`Image ${selected + 1} of ${images.length}`}
-            className="shrink-0 text-[11px] text-zinc-400 tabular-nums"
-          >
-            {String(selected + 1).padStart(2, "0")}
-            <CmsText> /</CmsText>
-            <CmsText> </CmsText>
-            {String(images.length).padStart(2, "0")}
-          </span>
+    <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+      {/* Stage */}
+      <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#dfeae4_90%)] ring-1 ring-zinc-900/5">
+        <Image
+          key={active.url}
+          src={active.url}
+          alt={active.alt}
+          fill
+          preload={selected === 0}
+          sizes="(max-width: 1023px) 100vw, 46vw"
+          className={
+            isProductCutout(active.url)
+              ? "object-contain p-6 sm:p-8"
+              : "object-cover"
+          }
+        />
+
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          aria-label="Expand product image"
+          className="focus-visible:outline-primary absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4"
+        />
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => changeImage(-1)}
+              aria-label="Previous image"
+              className={`${arrowButton} left-3`}
+            >
+              <ChevronLeft aria-hidden="true" className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => changeImage(1)}
+              aria-label="Next image"
+              className={`${arrowButton} right-3`}
+            >
+              <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+          </>
+        )}
+
+        <figcaption className="sr-only">
+          <CmsText>{active.caption}</CmsText>
         </figcaption>
       </figure>
+
+      {/* Thumbnails: vertical rail on desktop, scrolling row on mobile */}
       {images.length > 1 && (
         <div
           role="group"
           aria-label="Product gallery thumbnails"
-          className="mt-3 grid grid-cols-5 gap-2 sm:gap-3"
+          className="scrollbar-hide flex gap-3 overflow-x-auto sm:flex-col sm:overflow-visible"
         >
-          {images.map((item, index) => (
+          {images.slice(0, VISIBLE_THUMBS).map((item, index) => (
             <button
               key={item.url}
               type="button"
               aria-label={`Show ${item.alt}`}
               aria-pressed={index === selected}
               onClick={() => setSelected(index)}
-              className={`focus-visible:outline-primary relative aspect-[4/3] min-w-0 overflow-hidden border-2 bg-[#eef0eb] transition-[border-color,opacity] focus-visible:outline-2 focus-visible:outline-offset-3 ${index === selected ? "border-primary" : "border-transparent opacity-65 hover:opacity-100"}`}
+              className={`focus-visible:outline-primary relative h-16 w-[86px] shrink-0 overflow-hidden rounded-xl border-2 bg-white shadow-[0_6px_16px_-8px_rgba(21,45,38,0.4)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                index === selected
+                  ? "border-[#0f4a3a]"
+                  : "border-white hover:border-zinc-300"
+              }`}
             >
               <Image
                 src={item.url}
                 alt=""
                 fill
-                sizes="(max-width: 639px) 17vw, (max-width: 1023px) 18vw, 9vw"
+                sizes="86px"
                 className={
                   isProductCutout(item.url)
-                    ? "object-contain p-2"
+                    ? "object-contain p-1.5"
                     : "object-cover"
                 }
               />
             </button>
           ))}
+          {images.length > VISIBLE_THUMBS && (
+            <button
+              type="button"
+              aria-label={`Show ${images.length - VISIBLE_THUMBS} more images`}
+              onClick={() => {
+                setSelected(VISIBLE_THUMBS);
+                setExpanded(true);
+              }}
+              className="focus-visible:outline-primary flex h-16 w-[86px] shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-sm font-medium text-zinc-600 transition-colors hover:border-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              +{images.length - VISIBLE_THUMBS}
+            </button>
+          )}
         </div>
       )}
+
       <dialog
         ref={dialog}
         aria-label={`${title} image gallery`}

@@ -1,7 +1,7 @@
 "use client";
 
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 
@@ -17,6 +17,10 @@ const displayTitles: Record<string, string> = {
   "voc-abatement-system": "VOC Abatement & Recovery",
   "plate-type-heat-exchanger": "Plate Type Heat Exchangers",
 };
+
+// Cards show full-bleed studio photos. If a product image is a transparent
+// cut-out that gets cropped, add its path here to show it uncropped instead.
+const CONTAIN_IMAGES = new Set<string>([]);
 
 export function ProductsCatalog() {
   const [active, setActive] = useState<string>("Show All");
@@ -58,22 +62,15 @@ export function ProductsCatalog() {
   return (
     <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
       {/* Heading + search */}
-      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div>
-          <p className="text-primary inline-flex items-center gap-2.5 text-sm font-medium">
-            <span
-              aria-hidden="true"
-              className="bg-primary size-1.5 rounded-full"
-            />
-            <CmsText>Equipment, with purpose</CmsText>
-          </p>
           <h2
             id="catalogue-heading"
-            className="mt-4 text-4xl font-medium tracking-[-0.05em] text-zinc-900 sm:text-5xl"
+            className="text-4xl font-semibold tracking-[-0.045em] text-zinc-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]"
           >
             <CmsText>Explore our engineering.</CmsText>
           </h2>
-          <p className="mt-4 max-w-lg text-base leading-7 text-zinc-500">
+          <p className="mt-3 max-w-lg text-base leading-7 text-zinc-500">
             <CmsText>
               Nine product lines. Each built to solve a specific air challenge.
             </CmsText>
@@ -83,7 +80,7 @@ export function ProductsCatalog() {
         <div className="relative w-full lg:w-80">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute top-1/2 left-5 size-4 -translate-y-1/2 text-zinc-400"
           />
           <input
             type="search"
@@ -91,7 +88,7 @@ export function ProductsCatalog() {
             placeholder="Find a product"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="focus:border-primary focus:ring-primary/15 h-12 w-full rounded-full border border-zinc-200 bg-zinc-50 pr-11 pl-11 text-sm text-zinc-800 transition-all outline-none placeholder:text-zinc-400 focus:bg-white focus:ring-4 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="focus:border-primary/40 focus:ring-primary/15 h-12 w-full rounded-full border border-zinc-200/80 bg-white pr-11 pl-12 text-sm text-zinc-800 shadow-[0_10px_30px_-14px_rgba(21,45,38,0.28)] transition-all outline-none placeholder:text-zinc-400 focus:ring-4 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {query && (
             <button
@@ -106,50 +103,57 @@ export function ProductsCatalog() {
         </div>
       </div>
 
-      {/* Category filters */}
+      {/* Category tabs */}
       <div
         role="group"
         aria-label="Filter products by category"
-        className="-mx-5 mt-10 flex scrollbar-none gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+        className="scrollbar-hide -mx-5 mt-9 flex overflow-x-auto border-b border-zinc-200 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0"
       >
-        {siteConfig.productCategories.map((category) => {
+        {siteConfig.productCategories.map((category, index) => {
           const isActive = active === category;
           return (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={isActive}
-              aria-controls="product-results"
-              onClick={() => setActive(category)}
-              className={`focus-visible:outline-primary inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border py-2 pr-3 pl-4 text-sm whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                isActive
-                  ? "border-[#152d26] bg-[#152d26] font-medium text-white shadow-[0_8px_20px_-10px] shadow-[#152d26]"
-                  : "hover:border-primary/50 hover:text-primary border-zinc-200 bg-white text-zinc-600"
-              }`}
-            >
-              <span>
-                <CmsText>
-                  {category === "Show All" ? "All products" : category}
-                </CmsText>
-              </span>
-              <span
-                aria-hidden="true"
-                className={`min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] leading-4 tabular-nums ${
+            <Fragment key={category}>
+              {index > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="my-auto h-4 w-px shrink-0 bg-zinc-200"
+                />
+              )}
+              <button
+                type="button"
+                aria-pressed={isActive}
+                aria-controls="product-results"
+                onClick={() => setActive(category)}
+                className={`focus-visible:outline-primary relative inline-flex min-h-12 shrink-0 items-center gap-2.5 px-4 py-3 text-[13px] whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-[#152d26] after:transition-opacity focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
                   isActive
-                    ? "bg-white/15 text-white"
-                    : "bg-zinc-100 text-zinc-500"
+                    ? "font-semibold text-zinc-900 after:opacity-100"
+                    : "text-zinc-600 after:opacity-0 hover:text-zinc-900"
                 }`}
               >
-                {categoryCounts[category] ?? 0}
-              </span>
-            </button>
+                <span>
+                  <CmsText>
+                    {category === "Show All" ? "All products" : category}
+                  </CmsText>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`flex size-5 items-center justify-center rounded-full text-[10px] leading-none tabular-nums ${
+                    isActive
+                      ? "bg-zinc-200 text-zinc-800"
+                      : "bg-zinc-100 text-zinc-500"
+                  }`}
+                >
+                  {categoryCounts[category] ?? 0}
+                </span>
+              </button>
+            </Fragment>
           );
         })}
       </div>
 
       {/* Results */}
       <div id="product-results" className="min-w-0">
-        <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-5 gap-y-1 py-5">
+        <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-5 gap-y-1 pt-6 pb-4">
           <p
             role="status"
             aria-live="polite"
@@ -184,7 +188,7 @@ export function ProductsCatalog() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {filtered.map((product) => (
             <ProductCard
               key={product.title}
@@ -300,33 +304,32 @@ function ProductCard({
   onAskAboutThis: () => void;
 }) {
   const productSlug = getProductSlug(product.title);
-  const isPhotograph = product.image === "/products/5.png";
+  const contain = CONTAIN_IMAGES.has(product.image);
 
   return (
-    <article className="group hover:border-primary/30 flex min-w-0 flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 transition-all duration-300 hover:shadow-[0_24px_48px_-28px] hover:shadow-[#152d26]/40">
+    <article className="group flex min-w-0 flex-col rounded-2xl border border-zinc-100 bg-white p-2 shadow-[0_4px_24px_-10px_rgba(21,45,38,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-26px_rgba(21,45,38,0.4)]">
       <Link
         href={`/products/${productSlug}`}
         aria-label={`Explore ${product.title}`}
-        className="focus-visible:outline-primary relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef1ea_75%)] focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="focus-visible:outline-primary relative block aspect-[4/3] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef1ea_75%)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <span className="absolute top-3 left-3 z-10 rounded-full border border-zinc-200/80 bg-white/90 px-3 py-1 text-[11px] font-medium text-zinc-600 backdrop-blur">
-          <CmsText>{product.category}</CmsText>
-        </span>
         <div
-          className={`absolute transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04] ${isPhotograph ? "inset-0" : "inset-x-[9%] inset-y-[12%]"}`}
+          className={`absolute transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03] ${
+            contain ? "inset-x-[9%] inset-y-[12%]" : "inset-0"
+          }`}
         >
           <Image
             src={product.image}
             alt={product.title}
             fill
-            className={isPhotograph ? "object-cover" : "object-contain"}
+            className={contain ? "object-contain" : "object-cover"}
             sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, (max-width: 1599px) 28vw, 450px"
           />
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col px-3 pt-6 pb-2">
-        <h3 className="text-xl leading-[1.25] font-medium tracking-[-0.03em] text-zinc-900 xl:text-[22px]">
+      <div className="flex flex-1 flex-col px-3.5 pt-5 pb-3">
+        <h3 className="text-[17px] leading-[1.3] font-medium tracking-[-0.02em] text-zinc-900 xl:text-[18px]">
           <Link
             href={`/products/${productSlug}`}
             className="hover:text-primary focus-visible:outline-primary rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -334,28 +337,31 @@ function ProductCard({
             <CmsText>{displayTitles[productSlug] ?? product.title}</CmsText>
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-zinc-500">
+        <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.65] text-zinc-500">
           <CmsText>{product.description}</CmsText>
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <Link
             href={`/products/${productSlug}`}
-            className="bg-primary/8 text-primary-dark group-hover:bg-primary hover:bg-primary-dark focus-visible:outline-primary inline-flex min-h-11 items-center gap-2.5 rounded-full py-2 pr-3 pl-5 text-sm font-medium transition-colors group-hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="focus-visible:outline-primary inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#d6e3db] bg-[#f1f6f3] py-2 pr-4 pl-5 text-[13px] font-medium text-zinc-800 transition-colors hover:border-[#152d26] hover:bg-[#152d26] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <CmsText>View specifications</CmsText>
             <ArrowUpRight
               aria-hidden="true"
-              className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="size-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
             />
           </Link>
           <button
             type="button"
             onClick={onAskAboutThis}
             aria-label={`Enquire about ${product.title}`}
-            className="hover:text-primary hover:decoration-primary focus-visible:outline-primary min-h-11 rounded px-2 text-sm text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center gap-1.5 rounded px-2 text-[13px] text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <CmsText>Enquire</CmsText>
+            <span className="underline decoration-zinc-300 underline-offset-4 group-hover:decoration-current">
+              <CmsText>Enquire</CmsText>
+            </span>
+            <ArrowRight aria-hidden="true" className="size-3.5" />
           </button>
         </div>
       </div>

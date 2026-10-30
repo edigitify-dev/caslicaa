@@ -8,6 +8,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
+  Gauge,
+  Snowflake,
+  Wind,
 } from "lucide-react";
 
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -16,12 +19,27 @@ import {
   isProductCutout,
   ProductGallery,
 } from "@/components/products/product-gallery";
+import {
+  MonitoringBanner,
+  MonitoringFeatures,
+} from "@/components/products/product-monitoring";
 import type { ProductDetail } from "@/config/products";
 import { CtaSection } from "../sections/cta-section";
 
 const container = "mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20";
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
+// Components (not complete machines) have no control panel, so the
+// monitoring-software banner and feature strip are hidden for them.
+const NO_MONITORING = new Set(["desiccant-rotor", "plate-type-heat-exchanger"]);
+
+// Picks a hero icon from the spec label (airflow / temperature / everything else)
+function specIcon(label: string) {
+  if (/air\s?flow|cfm/i.test(label)) return Wind;
+  if (/dew|temp|cool/i.test(label)) return Snowflake;
+  return Gauge;
+}
 
 export function ProductDetailView({
   product,
@@ -33,6 +51,7 @@ export function ProductDetailView({
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("overview");
   const hasApplications = product.applications.length > 0;
+  const showMonitoring = !NO_MONITORING.has(product.slug);
   const sections = [
     { label: "Overview", id: "overview" },
     { label: "Specifications", id: "specifications" },
@@ -77,17 +96,13 @@ export function ProductDetailView({
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
-      {/* ───────── Hero ───────── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eaefe8] via-[#f3f6f1] to-white">
-        <div
-          aria-hidden="true"
-          className="bg-primary/10 pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full blur-3xl"
-        />
-        <div className={`${container} relative`}>
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-7 md:pt-9">
+      {/* ───────── Hero: summary left, gallery right ───────── */}
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f6f8f7_0%,#ffffff_100%)]">
+        <div className={`${container} pt-7 pb-8 md:pt-9 lg:pb-10`}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <nav
               aria-label="Breadcrumb"
-              className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-zinc-500"
+              className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-zinc-600"
             >
               <Link href="/" className={`hover:text-primary ${focus}`}>
                 <CmsText>Home</CmsText>
@@ -105,91 +120,89 @@ export function ProductDetailView({
               />
               <span
                 aria-current="page"
-                className="max-w-[65vw] truncate font-medium text-zinc-800 sm:max-w-none"
+                className="max-w-[65vw] truncate font-medium text-zinc-900 sm:max-w-none"
               >
                 <CmsText>{product.title}</CmsText>
               </span>
             </nav>
             <Link
               href="/products"
-              className={`hidden min-h-9 items-center gap-2 rounded-full border border-zinc-300/80 bg-white/70 px-4 text-xs text-zinc-600 backdrop-blur transition-colors hover:border-zinc-400 hover:text-zinc-900 sm:inline-flex ${focus}`}
+              className={`hidden min-h-10 items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-5 text-xs text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-900 sm:inline-flex ${focus}`}
             >
               <ArrowLeft aria-hidden="true" className="size-3.5" />
               <CmsText>All products</CmsText>
             </Link>
           </div>
 
-          <div className="grid items-start gap-10 pt-8 pb-14 md:gap-12 md:pt-10 md:pb-20 lg:grid-cols-[1.12fr_1fr] lg:gap-14 xl:gap-20">
-            {/* Gallery */}
-            <div className="order-2 min-w-0 lg:order-1">
-              <div className="rounded-3xl bg-white p-3 shadow-[0_30px_60px_-30px_rgba(24,40,30,0.3)] ring-1 ring-zinc-900/5 sm:p-4">
-                <ProductGallery images={gallery} title={product.title} />
-              </div>
-            </div>
-
+          <div className="mt-8 grid items-center gap-10 lg:mt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
             {/* Summary */}
-            <div className="order-1 min-w-0 lg:order-2 lg:pt-4">
-              <p className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 ring-1 ring-zinc-900/10">
+            <div className="min-w-0 max-lg:order-2">
+              {/* <p className="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 shadow-[0_6px_18px_-10px_rgba(21,45,38,0.3)] ring-1 ring-zinc-900/5">
                 <CmsText>{product.modelSeries}</CmsText>
-              </p>
-              <h1 className="mt-5 text-[clamp(2.25rem,3.8vw,3.75rem)] leading-[1.05] font-medium tracking-tight text-balance text-zinc-950">
+              </p> */}
+              <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.05em] text-balance text-zinc-950">
                 <CmsText>{product.title}</CmsText>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-7 text-zinc-600 lg:text-lg lg:leading-8">
+              <p className="mt-4 max-w-xl text-base leading-7 text-zinc-500 lg:text-xl lg:leading-8">
                 <CmsText>{product.subtitle}</CmsText>
               </p>
 
-              <div className="mt-7 border-l-2 border-primary py-1 pl-4">
-                <p className="text-primary-dark text-base leading-7 font-semibold">
-                  <CmsText>{product.dewPointRating}</CmsText>
-                </p>
-              </div>
-
-              <dl className="mt-5 grid grid-cols-2 gap-3 lg:gap-4">
-                {product.specifications.slice(0, 2).map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-zinc-900/8 lg:p-5"
-                  >
-                    <dt className="text-xs leading-5 text-zinc-500">
-                      <CmsText>{spec.label}</CmsText>
-                    </dt>
-                    <dd className="mt-1.5 text-base leading-6 font-semibold text-zinc-900 lg:text-lg">
-                      <CmsText>{spec.value}</CmsText>
-                    </dd>
-                  </div>
-                ))}
+              <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
+                {product.specifications.slice(0, 2).map((spec) => {
+                  const Icon = specIcon(spec.label);
+                  return (
+                    <div
+                      key={spec.label}
+                      className="flex min-w-0 items-center gap-4 rounded-2xl border border-zinc-100 bg-white p-4 shadow-[0_8px_24px_-16px_rgba(21,45,38,0.3)]"
+                    >
+                      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#f2f6f4] text-[#0f4a3a]">
+                        <Icon
+                          aria-hidden="true"
+                          className="size-6"
+                          strokeWidth={1.5}
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <dt className="text-xs leading-5 text-zinc-500">
+                          <CmsText>{spec.label}</CmsText>
+                        </dt>
+                        <dd className="mt-0.5 text-base leading-6 font-semibold text-zinc-900 lg:text-lg">
+                          <CmsText>{spec.value}</CmsText>
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
               </dl>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setEnquiryOpen(true)}
-                  className={`bg-primary hover:bg-primary-dark shadow-primary/25 inline-flex min-h-13 items-center justify-center gap-5 rounded-full px-7 py-4 text-sm font-medium text-white shadow-lg transition-colors ${focus}`}
+                  className={`inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[#0a4636] px-9 text-sm font-semibold text-white shadow-[0_14px_28px_-12px_rgba(10,70,54,0.7)] transition-colors hover:bg-[#083a2d] ${focus}`}
                 >
                   <CmsText>Request a quote</CmsText>
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </button>
                 <CmsAnchor
                   href="#specifications"
-                  className={`hover:text-primary inline-flex min-h-11 items-center gap-2.5 text-sm font-medium text-zinc-700 transition-colors ${focus}`}
+                  className={`inline-flex min-h-14 items-center justify-center gap-4 rounded-full border border-zinc-200/70 bg-zinc-50 px-9 text-sm font-semibold text-[#0a4636] transition-colors hover:border-[#0a4636] hover:bg-white ${focus}`}
                 >
                   <CmsText>View specifications</CmsText>
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </CmsAnchor>
               </div>
-
-              <Link
-                href="/tools"
-                className={`hover:text-primary mt-5 inline-flex min-h-10 items-center gap-2 text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors ${focus}`}
-              >
-                <CmsText>Open psychrometric calculator</CmsText>
-                <ArrowUpRight aria-hidden="true" className="size-3" />
-              </Link>
             </div>
+
+            {/* Gallery */}
+            <ProductGallery images={gallery} title={product.title} />
           </div>
+
+          {showMonitoring && <MonitoringBanner className="mt-10 lg:mt-12" />}
         </div>
       </section>
+
+      {showMonitoring && <MonitoringFeatures />}
 
       {/* ───────── Section nav ───────── */}
       <nav

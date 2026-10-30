@@ -7,7 +7,6 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { AboutHero } from "@/components/sections/about-hero";
-import { AboutGallery } from "@/components/sections/about-gallery";
 import { ProductsCarousel } from "@/components/sections/products-carousel";
 import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
@@ -351,9 +350,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* 7. Gallery */}
-      <AboutGallery />
 
       {/* CTA */}
       <CtaSection />
