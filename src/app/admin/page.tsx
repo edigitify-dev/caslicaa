@@ -1,5 +1,6 @@
 import { getSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { getPublicProducts } from "@/lib/products";
 import { db } from "@/db";
 import { blogs, jobs, caseStudies } from "@/db/schema";
 import { sql } from "drizzle-orm";
@@ -13,11 +14,13 @@ import {
   Activity,
   Database,
   PanelsTopLeft,
+  Package,
 } from "lucide-react";
 
 export default async function AdminDashboard() {
   const session = await getSession();
   if (!session) redirect("/admin/login");
+  const productCount = (await getPublicProducts()).length;
 
   let stats = { blogs: 0, jobs: 0, caseStudies: 0 };
 
@@ -39,6 +42,12 @@ export default async function AdminDashboard() {
   }
 
   const cards = [
+    {
+      title: "Products",
+      count: productCount,
+      icon: Package,
+      href: "/admin/products",
+    },
     {
       title: "Blogs",
       count: stats.blogs,
@@ -73,8 +82,8 @@ export default async function AdminDashboard() {
               Welcome back, {session.name}
             </h1>
             <p className="mt-4 text-base font-medium text-white/80 sm:text-lg">
-              Your website pages, stories, careers, and case studies, all in one
-              place.
+              Your website pages, products, stories, careers, and case studies,
+              all in one place.
             </p>
           </div>
         </div>

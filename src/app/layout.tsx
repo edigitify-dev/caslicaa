@@ -6,6 +6,9 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/config/site";
 import { WebsiteContentProvider } from "@/components/cms/content";
 import { getSafePublishedWebsiteContent } from "@/lib/cms";
+import { getPublicProducts } from "@/lib/products";
+import { toCatalogProducts } from "@/lib/products-shared";
+import { ProductCatalogProvider } from "@/components/products/catalog-provider";
 
 import "./globals.css";
 
@@ -61,7 +64,10 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const content = await getSafePublishedWebsiteContent();
+  const [content, products] = await Promise.all([
+    getSafePublishedWebsiteContent(),
+    getPublicProducts(),
+  ]);
   return (
     <html
       lang="en"
@@ -69,7 +75,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <WebsiteContentProvider pages={content}>
-          <SiteShell>{children}</SiteShell>
+          <ProductCatalogProvider products={toCatalogProducts(products)}>
+            <SiteShell>{children}</SiteShell>
+          </ProductCatalogProvider>
         </WebsiteContentProvider>
       </body>
     </html>

@@ -8,19 +8,43 @@ interface ImageUploaderProps {
   value: string;
   onChange: (url: string) => void;
   label?: string;
+  onUploadingChange?: (uploading: boolean) => void;
+  disabled?: boolean;
 }
 
 export function ImageUploader({
   value,
   onChange,
   label = "Image",
+  onUploadingChange,
+  disabled = false,
 }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const uploadLock = useRef(false);
+  let canPreview = false;
+  if (value && !/[\\\r\n\t]/.test(value)) {
+    if (value.startsWith("/") && !value.startsWith("//")) canPreview = true;
+    else {
+      try {
+        const url = new URL(value);
+        canPreview =
+          url.protocol === "https:" &&
+          !url.username &&
+          !url.password &&
+          !/\s/.test(value);
+      } catch {
+        // Keep incomplete URLs editable without passing them to next/image.
+      }
+    }
+  }
 
   async function handleFile(file: File) {
+    if (disabled || uploadLock.current) return;
+    uploadLock.current = true;
     setUploading(true);
+    onUploadingChange?.(true);
     setError(null);
     try {
       const fd = new FormData();
@@ -35,7 +59,9 @@ export function ImageUploader({
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
+      uploadLock.current = false;
       setUploading(false);
+      onUploadingChange?.(false);
     }
   }
 
@@ -51,7 +77,7 @@ export function ImageUploader({
         {label}
       </label>
 
-      {value ? (
+      {value && canPreview ? (
         <div className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
           <div className="relative aspect-[16/9] w-full bg-zinc-100">
             <Image
@@ -63,10 +89,10 @@ export function ImageUploader({
               sizes="600px"
             />
           </div>
-          <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
             <button
               type="button"
-              disabled={uploading}
+              disabled={disabled || uploading}
               onClick={() => inputRef.current?.click()}
               className="mr-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-zinc-800 shadow-lg"
             >
@@ -74,6 +100,7 @@ export function ImageUploader({
             </button>
             <button
               type="button"
+              disabled={disabled || uploading}
               onClick={() => onChange("")}
               className="flex items-center gap-2 rounded-full bg-red-500 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-red-500/30 hover:bg-red-600"
             >
@@ -84,9 +111,21 @@ export function ImageUploader({
         </div>
       ) : (
         <div
+          role="button"
+          tabIndex={disabled || uploading ? -1 : 0}
+          aria-label={`Upload ${label.toLowerCase()}`}
+          aria-disabled={disabled || uploading}
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
-          onClick={() => inputRef.current?.click()}
+          onClick={() => {
+            if (!disabled && !uploading) inputRef.current?.click();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              if (!disabled && !uploading) inputRef.current?.click();
+            }
+          }}
           className="hover:border-primary hover:bg-primary/5 flex aspect-[16/9] cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-zinc-300 bg-gradient-to-br from-zinc-50 to-white transition-all"
         >
           {uploading ? (
@@ -114,6 +153,7 @@ export function ImageUploader({
         ref={inputRef}
         type="file"
         accept="image/*"
+        disabled={disabled || uploading}
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -125,6 +165,8 @@ export function ImageUploader({
       {/* Also allow pasting a URL directly */}
       <input
         type="text"
+        aria-label={`${label} URL`}
+        disabled={disabled || uploading}
         placeholder="Or paste an image URL…"
         value={value}
         onChange={(e) => onChange(e.target.value)}

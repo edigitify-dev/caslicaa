@@ -6,11 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 
-import {
-  galleryCategories,
-  galleryItems,
-  type GalleryItem,
-} from "@/config/gallery";
+import { galleryCategories, type GalleryItem } from "@/config/gallery";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const ALL = "all";
@@ -48,6 +44,7 @@ function LazyImage({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized={src.startsWith("https://")}
         loading={priority ? undefined : "lazy"}
         onLoad={() => setLoaded(true)}
         className={`transition-opacity duration-500 ${
@@ -170,7 +167,7 @@ function Lightbox({
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={item.src}
+            key={item.id ?? item.src}
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
@@ -189,6 +186,7 @@ function Lightbox({
               alt={item.alt}
               fill
               priority
+              unoptimized={item.src.startsWith("https://")}
               sizes="100vw"
               draggable={false}
               className="object-contain select-none"
@@ -246,7 +244,7 @@ function Lightbox({
         >
           {items.map((t, i) => (
             <button
-              key={t.src}
+              key={t.id ?? `${t.src}-${i}`}
               type="button"
               onClick={() => onChange(i)}
               aria-label={`View image ${i + 1}: ${t.alt}`}
@@ -274,7 +272,7 @@ function Lightbox({
 // ─────────────────────────────────────────────────────────────────────────────
 // Gallery — category filter + search + numbered photo grid + shared lightbox
 // ─────────────────────────────────────────────────────────────────────────────
-export function GalleryView() {
+export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
   const [active, setActive] = useState<string>(ALL);
   const [query, setQuery] = useState("");
   const [lightbox, setLightbox] = useState<LightboxState>(null);
@@ -291,7 +289,7 @@ export function GalleryView() {
         }))
         .filter((t) => t.count > 0),
     ],
-    [],
+    [galleryItems],
   );
 
   const visible = useMemo(() => {
@@ -303,7 +301,7 @@ export function GalleryView() {
         .toLowerCase()
         .includes(q);
     });
-  }, [active, query]);
+  }, [active, query, galleryItems]);
 
   const open = useCallback(
     (index: number) => setLightbox({ items: visible, index }),
@@ -379,7 +377,7 @@ export function GalleryView() {
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((item, i) => (
               <motion.div
-                key={item.src}
+                key={item.id ?? `${item.src}-${i}`}
                 layout
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -398,7 +396,6 @@ export function GalleryView() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-
                 </button>
               </motion.div>
             ))}

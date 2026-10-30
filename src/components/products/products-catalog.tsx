@@ -7,18 +7,11 @@ import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 
 import { EnquiryModal } from "@/components/products/enquiry-modal";
 import { ContentImage as Image } from "@/components/ui/content-image";
-import { siteConfig } from "@/config/site";
-
-type CatalogProduct = (typeof siteConfig.products)[number];
-
-const displayTitles: Record<string, string> = {
-  "refrigerant-dehumidifier": "Refrigerant Dehumidifiers",
-  "fbd-airmaxx-ahu-process": "FBD-AirMaXX Process AHU",
-  "voc-abatement-system": "VOC Abatement & Recovery",
-  "plate-type-heat-exchanger": "Plate Type Heat Exchangers",
-};
+import { useProductCatalog } from "@/components/products/catalog-provider";
+import type { CatalogProduct } from "@/lib/products-shared";
 
 export function ProductsCatalog() {
+  const { products, categories } = useProductCatalog();
   const [active, setActive] = useState<string>("Show All");
   const [query, setQuery] = useState("");
   const [enquiryProduct, setEnquiryProduct] = useState<string | undefined>();
@@ -31,24 +24,24 @@ export function ProductsCatalog() {
 
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase();
-    return siteConfig.products.filter(
+    return products.filter(
       (product) =>
         (active === "Show All" || product.category === active) &&
         `${product.title} ${product.category} ${product.description}`
           .toLowerCase()
           .includes(search),
     );
-  }, [active, query]);
+  }, [active, query, products]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {
-      "Show All": siteConfig.products.length,
+      "Show All": products.length,
     };
-    for (const product of siteConfig.products) {
+    for (const product of products) {
       counts[product.category] = (counts[product.category] ?? 0) + 1;
     }
     return counts;
-  }, []);
+  }, [products]);
 
   const resetFilters = () => {
     setActive("Show All");
@@ -68,7 +61,7 @@ export function ProductsCatalog() {
           </h2>
           <p className="mt-3 max-w-lg text-base leading-7 text-zinc-500">
             <CmsText>
-              Nine product lines. Each built to solve a specific air challenge.
+              Equipment built to solve your specific air challenge.
             </CmsText>
           </p>
         </div>
@@ -105,7 +98,7 @@ export function ProductsCatalog() {
         aria-label="Filter products by category"
         className="scrollbar-hide -mx-5 mt-9 flex overflow-x-auto border-b border-zinc-200 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0"
       >
-        {siteConfig.productCategories.map((category, index) => {
+        {categories.map((category, index) => {
           const isActive = active === category;
           return (
             <Fragment key={category}>
@@ -187,7 +180,7 @@ export function ProductsCatalog() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {filtered.map((product) => (
             <ProductCard
-              key={product.title}
+              key={product.slug}
               product={product}
               onAskAboutThis={() => openEnquiry(product.title)}
             />
@@ -276,22 +269,6 @@ export function ProductsCatalog() {
   );
 }
 
-function getProductSlug(title: string): string {
-  if (title.includes("Desiccant Dehumidifiers"))
-    return "desiccant-dehumidifiers";
-  if (title.includes("Refrigerant Dehumidifier"))
-    return "refrigerant-dehumidifier";
-  if (title.includes("FBD-AirMaXX")) return "fbd-airmaxx-ahu-process";
-  if (title.includes("Steam Humidifier")) return "steam-humidifier";
-  if (title.includes("Ultrasonic Humidifier")) return "ultrasonic-humidifier";
-  if (title.includes("Air Handling Units")) return "air-handling-units";
-  if (title.includes("VOC Abatement")) return "voc-abatement-system";
-  if (title.includes("Desiccant Rotor")) return "desiccant-rotor";
-  if (title.includes("Plate Type Heat Exchanger"))
-    return "plate-type-heat-exchanger";
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-}
-
 function ProductCard({
   product,
   onAskAboutThis,
@@ -299,7 +276,7 @@ function ProductCard({
   product: CatalogProduct;
   onAskAboutThis: () => void;
 }) {
-  const productSlug = getProductSlug(product.title);
+  const productSlug = product.slug;
 
   return (
     <article className="group flex min-w-0 flex-col rounded-2xl border border-zinc-200/80 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl">
@@ -320,12 +297,12 @@ function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col px-2 pt-4 pb-1">
-        <h3 className="text-base font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-primary xl:text-lg">
+        <h3 className="group-hover:text-primary text-base font-semibold tracking-tight text-zinc-900 transition-colors xl:text-lg">
           <Link
             href={`/products/${productSlug}`}
             className="focus-visible:outline-primary rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            <CmsText>{displayTitles[productSlug] ?? product.title}</CmsText>
+            <CmsText>{product.title}</CmsText>
           </Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-500 sm:text-sm">
@@ -335,7 +312,7 @@ function ProductCard({
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <Link
             href={`/products/${productSlug}`}
-            className="focus-visible:outline-primary inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-800 transition-all hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="focus-visible:outline-primary hover:border-primary hover:bg-primary inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-800 transition-all hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <CmsText>View specifications</CmsText>
             <ArrowUpRight

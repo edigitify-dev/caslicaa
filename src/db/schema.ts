@@ -8,6 +8,22 @@ import {
   varchar,
   integer,
 } from "drizzle-orm/pg-core";
+import type { ManagedGalleryItem } from "@/lib/gallery-shared";
+import type { ManagedProduct } from "@/lib/products-shared";
+
+export const productCatalogs = pgTable("product_catalogs", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  items: json("items").$type<ManagedProduct[]>().notNull(),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const galleryCollections = pgTable("gallery_collections", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  items: json("items").$type<ManagedGalleryItem[]>().notNull(),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
 
 // ─── Blogs ────────────────────────────────────────────────────────────────────
 

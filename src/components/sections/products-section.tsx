@@ -1,19 +1,17 @@
 "use client";
 
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 
-
 import { Reveal } from "@/components/motion/reveal";
-import { getProductSlug } from "@/config/products";
-import { siteConfig } from "@/config/site";
+import { useProductCatalog } from "@/components/products/catalog-provider";
+import type { CatalogProduct } from "@/lib/products-shared";
 
 export function ProductsSection() {
+  const { products } = useProductCatalog();
   const containerRef = useRef<HTMLDivElement>(null);
   const [showAll, setShowAll] = useState(false);
   const { scrollYProgress } = useScroll({
@@ -21,9 +19,7 @@ export function ProductsSection() {
     offset: ["start start", "end end"],
   });
 
-  const displayedProducts = showAll
-    ? siteConfig.products
-    : siteConfig.products.slice(0, 4);
+  const displayedProducts = showAll ? products : products.slice(0, 4);
 
   return (
     <section
@@ -84,15 +80,11 @@ export function ProductsSection() {
           {/* Scrolling Right Column (Cards) */}
           <div className="relative z-10 flex w-full flex-col gap-8 pb-12 lg:w-[60%] lg:gap-12">
             {displayedProducts.map((product, index) => (
-              <ProductCard
-                key={product.title}
-                product={product}
-                index={index}
-              />
+              <ProductCard key={product.slug} product={product} index={index} />
             ))}
 
             {/* View More Button */}
-            {siteConfig.products.length > 4 && (
+            {products.length > 4 && (
               <div className="mt-4 flex justify-center">
                 <button
                   onClick={() => setShowAll(!showAll)}
@@ -118,8 +110,14 @@ export function ProductsSection() {
   );
 }
 
-function ProductCard({ product, index }: any) {
-  const slug = getProductSlug(product.title);
+function ProductCard({
+  product,
+  index,
+}: {
+  product: CatalogProduct;
+  index: number;
+}) {
+  const slug = product.slug;
 
   return (
     <motion.div
@@ -127,7 +125,7 @@ function ProductCard({ product, index }: any) {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-150px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2 cursor-pointer"
+      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex cursor-pointer flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2"
       style={{
         background:
           "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)",

@@ -4,6 +4,7 @@ export type GalleryCategory = {
 };
 
 export type GalleryItem = {
+  id?: string;
   src: string;
   alt: string;
   caption: string;
@@ -18,8 +19,8 @@ export const galleryCategories: GalleryCategory[] = [
   { slug: "industries", label: "Industries We Serve" },
 ];
 
-// NOTE: these use images already in your /public folder. Add more entries
-// (and more categories above) as you get new photos — nothing else to change.
+// Initial photos used before the first admin save. Manage the saved gallery
+// through Admin → Gallery; these defaults also support sites without a database.
 export const galleryItems: GalleryItem[] = [
   {
     src: "/product/IMG_1156.png",

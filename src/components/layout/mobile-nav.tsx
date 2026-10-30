@@ -1,21 +1,19 @@
 "use client";
 
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
-
 import { useState } from "react";
 
-import { siteConfig } from "@/config/site";
+import { useProductCatalog } from "@/components/products/catalog-provider";
 import { industries } from "@/config/industries";
 import { slugify } from "@/config/applications";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
 export function MobileNav() {
+  const { navigation } = useProductCatalog();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [subExpanded, setSubExpanded] = useState<string | null>(null);
@@ -73,11 +71,8 @@ export function MobileNav() {
             <div className="mb-2 border-b border-white/10 pb-3">
               <LanguageSwitcher mobile />
             </div>
-            {siteConfig.nav.map((item) => {
-              const children =
-                "children" in item
-                  ? (item.children as readonly any[])
-                  : undefined;
+            {navigation.map((item) => {
+              const children = item.children;
 
               if (!children) {
                 return (
@@ -135,10 +130,7 @@ export function MobileNav() {
                         className="my-1 ml-3 flex flex-col gap-1 overflow-hidden border-l border-white/15 pl-3"
                       >
                         {children.map((child) => {
-                          let subChildren =
-                            "children" in child
-                              ? (child.children as readonly any[])
-                              : undefined;
+                          let subChildren = child.children;
 
                           if (isIndustriesNav && !subChildren) {
                             const matchInd = industries.find((i) =>

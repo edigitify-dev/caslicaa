@@ -28,6 +28,20 @@ bun run start
 
 The production server starts on [http://localhost:3000](http://localhost:3000). Set the variables in `.env.local` using `.env.example` before using the database-backed admin features.
 
+## Gallery management
+
+Run `npm run gallery:migrate` once for each database before using **Admin → Gallery** (`/admin/gallery`). This creates gallery storage without changing existing content. Configure `DATABASE_URL` and the R2 variables from `.env.example` for saving photos and uploading images.
+
+Admins can add images, change titles, categories, subtitles and image descriptions, replace images, and remove photos. Saved changes appear on `/gallery`. Existing photos are retained on first use, and removing every photo leaves the gallery empty. Removal only removes the gallery entry; shared image files remain available elsewhere on the site.
+
+Run `npm run gallery:test` for gallery validation checks.
+
+## Product management
+
+Run `npm run products:migrate` once for each database, then open **Admin → Products** (`/admin/products`). Admins can add, edit and delete products, including their URLs, images, descriptions, specifications, features and application links. Existing products are available on first use. Saved changes update the public catalog, detail pages, navigation and homepage product sections. Deleting products keeps shared image files intact.
+
+Run `npm run products:test` for product validation checks.
+
 ## Project Structure
 
 ```

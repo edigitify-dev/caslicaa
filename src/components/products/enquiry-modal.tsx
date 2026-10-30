@@ -1,10 +1,7 @@
 "use client";
 
-
-
-
 import { CmsText } from "@/components/cms/content";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -17,7 +14,11 @@ import {
   X,
 } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
+import { useProductCatalog } from "@/components/products/catalog-provider";
+
+const subscribeToMount = () => () => {};
+const clientMounted = () => true;
+const serverMounted = () => false;
 
 export function EnquiryModal({
   open,
@@ -28,14 +29,20 @@ export function EnquiryModal({
   onClose: () => void;
   defaultProduct?: string;
 }) {
+  const { products } = useProductCatalog();
   const [status, setStatus] = useState<"idle" | "submitting" | "submitted">(
     "idle",
   );
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribeToMount,
+    clientMounted,
+    serverMounted,
+  );
+  const [previousOpen, setPreviousOpen] = useState(open);
+  if (previousOpen !== open) {
+    setPreviousOpen(open);
+    if (open) setStatus("idle");
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -51,10 +58,6 @@ export function EnquiryModal({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open, onClose]);
-
-  useEffect(() => {
-    if (open) setStatus("idle");
-  }, [open]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -189,18 +192,20 @@ export function EnquiryModal({
                     <select
                       name="product"
                       key={defaultProduct ?? "unset"}
-                      defaultValue={defaultProduct ?? "Desiccant Dehumidifiers"}
+                      defaultValue={
+                        defaultProduct ?? products[0]?.title ?? "Other"
+                      }
                       className="focus:border-primary w-full appearance-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-900 transition-colors focus:outline-none"
                     >
                       {defaultProduct &&
-                        !siteConfig.products.some(
+                        !products.some(
                           (product) => product.title === defaultProduct,
                         ) && (
                           <option value={defaultProduct}>
                             <CmsText>{defaultProduct}</CmsText>
                           </option>
                         )}
-                      {siteConfig.products.map((product) => (
+                      {products.map((product) => (
                         <option key={product.title} value={product.title}>
                           <CmsText>{product.title}</CmsText>
                         </option>

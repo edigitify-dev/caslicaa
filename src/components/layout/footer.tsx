@@ -10,8 +10,10 @@ import { useState } from "react";
 
 import { DealerModal } from "@/components/layout/dealer-modal";
 import { siteConfig } from "@/config/site";
+import { useProductCatalog } from "@/components/products/catalog-provider";
 
 export function Footer() {
+  const { products } = useProductCatalog();
   const [isDealerModalOpen, setIsDealerModalOpen] = useState(false);
 
   return (
@@ -52,30 +54,12 @@ export function Footer() {
                 </h4>
                 <ul className="flex flex-col space-y-3">
                   {[
-                    {
-                      label: "Desiccant Dehumidifiers",
-                      href: "/products/desiccant-dehumidifiers",
-                    },
-                    {
-                      label: "Refrigerant Dehumidifier",
-                      href: "/products/refrigerant-dehumidifier",
-                    },
-                    {
-                      label: "FBD-AirMaXX AHU",
-                      href: "/products/fbd-airmaxx-ahu-process",
-                    },
-                    {
-                      label: "Steam Humidifier",
-                      href: "/products/steam-humidifier",
-                    },
-                    {
-                      label: "Air Handling Units",
-                      href: "/products/air-handling-units",
-                    },
-                    {
-                      label: "VOC Abatement System",
-                      href: "/products/voc-abatement-system",
-                    },
+                    ...products
+                      .slice(0, 6)
+                      .map((product) => ({
+                        label: product.title,
+                        href: `/products/${product.slug}`,
+                      })),
                     { label: "View All Products", href: "/products" },
                   ].map((link) => (
                     <Link

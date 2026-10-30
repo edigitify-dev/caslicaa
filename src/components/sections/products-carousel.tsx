@@ -1,8 +1,5 @@
 "use client";
 
-
-
-
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import { useRef } from "react";
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -10,25 +7,10 @@ import { ContentImage as Image } from "@/components/ui/content-image";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { siteConfig } from "@/config/site";
-
-function getProductSlug(title: string): string {
-  if (title.includes("Desiccant Dehumidifiers"))
-    return "desiccant-dehumidifiers";
-  if (title.includes("Refrigerant Dehumidifier"))
-    return "refrigerant-dehumidifier";
-  if (title.includes("FBD-AirMaXX")) return "fbd-airmaxx-ahu-process";
-  if (title.includes("Steam Humidifier")) return "steam-humidifier";
-  if (title.includes("Ultrasonic Humidifier")) return "ultrasonic-humidifier";
-  if (title.includes("Air Handling Units")) return "air-handling-units";
-  if (title.includes("VOC Abatement")) return "voc-abatement-system";
-  if (title.includes("Desiccant Rotor")) return "desiccant-rotor";
-  if (title.includes("Plate Type Heat Exchanger"))
-    return "plate-type-heat-exchanger";
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-}
+import { useProductCatalog } from "@/components/products/catalog-provider";
 
 export function ProductsCarousel() {
+  const { products } = useProductCatalog();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -88,10 +70,10 @@ export function ProductsCarousel() {
           ref={scrollRef}
           className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pt-2 pb-4"
         >
-          {siteConfig.products.map((product) => (
+          {products.map((product) => (
             <Link
-              key={product.title}
-              href={`/products/${getProductSlug(product.title)}`}
+              key={product.slug}
+              href={`/products/${product.slug}`}
               className="group hover:border-primary/40 relative flex w-[280px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:w-[310px] sm:p-5"
             >
               <div>

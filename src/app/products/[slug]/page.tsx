@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProductDetailView } from "@/components/products/product-detail-view";
-import {
-  getDetailedProductBySlug,
-  getRelatedProducts,
-} from "@/config/products";
+import { getPublicProducts } from "@/lib/products";
 import { siteConfig } from "@/config/site";
 
 type ProductPageProps = {
@@ -16,7 +13,9 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getDetailedProductBySlug(slug);
+  const product = (await getPublicProducts()).find(
+    (product) => product.slug === slug,
+  );
   if (!product) return {};
   return {
     title: `${product.title} | ${siteConfig.name}`,
@@ -26,14 +25,17 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getDetailedProductBySlug(slug);
+  const products = await getPublicProducts();
+  const product = products.find((product) => product.slug === slug);
   if (!product) notFound();
 
   return (
     <ProductDetailView
       key={product.slug}
       product={product}
-      relatedProducts={getRelatedProducts(product.slug, 3)}
+      relatedProducts={products
+        .filter((item) => item.slug !== product.slug)
+        .slice(0, 3)}
     />
   );
 }

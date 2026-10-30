@@ -9,6 +9,10 @@
     "lint": "eslint",
     "cms:manifest": "node --import tsx scripts/build-content-manifest.ts",
     "cms:migrate": "node scripts/migrate-website-pages.mjs",
+    "gallery:migrate": "node scripts/migrate-gallery.mjs",
+    "gallery:test": "node --import tsx --test scripts/gallery-validation.test.ts",
+    "products:migrate": "node scripts/migrate-products.mjs",
+    "products:test": "node --import tsx --test scripts/products-validation.test.ts",
     "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

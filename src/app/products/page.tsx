@@ -12,6 +12,7 @@ import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 import { ProductsCatalog } from "@/components/products/products-catalog";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
+import { getPublicProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: `Products | ${siteConfig.name}`,
@@ -30,12 +31,15 @@ const gridBackground = {
     "radial-gradient(ellipse 80% 90% at 70% 40%, black 30%, transparent 85%)",
 } as const;
 
-export default function ProductsPage() {
-  const productLines = String(siteConfig.products.length).padStart(2, "0");
-  const categories = String(siteConfig.productCategories.length - 1).padStart(
-    2,
-    "0",
-  );
+export default async function ProductsPage() {
+  const products = await getPublicProducts();
+  const featured =
+    products.find((product) => product.slug === "desiccant-dehumidifiers") ??
+    products[0];
+  const productLines = String(products.length).padStart(2, "0");
+  const categories = String(
+    new Set(products.map((product) => product.category)).size,
+  ).padStart(2, "0");
 
   return (
     <>
@@ -94,10 +98,14 @@ export default function ProductsPage() {
                   </span>
                 </CmsAnchor>
                 <Link
-                  href="/products/desiccant-dehumidifiers"
+                  href={
+                    featured
+                      ? `/products/${featured.slug}`
+                      : "/products#catalogue"
+                  }
                   className="hover:text-primary focus-visible:outline-primary rounded text-sm font-medium text-zinc-800 underline decoration-zinc-300 underline-offset-[6px] transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  <CmsText>See desiccant technology</CmsText>
+                  {featured ? featured.title : "Explore products"}
                 </Link>
               </div>
 
@@ -128,8 +136,14 @@ export default function ProductsPage() {
                 className="border-primary/20 absolute -right-3 -bottom-3 hidden size-full rounded-[28px] border sm:block"
               />
               <Link
-                href="/products/desiccant-dehumidifiers"
-                aria-label="Explore desiccant dehumidifiers"
+                href={
+                  featured
+                    ? `/products/${featured.slug}`
+                    : "/products#catalogue"
+                }
+                aria-label={
+                  featured ? `Explore ${featured.title}` : "Explore products"
+                }
                 className="group focus-visible:outline-primary relative isolate block aspect-[5/4] overflow-hidden rounded-[28px] bg-[#e3e8e2] shadow-[0_30px_60px_-30px] shadow-[#152d26]/50 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 <Image
@@ -148,7 +162,7 @@ export default function ProductsPage() {
                       <CmsText>Featured technology</CmsText>
                     </p>
                     <p className="mt-1 text-lg font-medium tracking-tight sm:text-xl">
-                      <CmsText>Desiccant dehumidification</CmsText>
+                      {featured ? featured.title : "Our product range"}
                     </p>
                   </div>
                   <span className="group-hover:text-primary-dark flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-zinc-900 transition-colors">

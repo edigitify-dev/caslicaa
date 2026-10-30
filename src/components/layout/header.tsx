@@ -1,18 +1,16 @@
 "use client";
 
-
-
-
-import { CmsText, CmsImage as Image, CmsLink as Link } from "@/components/cms/content";
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import React, { useEffect, useState } from "react";
 
-
 import { usePathname } from "next/navigation";
+import { ContentImage as Image } from "@/components/ui/content-image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight, Factory, ChevronRight } from "lucide-react";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { siteConfig } from "@/config/site";
+import { useProductCatalog } from "@/components/products/catalog-provider";
 import { industries } from "@/config/industries";
 import { slugify } from "@/config/applications";
 
@@ -32,6 +30,7 @@ const DEFAULT_PREVIEW: ProductPreview = {
 };
 
 export function Header() {
+  const { navigation, products } = useProductCatalog();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
@@ -39,6 +38,18 @@ export function Header() {
     useState<string>("food-processing");
   const [activePreview, setActivePreview] =
     useState<ProductPreview>(DEFAULT_PREVIEW);
+  const previewProduct =
+    products.find(
+      (product) => `/products/${product.slug}` === activePreview.href,
+    ) ?? products[0];
+  const productPreview: ProductPreview = previewProduct
+    ? {
+        label: previewProduct.title,
+        href: `/products/${previewProduct.slug}`,
+        image: previewProduct.image,
+        description: previewProduct.description,
+      }
+    : { label: "Explore products", href: "/products" };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -80,11 +91,8 @@ export function Header() {
           onMouseLeave={() => setHoveredNav(null)}
           className="hidden h-full min-w-0 flex-1 items-center justify-center gap-1 xl:flex"
         >
-          {siteConfig.nav.map((item) => {
-            const children =
-              "children" in item
-                ? (item.children as readonly any[])
-                : undefined;
+          {navigation.map((item) => {
+            const children = item.children;
 
             const isActive =
               item.href === "/"
@@ -158,7 +166,7 @@ export function Header() {
                     {isProducts ? (
                       <ProductsMenu
                         items={children}
-                        preview={activePreview}
+                        preview={productPreview}
                         onPreview={setActivePreview}
                         allHref={item.href}
                       />
@@ -225,7 +233,7 @@ function ProductsMenu({
   onPreview,
   allHref,
 }: {
-  items: readonly any[];
+  items: readonly ProductPreview[];
   preview: ProductPreview;
   onPreview: (p: ProductPreview) => void;
   allHref: string;

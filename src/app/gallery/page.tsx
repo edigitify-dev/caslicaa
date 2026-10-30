@@ -6,6 +6,9 @@ import { GalleryView } from "@/components/gallery/gallery-view";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
+import { getPublicGallery } from "@/lib/gallery";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `Gallery | ${siteConfig.name}`,
@@ -16,7 +19,8 @@ export const metadata: Metadata = {
 // Hero photo on the right — swap this path for any building / plant exterior.
 const HERO_IMAGE = "/new/factory.png";
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const items = await getPublicGallery();
   return (
     <div className="min-h-screen bg-white text-zinc-900">
       {/* Hero */}
@@ -57,8 +61,6 @@ export default function GalleryPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-
-
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <Reveal delay={0.05} className="lg:col-span-5">
               <h1 className="text-4xl leading-[1.08] font-medium tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.4rem]">
@@ -73,7 +75,7 @@ export default function GalleryPage() {
       </section>
 
       {/* Filters + photo grid + lightbox */}
-      <GalleryView />
+      <GalleryView items={items} />
 
       {/* CTA */}
       <CtaSection />
