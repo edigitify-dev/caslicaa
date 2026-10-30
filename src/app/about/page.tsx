@@ -3,21 +3,7 @@ import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  ArrowUpRight,
-  Award,
-  BadgeCheck,
-  CheckCircle2,
-  ChevronRight,
-  ClipboardCheck,
-  Clock,
-  Factory,
-  Hourglass,
-  Layers,
-  MapPin,
-  ShieldCheck,
-  Wrench,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { AboutHero } from "@/components/sections/about-hero";
@@ -62,25 +48,25 @@ const companyMilestones = [
 
 const qualityGuarantees = [
   {
-    icon: BadgeCheck,
+    image: "/about/icons/cooling-coil-v1.webp",
     title: "AHRI Certified Performance",
     subtitle: "Cooling Coils",
     text: "Independently verified thermal data.",
   },
   {
-    icon: ClipboardCheck,
+    image: "/about/icons/shop-testing-v1.webp",
     title: "Multi-Stage Shop Testing",
     subtitle: "Quality Control",
     text: "Strict pre-dispatch verification.",
   },
   {
-    icon: Wrench,
+    image: "/about/icons/preventive-care-v1.webp",
     title: "Preventive AMC Coverage",
     subtitle: "Aftercare",
     text: "Long-term operation reliability.",
   },
   {
-    icon: Clock,
+    image: "/about/icons/field-support-v1.webp",
     title: "48-Hour Service Response",
     subtitle: "Field Support",
     text: "Local spares stock & SLA response.",
@@ -331,14 +317,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 6. Distinct Horizontal Quality Guarantees Bar */}
-      <section className="bg-white py-16 md:py-20">
+      {/* 6. Quality guarantees with compact image icons */}
+      <section
+        aria-label="Quality assurance and aftercare"
+        className="bg-white py-16 md:py-20"
+      >
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {qualityGuarantees.map((q) => (
               <div key={q.title} className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-100 text-zinc-900">
-                  <q.icon className="h-5 w-5" strokeWidth={1.75} />
+                <div className="relative size-12 shrink-0 overflow-hidden rounded-full border border-[#dbe5dc] bg-[#edf3ee]">
+                  <Image
+                    src={q.image}
+                    alt=""
+                    fill
+                    sizes="48px"
+                    className="object-contain p-1.5"
+                  />
                 </div>
                 <div>
                   <span className="text-primary block text-[10px] font-bold tracking-wider uppercase">

@@ -3420,6 +3420,13 @@
         "defaultValue": "Pioneered ultra-low dew point systems for Li-ion battery dry rooms, pharmaceutical cleanrooms, and food processing."
       },
       {
+        "key": "image-1oycw24cd4t8w",
+        "label": "Image",
+        "group": "Page Content",
+        "kind": "image",
+        "defaultValue": "/about/icons/cooling-coil-v1.webp"
+      },
+      {
         "key": "text-pxmoli1u2085k",
         "label": "Text",
         "group": "Page Content",
@@ -3439,6 +3446,13 @@
         "group": "Page Content",
         "kind": "text",
         "defaultValue": "Independently verified thermal data."
+      },
+      {
+        "key": "image-1twwkfo1f9rxs4",
+        "label": "Image",
+        "group": "Page Content",
+        "kind": "image",
+        "defaultValue": "/about/icons/shop-testing-v1.webp"
       },
       {
         "key": "text-vv0o2nx38qfr",
@@ -3462,6 +3476,13 @@
         "defaultValue": "Strict pre-dispatch verification."
       },
       {
+        "key": "image-on7til1sgil9z",
+        "label": "Image",
+        "group": "Page Content",
+        "kind": "image",
+        "defaultValue": "/about/icons/preventive-care-v1.webp"
+      },
+      {
         "key": "text-u1eynsa8jskw",
         "label": "Title",
         "group": "Page Content",
@@ -3481,6 +3502,13 @@
         "group": "Page Content",
         "kind": "text",
         "defaultValue": "Long-term operation reliability."
+      },
+      {
+        "key": "image-ab1c6l6kwit7",
+        "label": "Image",
+        "group": "Page Content",
+        "kind": "image",
+        "defaultValue": "/about/icons/field-support-v1.webp"
       },
       {
         "key": "text-1jchpcc1yjtmey",
