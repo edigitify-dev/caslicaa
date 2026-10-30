@@ -8,6 +8,7 @@ import {
   BookOpen,
   Briefcase,
   FileText,
+  Images,
   LogOut,
   ChevronRight,
   PanelsTopLeft,
@@ -20,6 +21,7 @@ const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/pages", label: "Website Pages", icon: PanelsTopLeft },
   { href: "/admin/blogs", label: "Blogs", icon: BookOpen },
+  { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/jobs", label: "Job Openings", icon: Briefcase },
   { href: "/admin/case-studies", label: "Case Studies", icon: FileText },
 ];

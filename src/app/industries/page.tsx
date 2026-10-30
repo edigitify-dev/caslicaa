@@ -91,18 +91,6 @@ export default function IndustriesPage() {
 
         <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="max-w-2xl">
-            <Reveal>
-              <span className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-[#0b3329]/60 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white/90 uppercase backdrop-blur">
-                <span
-                  aria-hidden
-                  className="h-2 w-2 rounded-full bg-emerald-400"
-                />
-                <CmsText>
-                  Industrial Drying &amp; Dehumidification Solutions
-                </CmsText>
-              </span>
-            </Reveal>
-
             <Reveal delay={0.1}>
               <h1 className="mt-8 text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
                 <CmsText>Built for the room</CmsText>
@@ -196,14 +184,7 @@ export default function IndustriesPage() {
           <Reveal>
             <div className="mb-10 grid gap-6 md:mb-12 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-6">
-                <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">
-                  <span
-                    aria-hidden
-                    className="bg-primary h-3.5 w-0.5 rounded-full"
-                  />
-                  <CmsText>Our Focus</CmsText>
-                </div>
-                <h2 className="mt-4 text-3xl leading-[1.12] font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl">
+                <h2 className="text-3xl leading-[1.12] font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl">
                   <CmsText>The </CmsText>
                   {applications.length}
                   <CmsText> root-cause problems</CmsText>

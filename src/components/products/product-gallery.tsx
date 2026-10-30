@@ -2,7 +2,7 @@
 
 import { CmsText } from "@/components/cms/content";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { ContentImage as Image } from "@/components/ui/content-image";
 import type { ProductGalleryItem } from "@/config/products";
@@ -13,8 +13,7 @@ export function isProductCutout(url: string) {
 
 const VISIBLE_THUMBS = 4;
 
-const arrowButton =
-  "focus-visible:outline-primary absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white text-zinc-800 shadow-[0_8px_24px_-8px_rgba(21,45,38,0.35)] transition-all hover:bg-[#152d26] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95";
+
 
 export function ProductGallery({
   images,
@@ -71,26 +70,7 @@ export function ProductGallery({
           className="focus-visible:outline-primary absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4"
         />
 
-        {images.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => changeImage(-1)}
-              aria-label="Previous image"
-              className={`${arrowButton} left-3`}
-            >
-              <ChevronLeft aria-hidden="true" className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => changeImage(1)}
-              aria-label="Next image"
-              className={`${arrowButton} right-3`}
-            >
-              <ChevronRight aria-hidden="true" className="size-5" />
-            </button>
-          </>
-        )}
+
 
         <figcaption className="sr-only">
           <CmsText>{active.caption}</CmsText>
@@ -191,39 +171,15 @@ export function ProductGallery({
             />
           )}
         </div>
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 pt-5 sm:gap-8">
-          <button
-            type="button"
-            onClick={() => changeImage(-1)}
-            aria-label="Previous image"
-            disabled={images.length < 2}
-            className="flex size-11 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30"
-          >
-            <ChevronLeft aria-hidden="true" className="size-5" />
-          </button>
-          <div
-            className="min-w-0 text-center"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <p className="text-xs leading-5 text-white/75 sm:text-sm">
-              <CmsText>{active.caption}</CmsText>
-            </p>
-            <p className="mt-1 text-[11px] text-white/45 tabular-nums">
-              {selected + 1}
-              <CmsText> / </CmsText>
-              {images.length}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => changeImage(1)}
-            aria-label="Next image"
-            disabled={images.length < 2}
-            className="flex size-11 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30"
-          >
-            <ChevronRight aria-hidden="true" className="size-5" />
-          </button>
+        <div className="pt-5 text-center" aria-live="polite" aria-atomic="true">
+          <p className="text-xs leading-5 text-white/75 sm:text-sm">
+            <CmsText>{active.caption}</CmsText>
+          </p>
+          <p className="mt-1 text-[11px] text-white/45 tabular-nums">
+            {selected + 1}
+            <CmsText> / </CmsText>
+            {images.length}
+          </p>
         </div>
       </dialog>
     </div>

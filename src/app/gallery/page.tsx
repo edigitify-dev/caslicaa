@@ -2,8 +2,8 @@ import { CmsText, CmsImage as Image } from "@/components/cms/content";
 
 import type { Metadata } from "next";
 
-import { GalleryFeatured } from "@/components/gallery/featured-banner";
 import { GalleryView } from "@/components/gallery/gallery-view";
+import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
 
@@ -57,12 +57,7 @@ export default function GalleryPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <Reveal>
-            <div className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
-              {/* <span className="h-px w-8 bg-[#24493d]" /> */}
-              <CmsText>Gallery</CmsText>
-            </div>
-          </Reveal>
+
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <Reveal delay={0.05} className="lg:col-span-5">
@@ -80,8 +75,8 @@ export default function GalleryPage() {
       {/* Filters + photo grid + lightbox */}
       <GalleryView />
 
-      {/* Featured product banner */}
-      <GalleryFeatured />
+      {/* CTA */}
+      <CtaSection />
     </div>
   );
 }

@@ -8,9 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
-  Gauge,
-  Snowflake,
-  Wind,
 } from "lucide-react";
 
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -34,12 +31,7 @@ const focus =
 // monitoring-software banner and feature strip are hidden for them.
 const NO_MONITORING = new Set(["desiccant-rotor", "plate-type-heat-exchanger"]);
 
-// Picks a hero icon from the spec label (airflow / temperature / everything else)
-function specIcon(label: string) {
-  if (/air\s?flow|cfm/i.test(label)) return Wind;
-  if (/dew|temp|cool/i.test(label)) return Snowflake;
-  return Gauge;
-}
+
 
 export function ProductDetailView({
   product,
@@ -149,19 +141,11 @@ export function ProductDetailView({
 
               <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
                 {product.specifications.slice(0, 2).map((spec) => {
-                  const Icon = specIcon(spec.label);
                   return (
                     <div
                       key={spec.label}
                       className="flex min-w-0 items-center gap-4 rounded-2xl border border-zinc-100 bg-white p-4 shadow-[0_8px_24px_-16px_rgba(21,45,38,0.3)]"
                     >
-                      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#f2f6f4] text-[#0f4a3a]">
-                        <Icon
-                          aria-hidden="true"
-                          className="size-6"
-                          strokeWidth={1.5}
-                        />
-                      </span>
                       <div className="min-w-0">
                         <dt className="text-xs leading-5 text-zinc-500">
                           <CmsText>{spec.label}</CmsText>
@@ -428,9 +412,7 @@ export function ProductDetailView({
                     sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 30vw"
                     className={`${isProductCutout(related.mainImage) ? "object-contain p-8" : "object-cover"} transition-transform duration-700 motion-safe:group-hover:scale-[1.04]`}
                   />
-                  <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-zinc-600 backdrop-blur">
-                    <CmsText>{related.category}</CmsText>
-                  </span>
+
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="group-hover:text-primary text-xl leading-snug font-medium tracking-tight transition-colors">

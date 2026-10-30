@@ -4,7 +4,7 @@ import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 
 import {
   galleryCategories,
@@ -398,29 +398,7 @@ export function GalleryView() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-zinc-950/85 via-zinc-950/40 to-transparent" />
 
-                  <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4">
-                    {/* Number badge — calculated from list position */}
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/30 font-mono text-[10px] font-semibold text-white backdrop-blur-md">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm leading-snug font-bold text-white sm:text-[15px]">
-                        <CmsText>{item.caption}</CmsText>
-                      </p>
-                      {item.subtitle && (
-                        <p className="mt-0.5 text-[11px] text-white/70">
-                          <CmsText>{item.subtitle}</CmsText>
-                        </p>
-                      )}
-                    </div>
-
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-zinc-900 shadow-md transition-transform duration-300 group-hover:translate-x-0.5">
-                      <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                    </span>
-                  </div>
                 </button>
               </motion.div>
             ))}

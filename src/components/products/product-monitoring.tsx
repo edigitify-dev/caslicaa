@@ -5,7 +5,6 @@ import {
   BarChart3,
   Bell,
   Cloud,
-  LayoutDashboard,
   PieChart,
   SlidersHorizontal,
 } from "lucide-react";
@@ -34,13 +33,6 @@ export function MonitoringBanner({ className = "" }: { className?: string }) {
     >
       <div className="grid items-center gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-0">
         <div className="px-6 pt-8 sm:px-10 lg:py-10 lg:pr-0 lg:pl-12">
-          <p className="flex items-center gap-3 text-[15px] font-medium text-white">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-emerald-600/60 text-emerald-100">
-              <LayoutDashboard className="size-[18px]" aria-hidden="true" />
-            </span>
-            <CmsText>Integrated with Our Monitoring Software</CmsText>
-          </p>
-
           <h2
             id="monitoring-heading"
             className="mt-5 text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.08] font-bold tracking-[-0.035em]"

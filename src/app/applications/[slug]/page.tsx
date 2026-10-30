@@ -13,6 +13,7 @@ import {
   getAllSubApplicationSlugs,
 } from "@/config/applications";
 import { siteConfig } from "@/config/site";
+import { CtaSection } from "@/components/sections/cta-section";
 
 const container =
   "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20";
@@ -127,27 +128,7 @@ export default async function ApplicationDetailPage({
                   className="object-cover"
                 />
               </div>
-              <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-3 text-[11px] text-zinc-500">
-                <span>
-                  <CmsText>{application.title}</CmsText>
-                </span>
-                {application.heroCredit ? (
-                  <CmsAnchor
-                    href={application.heroCredit.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`hover:text-primary underline decoration-zinc-300 underline-offset-3 transition-colors ${focus}`}
-                  >
-                    <CmsText>Photo: </CmsText>
-                    <CmsText>{application.heroCredit.name}</CmsText>
-                    <CmsText> / Unsplash</CmsText>
-                  </CmsAnchor>
-                ) : (
-                  <span>
-                    <CmsText>Humidity control by Casilica</CmsText>
-                  </span>
-                )}
-              </figcaption>
+
             </figure>
             <aside
               aria-labelledby="application-environments"
@@ -369,12 +350,7 @@ export default async function ApplicationDetailPage({
                       sizes="(max-width: 767px) 90vw, 30vw"
                       className="object-contain p-8 transition-transform duration-500 motion-safe:group-hover:scale-[1.04] sm:p-10"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="border-primary/20 text-primary group-hover:bg-primary absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border bg-[#fafaf7] transition-colors group-hover:text-white"
-                    >
-                      <ArrowUpRight className="size-4" />
-                    </span>
+
                   </div>
                   <div className="flex flex-1 flex-col border-b border-[#dce1d9] pt-5 pb-6">
                     <h3 className="group-hover:text-primary max-w-sm text-xl leading-7 font-medium tracking-tight transition-colors">
@@ -450,36 +426,7 @@ export default async function ApplicationDetailPage({
         </div>
       </section>
 
-      <section
-        aria-labelledby="application-contact-heading"
-        className="border-t border-[#dce1d9] bg-[#e9eee3] py-14 md:py-20"
-      >
-        <div
-          className={`${container} flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-20`}
-        >
-          <div className="max-w-2xl">
-            <h2
-              id="application-contact-heading"
-              className="max-w-xl text-3xl leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              <CmsText>Tell us what your process needs.</CmsText>
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-7 text-zinc-600">
-              <CmsText>{application.cta}</CmsText>
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className={`group bg-primary hover:bg-primary-dark inline-flex min-h-14 shrink-0 items-center gap-8 rounded-full py-4 pr-5 pl-7 text-sm font-medium text-white transition-colors ${focus}`}
-          >
-            <CmsText>Talk to our engineers</CmsText>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-            />
-          </Link>
-        </div>
-      </section>
+      <CtaSection />
     </div>
   );
 }
