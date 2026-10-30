@@ -6,14 +6,12 @@ import {
 
 import type { Metadata } from "next";
 
-import { ArrowRight, Factory, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { IndustriesCatalog } from "@/components/industries/industries-catalog";
 import { ApplicationsTable } from "@/components/industries/applications-table";
 import { applications } from "@/config/applications";
-import { industries, industryCategories } from "@/config/industries";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
@@ -24,7 +22,6 @@ export const metadata: Metadata = {
 };
 
 export default function IndustriesPage() {
-  const sectorCount = industryCategories.length - 1;
 
   return (
     <>
@@ -32,14 +29,14 @@ export default function IndustriesPage() {
       <section className="relative isolate overflow-hidden bg-[#0b3329] pt-28 pb-24 md:pt-40 md:pb-32 lg:min-h-[760px]">
         {/* Photo: right side on desktop, faint backdrop on mobile */}
         <div aria-hidden className="absolute inset-0 -z-20">
-          <div className="absolute inset-y-0 right-0 w-full md:w-[68%]">
+          <div className="absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[58%] md:translate-x-8 lg:translate-x-14">
             <Image
-              src="/images/about-equipment.jpg"
-              alt=""
+              src="/images/industries-hero-enhanced.jpg"
+              alt="Casilica CRD-300 industrial dehumidification system in a modern cleanroom facility"
               fill
               priority
-              sizes="(min-width: 768px) 68vw, 100vw"
-              className="object-cover opacity-30 md:opacity-100"
+              sizes="(min-width: 768px) 60vw, 100vw"
+              className="object-cover object-[35%_center] opacity-40 md:opacity-100"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b3329]/70 via-transparent to-transparent" />
@@ -133,52 +130,13 @@ export default function IndustriesPage() {
               </div>
             </Reveal>
           </div>
-
-          {/* Stats */}
-          <Reveal delay={0.35}>
-            <div className="mt-12 flex w-full divide-x divide-white/15 overflow-hidden rounded-3xl border border-white/20 bg-[#0b3329]/55 shadow-2xl shadow-black/30 backdrop-blur-xl sm:w-fit lg:absolute lg:right-24 lg:bottom-0 lg:mt-0 lg:translate-y-[5.5rem]">
-              <div className="flex flex-1 items-center gap-4 px-6 py-6 md:gap-5 md:px-9 md:py-7">
-                <Factory
-                  aria-hidden
-                  className="h-8 w-8 shrink-0 text-emerald-300"
-                  strokeWidth={1.5}
-                />
-                <div>
-                  <div className="flex items-baseline text-3xl font-semibold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={industries.length} />
-                    <span className="text-emerald-300">
-                      <CmsText>+</CmsText>
-                    </span>
-                  </div>
-                  <div className="mt-1.5 text-[11px] font-medium tracking-[0.14em] text-white/70 uppercase">
-                    <CmsText>Industries Served</CmsText>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-1 items-center gap-4 px-6 py-6 md:gap-5 md:px-9 md:py-7">
-                <Layers
-                  aria-hidden
-                  className="h-8 w-8 shrink-0 text-emerald-300"
-                  strokeWidth={1.5}
-                />
-                <div>
-                  <div className="text-3xl font-semibold tracking-tight text-white lg:text-4xl">
-                    <AnimatedCounter value={sectorCount} />
-                  </div>
-                  <div className="mt-1.5 text-[11px] font-medium tracking-[0.14em] text-white/70 uppercase">
-                    <CmsText>Sectors Covered</CmsText>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
       {/* Applications */}
       <section
         id="applications"
-        className="relative scroll-mt-20 bg-[#f8faf9] pt-16 md:pt-20 lg:pt-36"
+        className="relative scroll-mt-20 bg-[#f8faf9] py-16 md:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>

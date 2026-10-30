@@ -7,7 +7,7 @@ import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-import { ArrowUpRight, ChevronDown, Factory, Info } from "lucide-react";
+import { ChevronDown, Factory } from "lucide-react";
 
 import {
   applications,
@@ -51,7 +51,7 @@ export function IndustriesCatalog() {
   return (
     <div className="relative z-10">
       {/* Filter Tabs — full-bleed band, content aligned to the page grid */}
-      <div className="sticky top-[68px] z-30 mb-10 w-full border-b border-black/5 bg-zinc-50/95 py-3 backdrop-blur-md md:top-[72px] md:mb-16 md:py-5">
+      <div className="sticky top-[68px] z-30 mb-8 w-full border-b border-zinc-200/80 bg-zinc-50/95 py-3 backdrop-blur-md md:top-[72px] md:mb-12 md:py-4">
         <div className="scrollbar-hide mx-auto flex max-w-[1800px] gap-2 overflow-x-auto px-5 sm:px-6 md:px-12 lg:px-24">
           {[{ slug: SHOW_ALL, title: SHOW_ALL }, ...applications].map((tab) => {
             const isActive = active === tab.slug;
@@ -64,25 +64,18 @@ export function IndustriesCatalog() {
               <button
                 key={tab.slug}
                 onClick={() => setActive(tab.slug)}
-                className={`relative shrink-0 rounded-full px-4 py-2.5 text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors duration-300 md:px-5 md:text-xs ${
-                  isActive ? "text-white" : "text-zinc-500 hover:text-zinc-900"
+                className={`relative shrink-0 rounded-xl px-4 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 border ${
+                  isActive
+                    ? "border-zinc-900 bg-zinc-900 text-white shadow-2xs"
+                    : "border-zinc-200/80 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900"
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-industry-pill"
-                    className="bg-primary shadow-primary/25 absolute inset-0 -z-10 rounded-full shadow-lg"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10">
+                <span>
                   <CmsText>{tab.title}</CmsText>
                   <span
-                    className={`ml-1.5 ${isActive ? "text-white/70" : "text-zinc-400"}`}
+                    className={`ml-1.5 tabular-nums ${isActive ? "text-zinc-300" : "text-zinc-400"}`}
                   >
-                    <CmsText>(</CmsText>
-                    {count}
-                    <CmsText>)</CmsText>
+                    ({count})
                   </span>
                 </span>
               </button>
@@ -92,7 +85,7 @@ export function IndustriesCatalog() {
       </div>
 
       <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-        <motion.div layout className="flex flex-col gap-4">
+        <motion.div layout className="flex flex-col gap-3 sm:gap-4">
           <AnimatePresence mode="popLayout">
             {filtered.map((industry) => (
               <IndustryCard
@@ -129,49 +122,50 @@ function IndustryCard({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className={`overflow-hidden rounded-3xl border bg-white shadow-sm transition-colors duration-300 ${
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
         isOpen
-          ? "border-primary/20 shadow-primary/5 shadow-lg"
-          : "border-black/5"
+          ? "border-zinc-300 shadow-sm"
+          : "border-zinc-200/80 shadow-2xs hover:border-zinc-300 hover:shadow-xs"
       }`}
     >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex w-full items-center gap-4 p-5 text-left md:gap-6 md:p-7"
+        className="flex w-full items-center gap-4 p-5 text-left transition-colors hover:bg-zinc-50/50 md:gap-5 md:p-6"
       >
-        <div className="bg-primary/10 text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl md:h-14 md:w-14">
-          <Icon className="h-6 w-6" strokeWidth={1.5} />
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 transition-colors md:h-12 md:w-12">
+          <Icon className="h-5 w-5" strokeWidth={1.5} />
         </div>
 
         <div className="min-w-0 flex-1">
-          <span className="text-primary/70 text-[10px] font-bold tracking-wider uppercase md:text-[11px]">
+          <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
             <CmsText>{industry.category}</CmsText>
           </span>
-          <h3 className="mt-0.5 text-base font-bold tracking-tight text-zinc-900 md:text-lg">
+          <h3 className="mt-0.5 text-base font-semibold tracking-tight text-zinc-900 md:text-lg">
             <CmsText>{industry.title}</CmsText>
           </h3>
-          <p className="mt-1 hidden text-sm leading-relaxed text-zinc-500 sm:line-clamp-1 sm:block">
+          <p className="mt-1 hidden text-xs leading-relaxed text-zinc-500 sm:line-clamp-1 sm:block sm:text-sm">
             <CmsText>{industry.description}</CmsText>
           </p>
         </div>
 
-        <span className="hidden shrink-0 text-xs font-semibold text-zinc-400 md:inline-block">
+        <span className="hidden shrink-0 text-xs font-medium text-zinc-400 md:inline-block">
           {industry.subApplications.length}
-          <CmsText> application</CmsText>
-          <CmsText>{industry.subApplications.length === 1 ? "" : "s"}</CmsText>
+          <CmsText> applications</CmsText>
         </span>
 
-        <ChevronDown
-          className={`h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 ${
-            isOpen ? "text-primary rotate-180" : ""
-          }`}
-        />
+        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${isOpen ? "bg-zinc-100 text-zinc-900" : "text-zinc-400"}`}>
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-200 ${
+              isOpen ? "rotate-180 text-zinc-900" : ""
+            }`}
+          />
+        </div>
       </button>
 
       <AnimatePresence initial={false}>
@@ -183,57 +177,47 @@ function IndustryCard({
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="border-t border-black/5 px-5 pt-5 pb-6 md:px-7 md:pb-8">
+            <div className="border-t border-zinc-100 px-5 pt-5 pb-6 md:px-7 md:pb-7">
               <p className="mb-5 text-sm leading-relaxed text-zinc-500 sm:hidden">
                 <CmsText>{industry.description}</CmsText>
               </p>
 
-              <h4 className="mb-3 text-xs font-bold tracking-wider text-zinc-500 uppercase">
-                <CmsText>Sub-Applications</CmsText>
-              </h4>
-              <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-                {industry.subApplications.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href={`/applications/${slugify(item)}`}
-                      className="group hover:text-primary inline-flex items-center gap-2.5 text-sm font-semibold text-zinc-700 transition-colors"
-                    >
-                      <span className="bg-primary h-1.5 w-1.5 shrink-0 rounded-full transition-transform group-hover:scale-125" />
-                      <span>
+              <div>
+                <h4 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+                  <CmsText>Process & Facility Applications</CmsText>
+                </h4>
+                <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {industry.subApplications.map((item) => (
+                    <li key={item}>
+                      <Link
+                        href={`/applications/${slugify(item)}`}
+                        className="inline-flex items-center text-xs font-medium text-zinc-700 transition-colors hover:text-primary sm:text-sm"
+                      >
                         <CmsText>{item}</CmsText>
-                      </span>
-                      <ArrowUpRight className="text-primary h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {industry.relatedApplications &&
                 industry.relatedApplications.length > 0 && (
-                  <div className="mt-6">
-                    <h4 className="mb-3 text-xs font-bold tracking-wider text-zinc-500 uppercase">
-                      <CmsText>Related Applications</CmsText>
+                  <div className="mt-6 border-t border-zinc-100 pt-6">
+                    <h4 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+                      <CmsText>Related Engineering Applications</CmsText>
                     </h4>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                       {industry.relatedApplications.map((slug) => {
                         const application = getApplicationBySlug(slug);
                         if (!application) return null;
-                        const AppIcon = application.icon;
 
                         return (
                           <Link
                             key={slug}
                             href={`/applications/${slug}`}
-                            className="group border-primary/15 bg-primary/5 text-primary hover:border-primary/30 hover:bg-primary/10 inline-flex items-center gap-2 rounded-full border py-2 pr-4 pl-2 text-xs font-bold transition-all md:text-sm"
+                            className="block rounded-xl border border-zinc-200/80 bg-zinc-50/60 px-4 py-2.5 text-xs font-medium text-zinc-800 transition-all duration-200 hover:border-zinc-300 hover:bg-white hover:text-primary hover:shadow-2xs sm:text-sm"
                           >
-                            <span className="text-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
-                              <AppIcon
-                                className="h-3.5 w-3.5"
-                                strokeWidth={1.75}
-                              />
-                            </span>
                             <CmsText>{application.title}</CmsText>
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                           </Link>
                         );
                       })}
@@ -242,13 +226,9 @@ function IndustryCard({
                 )}
 
               {industry.callout && (
-                <div className="border-primary/10 bg-primary/5 mt-6 flex gap-3 rounded-2xl border p-4 md:p-5">
-                  <Info
-                    className="text-primary mt-0.5 h-4 w-4 shrink-0"
-                    strokeWidth={2}
-                  />
-                  <p className="text-sm leading-relaxed text-zinc-700">
-                    <span className="font-bold text-zinc-900">
+                <div className="mt-6 rounded-r-xl border-l-2 border-primary/70 bg-zinc-50/80 py-3.5 pr-5 pl-4">
+                  <p className="text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                    <span className="font-semibold text-zinc-900">
                       <CmsText>{industry.callout.title}</CmsText>
                       <CmsText>: </CmsText>
                     </span>
@@ -257,16 +237,15 @@ function IndustryCard({
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col gap-4 border-t border-black/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm leading-relaxed font-medium text-zinc-600">
+              <div className="mt-6 flex flex-col gap-4 border-t border-zinc-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs font-medium text-zinc-500 sm:text-sm">
                   <CmsText>{industry.cta}</CmsText>
                 </p>
                 <Link
                   href="/contact"
-                  className="group bg-primary shadow-primary/20 hover:bg-primary-hover hover:shadow-primary/40 inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all"
+                  className="inline-flex shrink-0 items-center justify-center rounded-xl border border-zinc-300 bg-white px-5 py-2 text-xs font-semibold text-zinc-800 shadow-2xs transition-all hover:border-primary hover:text-primary hover:bg-zinc-50"
                 >
                   <CmsText>Get in Touch</CmsText>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>
               </div>
             </div>

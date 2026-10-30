@@ -18,10 +18,6 @@ const displayTitles: Record<string, string> = {
   "plate-type-heat-exchanger": "Plate Type Heat Exchangers",
 };
 
-// Cards show full-bleed studio photos. If a product image is a transparent
-// cut-out that gets cropped, add its path here to show it uncropped instead.
-const CONTAIN_IMAGES = new Set<string>([]);
-
 export function ProductsCatalog() {
   const [active, setActive] = useState<string>("Show All");
   const [query, setQuery] = useState("");
@@ -304,47 +300,42 @@ function ProductCard({
   onAskAboutThis: () => void;
 }) {
   const productSlug = getProductSlug(product.title);
-  const contain = CONTAIN_IMAGES.has(product.image);
 
   return (
-    <article className="group flex min-w-0 flex-col rounded-2xl border border-zinc-100 bg-white p-2 shadow-[0_4px_24px_-10px_rgba(21,45,38,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-26px_rgba(21,45,38,0.4)]">
+    <article className="group flex min-w-0 flex-col rounded-2xl border border-zinc-200/80 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl">
       <Link
         href={`/products/${productSlug}`}
         aria-label={`Explore ${product.title}`}
-        className="focus-visible:outline-primary relative block aspect-[4/3] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef1ea_75%)] focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="focus-visible:outline-primary relative block aspect-[16/11] overflow-hidden rounded-xl bg-gradient-to-b from-[#f8faf8] to-[#edf3ef] p-6 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <div
-          className={`absolute transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03] ${
-            contain ? "inset-x-[9%] inset-y-[12%]" : "inset-0"
-          }`}
-        >
+        <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
           <Image
             src={product.image}
             alt={product.title}
             fill
-            className={contain ? "object-contain" : "object-cover"}
-            sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, (max-width: 1599px) 28vw, 450px"
+            className="object-contain p-2 drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)] transition-all duration-500 group-hover:drop-shadow-[0_16px_28px_rgba(21,45,38,0.18)]"
+            sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, (max-width: 1599px) 28vw, 400px"
           />
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col px-3.5 pt-5 pb-3">
-        <h3 className="text-[17px] leading-[1.3] font-medium tracking-[-0.02em] text-zinc-900 xl:text-[18px]">
+      <div className="flex flex-1 flex-col px-2 pt-4 pb-1">
+        <h3 className="text-base font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-primary xl:text-lg">
           <Link
             href={`/products/${productSlug}`}
-            className="hover:text-primary focus-visible:outline-primary rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="focus-visible:outline-primary rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <CmsText>{displayTitles[productSlug] ?? product.title}</CmsText>
           </Link>
         </h3>
-        <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.65] text-zinc-500">
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-500 sm:text-sm">
           <CmsText>{product.description}</CmsText>
         </p>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <Link
             href={`/products/${productSlug}`}
-            className="focus-visible:outline-primary inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#d6e3db] bg-[#f1f6f3] py-2 pr-4 pl-5 text-[13px] font-medium text-zinc-800 transition-colors hover:border-[#152d26] hover:bg-[#152d26] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="focus-visible:outline-primary inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-800 transition-all hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <CmsText>View specifications</CmsText>
             <ArrowUpRight
@@ -356,9 +347,9 @@ function ProductCard({
             type="button"
             onClick={onAskAboutThis}
             aria-label={`Enquire about ${product.title}`}
-            className="hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center gap-1.5 rounded px-2 text-[13px] text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="hover:text-primary focus-visible:outline-primary inline-flex min-h-10 items-center gap-1.5 rounded px-2 text-xs font-semibold text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <span className="underline decoration-zinc-300 underline-offset-4 group-hover:decoration-current">
+            <span className="underline decoration-zinc-300 underline-offset-4 hover:decoration-current">
               <CmsText>Enquire</CmsText>
             </span>
             <ArrowRight aria-hidden="true" className="size-3.5" />
