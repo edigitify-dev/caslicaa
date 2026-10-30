@@ -61,7 +61,7 @@ export function CtaSection() {
               href="https://casilica.com/casix/public/login"
               className="inline-flex min-h-11 items-center gap-2 border-b border-white/25 text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <CmsText>Talk to an engineer</CmsText>
+              <CmsText>Talk to our expert</CmsText>
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>

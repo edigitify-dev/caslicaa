@@ -25,7 +25,7 @@ type HeroSlide = {
   href?: string;
   external?: boolean;
   label?: string;
-  eyebrow: string;
+  eyebrow?: string;
   headline: string[];
   description: string;
 };
@@ -37,7 +37,6 @@ const HERO_SLIDES: HeroSlide[] = [
     objectPosition: "object-[75%_center]",
     href: "/products",
     label: "View products",
-    eyebrow: "Complete Systems",
     headline: ["Precise humidity control.", "Efficiently engineered."],
     description:
       "From desiccant and refrigerant dehumidifiers to humidifiers, AHUs, and drying systems, we engineer complete humidity-control solutions that keep your processes exactly where they need to be.",
@@ -156,12 +155,14 @@ export function HeroSection() {
               transition={{ duration: 0.5, ease: EASE }}
               className="flex flex-col gap-4"
             >
-              <span
-                className="text-xs font-bold tracking-[0.2em] text-white uppercase"
-                style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
-              >
-                <CmsText>{slide.eyebrow}</CmsText>
-              </span>
+              {slide.eyebrow && (
+                <span
+                  className="text-xs font-bold tracking-[0.2em] text-white uppercase"
+                  style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
+                >
+                  <CmsText>{slide.eyebrow}</CmsText>
+                </span>
+              )}
               <h1
                 className="text-3xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
                 style={{ textShadow: "0 2px 16px rgba(0,0,0,0.65)" }}

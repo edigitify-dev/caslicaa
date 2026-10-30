@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   ChevronRight,
   Quote,
-  Sliders,
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -270,10 +269,6 @@ export default async function CaseStudyDetailPage({
                 <div className="space-y-8 lg:sticky lg:top-28">
                   {/* engineer Consultation Card */}
                   <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                      <Sliders className="h-3.5 w-3.5" />
-                      Engineering Consultation
-                    </div>
                     <h3 className="text-lg font-bold text-zinc-900 leading-snug">
                       Need a similar moisture solution for your facility?
                     </h3>

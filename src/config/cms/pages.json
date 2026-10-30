@@ -36,13 +36,6 @@
         "defaultValue": "View products"
       },
       {
-        "key": "text-zgyp7g17j56ai",
-        "label": "Eyebrow",
-        "group": "Hero",
-        "kind": "text",
-        "defaultValue": "Complete Systems"
-      },
-      {
         "key": "text-f95smsqctw0e",
         "label": "Headline",
         "group": "Hero",
@@ -2162,13 +2155,6 @@
         "group": "Cta",
         "kind": "link",
         "defaultValue": "https://casilica.com/casix/public/login"
-      },
-      {
-        "key": "text-1ryj7ssb03rkq",
-        "label": "Text",
-        "group": "Cta",
-        "kind": "text",
-        "defaultValue": "Talk to an engineer"
       },
       {
         "key": "text-wcfic7ekhoyb",
@@ -4393,11 +4379,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -5124,11 +5110,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "image-14in6nj1gadcqn",
@@ -8067,11 +8053,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -8707,11 +8693,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -9263,11 +9249,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -9931,11 +9917,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -10448,11 +10434,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -10749,11 +10735,11 @@
         "defaultValue": "https://casilica.com/casix/public/login"
       },
       {
-        "key": "text-1ryj7ssb03rkq",
+        "key": "text-143hn1m178un4a",
         "label": "Text",
         "group": "Cta",
         "kind": "text",
-        "defaultValue": "Talk to an engineer"
+        "defaultValue": "Talk to our expert"
       },
       {
         "key": "text-7ao2wz3qe5i3",
@@ -10967,13 +10953,6 @@
         "group": "Product Detail View",
         "kind": "text",
         "defaultValue": "The details that matter."
-      },
-      {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
       },
       {
         "key": "text-dbbiytij12f7",
@@ -11798,13 +11777,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -12606,13 +12578,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -13400,13 +13365,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -14138,13 +14096,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -14825,13 +14776,6 @@
         "group": "Product Detail View",
         "kind": "text",
         "defaultValue": "The details that matter."
-      },
-      {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
       },
       {
         "key": "text-dbbiytij12f7",
@@ -15579,13 +15523,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -16254,13 +16191,6 @@
         "defaultValue": "The details that matter."
       },
       {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
-      },
-      {
         "key": "text-dbbiytij12f7",
         "label": "Text",
         "group": "Product Detail View",
@@ -16906,13 +16836,6 @@
         "group": "Product Detail View",
         "kind": "text",
         "defaultValue": "The details that matter."
-      },
-      {
-        "key": "text-1ubbeoo1ell0q",
-        "label": "Text",
-        "group": "Product Detail View",
-        "kind": "text",
-        "defaultValue": "Request a data sheet"
       },
       {
         "key": "text-dbbiytij12f7",

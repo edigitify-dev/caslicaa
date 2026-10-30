@@ -7,10 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
   ChevronRight,
-  Droplets,
-  FileText,
 } from "lucide-react";
 
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -142,11 +139,8 @@ export function ProductDetailView({
                 <CmsText>{product.subtitle}</CmsText>
               </p>
 
-              <div className="bg-primary/8 ring-primary/15 mt-7 flex items-start gap-3.5 rounded-2xl p-4 ring-1">
-                <span className="bg-primary flex size-9 shrink-0 items-center justify-center rounded-full text-white">
-                  <Droplets aria-hidden="true" className="size-4" />
-                </span>
-                <p className="text-primary-dark pt-1.5 text-sm leading-6 font-medium">
+              <div className="mt-7 border-l-2 border-primary py-1 pl-4">
+                <p className="text-primary-dark text-base leading-7 font-semibold">
                   <CmsText>{product.dewPointRating}</CmsText>
                 </p>
               </div>
@@ -256,10 +250,7 @@ export function ProductDetailView({
                   key={feature.title}
                   className="rounded-2xl bg-[#f5f7f3] p-6 ring-1 ring-zinc-900/5 transition-shadow hover:shadow-md sm:p-7"
                 >
-                  <span className="bg-primary/12 text-primary flex size-9 items-center justify-center rounded-full">
-                    <Check aria-hidden="true" className="size-4" />
-                  </span>
-                  <h3 className="mt-5 text-lg leading-snug font-medium tracking-tight text-zinc-900 sm:text-xl">
+                  <h3 className="text-lg leading-snug font-medium tracking-tight text-zinc-900 sm:text-xl">
                     <CmsText>{feature.title}</CmsText>
                   </h3>
                   <p className="mt-2.5 text-sm leading-7 text-zinc-500">
@@ -291,14 +282,6 @@ export function ProductDetailView({
             <p className="mt-5 text-sm text-zinc-600">
               <CmsText>{product.modelSeries}</CmsText>
             </p>
-            <button
-              type="button"
-              onClick={() => setEnquiryOpen(true)}
-              className={`border-primary/25 text-primary-dark hover:border-primary/50 hover:bg-primary/5 mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-full border bg-white px-5 text-sm font-medium transition-colors ${focus}`}
-            >
-              <FileText aria-hidden="true" className="size-4" />
-              <CmsText>Request a data sheet</CmsText>
-            </button>
           </div>
 
           <div className="ring-primary/15 overflow-hidden rounded-3xl bg-white ring-1">
