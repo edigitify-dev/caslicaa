@@ -4,7 +4,7 @@
     "title": "Home",
     "path": "/",
     "category": "Main pages",
-    "description": "Your first impression. Hero, company story, products and calls to action.",
+    "description": "Your first impression: hero, company story, products, calls to action and engineered industry cards.",
     "image": "/home/hero.png",
     "fields": [
       {
@@ -1374,113 +1374,113 @@
       },
       {
         "key": "image-onvrfzhyonf1",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Pharmaceutical Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-pharmaceutical.png"
       },
       {
         "key": "image-1ut2zoohpaog2",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Lithium Battery Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-lithium-battery.png"
       },
       {
         "key": "image-4pi9pf1hr5qmh",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Automotive Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-automotive.png"
       },
       {
         "key": "image-15kh27s1av078u",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Aviation Defence Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-aviation-defence.png"
       },
       {
         "key": "image-12tpjn0i58vtg",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Fertilizer Chemicals Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-fertilizer-chemicals.png"
       },
       {
         "key": "image-1wkxv2cs5wnim",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Food Processing Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-food-processing.png"
       },
       {
         "key": "image-uavaob1jp2b7t",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Seed Storage Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-seed-storage.png"
       },
       {
         "key": "image-1icaf7o16a3wkw",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Ice Cream Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-ice-cream.png"
       },
       {
         "key": "image-73tlzm17ehzlq",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Chocolate Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-chocolate.png"
       },
       {
         "key": "image-bx5py9yheigl",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Spices Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-spices.png"
       },
       {
         "key": "image-1hu276o1g8073q",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Marine Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-marine.png"
       },
       {
         "key": "image-n1tn401s0cygw",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Tyre Creel Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-tyre-creel.png"
       },
       {
         "key": "image-fgef3t1a1d99h",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Swimming Pools Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-swimming-pools.png"
       },
       {
         "key": "image-4yt5fp1mnorox",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Leather Garments Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-leather-garments.png"
       },
       {
         "key": "image-1to99k91kuncph",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Power Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-power.png"
       },
       {
         "key": "image-8bypfz1xrhtf3",
-        "label": "Image",
-        "group": "Applications Tabs",
+        "label": "Data Centres Card Image",
+        "group": "Industry Cards",
         "kind": "image",
         "defaultValue": "/home/industry-data-centres.png"
       },

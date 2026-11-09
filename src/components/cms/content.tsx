@@ -123,12 +123,13 @@ export function WebsiteContentProvider({
     if (!preview?.visual) return;
     function select(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
+      const image = document
+        .elementsFromPoint(event.clientX, event.clientY)
+        .find((item) => item.matches("img[data-cms-key]")) as
+        | HTMLElement
+        | undefined;
       const element =
-        event.target.closest<HTMLElement>("[data-cms-key]") ??
-        (document
-          .elementsFromPoint(event.clientX, event.clientY)
-          .find((item) => item.matches("img[data-cms-key]")) as
-          HTMLElement | undefined);
+        image ?? event.target.closest<HTMLElement>("[data-cms-key]");
       if (element) {
         if (!element.isContentEditable) event.preventDefault();
         event.stopPropagation();
@@ -235,9 +236,13 @@ export function SharedContentScope({ children }: { children: ReactNode }) {
   );
 }
 
-export function useContent(value: string, kind: ContentKind = "text") {
+export function useContent(
+  value: string,
+  kind: ContentKind = "text",
+  key?: string,
+) {
   const content = useContext(ContentContext);
-  return content[contentKey(value, kind)] ?? value;
+  return content[key ?? contentKey(value, kind)] ?? value;
 }
 
 export function useVisualEditing() {
@@ -375,16 +380,19 @@ function InlineEditableText({
   );
 }
 
-export function CmsImage(props: ImageProps) {
+export function CmsImage({
+  cmsKey,
+  ...props
+}: ImageProps & { cmsKey?: string }) {
   const original = typeof props.src === "string" ? props.src : "";
-  const src = useContent(original, "image");
+  const src = useContent(original, "image", cmsKey);
   const alt = useContent(props.alt);
   const changed = original !== src;
   const resolvedSrc = original ? src || original : props.src;
   const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
   const unoptimized = changed || props.unoptimized || failedSrc === resolvedSrc;
   const visual = useContext(VisualContext);
-  const key = contentKey(original, "image");
+  const key = cmsKey ?? contentKey(original, "image");
   return (
     <Image
       {...props}

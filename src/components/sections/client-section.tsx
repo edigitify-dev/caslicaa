@@ -1,43 +1,23 @@
 "use client";
 
-import { CmsText, CmsImage as Image } from "@/components/cms/content";
+import { CmsText } from "@/components/cms/content";
+import Image from "next/image";
 import React from "react";
 
 import { Reveal } from "@/components/motion/reveal";
+import type { ManagedClientLogo } from "@/lib/clients-shared";
 
-// Same 15 logos as before - only the look changed.
-const allClients = [
-  "/client/1.png",
-  "/client/2.png",
-  "/client/3.png",
-  "/client/4.png",
-  "/client/5.png",
-  "/client/6.png",
-  "/client/7.png",
-  "/client/8.png",
-  "/client/9.png",
-  "/client/10.png",
-  "/client/11.png",
-  "/client/12.png",
-  "/client/13.png",
-  "/client/14.png",
-  "/client/15.png",
-];
-
-// Three rows of five, like the client's reference design.
-const rows = [
-  { logos: allClients.slice(0, 5), direction: "left" as const, duration: 100 },
-  {
-    logos: allClients.slice(5, 10),
-    direction: "right" as const,
-    duration: 120,
-  },
-  {
-    logos: allClients.slice(10, 15),
-    direction: "left" as const,
-    duration: 110,
-  },
-];
+function makeRows(clients: ManagedClientLogo[]) {
+  const logos: ManagedClientLogo[][] = [[], [], []];
+  clients.forEach((client, index) => logos[index % logos.length].push(client));
+  return logos
+    .map((row, index) => ({
+      logos: row,
+      direction: index === 1 ? ("right" as const) : ("left" as const),
+      duration: [100, 120, 110][index],
+    }))
+    .filter((row) => row.logos.length > 0);
+}
 
 const edgeFadeStyle: React.CSSProperties = {
   maskImage:
@@ -52,16 +32,17 @@ const dotStyle: React.CSSProperties = {
   backgroundSize: "14px 14px",
 };
 
-function LogoItem({ src, index }: { src: string; index: number }) {
+function LogoItem({ client, index }: { client: ManagedClientLogo; index: number }) {
   return (
     // Fixed slot width + padding (not flex gap) keeps both groups exactly
     // equal width, which is what makes the -50% loop seamless.
     <div className="flex h-16 w-36 shrink-0 items-center justify-center px-3 sm:h-20 sm:w-44 sm:px-4 lg:h-20 lg:w-52 lg:px-6">
       <div className="relative h-10 w-full opacity-90 transition duration-300 hover:scale-110 hover:opacity-100 sm:h-12 lg:h-24">
         <Image
-          src={src}
-          alt={`Client logo ${index + 1}`}
+          src={client.image}
+          alt={client.alt || client.name || `Client logo ${index + 1}`}
           fill
+          unoptimized={/^https?:\/\//.test(client.image)}
           className="object-contain"
           sizes="208px"
         />
@@ -75,7 +56,7 @@ function MarqueeRow({
   direction,
   duration,
 }: {
-  logos: string[];
+  logos: ManagedClientLogo[];
   direction: "left" | "right";
   duration: number;
 }) {
@@ -87,8 +68,8 @@ function MarqueeRow({
     <div className="flex shrink-0 items-center" aria-hidden={suffix === "b"}>
       {group.map((client, index) => (
         <LogoItem
-          key={`${suffix}-${client}-${index}`}
-          src={client}
+          key={`${suffix}-${client.id}-${index}`}
+          client={client}
           index={index}
         />
       ))}
@@ -110,7 +91,12 @@ function MarqueeRow({
   );
 }
 
-export function ClientSection() {
+export function ClientSection({
+  clients,
+}: {
+  clients: ManagedClientLogo[];
+}) {
+  const rows = makeRows(clients);
   return (
     <section className="relative overflow-hidden bg-white py-14 md:py-16 lg:py-20">
       <style>

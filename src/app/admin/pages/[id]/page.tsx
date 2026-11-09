@@ -1,6 +1,10 @@
 import { redirect, notFound } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import { emptyPageRecord, findWebsitePage, getPageRecord } from "@/lib/cms";
+import {
+  emptyPageRecord,
+  getPageRecord,
+  getWebsitePageDefinition,
+} from "@/lib/cms";
 import { PageEditor } from "@/components/admin/page-editor";
 
 export default async function EditWebsitePage({
@@ -10,7 +14,7 @@ export default async function EditWebsitePage({
 }) {
   if (!(await getSession())) redirect("/admin/login");
   const { id } = await params;
-  const page = findWebsitePage(id);
+  const page = await getWebsitePageDefinition(id);
   if (!page) notFound();
   let record = emptyPageRecord;
   let storageError = "";

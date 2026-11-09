@@ -2,7 +2,10 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { db } from "@/db";
 import { websitePages } from "@/db/schema";
-import { websitePageDefinitions } from "@/lib/cms";
+import {
+  getWebsitePageDefinition,
+  websitePageDefinitions,
+} from "@/lib/cms";
 import { PageLibrary } from "@/components/admin/page-library";
 
 export default async function WebsitePages() {
@@ -31,11 +34,17 @@ export default async function WebsitePages() {
     storageError =
       "Page storage is not ready. You can browse and prepare content; saving requires the website_pages database migration.";
   }
-  const pages = websitePageDefinitions.map(({ fields, ...page }) => ({
-    ...page,
-    fieldCount: fields.length,
-    sectionCount: new Set(fields.map((field) => field.group)).size,
-    ...records[page.id],
-  }));
+  const pages = await Promise.all(
+    websitePageDefinitions.map(async (definition) => {
+      const { fields, ...page } =
+        (await getWebsitePageDefinition(definition.id)) ?? definition;
+      return {
+        ...page,
+        fieldCount: fields.length,
+        sectionCount: new Set(fields.map((field) => field.group)).size,
+        ...records[page.id],
+      };
+    }),
+  );
   return <PageLibrary pages={pages} storageError={storageError} />;
 }

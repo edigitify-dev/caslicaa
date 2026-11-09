@@ -39,3 +39,7 @@ export function contentKey(value: string, kind: ContentKind = "text") {
   }
   return `${kind}-${(first >>> 0).toString(36)}${(second >>> 0).toString(36)}`;
 }
+
+export function productImageContentKey(slug: string) {
+  return contentKey(`homepage-product-image:${slug}`, "image");
+}

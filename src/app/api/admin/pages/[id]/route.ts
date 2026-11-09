@@ -3,7 +3,11 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/db";
 import { websitePages } from "@/db/schema";
 import { getSession } from "@/lib/auth";
-import { findWebsitePage, getPageRecord } from "@/lib/cms";
+import {
+  findWebsitePage,
+  getPageRecord,
+  getWebsitePageDefinition,
+} from "@/lib/cms";
 import { validatePageValues } from "@/lib/cms-validation";
 import { sql } from "drizzle-orm";
 
@@ -47,7 +51,7 @@ export async function PUT(request: NextRequest, { params }: Context) {
       { status: 403 },
     );
   const { id } = await params;
-  const page = findWebsitePage(id);
+  const page = await getWebsitePageDefinition(id);
   if (!page)
     return NextResponse.json({ error: "Page not found." }, { status: 404 });
   if (!db) return unavailable();

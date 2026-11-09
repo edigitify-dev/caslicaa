@@ -10,6 +10,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { ManagedGalleryItem } from "@/lib/gallery-shared";
 import type { ManagedProduct } from "@/lib/products-shared";
+import type { ManagedClientLogo } from "@/lib/clients-shared";
 
 export const productCatalogs = pgTable("product_catalogs", {
   id: varchar("id", { length: 100 }).primaryKey(),
@@ -21,6 +22,13 @@ export const productCatalogs = pgTable("product_catalogs", {
 export const galleryCollections = pgTable("gallery_collections", {
   id: varchar("id", { length: 100 }).primaryKey(),
   items: json("items").$type<ManagedGalleryItem[]>().notNull(),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const clientLogoCollections = pgTable("client_logo_collections", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  items: json("items").$type<ManagedClientLogo[]>().notNull(),
   revision: integer("revision").notNull().default(0),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

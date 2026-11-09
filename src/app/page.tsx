@@ -10,6 +10,7 @@ import { LegacySection } from "@/components/sections/legacy-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { getPublicClientLogos } from "@/lib/clients";
 // import { Marquee } from "@/components/ui/marquee";
 
 const marqueeItems = [
@@ -20,7 +21,8 @@ const marqueeItems = [
   "R&D Driven Efficiency",
 ];
 
-export default function Home() {
+export default async function Home() {
+  const clients = await getPublicClientLogos();
   return (
     <>
       <HeroSection />
@@ -34,7 +36,7 @@ export default function Home() {
       {/* <FacilitySection /> */}
       <CaseStudiesSection />
       {/* <TestimonialsSection /> */}
-      <ClientSection />
+      <ClientSection clients={clients} />
       <CtaSection />
     </>
   );

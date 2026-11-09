@@ -6,10 +6,32 @@ import manifest from "@/config/cms/pages.json";
 import type { ContentValues, PageRecord, WebsitePage } from "@/lib/cms-shared";
 import { unstable_cache } from "next/cache";
 import { eq } from "drizzle-orm";
+import { getPublicProducts } from "@/lib/products";
+import { productImageContentKey } from "@/lib/cms-shared";
 
 export const websitePageDefinitions = manifest as WebsitePage[];
 export const findWebsitePage = (id: string) =>
   websitePageDefinitions.find((page) => page.id === id);
+
+export async function getWebsitePageDefinition(id: string) {
+  const page = findWebsitePage(id);
+  if (!page || page.id !== "home") return page;
+
+  const products = await getPublicProducts();
+  return {
+    ...page,
+    fields: [
+      ...page.fields,
+      ...products.map((product) => ({
+        key: productImageContentKey(product.slug),
+        label: `${product.title} image`,
+        group: "Products",
+        kind: "image" as const,
+        defaultValue: product.mainImage,
+      })),
+    ],
+  };
+}
 
 export const emptyPageRecord: PageRecord = {
   draft: {},

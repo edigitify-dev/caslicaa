@@ -1,7 +1,10 @@
 "use client";
 
-import { CmsText, CmsLink as Link } from "@/components/cms/content";
-import { ContentImage as Image } from "@/components/ui/content-image";
+import {
+  CmsText,
+  CmsLink as Link,
+  CmsImage as Image,
+} from "@/components/cms/content";
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
@@ -9,6 +12,7 @@ import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { useProductCatalog } from "@/components/products/catalog-provider";
 import type { CatalogProduct } from "@/lib/products-shared";
+import { productImageContentKey } from "@/lib/cms-shared";
 
 export function ProductsSection() {
   const { products } = useProductCatalog();
@@ -171,8 +175,10 @@ function ProductCard({
           <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
             <Image
               src={product.image}
+              cmsKey={productImageContentKey(product.slug)}
               alt={product.title}
               fill
+              unoptimized={/^https?:\/\//.test(product.image)}
               className="object-contain drop-shadow-2xl"
               sizes="(max-width: 1024px) 100vw, 60vw"
             />

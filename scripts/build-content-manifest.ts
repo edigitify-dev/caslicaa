@@ -106,10 +106,23 @@ function scan(
     const normalized = normalizeContent(value);
     if (!normalized) return;
     const key = contentKey(value, kind);
+    const isIndustryCardImage =
+      kind === "image" &&
+      group === "Applications Tabs" &&
+      value.startsWith("/home/industry-");
+    const fieldLabel =
+      isIndustryCardImage
+        ? `${readable(
+            path
+              .basename(value)
+              .replace(/^industry-/, "")
+              .replace(/\.[^.]+$/, ""),
+          )} Card Image`
+        : readable(label);
     fields.set(key, {
       key,
-      label: readable(label),
-      group,
+      label: fieldLabel,
+      group: isIndustryCardImage ? "Industry Cards" : group,
       kind,
       defaultValue: normalized,
     });
@@ -567,7 +580,7 @@ const definitions = [
     "Home",
     "/",
     "Main pages",
-    "Your first impression. Hero, company story, products and calls to action.",
+    "Your first impression: hero, company story, products, calls to action and engineered industry cards.",
     "/home/hero.png",
   ],
   [
@@ -795,7 +808,7 @@ for (const page of pages) {
       "Hero",
       "Applications",
       "About",
-      "Applications Tabs",
+      "Industry Cards",
       "Legacy",
       "Products",
       "Case Studies",

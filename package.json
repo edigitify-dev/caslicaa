@@ -10,6 +10,7 @@
     "cms:manifest": "node --import tsx scripts/build-content-manifest.ts",
     "cms:migrate": "node scripts/migrate-website-pages.mjs",
     "gallery:migrate": "node scripts/migrate-gallery.mjs",
+    "clients:migrate": "node scripts/migrate-clients.mjs",
     "gallery:test": "node --import tsx --test scripts/gallery-validation.test.ts",
     "products:migrate": "node scripts/migrate-products.mjs",
     "products:fix-images": "node scripts/fix-shared-product-images.mjs",
