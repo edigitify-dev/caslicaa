@@ -7,7 +7,10 @@ import type { ContentValues, PageRecord, WebsitePage } from "@/lib/cms-shared";
 import { unstable_cache } from "next/cache";
 import { eq } from "drizzle-orm";
 import { getPublicProducts } from "@/lib/products";
-import { productImageContentKey } from "@/lib/cms-shared";
+import {
+  productImageContentKey,
+  productTextContentKey,
+} from "@/lib/cms-shared";
 
 export const websitePageDefinitions = manifest as WebsitePage[];
 export const findWebsitePage = (id: string) =>
@@ -29,6 +32,22 @@ export async function getWebsitePageDefinition(id: string) {
         kind: "image" as const,
         defaultValue: product.mainImage,
       })),
+      ...products.flatMap((product) => [
+        {
+          key: productTextContentKey(product.slug, "heading"),
+          label: `${product.title} card heading`,
+          group: "Products",
+          kind: "text" as const,
+          defaultValue: product.title,
+        },
+        {
+          key: productTextContentKey(product.slug, "paragraph"),
+          label: `${product.title} card paragraph`,
+          group: "Products",
+          kind: "text" as const,
+          defaultValue: product.description,
+        },
+      ]),
     ],
   };
 }

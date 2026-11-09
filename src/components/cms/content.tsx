@@ -123,13 +123,22 @@ export function WebsiteContentProvider({
     if (!preview?.visual) return;
     function select(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
-      const image = document
-        .elementsFromPoint(event.clientX, event.clientY)
-        .find((item) => item.matches("img[data-cms-key]")) as
-        | HTMLElement
-        | undefined;
+      const elements = document.elementsFromPoint(
+        event.clientX,
+        event.clientY,
+      );
       const element =
-        image ?? event.target.closest<HTMLElement>("[data-cms-key]");
+        event.target.closest<HTMLElement>(
+          '[data-cms-kind="text"][data-cms-key]',
+        ) ??
+        (elements.find((item) =>
+          item.matches('[data-cms-kind="text"][data-cms-key]'),
+        ) as HTMLElement | undefined) ??
+        event.target.closest<HTMLElement>("img[data-cms-key]") ??
+        (elements.find((item) => item.matches("img[data-cms-key]")) as
+          | HTMLElement
+          | undefined) ??
+        event.target.closest<HTMLElement>("[data-cms-key]");
       if (element) {
         if (!element.isContentEditable) event.preventDefault();
         event.stopPropagation();
@@ -251,13 +260,15 @@ export function useVisualEditing() {
 
 export function CmsText({
   children,
+  cmsKey,
 }: {
   children: string | number | null | undefined;
+  cmsKey?: string;
 }) {
   const value = String(children ?? "");
-  const resolved = useContent(value);
+  const resolved = useContent(value, "text", cmsKey);
   const visual = useContext(VisualContext);
-  const key = contentKey(value);
+  const key = cmsKey ?? contentKey(value);
   const text =
     resolved === value
       ? value

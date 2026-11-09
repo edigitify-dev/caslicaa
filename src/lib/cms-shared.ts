@@ -43,3 +43,10 @@ export function contentKey(value: string, kind: ContentKind = "text") {
 export function productImageContentKey(slug: string) {
   return contentKey(`homepage-product-image:${slug}`, "image");
 }
+
+export function productTextContentKey(
+  slug: string,
+  field: "heading" | "paragraph",
+) {
+  return contentKey(`homepage-product-${field}:${slug}`, "text");
+}

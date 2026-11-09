@@ -12,7 +12,10 @@ import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { useProductCatalog } from "@/components/products/catalog-provider";
 import type { CatalogProduct } from "@/lib/products-shared";
-import { productImageContentKey } from "@/lib/cms-shared";
+import {
+  productImageContentKey,
+  productTextContentKey,
+} from "@/lib/cms-shared";
 
 export function ProductsSection() {
   const { products } = useProductCatalog();
@@ -145,7 +148,9 @@ function ProductCard({
       <div className="relative z-10 p-6 pb-4 lg:p-8 lg:pb-4">
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-xl leading-tight font-bold tracking-tight text-zinc-900 lg:text-2xl">
-            {product.title}
+            <CmsText cmsKey={productTextContentKey(product.slug, "heading")}>
+              {product.title}
+            </CmsText>
           </h3>
           <div className="group-hover:text-primary/20 pointer-events-none shrink-0 font-mono text-4xl leading-none font-black text-zinc-300/80 transition-all duration-500 select-none">
             <CmsText>0</CmsText>
@@ -153,7 +158,11 @@ function ProductCard({
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 lg:text-base">
-          {product.description}
+          <CmsText
+            cmsKey={productTextContentKey(product.slug, "paragraph")}
+          >
+            {product.description}
+          </CmsText>
         </p>
 
         <div className="text-primary mt-6 flex items-center gap-2 text-sm font-bold transition-colors">
