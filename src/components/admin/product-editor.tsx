@@ -86,6 +86,10 @@ export function ProductEditor({ id }: { id?: string }) {
 
   useEffect(() => {
     async function load() {
+      setLoading(true);
+      setRecord(null);
+      setProduct(null);
+      setError("");
       try {
         const response = await fetch("/api/admin/products", {
           cache: "no-store",
@@ -154,7 +158,8 @@ export function ProductEditor({ id }: { id?: string }) {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          id: product.id,
+          id: id ?? product.id,
+          create: !id,
           product,
           revision: record.revision,
         }),

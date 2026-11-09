@@ -147,14 +147,8 @@ export const detailedProducts: ProductDetail[] = [
       "Compressor-driven condensation dehumidifiers engineered in compact ceiling-suspended and heavy-duty floor-mounted configurations for warehouse storage, indoor swimming pools, and control rooms.",
     overview:
       "Refrigerant dehumidifiers pull humid air across an evaporator coil cooled below its dew point. Water vapor condenses into liquid drainage, and dry air is reheated across the condenser coil before returning to the space.",
-    mainImage: "/products/1 (1).png",
+    mainImage: "/product/IMG_1149.png",
     gallery: [
-      {
-        url: "/products/1 (1).png",
-        alt: "Casilica Refrigerant Dehumidifier",
-        caption:
-          "Studio Cutout View — Industrial Ceiling & Floor Refrigerant Unit",
-      },
       {
         url: "/product/IMG_1149.png",
         alt: "Casilica Cooling Coil Assembly",
@@ -332,13 +326,8 @@ export const detailedProducts: ProductDetail[] = [
       "Isothermal steam generators producing pure, boiling-point steam for applications requiring sterile moisture addition without cooling room air or introducing mineral dust.",
     overview:
       "In cleanroom manufacturing, semiconductor fabrication, and hospital operating suites, humidity addition must be completely sterile. Casilica steam humidifiers heat pure water to 100°C, delivering bacteria-free steam directly into AHU ducts or room spaces.",
-    mainImage: "/products/2 (1).png",
+    mainImage: "/product/IMG_1156.png",
     gallery: [
-      {
-        url: "/products/2 (1).png",
-        alt: "Casilica Steam Humidifier",
-        caption: "Studio Cutout View — Isothermal Steam Generator",
-      },
       {
         url: "/product/IMG_1156.png",
         alt: "Steam Injection Cylinder",
@@ -408,13 +397,8 @@ export const detailedProducts: ProductDetail[] = [
       "Energy-efficient ultrasonic humidifiers utilizing piezoelectric transducers to atomize water into ultra-fine 1–5 micron mist particles for textiles, printing, and cold storage.",
     overview:
       "Ultrasonic humidification consumes 90% less electricity than steam humidifiers by using high-frequency sound waves to break water into a cold fog that evaporates instantly into room air.",
-    mainImage: "/products/2 (1).png",
+    mainImage: "/product/IMG_1190.png",
     gallery: [
-      {
-        url: "/products/2 (1).png",
-        alt: "Casilica Ultrasonic Humidifier",
-        caption: "Studio Cutout View — Ultrasonic Atomizing Humidifier",
-      },
       {
         url: "/product/IMG_1190.png",
         alt: "Piezoelectric Transducer Bank",

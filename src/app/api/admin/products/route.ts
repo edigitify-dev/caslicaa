@@ -99,17 +99,20 @@ export async function PATCH(request: NextRequest) {
 
   let id: string;
   let revision: number;
+  let create: boolean;
   let product: ReturnType<typeof parseProductsRecord>["items"][number];
   try {
     const body = await request.json();
     if (
       !body ||
       typeof body.id !== "string" ||
+      typeof body.create !== "boolean" ||
       !Number.isSafeInteger(body.revision) ||
       body.revision < 0
     )
       throw new Error("Invalid product update.");
     id = body.id;
+    create = body.create;
     revision = body.revision;
     const parsed = parseProductsRecord({ revision, items: [body.product] });
     product = parsed.items[0];
@@ -145,8 +148,21 @@ export async function PATCH(request: NextRequest) {
       (item) => item.id === id,
     );
     const items = [...currentRecord.items];
-    if (productIndex === -1) items.push(product);
-    else items[productIndex] = product;
+    if (create) {
+      if (productIndex !== -1)
+        return NextResponse.json(
+          { error: "This product already exists. Reload the product list." },
+          { status: 409 },
+        );
+      items.push(product);
+    } else {
+      if (productIndex === -1)
+        return NextResponse.json(
+          { error: "Product not found. Reload the product list." },
+          { status: 404 },
+        );
+      items[productIndex] = product;
+    }
     const parsed = parseProductsRecord({ items, revision });
     const values = { items: parsed.items, updatedAt: new Date() };
     const [saved] =
