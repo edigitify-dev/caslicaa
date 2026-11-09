@@ -105,7 +105,7 @@ export default async function CareersPage() {
       </section>
 
       {/* Values */}
-      <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
+      {/* <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
@@ -133,7 +133,7 @@ export default async function CareersPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Open Positions */}
       <section className="relative bg-white py-16 md:py-20 lg:py-24">
@@ -147,21 +147,25 @@ export default async function CareersPage() {
             </div>
           </Reveal>
 
-          <div className="divide-y divide-black/5 overflow-hidden rounded-3xl border border-black/5 bg-zinc-50">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {jobOpenings.map((job, index) => (
-              <Reveal key={job.slug} delay={Math.min(index, 5) * 0.06}>
+              <Reveal
+                key={job.slug}
+                delay={Math.min(index, 5) * 0.06}
+                className="h-full"
+              >
                 <Link
                   href={`/careers/${job.slug}`}
-                  className="group flex flex-col gap-4 p-6 transition-colors duration-300 hover:bg-white sm:flex-row sm:items-center sm:justify-between md:p-7"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-3xl border border-black/5 bg-zinc-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg md:p-7"
                 >
                   <div>
                     <span className="bg-primary/10 text-primary inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase">
                       <CmsText>{job.department}</CmsText>
                     </span>
-                    <h3 className="mt-2 text-base font-bold tracking-tight text-zinc-900 md:text-lg">
+                    <h3 className="mt-3 text-base font-bold tracking-tight text-zinc-900 md:text-lg">
                       <CmsText>{job.title}</CmsText>
                     </h3>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-zinc-500">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-zinc-500">
                       <span className="flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5" />
                         <CmsText>{job.location}</CmsText>
@@ -172,7 +176,7 @@ export default async function CareersPage() {
                       </span>
                     </div>
                   </div>
-                  <div className="text-primary flex shrink-0 items-center gap-2 text-sm font-bold">
+                  <div className="text-primary flex shrink-0 items-center gap-2 border-t border-black/5 pt-4 text-sm font-bold">
                     <CmsText>View & Apply</CmsText>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
@@ -184,8 +188,8 @@ export default async function CareersPage() {
       </section>
 
       {/* Departments */}
-      <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+      <section className="relative bg-zinc-50 py-16 md:py-20 lg:py-0">
+        {/* <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
             <div className="mb-10 max-w-2xl md:mb-14">
               <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
@@ -234,8 +238,7 @@ export default async function CareersPage() {
             ))}
           </div>
 
-          {/* Footer CTA */}
-          {/* <Reveal delay={0.3}>
+          <Reveal delay={0.3}>
             <div className="mt-10 flex flex-col items-center gap-6 rounded-[2rem] border border-black/5 bg-white px-6 py-10 text-center shadow-sm md:mt-14 md:px-12 md:py-12">
               <div className="bg-primary/10 text-primary flex h-12 w-12 items-center justify-center rounded-2xl">
                 <Mail className="h-6 w-6" strokeWidth={1.5} />
@@ -261,9 +264,9 @@ export default async function CareersPage() {
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </CmsAnchor>
             </div>
-          </Reveal> */}
-        </div>
-        <div className="mt-10">
+          </Reveal>
+        </div> */}
+        <div className="">
           <CtaSection />
         </div>
       </section>
