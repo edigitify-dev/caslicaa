@@ -150,13 +150,14 @@ export function ProductEditor({ id }: { id?: string }) {
     setSaving(true);
     setError("");
     try {
-      const items = id
-        ? record.items.map((item) => (item.id === id ? product : item))
-        : [...record.items, product];
       const response = await fetch("/api/admin/products", {
-        method: "PUT",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items, revision: record.revision }),
+        body: JSON.stringify({
+          id: product.id,
+          product,
+          revision: record.revision,
+        }),
       });
       const data = await response.json();
       if (!response.ok)
