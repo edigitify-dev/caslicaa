@@ -3123,13 +3123,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-1ugqe1p9iviaj",
         "label": "Title",
         "group": "Company & Product Details",
@@ -4421,13 +4414,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-kzkxst19cqdz9",
         "label": "Category",
         "group": "Company & Product Details",
@@ -5199,13 +5185,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -8093,13 +8072,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -8733,13 +8705,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -9282,13 +9247,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -9936,13 +9894,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -10009,13 +9960,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       },
       {
         "key": "text-nb82w5ailinl",
@@ -10453,13 +10397,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ],
     "collection": {
@@ -10607,13 +10544,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ],
     "collection": {
@@ -10754,13 +10684,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ],
     "collection": {
@@ -10810,13 +10733,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       }
     ]
   },
@@ -59177,8 +59093,8 @@
       },
       {
         "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Site",
+        "label": "Footer phone number",
+        "group": "Footer",
         "kind": "text",
         "defaultValue": "+91 123 456 7890"
       },

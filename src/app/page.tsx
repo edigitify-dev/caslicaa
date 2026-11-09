@@ -21,6 +21,10 @@ const marqueeItems = [
   "R&D Driven Efficiency",
 ];
 
+// The homepage contains dashboard-managed content and should always read its
+// latest published values from the database.
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const clients = await getPublicClientLogos();
   return (

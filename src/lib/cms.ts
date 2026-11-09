@@ -4,7 +4,6 @@ import { db } from "@/db";
 import { websitePages } from "@/db/schema";
 import manifest from "@/config/cms/pages.json";
 import type { ContentValues, PageRecord, WebsitePage } from "@/lib/cms-shared";
-import { unstable_cache } from "next/cache";
 import { eq } from "drizzle-orm";
 import { getPublicProducts } from "@/lib/products";
 import {
@@ -81,22 +80,20 @@ export async function getPageRecord(id: string): Promise<PageRecord> {
     : { ...emptyPageRecord };
 }
 
-export const getPublishedWebsiteContent = unstable_cache(
-  async (): Promise<Record<string, ContentValues>> => {
-    if (!db) return {};
-    const records = await db
-      .select({ id: websitePages.id, published: websitePages.published })
-      .from(websitePages);
-    return Object.fromEntries(
-      records.flatMap((record) => {
-        const page = findWebsitePage(record.id);
-        return page ? [[page.path, record.published]] : [];
-      }),
-    );
-  },
-  ["website-published-content"],
-  { tags: ["website-content"], revalidate: 300 },
-);
+export async function getPublishedWebsiteContent(): Promise<
+  Record<string, ContentValues>
+> {
+  if (!db) return {};
+  const records = await db
+    .select({ id: websitePages.id, published: websitePages.published })
+    .from(websitePages);
+  return Object.fromEntries(
+    records.flatMap((record) => {
+      const page = findWebsitePage(record.id);
+      return page ? [[page.path, record.published]] : [];
+    }),
+  );
+}
 
 export async function getSafePublishedWebsiteContent() {
   try {

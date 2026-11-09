@@ -133,10 +133,10 @@ export function Footer() {
                     <CmsText>info@casilica.com</CmsText>
                   </CmsAnchor>
                   <CmsAnchor
-                    href="tel:+911234567890"
+                    href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
                     className="hover:text-primary-light transition-colors"
                   >
-                    <CmsText>+91 123 456 7890</CmsText>
+                    <CmsText>{siteConfig.phone}</CmsText>
                   </CmsAnchor>
                 </address>
               </div>

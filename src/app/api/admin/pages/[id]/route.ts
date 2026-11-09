@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { websitePages } from "@/db/schema";
 import { getSession } from "@/lib/auth";
@@ -115,7 +115,6 @@ export async function PUT(request: NextRequest, { params }: Context) {
         { status: 409 },
       );
     if (publish) {
-      revalidateTag("website-content", { expire: 0 });
       revalidatePath("/", "layout");
     }
     return NextResponse.json(await getPageRecord(id));

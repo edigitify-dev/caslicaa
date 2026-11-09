@@ -13,6 +13,7 @@ import {
   type WebsitePage,
 } from "../src/lib/cms-shared";
 import { detailedProducts, getRelatedProducts } from "../src/config/products";
+import { siteConfig } from "../src/config/site";
 import { industries } from "../src/config/industries";
 import {
   applications,
@@ -574,6 +575,7 @@ const sharedFiles = [
   "src/components/layout/dealer-modal.tsx",
 ];
 sharedFiles.forEach((file) => load(path.join(root, file)));
+const footerPhoneKey = contentKey(siteConfig.phone);
 const definitions = [
   [
     "home",
@@ -699,7 +701,9 @@ const pages: WebsitePage[] = definitions.map(
           "/config/jobs.ts",
           "/config/case-studies.ts",
         ]),
-        ...siteFieldsUsedBy(filename),
+        ...siteFieldsUsedBy(filename).filter(
+          (field) => field.key !== footerPhoneKey,
+        ),
       ],
       collection: collections[id],
     };
@@ -797,7 +801,13 @@ pages.push({
   description:
     "Navigation labels, company details and shared content across the website.",
   image: "/dashlogo.png",
-  fields: sharedFiles.flatMap((file) => collect(path.join(root, file))),
+  fields: sharedFiles
+    .flatMap((file) => collect(path.join(root, file)))
+    .map((field) =>
+    field.kind === "text" && field.key === contentKey(siteConfig.phone)
+      ? { ...field, label: "Footer phone number", group: "Footer" }
+      : field,
+    ),
 });
 for (const page of pages) {
   page.fields = [

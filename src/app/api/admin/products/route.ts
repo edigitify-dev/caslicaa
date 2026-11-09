@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { productCatalogs } from "@/db/schema";
@@ -76,7 +76,6 @@ export async function PUT(request: NextRequest) {
         },
         { status: 409 },
       );
-    revalidateTag("product-catalog", { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({ items: saved.items, revision: saved.revision });
   } catch (error) {
@@ -197,7 +196,6 @@ export async function PATCH(request: NextRequest) {
         },
         { status: 409 },
       );
-    revalidateTag("product-catalog", { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({ items: saved.items, revision: saved.revision });
   } catch (error) {

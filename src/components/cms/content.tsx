@@ -200,9 +200,11 @@ export function WebsiteContentProvider({
       ? "/applications/[slug]"
       : "";
   const values = {
-    ...pages["*"],
     ...pages[template],
     ...pages[pathname],
+    // Shared site settings are canonical across every page, including stale
+    // page-specific copies of the same phone number.
+    ...pages["*"],
     ...(preview?.path === pathname ? preview.values : {}),
   };
   const shared = {
