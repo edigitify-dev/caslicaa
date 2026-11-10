@@ -6,7 +6,7 @@ Header and footer content has a separate entry, **Header, footer & site details*
 
 ## Storage
 
-`website_pages` stores sparse draft and published overrides, revision numbers, and timestamps. Existing source content remains the default. Saves require an admin session and same-origin requests. Optimistic locking rejects stale edits. Publishing immediately expires the tagged published-content cache and invalidates the root layout. Draft content is never sent to public pages.
+`website_pages` stores sparse draft and published overrides, revision numbers, and timestamps. Existing source content remains the default. Saves require an admin session and same-origin requests. Optimistic locking rejects stale edits. Publishing invalidates the root layout so the next website request renders the published values. Draft content is never sent to public pages.
 
 Apply the additive migration once per database:
 

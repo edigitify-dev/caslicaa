@@ -111,15 +111,14 @@ function scan(
       kind === "image" &&
       group === "Applications Tabs" &&
       value.startsWith("/home/industry-");
-    const fieldLabel =
-      isIndustryCardImage
-        ? `${readable(
-            path
-              .basename(value)
-              .replace(/^industry-/, "")
-              .replace(/\.[^.]+$/, ""),
-          )} Card Image`
-        : readable(label);
+    const fieldLabel = isIndustryCardImage
+      ? `${readable(
+          path
+            .basename(value)
+            .replace(/^industry-/, "")
+            .replace(/\.[^.]+$/, ""),
+        )} Card Image`
+      : readable(label);
     fields.set(key, {
       key,
       label: fieldLabel,
@@ -634,6 +633,14 @@ const definitions = [
     "/new/factory.png",
   ],
   [
+    "gallery",
+    "Gallery",
+    "/gallery",
+    "Collections",
+    "Gallery page introduction and featured imagery. Manage the photo collection separately.",
+    "/new/factory.png",
+  ],
+  [
     "contact",
     "Contact",
     "/contact",
@@ -675,6 +682,7 @@ const definitions = [
   ],
 ];
 const collections: Record<string, { title: string; href: string }> = {
+  gallery: { title: "Manage gallery photos", href: "/admin/gallery" },
   blog: { title: "Manage blog articles", href: "/admin/blogs" },
   careers: { title: "Manage job openings", href: "/admin/jobs" },
   "case-studies": { title: "Manage case studies", href: "/admin/case-studies" },
@@ -700,7 +708,7 @@ const pages: WebsitePage[] = definitions.map(
           "/config/blogs.ts",
           "/config/jobs.ts",
           "/config/case-studies.ts",
-        ]),
+        ]).filter((field) => id !== "gallery" || field.group !== "Gallery"),
         ...siteFieldsUsedBy(filename).filter(
           (field) => field.key !== footerPhoneKey,
         ),
@@ -804,10 +812,17 @@ pages.push({
   fields: sharedFiles
     .flatMap((file) => collect(path.join(root, file)))
     .map((field) =>
-    field.kind === "text" && field.key === contentKey(siteConfig.phone)
-      ? { ...field, label: "Footer phone number", group: "Footer" }
-      : field,
-    ),
+      field.kind === "text" && field.key === contentKey(siteConfig.phone)
+        ? { ...field, label: "Footer phone number", group: "Footer" }
+        : field,
+    )
+    .concat({
+      key: contentKey("site-whatsapp-phone", "text"),
+      label: "WhatsApp contact number (include country code)",
+      group: "Contact",
+      kind: "text",
+      defaultValue: "",
+    }),
 });
 for (const page of pages) {
   page.fields = [

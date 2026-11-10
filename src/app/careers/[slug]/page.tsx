@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Briefcase, CheckCircle2, Clock, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { ApplicationForm } from "@/components/careers/application-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -45,7 +45,7 @@ export default async function JobDetailPage({
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-16 pt-24 pb-14 md:pb-20 md:pt-40">
+      <section className="relative overflow-hidden border-b border-white/5 bg-primary-dark pb-14 pt-24 md:pb-20 md:pt-40">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -94,20 +94,25 @@ export default async function JobDetailPage({
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-300">
-                  <MapPin className="h-4 w-4 text-primary-light" />
-                  {job.location}
-                </div>
-                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-300">
-                  <Clock className="h-4 w-4 text-primary-light" />
-                  {job.type}
-                </div>
-                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-300">
-                  <Briefcase className="h-4 w-4 text-primary-light" />
-                  {job.department}
-                </div>
-              </div>
+              <dl className="mt-10 grid max-w-3xl grid-cols-1 border-y border-white/15 sm:grid-cols-3">
+                {[
+                  { label: "Location", value: job.location },
+                  { label: "Employment", value: job.type },
+                  { label: "Team", value: job.department },
+                ].map((detail, index) => (
+                  <div
+                    key={detail.label}
+                    className={`py-4 sm:py-5 ${index > 0 ? "border-t border-white/15 sm:border-l sm:border-t-0 sm:pl-6" : "sm:pr-6"} ${index < 2 ? "sm:pr-6" : ""}`}
+                  >
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                      {detail.label}
+                    </dt>
+                    <dd className="mt-1.5 text-sm font-medium leading-relaxed text-white">
+                      {detail.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </div>
         </div>
@@ -120,45 +125,19 @@ export default async function JobDetailPage({
             {/* Main Column */}
             <div className="lg:col-span-7">
               <Reveal>
-                <div className="mb-12">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                      1
-                    </span>
-                    <h2 className="text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
-                      Responsibilities
-                    </h2>
-                  </div>
-                  <ul className="space-y-3 pl-11">
-                    {job.responsibilities.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-base font-medium leading-relaxed text-zinc-600">
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <EditorialSection
+                  eyebrow="The role"
+                  title="Responsibilities"
+                  items={job.responsibilities}
+                />
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div>
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                      2
-                    </span>
-                    <h2 className="text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
-                      What We&apos;re Looking For
-                    </h2>
-                  </div>
-                  <ul className="space-y-3 pl-11">
-                    {job.requirements.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-base font-medium leading-relaxed text-zinc-600">
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <EditorialSection
+                  eyebrow="Your experience"
+                  title={"What We're Looking For"}
+                  items={job.requirements}
+                />
               </Reveal>
             </div>
 
@@ -181,35 +160,79 @@ export default async function JobDetailPage({
           {/* Other Roles */}
           {related.length > 0 && (
             <Reveal delay={0.2}>
-              <div className="mt-20 border-t border-black/10 pt-12">
-                <h3 className="mb-8 text-lg font-bold tracking-tight text-zinc-900">
-                  Other Open Roles
-                </h3>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {related.map((item) => (
-                    <Link
-                      key={item.slug}
-                      href={`/careers/${item.slug}`}
-                      className="group flex flex-col rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg"
-                    >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary/70">
-                        {item.department}
-                      </span>
-                      <span className="mt-1 text-sm font-bold tracking-tight text-zinc-900">
-                        {item.title}
-                      </span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
-                        View role
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </Link>
-                  ))}
+              <section className="mt-20 border-t border-zinc-200 pt-10 md:pt-14">
+                <div className="mb-7 md:mb-9">
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                    More opportunities
+                  </p>
+                  <h3 className="text-2xl font-medium leading-tight tracking-tight text-zinc-900 md:text-3xl">
+                    Other Open Roles
+                  </h3>
                 </div>
-              </div>
+                <ul className="grid grid-cols-1 divide-y divide-zinc-200 border-y border-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                  {related.map((item) => (
+                    <li key={item.slug}>
+                      <Link
+                        href={`/careers/${item.slug}`}
+                        className="group flex h-full min-h-52 flex-col justify-between p-6 transition-colors hover:bg-crystal-50 focus-visible:bg-crystal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary md:p-8"
+                      >
+                        <div>
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                            {item.department}
+                          </span>
+                          <h4 className="mt-3 text-lg font-medium leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-primary md:text-xl">
+                            {item.title}
+                          </h4>
+                          <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+                            {item.location}
+                          </p>
+                        </div>
+                        <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                          Explore role
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </Reveal>
           )}
         </div>
       </section>
     </>
+  );
+}
+
+function EditorialSection({
+  eyebrow,
+  title,
+  items,
+}: {
+  eyebrow: string;
+  title: string;
+  items: string[];
+}) {
+  return (
+    <section className="grid gap-6 border-t border-zinc-200 pt-7 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] xl:gap-14 xl:pt-8">
+      <div>
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+          {eyebrow}
+        </p>
+        <h2 className="text-2xl font-medium leading-tight tracking-tight text-zinc-900 md:text-[1.75rem]">
+          {title}
+        </h2>
+      </div>
+      <ul>
+        {items.map((item) => (
+          <li
+            key={item}
+            className="border-t border-zinc-200 py-4 text-[15px] leading-7 text-zinc-600 first:border-t-0 first:pt-0 xl:py-[1.125rem] xl:text-base"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

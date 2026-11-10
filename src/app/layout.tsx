@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
 import { SiteShell } from "@/components/layout/site-shell";
@@ -46,11 +45,6 @@ const sourceSans3 = localFont({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: siteConfig.name,
   description: siteConfig.description,
@@ -71,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${satoshi.variable} ${sourceSans3.variable} ${geistMono.variable} notranslate h-full antialiased`}
+      className={`${satoshi.variable} ${sourceSans3.variable} notranslate h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <WebsiteContentProvider pages={content}>

@@ -67,7 +67,10 @@ export default async function ApplicationDetailPage({
 
   return (
     <div className="bg-[#fafaf7] text-[#293c35]">
-      <section aria-labelledby="application-heading" className="pb-8 md:pb-12">
+      <section
+        aria-labelledby="application-heading"
+        className="pt-(--site-header-height) pb-8 md:pb-12"
+      >
         <div className={container}>
           <nav
             aria-label="Breadcrumb"

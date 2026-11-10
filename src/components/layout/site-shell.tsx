@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/header";
 import { Preloader } from "@/components/preloader";
 import { SiteTranslator } from "@/components/layout/site-translator";
 import { SharedContentScope } from "@/components/cms/content";
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -23,14 +24,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Preloader />
       <SharedContentScope>
         <Header />
+        <WhatsAppFloat />
       </SharedContentScope>
-      <main
-        className={`flex min-h-screen flex-1 flex-col ${
-          pathname === "/" ? "" : "pt-(--site-header-height)"
-        }`}
-      >
-        {children}
-      </main>
+      <main className="flex min-h-screen flex-1 flex-col">{children}</main>
       <SharedContentScope>
         <Footer />
       </SharedContentScope>

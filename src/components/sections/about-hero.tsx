@@ -56,7 +56,7 @@ const photoClip = "polygon(46% 0, 100% 0, 100% 100%, 0 100%)";
 export function AboutHero() {
   return (
     <section
-      className="relative overflow-hidden border-b border-zinc-200 pt-8 pb-16 md:pt-12 md:pb-20"
+      className="relative overflow-hidden border-b border-zinc-200 pt-[calc(var(--site-header-height)+2rem)] pb-16 md:pt-[calc(var(--site-header-height)+3rem)] md:pb-20"
       style={{
         background:
           "linear-gradient(180deg, #ffffff 0%, var(--crystal-50) 100%)",

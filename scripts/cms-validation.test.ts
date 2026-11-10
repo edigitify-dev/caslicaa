@@ -3,7 +3,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import pages from "../src/config/cms/pages.json";
-import { contentKey, type WebsitePage } from "../src/lib/cms-shared";
+import {
+  contentKey,
+  type WebsitePage,
+  whatsappPhoneContentKey,
+} from "../src/lib/cms-shared";
 import {
   isSafeContentUrl,
   validatePageValues,
@@ -40,7 +44,13 @@ test("the page catalog has unique routes and keys tied to its original content",
       page.fields.length,
     );
     for (const field of page.fields) {
-      assert.equal(contentKey(field.defaultValue, field.kind), field.key);
+      assert.ok(
+        [
+          contentKey(field.defaultValue, field.kind),
+          whatsappPhoneContentKey(),
+        ].includes(field.key),
+        `${page.id}: ${field.label} must use its content or semantic key`,
+      );
       const previous = originals.get(field.key);
       if (previous)
         assert.equal(

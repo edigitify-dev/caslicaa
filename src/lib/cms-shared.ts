@@ -50,3 +50,7 @@ export function productTextContentKey(
 ) {
   return contentKey(`homepage-product-${field}:${slug}`, "text");
 }
+
+export function whatsappPhoneContentKey() {
+  return contentKey("site-whatsapp-phone", "text");
+}

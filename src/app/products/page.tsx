@@ -57,7 +57,7 @@ export default async function ProductsPage() {
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 pt-7 text-xs text-zinc-500 md:pt-9"
+            className="flex items-center gap-2 pt-[calc(var(--site-header-height)+1.75rem)] text-xs text-zinc-500 md:pt-[calc(var(--site-header-height)+2.25rem)]"
           >
             <Link
               href="/"

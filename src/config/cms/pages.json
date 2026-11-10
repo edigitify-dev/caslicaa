@@ -9898,6 +9898,132 @@
     ]
   },
   {
+    "id": "gallery",
+    "title": "Gallery",
+    "path": "/gallery",
+    "category": "Collections",
+    "description": "Gallery page introduction and featured imagery. Manage the photo collection separately.",
+    "image": "/new/factory.png",
+    "fields": [
+      {
+        "key": "text-1k103xa1ysrhq6",
+        "label": "Heading",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Our systems power the industries that build"
+      },
+      {
+        "key": "text-csulflnjkisp",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "a healthier tomorrow."
+      },
+      {
+        "key": "text-bo0mse3szu",
+        "label": "Text",
+        "group": "Gallery View",
+        "kind": "text",
+        "defaultValue": "/"
+      },
+      {
+        "key": "text-wnjk2s3765b8",
+        "label": "Text",
+        "group": "Gallery View",
+        "kind": "text",
+        "defaultValue": "All"
+      },
+      {
+        "key": "text-1xo1ot0gl3856",
+        "label": "Text",
+        "group": "Gallery View",
+        "kind": "text",
+        "defaultValue": "Search the gallery"
+      },
+      {
+        "key": "text-1yvtyeb13ml76h",
+        "label": "Text",
+        "group": "Gallery View",
+        "kind": "text",
+        "defaultValue": "No photos match your search."
+      },
+      {
+        "key": "image-c5v7y3f34915",
+        "label": "Image",
+        "group": "Cta",
+        "kind": "image",
+        "defaultValue": "/product/cta-dehumidifier-ai-v1.webp"
+      },
+      {
+        "key": "text-g939noj3abno",
+        "label": "Image Description",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Casilica CCD-60 industrial dehumidifier in a green studio setting"
+      },
+      {
+        "key": "text-cbp4ab1ydjmp",
+        "label": "Heading",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Better air."
+      },
+      {
+        "key": "text-q459unz6fai5",
+        "label": "Text",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Built around you."
+      },
+      {
+        "key": "text-1u3yg1wjaun5a",
+        "label": "Paragraph",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Your humidity challenge. Our engineering expertise."
+      },
+      {
+        "key": "link-8tq7hql7osbu",
+        "label": "Link Destination",
+        "group": "Cta",
+        "kind": "link",
+        "defaultValue": "/contact"
+      },
+      {
+        "key": "text-27k7nttgcxa5",
+        "label": "Text",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Explore the selection tool"
+      },
+      {
+        "key": "link-rpfa8p1qe0o15",
+        "label": "Link Destination",
+        "group": "Cta",
+        "kind": "link",
+        "defaultValue": "https://casilica.com/casix/public/login"
+      },
+      {
+        "key": "text-143hn1m178un4a",
+        "label": "Text",
+        "group": "Cta",
+        "kind": "text",
+        "defaultValue": "Talk to our expert"
+      },
+      {
+        "key": "text-7ao2wz3qe5i3",
+        "label": "Email",
+        "group": "Company & Product Details",
+        "kind": "text",
+        "defaultValue": "info@casilica.com"
+      }
+    ],
+    "collection": {
+      "title": "Manage gallery photos",
+      "href": "/admin/gallery"
+    }
+  },
+  {
     "id": "contact",
     "title": "Contact",
     "path": "/contact",
@@ -62093,6 +62219,13 @@
         "group": "Dealer Modal",
         "kind": "text",
         "defaultValue": "Done"
+      },
+      {
+        "key": "text-vuo4si6zj7pm",
+        "label": "WhatsApp contact number (include country code)",
+        "group": "Contact",
+        "kind": "text",
+        "defaultValue": ""
       }
     ]
   }

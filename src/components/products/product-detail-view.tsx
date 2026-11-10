@@ -90,7 +90,7 @@ export function ProductDetailView({
     <div className="min-h-screen bg-white text-zinc-900">
       {/* ───────── Hero: summary left, gallery right ───────── */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f6f8f7_0%,#ffffff_100%)]">
-        <div className={`${container} pt-7 pb-8 md:pt-9 lg:pb-10`}>
+        <div className={`${container} pt-[calc(var(--site-header-height)+1.75rem)] pb-8 md:pt-[calc(var(--site-header-height)+2.25rem)] lg:pb-10`}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <nav
               aria-label="Breadcrumb"
