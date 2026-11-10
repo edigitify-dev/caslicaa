@@ -1,12 +1,11 @@
-import { CmsText, CmsAnchor, CmsLink as Link } from "@/components/cms/content";
+import { CmsText, CmsLink as Link } from "@/components/cms/content";
 
 import type { Metadata } from "next";
 
-import { ArrowUpRight, Briefcase, Clock, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { careerDepartments, careerValues } from "@/config/careers";
 import { getJobs } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
@@ -45,11 +44,6 @@ export default async function CareersPage() {
         <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Reveal>
-                <div className="text-primary-light mb-4 text-xs font-black tracking-[0.2em] uppercase">
-                  <CmsText>CAREERS</CmsText>
-                </div>
-              </Reveal>
               <Reveal delay={0.1}>
                 <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                   <CmsText>
@@ -136,54 +130,69 @@ export default async function CareersPage() {
       </section> */}
 
       {/* Open Positions */}
-      <section className="relative bg-white py-16 md:py-20 lg:py-24">
+      <section
+        aria-labelledby="open-positions-heading"
+        className="relative bg-white py-16 md:py-20 lg:py-24"
+      >
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
-            <div className="mb-10 max-w-2xl md:mb-14">
-              <h2 className="text-2xl leading-[1.2] font-bold tracking-tight text-zinc-900 sm:text-3xl">
+            <div className="mb-10 max-w-2xl md:mb-12">
+              <h2
+                id="open-positions-heading"
+                className="text-3xl leading-[1.2] tracking-tight text-zinc-900 sm:text-4xl"
+              >
                 {jobOpenings.length}
                 <CmsText> roles open right now.</CmsText>
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {jobOpenings.map((job, index) => (
-              <Reveal
+          <ul className="grid grid-cols-1 border-t border-zinc-900 md:grid-cols-2">
+            {jobOpenings.map((job) => (
+              <li
                 key={job.slug}
-                delay={Math.min(index, 5) * 0.06}
-                className="h-full"
+                className="min-w-0 border-b border-zinc-200 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14"
               >
                 <Link
                   href={`/careers/${job.slug}`}
-                  className="group flex h-full flex-col justify-between gap-6 rounded-3xl border border-black/5 bg-zinc-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg md:p-7"
+                  aria-labelledby={`position-${job.slug}`}
+                  className="group focus-visible:outline-primary flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-8"
                 >
-                  <div>
-                    <span className="bg-primary/10 text-primary inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase">
-                      <CmsText>{job.department}</CmsText>
-                    </span>
-                    <h3 className="mt-3 text-base font-bold tracking-tight text-zinc-900 md:text-lg">
-                      <CmsText>{job.title}</CmsText>
-                    </h3>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-zinc-500">
-                      <span className="flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5" />
+                  <span className="text-primary text-xs leading-relaxed font-semibold tracking-[0.1em] uppercase">
+                    <CmsText>{job.department}</CmsText>
+                  </span>
+                  <h3
+                    id={`position-${job.slug}`}
+                    className="group-hover:text-primary group-focus-visible:text-primary mt-5 max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
+                  >
+                    <CmsText>{job.title}</CmsText>
+                  </h3>
+                  <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-zinc-600">
+                    <CmsText>{job.summary}</CmsText>
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-5 pt-8 md:pt-10">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500">
+                      <span>
                         <CmsText>{job.location}</CmsText>
                       </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5" />
+                      <span aria-hidden="true" className="text-zinc-300">
+                        /
+                      </span>
+                      <span>
                         <CmsText>{job.type}</CmsText>
                       </span>
                     </div>
-                  </div>
-                  <div className="text-primary flex shrink-0 items-center gap-2 border-t border-black/5 pt-4 text-sm font-bold">
-                    <CmsText>View & Apply</CmsText>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <span className="text-primary inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
+                      <span className="decoration-primary/40 underline-offset-4 group-hover:underline group-focus-visible:underline">
+                        <CmsText>View & Apply</CmsText>
+                      </span>
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                    </span>
                   </div>
                 </Link>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
