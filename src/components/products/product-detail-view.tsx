@@ -276,9 +276,6 @@ export function ProductDetailView({
             >
               <CmsText>The details that matter.</CmsText>
             </h2>
-            <p className="mt-5 text-sm text-zinc-600">
-              <CmsText>{product.modelSeries}</CmsText>
-            </p>
           </div>
 
           <div className="ring-primary/15 overflow-hidden rounded-3xl bg-white ring-1">
