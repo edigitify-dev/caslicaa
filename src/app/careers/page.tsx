@@ -11,6 +11,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { getJobs } from "@/lib/data-fetchers";
+import { resolveAssetUrl } from "@/lib/asset-urls";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
@@ -27,10 +28,11 @@ export default async function CareersPage() {
       {/* Hero */}
       <section className="relative isolate min-h-[680px] overflow-hidden bg-primary-dark pt-32 pb-12 md:min-h-[760px] md:pt-40 md:pb-16">
         <Image
-          src="/new/factory.webp"
+          src={resolveAssetUrl("/new/factory.webp")}
           alt="Aerial view of a modern industrial facility surrounded by greenery"
           fill
           preload
+          unoptimized
           sizes="100vw"
           className="-z-20 object-cover object-center"
         />
