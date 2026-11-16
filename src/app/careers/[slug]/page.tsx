@@ -120,11 +120,11 @@ export default async function JobDetailPage({
                 <a
                   href={job.descriptionPdfUrl}
                   download
-                  className="mt-7 inline-flex min-h-12 items-center gap-3 border border-white/25 px-4 py-3 text-sm font-medium text-white transition-colors hover:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="mt-8 inline-flex min-h-14 items-center gap-4 rounded-lg border border-white bg-white px-6 py-4 text-base font-semibold text-primary-dark shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:border-primary-light hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <Download aria-hidden="true" className="h-4 w-4 text-white/70" />
+                  <Download aria-hidden="true" className="h-5 w-5 text-primary" />
                   <span>Download job description</span>
-                  <span className="border-l border-white/20 pl-3 text-[10px] font-semibold tracking-[0.12em] text-white/55 uppercase">
+                  <span className="rounded bg-primary-dark/5 px-2 py-1 text-[11px] font-bold tracking-[0.12em] text-primary-dark/70 uppercase">
                     PDF
                   </span>
                 </a>
