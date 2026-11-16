@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { jobs } from "@/db/schema";
 import { desc } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 
 export async function GET() {
   const session = await getSession();
@@ -42,6 +43,9 @@ export async function POST(req: NextRequest) {
         isActive: true,
       })
       .returning();
+
+    revalidatePath("/careers");
+    revalidatePath("/careers/[slug]", "page");
 
     return NextResponse.json(job, { status: 201 });
   } catch (err) {

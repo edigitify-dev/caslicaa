@@ -142,57 +142,67 @@ export default async function CareersPage() {
                 className="text-3xl leading-[1.2] tracking-tight text-zinc-900 sm:text-4xl"
               >
                 {jobOpenings.length}
-                <CmsText> roles open right now.</CmsText>
+                {jobOpenings.length === 1 ? (
+                  <CmsText> role open right now.</CmsText>
+                ) : (
+                  <CmsText> roles open right now.</CmsText>
+                )}
               </h2>
             </div>
           </Reveal>
 
-          <ul className="grid grid-cols-1 border-t border-zinc-900 md:grid-cols-2">
-            {jobOpenings.map((job) => (
-              <li
-                key={job.slug}
-                className="min-w-0 border-b border-zinc-200 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14"
-              >
-                <Link
-                  href={`/careers/${job.slug}`}
-                  aria-labelledby={`position-${job.slug}`}
-                  className="group focus-visible:outline-primary flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-8"
+          {jobOpenings.length > 0 ? (
+            <ul className="grid grid-cols-1 border-t border-zinc-900 md:grid-cols-2">
+              {jobOpenings.map((job) => (
+                <li
+                  key={job.slug}
+                  className="min-w-0 border-b border-zinc-200 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14"
                 >
-                  <span className="text-primary text-xs leading-relaxed font-semibold tracking-[0.1em] uppercase">
-                    <CmsText>{job.department}</CmsText>
-                  </span>
-                  <h3
-                    id={`position-${job.slug}`}
-                    className="group-hover:text-primary group-focus-visible:text-primary mt-5 max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
+                  <Link
+                    href={`/careers/${job.slug}`}
+                    aria-labelledby={`position-${job.slug}`}
+                    className="group focus-visible:outline-primary flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-8"
                   >
-                    <CmsText>{job.title}</CmsText>
-                  </h3>
-                  <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-zinc-600">
-                    <CmsText>{job.summary}</CmsText>
-                  </p>
-                  <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-5 pt-8 md:pt-10">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500">
-                      <span>
-                        <CmsText>{job.location}</CmsText>
-                      </span>
-                      <span aria-hidden="true" className="text-zinc-300">
-                        /
-                      </span>
-                      <span>
-                        <CmsText>{job.type}</CmsText>
+                    <span className="text-primary text-xs leading-relaxed font-semibold tracking-[0.1em] uppercase">
+                      <CmsText>{job.department}</CmsText>
+                    </span>
+                    <h3
+                      id={`position-${job.slug}`}
+                      className="group-hover:text-primary group-focus-visible:text-primary mt-5 max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
+                    >
+                      <CmsText>{job.title}</CmsText>
+                    </h3>
+                    <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-zinc-600">
+                      <CmsText>{job.summary}</CmsText>
+                    </p>
+                    <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-5 pt-8 md:pt-10">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500">
+                        <span>
+                          <CmsText>{job.location}</CmsText>
+                        </span>
+                        <span aria-hidden="true" className="text-zinc-300">
+                          /
+                        </span>
+                        <span>
+                          <CmsText>{job.type}</CmsText>
+                        </span>
+                      </div>
+                      <span className="text-primary inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
+                        <span className="decoration-primary/40 underline-offset-4 group-hover:underline group-focus-visible:underline">
+                          <CmsText>View & Apply</CmsText>
+                        </span>
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </span>
                     </div>
-                    <span className="text-primary inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
-                      <span className="decoration-primary/40 underline-offset-4 group-hover:underline group-focus-visible:underline">
-                        <CmsText>View & Apply</CmsText>
-                      </span>
-                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="border-t border-zinc-900 py-8 text-base text-zinc-600">
+              <CmsText>There are no open positions right now.</CmsText>
+            </p>
+          )}
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { jobs } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -36,6 +37,9 @@ export async function PUT(req: NextRequest, { params }: Params) {
       .where(eq(jobs.id, Number(id)))
       .returning();
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+    revalidatePath("/careers");
+    revalidatePath("/careers/[slug]", "page");
     return NextResponse.json(updated);
   } catch (err) {
     console.error("[JOBS PUT]", err);
@@ -51,6 +55,8 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
   const { id } = await params;
   try {
     await db.delete(jobs).where(eq(jobs.id, Number(id)));
+    revalidatePath("/careers");
+    revalidatePath("/careers/[slug]", "page");
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[JOBS DELETE]", err);

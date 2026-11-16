@@ -73,10 +73,15 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined>
 export async function getJobs(): Promise<JobOpening[]> {
   if (db) {
     try {
-      const rows = await db.select().from(jobs).orderBy(desc(jobs.createdAt));
-      if (rows.length > 0) return rows as unknown as JobOpening[];
+      const rows = await db
+        .select()
+        .from(jobs)
+        .where(eq(jobs.isActive, true))
+        .orderBy(desc(jobs.createdAt));
+      return rows as unknown as JobOpening[];
     } catch (err) {
-      console.error("DB Fetch jobs failed, falling back to static:", err);
+      console.error("DB Fetch jobs failed:", err);
+      return [];
     }
   }
   return staticJobs;
@@ -85,10 +90,15 @@ export async function getJobs(): Promise<JobOpening[]> {
 export async function getJobBySlug(slug: string): Promise<JobOpening | undefined> {
   if (db) {
     try {
-      const [job] = await db.select().from(jobs).where(eq(jobs.slug, slug)).limit(1);
-      if (job) return job as unknown as JobOpening;
+      const [job] = await db
+        .select()
+        .from(jobs)
+        .where(eq(jobs.slug, slug))
+        .limit(1);
+      return job?.isActive ? (job as unknown as JobOpening) : undefined;
     } catch (err) {
-      console.error("DB Fetch job by slug failed, falling back to static:", err);
+      console.error("DB Fetch job by slug failed:", err);
+      return undefined;
     }
   }
   return staticJobs.find((j) => j.slug === slug);
