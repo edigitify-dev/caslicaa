@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml", "application/pdf"];
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json({ error: "File type not allowed" }, { status: 400 });
     }
@@ -32,15 +32,24 @@ export async function POST(req: NextRequest) {
     }
 
     const rawBuffer = Buffer.from(await file.arrayBuffer());
+    const isPdf = file.type === "application/pdf";
 
-    // GIF (animation) and SVG (vector) pass through untouched; everything
-    // else is resized and re-encoded to WebP once here, at upload time,
-    // instead of asking Vercel's image optimizer to redo it on every request.
+    if (isPdf && rawBuffer.subarray(0, 5).toString("ascii") !== "%PDF-") {
+      return NextResponse.json({ error: "Invalid PDF file" }, { status: 400 });
+    }
+
+    // GIF, SVG, and PDF files pass through unchanged. Raster images are
+    // resized and re-encoded to WebP at upload time.
     const canTranscode = file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/webp";
 
     let buffer = rawBuffer;
     let contentType = file.type;
-    let ext = file.type === "image/svg+xml" ? ".svg" : ".gif";
+    let ext = isPdf
+      ? ".pdf"
+      : file.type === "image/svg+xml"
+        ? ".svg"
+        : ".gif";
+    let contentDisposition: string | undefined;
 
     if (canTranscode) {
       buffer = await sharp(rawBuffer)
@@ -51,8 +60,17 @@ export async function POST(req: NextRequest) {
       ext = ".webp";
     }
 
+    if (isPdf) {
+      const filename =
+        file.name
+          .replace(/[^a-zA-Z0-9._-]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 120) || "job-description.pdf";
+      contentDisposition = `attachment; filename="${filename}"`;
+    }
+
     const key = `uploads/${randomUUID()}${ext}`;
-    const url = await uploadToR2(buffer, key, contentType);
+    const url = await uploadToR2(buffer, key, contentType, contentDisposition);
 
     return NextResponse.json({ url, key });
   } catch (err) {

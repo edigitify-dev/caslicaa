@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 
 import { ApplicationForm } from "@/components/careers/application-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -114,6 +114,22 @@ export default async function JobDetailPage({
                 ))}
               </dl>
             </Reveal>
+
+            {job.descriptionPdfUrl && (
+              <Reveal delay={0.25}>
+                <a
+                  href={job.descriptionPdfUrl}
+                  download
+                  className="mt-7 inline-flex min-h-12 items-center gap-3 border border-white/25 px-4 py-3 text-sm font-medium text-white transition-colors hover:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4 text-white/70" />
+                  <span>Download job description</span>
+                  <span className="border-l border-white/20 pl-3 text-[10px] font-semibold tracking-[0.12em] text-white/55 uppercase">
+                    PDF
+                  </span>
+                </a>
+              </Reveal>
+            )}
           </div>
         </div>
       </section>

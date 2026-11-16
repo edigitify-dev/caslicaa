@@ -4,12 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormField } from "@/components/admin/form-field";
 import { DynamicListField } from "@/components/admin/dynamic-list-field";
+import { PdfUploader } from "@/components/admin/pdf-uploader";
 import { ArrowLeft, Save, Loader2 } from "lucide-react";
 import Link from "next/link";
 
 export default function NewJob() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
@@ -19,6 +21,7 @@ export default function NewJob() {
     location: "",
     type: "Full-time",
     summary: "",
+    descriptionPdfUrl: "",
     responsibilities: [] as string[],
     requirements: [] as string[],
   });
@@ -38,8 +41,8 @@ export default function NewJob() {
       if (!res.ok) throw new Error(data.error || "Failed to create");
       router.push("/admin/jobs");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create job");
       setLoading(false);
     }
   }
@@ -69,11 +72,11 @@ export default function NewJob() {
         </div>
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || uploadingPdf}
           className="inline-flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(49,103,91,0.18)] transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Publish Job
+          {loading || uploadingPdf ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+          {uploadingPdf ? "Uploading PDF…" : "Publish Job"}
         </button>
       </div>
 
@@ -89,6 +92,15 @@ export default function NewJob() {
         </div>
 
         <FormField label="Summary" required as="textarea" rows={4} value={formData.summary} onChange={(e) => setFormData({ ...formData, summary: e.target.value })} />
+
+        <PdfUploader
+          value={formData.descriptionPdfUrl}
+          onChange={(descriptionPdfUrl) =>
+            setFormData({ ...formData, descriptionPdfUrl })
+          }
+          onUploadingChange={setUploadingPdf}
+          disabled={loading}
+        />
 
         <DynamicListField label="Responsibilities" items={formData.responsibilities} onChange={(items) => setFormData({ ...formData, responsibilities: items })} />
         <DynamicListField label="Requirements" items={formData.requirements} onChange={(items) => setFormData({ ...formData, requirements: items })} />

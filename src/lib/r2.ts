@@ -22,7 +22,8 @@ export const r2 = new S3Client({
 export async function uploadToR2(
   file: Buffer,
   key: string,
-  contentType: string
+  contentType: string,
+  contentDisposition?: string,
 ): Promise<string> {
   const upload = new Upload({
     client: r2,
@@ -31,6 +32,7 @@ export async function uploadToR2(
       Key: key,
       Body: file,
       ContentType: contentType,
+      ...(contentDisposition ? { ContentDisposition: contentDisposition } : {}),
     },
   });
 

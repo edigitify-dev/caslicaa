@@ -31,6 +31,9 @@ export async function PUT(req: NextRequest, { params }: Params) {
   const { id } = await params;
   try {
     const body = await req.json();
+    if ("descriptionPdfUrl" in body) {
+      body.descriptionPdfUrl = body.descriptionPdfUrl || null;
+    }
     const [updated] = await db
       .update(jobs)
       .set({ ...body, updatedAt: new Date() })

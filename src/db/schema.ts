@@ -87,6 +87,7 @@ export const jobs = pgTable("jobs", {
   location: varchar("location", { length: 255 }).notNull(),
   type: varchar("type", { length: 100 }).notNull().default("Full-time"),
   summary: text("summary").notNull(),
+  descriptionPdfUrl: text("description_pdf_url"),
   responsibilities: json("responsibilities")
     .$type<string[]>()
     .notNull()

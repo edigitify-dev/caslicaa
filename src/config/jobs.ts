@@ -5,6 +5,7 @@ export type JobOpening = {
   location: string;
   type: string;
   summary: string;
+  descriptionPdfUrl?: string | null;
   responsibilities: string[];
   requirements: string[];
 };

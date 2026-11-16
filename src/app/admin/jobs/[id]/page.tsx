@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { FormField } from "@/components/admin/form-field";
 import { DynamicListField } from "@/components/admin/dynamic-list-field";
+import { PdfUploader } from "@/components/admin/pdf-uploader";
 import { ArrowLeft, Save, Loader2 } from "lucide-react";
 import Link from "next/link";
 
@@ -11,6 +12,7 @@ export default function EditJob() {
   const router = useRouter();
   const params = useParams();
   const [loading, setLoading] = useState(false);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
 
@@ -21,6 +23,7 @@ export default function EditJob() {
     location: "",
     type: "Full-time",
     summary: "",
+    descriptionPdfUrl: "",
     responsibilities: [] as string[],
     requirements: [] as string[],
   });
@@ -38,11 +41,12 @@ export default function EditJob() {
           location: data.location || "",
           type: data.type || "Full-time",
           summary: data.summary || "",
+          descriptionPdfUrl: data.descriptionPdfUrl || "",
           responsibilities: data.responsibilities || [],
           requirements: data.requirements || [],
         });
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load job");
       } finally {
         setFetching(false);
       }
@@ -64,8 +68,8 @@ export default function EditJob() {
       if (!res.ok) throw new Error("Failed to update");
       router.push("/admin/jobs");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update job");
       setLoading(false);
     }
   }
@@ -93,11 +97,11 @@ export default function EditJob() {
         </div>
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || uploadingPdf}
           className="inline-flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(49,103,91,0.18)] transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Save Changes
+          {loading || uploadingPdf ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+          {uploadingPdf ? "Uploading PDF…" : "Save Changes"}
         </button>
       </div>
 
@@ -113,6 +117,15 @@ export default function EditJob() {
         </div>
 
         <FormField label="Summary" required as="textarea" rows={4} value={formData.summary} onChange={(e) => setFormData({ ...formData, summary: e.target.value })} />
+
+        <PdfUploader
+          value={formData.descriptionPdfUrl}
+          onChange={(descriptionPdfUrl) =>
+            setFormData({ ...formData, descriptionPdfUrl })
+          }
+          onUploadingChange={setUploadingPdf}
+          disabled={loading}
+        />
 
         <DynamicListField label="Responsibilities" items={formData.responsibilities} onChange={(items) => setFormData({ ...formData, responsibilities: items })} />
         <DynamicListField label="Requirements" items={formData.requirements} onChange={(items) => setFormData({ ...formData, requirements: items })} />
