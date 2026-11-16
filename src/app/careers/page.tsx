@@ -26,53 +26,76 @@ export default async function CareersPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate min-h-[680px] overflow-hidden bg-primary-dark pt-32 pb-12 md:min-h-[760px] md:pt-40 md:pb-16">
-        <Image
-          src={resolveAssetUrl("/new/factory.webp")}
-          alt="Aerial view of a modern industrial facility surrounded by greenery"
-          fill
-          preload
-          unoptimized
-          sizes="100vw"
-          className="-z-20 object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark/95 via-primary-dark/75 to-primary-dark/25"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/20"
-        />
+      <section className="overflow-hidden border-b border-zinc-200 bg-white pt-[calc(var(--site-header-height)+2rem)] pb-12 md:pt-[calc(var(--site-header-height)+3rem)] md:pb-16">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+          <Reveal delay={0.05}>
+            <h1 className="max-w-6xl text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[1.02] font-medium tracking-[-0.05em] text-zinc-950">
+              <CmsText>The next five years are</CmsText>
+              <br />
+              <span className="text-primary">
+                <CmsText>ours to build.</CmsText>
+              </span>
+            </h1>
+          </Reveal>
 
-        <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1800px] flex-col justify-between px-5 sm:px-6 md:min-h-[600px] md:px-12 lg:px-24">
-          <div className="max-w-4xl">
-            <Reveal delay={0.1}>
-              <h1 className="max-w-4xl text-4xl leading-[1.04] font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                <CmsText>The next five years are ours to build.</CmsText>
-              </h1>
+          <Reveal delay={0.15}>
+            <p className="mt-5 max-w-4xl text-base leading-relaxed text-zinc-600 sm:text-lg md:mt-6 md:text-xl">
+              <CmsText>
+                Join a growing engineering company where the work is real, the
+                scope is still being written, and you can help shape what comes
+                next.
+              </CmsText>
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <div className="relative mt-10 aspect-[2/1] min-h-[260px] overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-zinc-100 shadow-[0_18px_45px_rgba(15,23,42,0.08)] sm:mt-14 sm:aspect-[2.8/1] sm:min-h-[360px] md:rounded-[2rem]">
+              <Image
+                src={resolveAssetUrl("/banner/csr-training-india-v1.webp")}
+                alt="Apprentices learning industrial automation in a technical training workshop"
+                fill
+                preload
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 1800px"
+                className="object-cover object-center"
+              />
+            </div>
+          </Reveal>
+
+          <div className="mt-7 flex flex-col gap-6 border-b border-zinc-200 pb-7 sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
+            <Reveal delay={0.25}>
+              <div className="flex divide-x divide-zinc-200">
+                <div className="pr-6 sm:pr-8">
+                  <div className="flex items-baseline text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+                    <AnimatedCounter value={2} />
+                  </div>
+                  <div className="mt-1 text-[10px] leading-snug font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-[11px]">
+                    <CmsText>Pre-engineered factories</CmsText>
+                  </div>
+                </div>
+                <div className="pl-6 sm:pl-8">
+                  <div className="flex items-baseline text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+                    <AnimatedCounter value={jobOpenings.length} />
+                  </div>
+                  <div className="mt-1 text-[10px] leading-snug font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-[11px]">
+                    <CmsText>Open positions</CmsText>
+                  </div>
+                </div>
+              </div>
             </Reveal>
-            <Reveal delay={0.2}>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed font-medium text-zinc-200 sm:text-lg md:text-xl">
-                <CmsText>
-                  Join a growing engineering company where the work is real, the
-                  scope is still being written, and you can help shape what comes
-                  next.
-                </CmsText>
-              </p>
-            </Reveal>
+
             <Reveal delay={0.3}>
-              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="#open-positions"
-                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   <CmsText>Explore open roles</CmsText>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   href="#why-join-us"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm font-bold text-zinc-800 transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   <CmsText>Our approach</CmsText>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -80,27 +103,6 @@ export default async function CareersPage() {
               </div>
             </Reveal>
           </div>
-
-          <Reveal delay={0.35} className="mt-12 self-start">
-            <div className="flex divide-x divide-white/15 rounded-2xl border border-white/15 bg-primary-dark/45 backdrop-blur-md">
-              <div className="px-5 py-4 sm:px-7 sm:py-5">
-                <div className="flex items-baseline text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  <AnimatedCounter value={2} />
-                </div>
-                <div className="mt-1 max-w-[9.5rem] text-[10px] leading-snug font-medium tracking-wider text-zinc-300 uppercase sm:text-[11px]">
-                  <CmsText>Pre-engineered Factories</CmsText>
-                </div>
-              </div>
-              <div className="px-5 py-4 sm:px-7 sm:py-5">
-                <div className="flex items-baseline text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  <AnimatedCounter value={jobOpenings.length} />
-                </div>
-                <div className="mt-1 max-w-[9.5rem] text-[10px] leading-snug font-medium tracking-wider text-zinc-300 uppercase sm:text-[11px]">
-                  <CmsText>Open Positions</CmsText>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -249,12 +251,9 @@ export default async function CareersPage() {
                     aria-labelledby={`position-${job.slug}`}
                     className="group focus-visible:outline-primary flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-8"
                   >
-                    <span className="text-primary text-xs leading-relaxed font-semibold tracking-[0.1em] uppercase">
-                      <CmsText>{job.department}</CmsText>
-                    </span>
                     <h3
                       id={`position-${job.slug}`}
-                      className="group-hover:text-primary group-focus-visible:text-primary mt-5 max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
+                      className="group-hover:text-primary group-focus-visible:text-primary max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
                     >
                       <CmsText>{job.title}</CmsText>
                     </h3>

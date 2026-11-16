@@ -77,11 +77,6 @@ export default async function JobDetailPage({
           </Reveal>
 
           <div className="max-w-3xl">
-            <Reveal delay={0.05}>
-              <span className="mb-4 block text-sm font-bold uppercase tracking-wider text-primary-light">
-                {job.department}
-              </span>
-            </Reveal>
             <Reveal delay={0.1}>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
                 {job.title}
@@ -94,11 +89,10 @@ export default async function JobDetailPage({
             </Reveal>
 
             <Reveal delay={0.2}>
-              <dl className="mt-10 grid max-w-3xl grid-cols-1 border-y border-white/15 sm:grid-cols-3">
+              <dl className="mt-10 grid max-w-3xl grid-cols-1 border-y border-white/15 sm:grid-cols-2">
                 {[
                   { label: "Location", value: job.location },
                   { label: "Employment", value: job.type },
-                  { label: "Team", value: job.department },
                 ].map((detail, index) => (
                   <div
                     key={detail.label}
@@ -178,9 +172,6 @@ export default async function JobDetailPage({
             <Reveal delay={0.2}>
               <section className="mt-20 border-t border-zinc-200 pt-10 md:pt-14">
                 <div className="mb-7 md:mb-9">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-                    More opportunities
-                  </p>
                   <h3 className="text-2xl font-medium leading-tight tracking-tight text-zinc-900 md:text-3xl">
                     Other Open Roles
                   </h3>
@@ -193,10 +184,7 @@ export default async function JobDetailPage({
                         className="group flex h-full min-h-52 flex-col justify-between p-6 transition-colors hover:bg-crystal-50 focus-visible:bg-crystal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary md:p-8"
                       >
                         <div>
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                            {item.department}
-                          </span>
-                          <h4 className="mt-3 text-lg font-medium leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-primary md:text-xl">
+                          <h4 className="text-lg font-medium leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-primary md:text-xl">
                             {item.title}
                           </h4>
                           <p className="mt-2 text-sm leading-relaxed text-zinc-500">
