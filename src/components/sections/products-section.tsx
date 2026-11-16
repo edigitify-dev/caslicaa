@@ -179,7 +179,7 @@ function ProductCard({
       </div>
 
       {/* Image Bottom */}
-      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-t border-zinc-100 bg-zinc-50 p-6 transition-colors duration-500 group-hover:bg-zinc-100 lg:h-64">
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-t border-zinc-100 bg-white p-6 lg:h-64">
         {product.image && (
           <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
             <Image

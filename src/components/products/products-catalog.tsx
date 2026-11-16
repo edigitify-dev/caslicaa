@@ -283,7 +283,7 @@ function ProductCard({
       <Link
         href={`/products/${productSlug}`}
         aria-label={`Explore ${product.title}`}
-        className="focus-visible:outline-primary relative block aspect-[16/11] overflow-hidden rounded-xl bg-gradient-to-b from-[#f8faf8] to-[#edf3ef] p-6 focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="focus-visible:outline-primary relative block aspect-[16/11] overflow-hidden rounded-xl bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
           <Image
