@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { DataTable } from "@/components/admin/data-table";
 import Image from "next/image";
+import { resolveAssetUrl } from "@/lib/asset-urls";
 
 export default function CaseStudiesAdmin() {
   const [caseStudies, setCaseStudies] = useState<any[]>([]);
@@ -45,7 +46,16 @@ export default function CaseStudiesAdmin() {
       header: "Image",
       render: (cs: any) => (
         <div className="relative h-10 w-16 overflow-hidden rounded bg-zinc-100">
-          {cs.image && <Image src={cs.image} alt={cs.title} fill className="object-cover" />}
+          {cs.image && (
+            <Image
+              src={resolveAssetUrl(cs.image)}
+              alt={cs.title}
+              fill
+              unoptimized
+              sizes="64px"
+              className="object-cover"
+            />
+          )}
         </div>
       ),
     },
