@@ -1,0 +1,21 @@
+# Local dependencies and build caches are recreated by Vercel.
+/node_modules/
+/.next/
+/out/
+/build/
+/coverage/
+/.git/
+/.vercel/
+
+# Local secrets and tooling artifacts do not belong in CLI uploads.
+.env*
+*.tsbuildinfo
+*.log
+.DS_Store
+/.agents/
+/.codex/
+/output/
+/docs/
+
+# Image originals live in R2; keep authoring copies out of CLI uploads.
+/assets/images/

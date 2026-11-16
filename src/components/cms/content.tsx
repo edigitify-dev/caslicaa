@@ -20,6 +20,7 @@ import {
   type ContentKind,
 } from "@/lib/cms-shared";
 import { siteConfig } from "@/config/site";
+import { resolveAssetUrl } from "@/lib/asset-urls";
 
 const ContentContext = createContext<ContentValues>({});
 const SharedContentContext = createContext<ContentValues>({});
@@ -398,7 +399,9 @@ export function CmsImage({
   const src = useContent(original, "image", cmsKey);
   const alt = useContent(props.alt);
   const changed = original !== src;
-  const resolvedSrc = original ? src || original : props.src;
+  const contentSrc = original ? src || original : props.src;
+  const resolvedSrc =
+    typeof contentSrc === "string" ? resolveAssetUrl(contentSrc) : contentSrc;
   const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
   const unoptimized = changed || props.unoptimized || failedSrc === resolvedSrc;
   const visual = useContext(VisualContext);

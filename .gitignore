@@ -20,6 +20,9 @@
 # production
 /build
 
+# Full-resolution authoring images are backed up in R2, not versioned or deployed.
+/assets/images/
+
 # misc
 .DS_Store 
 *.pem

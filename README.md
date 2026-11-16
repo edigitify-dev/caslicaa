@@ -28,6 +28,35 @@ bun run start
 
 The production server starts on [http://localhost:3000](http://localhost:3000). Set the variables in `.env.local` using `.env.example` before using the database-backed admin features.
 
+## Deployment storage
+
+Site image sources live in `assets/images/`, outside the deployed `public/`
+directory. Their public copies are stored in Cloudflare R2 with immutable,
+content-hashed filenames. `src/config/r2-assets.json` records the verified public
+URLs. Pages keep responsive Next.js image optimization, which fetches the source
+from R2. Existing public image URLs, including old `.png` paths and CMS values,
+continue working through rewrites. Admin uploads also go directly to R2.
+
+After adding or replacing image sources in `assets/images/`:
+
+```bash
+npm run assets:optimize
+npm run assets:sync
+```
+
+Sync uses the R2 settings from `.env.local`; an alternate file can be selected
+with `npm run assets:sync -- --env-file /path/to/private.env`. Use `--dry-run` to
+preview a sync. Credentials stay in environment files; the manifest contains only
+public URLs. Sync verifies every public object's checksum before updating the
+manifest and reuses existing objects on subsequent runs. Old objects are retained
+so previous deployments can still load their images.
+
+Keep authoring images in the ignored `assets/images/` directory; it is excluded
+from Git and Vercel CLI uploads. The R2 manifest is committed and is sufficient
+for builds. Do not move image files back into `public/`, because that would add
+them to Vercel deployment output again. Local caches and secrets are also
+excluded from uploads.
+
 ## Gallery management
 
 Run `npm run gallery:migrate` once for each database before using **Admin → Gallery** (`/admin/gallery`). This creates gallery storage without changing existing content. Configure `DATABASE_URL` and the R2 variables from `.env.example` for saving photos and uploading images.
