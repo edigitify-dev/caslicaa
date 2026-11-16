@@ -45,11 +45,6 @@ export default async function CareersPage() {
 
         <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1800px] flex-col justify-between px-5 sm:px-6 md:min-h-[600px] md:px-12 lg:px-24">
           <div className="max-w-4xl">
-            <Reveal delay={0.05}>
-              {/* <p className="mb-5 text-xs font-bold tracking-[0.2em] text-primary-light uppercase sm:text-sm">
-                <CmsText>A career with room to grow</CmsText>
-              </p> */}
-            </Reveal>
             <Reveal delay={0.1}>
               <h1 className="max-w-4xl text-4xl leading-[1.04] font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
                 <CmsText>The next five years are ours to build.</CmsText>
