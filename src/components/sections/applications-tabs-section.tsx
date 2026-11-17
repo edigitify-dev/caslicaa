@@ -361,7 +361,7 @@ export function ApplicationsTabsSection() {
             >
               {/* Panel header — always visible, never shifts */}
               <div
-                className="flex items-center justify-between border-b px-6 py-4"
+                className="flex items-center border-b px-6 py-4"
                 style={{ borderColor: "var(--crystal-200)" }}
               >
                 <div className="flex items-center gap-2">
@@ -383,27 +383,6 @@ export function ApplicationsTabsSection() {
                     </motion.span>
                   </AnimatePresence>
                 </div>
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={`${active.slug}-count`}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-primary rounded-full px-2.5 py-1 text-[10px] font-bold"
-                    style={{
-                      background: "var(--crystal-100)",
-                      border: "1px solid var(--crystal-300)",
-                    }}
-                  >
-                    {relatedIndustries.length}{" "}
-                    <CmsText>
-                      {relatedIndustries.length === 1
-                        ? "industry"
-                        : "industries"}
-                    </CmsText>
-                  </motion.span>
-                </AnimatePresence>
               </div>
 
               {/* Card grid — absolute-positioned, crossfades between tab changes */}
