@@ -11,6 +11,7 @@ import { WhyUsSection } from "@/components/sections/why-us-section";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { getPublicClientLogos } from "@/lib/clients";
+import { getCaseStudies } from "@/lib/data-fetchers";
 // import { Marquee } from "@/components/ui/marquee";
 
 const marqueeItems = [
@@ -26,7 +27,16 @@ const marqueeItems = [
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const clients = await getPublicClientLogos();
+  const [clients, savedCaseStudies] = await Promise.all([
+    getPublicClientLogos(),
+    getCaseStudies(),
+  ]);
+  const featuredCaseStudies = savedCaseStudies.slice(0, 3).map((study) => ({
+    slug: study.slug,
+    title: study.title,
+    image: study.image,
+    summary: study.summary,
+  }));
   return (
     <>
       <HeroSection />
@@ -38,7 +48,7 @@ export default async function Home() {
       {/* <Marquee items={marqueeItems} /> */}
       <ProductsSection />
       {/* <FacilitySection /> */}
-      <CaseStudiesSection />
+      <CaseStudiesSection caseStudies={featuredCaseStudies} />
       {/* <TestimonialsSection /> */}
       <ClientSection clients={clients} />
       <CtaSection />

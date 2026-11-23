@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { blogs } from "@/db/schema";
-import { desc, eq } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 
 // ─── GET /api/admin/blogs ─────────────────────────────────────────────────────
 
@@ -17,7 +18,9 @@ export async function GET() {
       .select()
       .from(blogs)
       .orderBy(desc(blogs.createdAt));
-    return NextResponse.json(rows);
+    return NextResponse.json(rows, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (err) {
     console.error("[BLOGS GET]", err);
     return NextResponse.json({ error: "Failed to fetch blogs" }, { status: 500 });
@@ -63,6 +66,9 @@ export async function POST(req: NextRequest) {
         contentConclusion: contentConclusion ?? "",
       })
       .returning();
+
+    revalidatePath("/blog");
+    revalidatePath("/blog/[slug]", "page");
 
     return NextResponse.json(blog, { status: 201 });
   } catch (err) {

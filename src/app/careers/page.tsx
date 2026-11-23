@@ -11,7 +11,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { getJobs } from "@/lib/data-fetchers";
-import { resolveAssetUrl } from "@/lib/asset-urls";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
@@ -51,7 +50,7 @@ export default async function CareersPage() {
           <Reveal delay={0.2}>
             <div className="relative mt-10 aspect-[2/1] min-h-[260px] overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-zinc-100 shadow-[0_18px_45px_rgba(15,23,42,0.08)] sm:mt-14 sm:aspect-[2.8/1] sm:min-h-[360px] md:rounded-[2rem]">
               <Image
-                src={resolveAssetUrl("/banner/csr-training-india-v1.webp")}
+                src="/banner/csr-training-india-v1.webp"
                 alt="Apprentices learning industrial automation in a technical training workshop"
                 fill
                 preload
@@ -75,7 +74,10 @@ export default async function CareersPage() {
                 </div>
                 <div className="pl-6 sm:pl-8">
                   <div className="flex items-baseline text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-                    <AnimatedCounter value={jobOpenings.length} />
+                    <AnimatedCounter
+                      value={jobOpenings.length}
+                      editable={false}
+                    />
                   </div>
                   <div className="mt-1 text-[10px] leading-snug font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-[11px]">
                     <CmsText>Open positions</CmsText>
@@ -88,14 +90,14 @@ export default async function CareersPage() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#open-positions"
-                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="group bg-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <CmsText>Explore open roles</CmsText>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   href="#why-join-us"
-                  className="group inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm font-bold text-zinc-800 transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="group hover:border-primary/40 hover:text-primary focus-visible:outline-primary inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm font-bold text-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <CmsText>Our approach</CmsText>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -146,7 +148,7 @@ export default async function CareersPage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 -right-40 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]"
+          className="bg-primary/10 pointer-events-none absolute -top-40 -right-40 h-[420px] w-[420px] rounded-full blur-[120px]"
         />
         <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <Reveal>
@@ -168,7 +170,7 @@ export default async function CareersPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="relative grid overflow-hidden border-y border-white/10 bg-primary-dark text-white md:grid-cols-[0.7fr_1.3fr]">
+            <div className="bg-primary-dark relative grid overflow-hidden border-y border-white/10 text-white md:grid-cols-[0.7fr_1.3fr]">
               <div className="relative flex min-h-48 flex-col justify-end overflow-hidden border-b border-white/10 p-6 sm:p-9 md:border-r md:border-b-0 md:p-10 lg:p-12">
                 <p className="relative z-10 max-w-[14ch] text-xl leading-snug font-medium tracking-tight text-white/75 sm:text-2xl">
                   <CmsText>Impact is what moves us forward.</CmsText>
@@ -176,7 +178,7 @@ export default async function CareersPage() {
               </div>
 
               <div className="flex flex-col justify-center p-6 sm:p-9 md:p-10 lg:p-14">
-                <p className="max-w-4xl text-left text-balance text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.045em]">
+                <p className="max-w-4xl text-left text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.045em] text-balance">
                   <CmsText>We measure</CmsText>{" "}
                   <span className="text-primary-light">
                     <CmsText>contribution</CmsText>
@@ -202,13 +204,12 @@ export default async function CareersPage() {
               </p>
               <p>
                 <CmsText>
-                  What that means in practice, ownership comes early,
-                  decisions move fast, and the ceiling on a role is set by the
-                  person in it, not by a job description. It also means this
-                  isn&apos;t the place for someone looking for a fixed lane and
-                  a quiet decade. We&apos;re honest about that upfront, because
-                  the people who do well here are the ones who wanted exactly
-                  this.
+                  What that means in practice, ownership comes early, decisions
+                  move fast, and the ceiling on a role is set by the person in
+                  it, not by a job description. It also means this isn&apos;t
+                  the place for someone looking for a fixed lane and a quiet
+                  decade. We&apos;re honest about that upfront, because the
+                  people who do well here are the ones who wanted exactly this.
                 </CmsText>
               </p>
             </div>

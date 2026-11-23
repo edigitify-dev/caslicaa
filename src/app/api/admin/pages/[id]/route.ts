@@ -3,13 +3,9 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { websitePages } from "@/db/schema";
 import { getSession } from "@/lib/auth";
-import {
-  findWebsitePage,
-  getPageRecord,
-  getWebsitePageDefinition,
-} from "@/lib/cms";
+import { getPageRecord, getWebsitePageDefinition } from "@/lib/cms";
 import { validatePageValues } from "@/lib/cms-validation";
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
 type Context = { params: Promise<{ id: string }> };
 const unavailable = () =>
@@ -28,7 +24,7 @@ export async function GET(_request: NextRequest, { params }: Context) {
       { status: 401 },
     );
   const { id } = await params;
-  if (!findWebsitePage(id))
+  if (!(await getWebsitePageDefinition(id)))
     return NextResponse.json({ error: "Page not found." }, { status: 404 });
   try {
     return NextResponse.json(await getPageRecord(id), {
@@ -68,7 +64,7 @@ export async function PUT(request: NextRequest, { params }: Context) {
     if (
       !body ||
       !["draft", "publish"].includes(body.action) ||
-      !Number.isInteger(body.revision) ||
+      !Number.isSafeInteger(body.revision) ||
       body.revision < 0
     )
       throw new Error("Invalid save request.");
@@ -84,28 +80,36 @@ export async function PUT(request: NextRequest, { params }: Context) {
   try {
     const now = new Date();
     const publish = body.action === "publish";
-    // One statement handles creation and optimistic locking; another editor cannot be overwritten.
-    const [saved] = await db
-      .insert(websitePages)
-      .values({
-        id,
-        draft: values,
-        published: publish ? values : {},
-        revision: 1,
-        updatedAt: now,
-        publishedAt: publish ? now : null,
-      })
-      .onConflictDoUpdate({
-        target: websitePages.id,
-        set: {
-          draft: values,
-          ...(publish ? { published: values, publishedAt: now } : {}),
-          updatedAt: now,
-          revision: sql`${websitePages.revision} + 1`,
-        },
-        setWhere: sql`${websitePages.revision} = ${body.revision}`,
-      })
-      .returning({ revision: websitePages.revision });
+    // Updating an existing revision must never recreate a deleted record.
+    const [saved] =
+      body.revision === 0
+        ? await db
+            .insert(websitePages)
+            .values({
+              id,
+              draft: values,
+              published: publish ? values : {},
+              revision: 1,
+              updatedAt: now,
+              publishedAt: publish ? now : null,
+            })
+            .onConflictDoNothing()
+            .returning()
+        : await db
+            .update(websitePages)
+            .set({
+              draft: values,
+              ...(publish ? { published: values, publishedAt: now } : {}),
+              updatedAt: now,
+              revision: sql`${websitePages.revision} + 1`,
+            })
+            .where(
+              and(
+                eq(websitePages.id, id),
+                eq(websitePages.revision, body.revision),
+              ),
+            )
+            .returning();
     if (!saved)
       return NextResponse.json(
         {
@@ -117,7 +121,16 @@ export async function PUT(request: NextRequest, { params }: Context) {
     if (publish) {
       revalidatePath("/", "layout");
     }
-    return NextResponse.json(await getPageRecord(id));
+    return NextResponse.json(
+      {
+        draft: saved.draft,
+        published: saved.published,
+        revision: saved.revision,
+        updatedAt: saved.updatedAt.toISOString(),
+        publishedAt: saved.publishedAt?.toISOString() ?? null,
+      },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
   } catch (error) {
     console.error(
       "[Page save]",

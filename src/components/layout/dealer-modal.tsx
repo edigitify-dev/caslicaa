@@ -1,12 +1,10 @@
 "use client";
 
-
-
-
-import { CmsText } from "@/components/cms/content";
-import React, { useState } from "react";
+import { CmsText, CmsOption } from "@/components/cms/content";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send, X } from "lucide-react";
+import { DismissibleSheet } from "@/components/ui/dismissible-sheet";
 
 type DealerModalProps = {
   isOpen: boolean;
@@ -23,6 +21,20 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
     interest: "Dealer / JV Partnership",
     requirement: "",
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +57,7 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -56,18 +68,16 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
           />
 
           {/* Modal Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:p-8"
+          <DismissibleSheet
+            onClose={onClose}
+            labelledBy="dealer-modal-title"
+            contentClassName="p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+              className="absolute top-10 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 md:top-5"
             >
               <X className="h-4 w-4" />
             </button>
@@ -75,7 +85,10 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
             {!submitted ? (
               <div>
                 <div className="pr-8">
-                  <h3 className="text-2xl font-bold tracking-tight text-zinc-900">
+                  <h3
+                    id="dealer-modal-title"
+                    className="text-2xl font-bold tracking-tight text-zinc-900"
+                  >
                     <CmsText>Let&apos;s talk partnership</CmsText>
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm">
@@ -182,27 +195,19 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
                       }
                       className="focus:border-primary focus:ring-primary w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-bold text-zinc-900 focus:bg-white focus:ring-1 focus:outline-none"
                     >
-                      <option value="Desiccant Dehumidifiers">
-                        <CmsText>Desiccant Dehumidifiers</CmsText>
-                      </option>
-                      <option value="Refrigerant Dehumidifiers">
-                        <CmsText>Refrigerant Dehumidifiers</CmsText>
-                      </option>
-                      <option value="Humidifiers">
-                        <CmsText>Humidifiers</CmsText>
-                      </option>
-                      <option value="AHUs">
-                        <CmsText>AHUs</CmsText>
-                      </option>
-                      <option value="FBD-AirMax">
-                        <CmsText>FBD-AirMax</CmsText>
-                      </option>
-                      <option value="Dealer / JV Partnership">
-                        <CmsText>Dealer / JV Partnership</CmsText>
-                      </option>
-                      <option value="Other">
-                        <CmsText>Other</CmsText>
-                      </option>
+                      <CmsOption value="Desiccant Dehumidifiers">
+                        Desiccant Dehumidifiers
+                      </CmsOption>
+                      <CmsOption value="Refrigerant Dehumidifiers">
+                        Refrigerant Dehumidifiers
+                      </CmsOption>
+                      <CmsOption value="Humidifiers">Humidifiers</CmsOption>
+                      <CmsOption value="AHUs">AHUs</CmsOption>
+                      <CmsOption value="FBD-AirMax">FBD-AirMax</CmsOption>
+                      <CmsOption value="Dealer / JV Partnership">
+                        Dealer / JV Partnership
+                      </CmsOption>
+                      <CmsOption value="Other">Other</CmsOption>
                     </select>
                   </div>
 
@@ -243,7 +248,10 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-extrabold text-zinc-900">
+                <h3
+                  id="dealer-modal-title"
+                  className="text-xl font-extrabold text-zinc-900"
+                >
                   <CmsText>Partnership Enquiry Received</CmsText>
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm">
@@ -260,7 +268,7 @@ export function DealerModal({ isOpen, onClose }: DealerModalProps) {
                 </button>
               </div>
             )}
-          </motion.div>
+          </DismissibleSheet>
         </div>
       )}
     </AnimatePresence>

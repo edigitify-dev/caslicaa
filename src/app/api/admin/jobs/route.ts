@@ -12,7 +12,9 @@ export async function GET() {
 
   try {
     const rows = await db.select().from(jobs).orderBy(desc(jobs.createdAt));
-    return NextResponse.json(rows);
+    return NextResponse.json(rows, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (err) {
     console.error("[JOBS GET]", err);
     return NextResponse.json({ error: "Failed to fetch jobs" }, { status: 500 });

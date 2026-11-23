@@ -17,15 +17,18 @@ import {
 export function AnimatedCounter({
   value,
   className,
+  editable = true,
 }: {
   value: number;
   className?: string;
+  editable?: boolean;
 }) {
   const editableValue = useContent(String(value));
   const visual = useVisualEditing();
   // Give the editor a stable original key and keep its text outside Motion's
   // DOM updates. Saved copy (including decimals, commas or units) stays exact.
-  const showEditableText = visual || editableValue !== String(value);
+  const showEditableText =
+    editable && (visual || editableValue !== String(value));
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const count = useMotionValue(0);

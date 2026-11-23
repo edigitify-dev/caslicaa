@@ -5,41 +5,52 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { DataTable } from "@/components/admin/data-table";
 
+type BlogRow = {
+  [key: string]: unknown;
+  id: number;
+  revision: number;
+  title: string;
+  category: string;
+  publishedAt: string;
+};
+
 export default function BlogsAdmin() {
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<BlogRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetchBlogs();
+    async function fetchBlogs() {
+      try {
+        const res = await fetch("/api/admin/blogs");
+        if (!res.ok) throw new Error("Failed to fetch");
+        setBlogs((await res.json()) as BlogRow[]);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to fetch blogs");
+      } finally {
+        setLoading(false);
+      }
+    }
+    void fetchBlogs();
   }, []);
 
-  async function fetchBlogs() {
-    try {
-      const res = await fetch("/api/admin/blogs");
-      if (!res.ok) throw new Error("Failed to fetch");
-      const data = await res.json();
-      setBlogs(data);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleDelete(blog: any) {
+  async function handleDelete(blog: BlogRow) {
     if (!confirm(`Delete blog "${blog.title}"?`)) return;
     try {
-      const res = await fetch(`/api/admin/blogs/${blog.id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Delete failed");
-      setBlogs(blogs.filter((b) => b.id !== blog.id));
-    } catch (err: any) {
-      alert(err.message);
+      const res = await fetch(
+        `/api/admin/blogs/${blog.id}?revision=${blog.revision}`,
+        { method: "DELETE" },
+      );
+      const result = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(result.error || "Delete failed");
+      setBlogs((current) => current.filter((b) => b.id !== blog.id));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Delete failed");
     }
   }
 
   const columns = [
-    { key: "title", header: "Title", render: (b: any) => <span className="font-medium text-zinc-900">{b.title}</span> },
+    { key: "title", header: "Title", render: (b: BlogRow) => <span className="font-medium text-zinc-900">{b.title}</span> },
     { key: "category", header: "Category" },
     { key: "publishedAt", header: "Published" },
   ];

@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { caseStudies } from "@/db/schema";
 import { desc } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 
 export async function GET() {
   const session = await getSession();
@@ -11,7 +12,9 @@ export async function GET() {
 
   try {
     const rows = await db.select().from(caseStudies).orderBy(desc(caseStudies.createdAt));
-    return NextResponse.json(rows);
+    return NextResponse.json(rows, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (err) {
     console.error("[CASE STUDIES GET]", err);
     return NextResponse.json({ error: "Failed to fetch case studies" }, { status: 500 });
@@ -51,6 +54,9 @@ export async function POST(req: NextRequest) {
       })
       .returning();
 
+    revalidatePath("/");
+    revalidatePath("/case-studies");
+    revalidatePath("/case-studies/[slug]", "page");
     return NextResponse.json(cs, { status: 201 });
   } catch (err) {
     console.error("[CASE STUDIES POST]", err);

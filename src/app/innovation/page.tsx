@@ -41,7 +41,7 @@ const card =
 function PillarNumber({ n }: { n: string }) {
   return (
     <div className="flex items-center gap-3 text-sm font-semibold text-emerald-900/70">
-      <CmsText>{n}</CmsText>
+      {n}
       <span className="h-px w-10 bg-emerald-900/20" />
     </div>
   );

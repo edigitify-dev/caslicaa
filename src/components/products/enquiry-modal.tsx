@@ -1,6 +1,6 @@
 "use client";
 
-import { CmsText } from "@/components/cms/content";
+import { CmsText, CmsOption } from "@/components/cms/content";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { useProductCatalog } from "@/components/products/catalog-provider";
+import { DismissibleSheet } from "@/components/ui/dismissible-sheet";
 
 const subscribeToMount = () => () => {};
 const clientMounted = () => true;
@@ -71,7 +72,7 @@ export function EnquiryModal({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+        <div className="fixed inset-0 z-[100] flex items-end justify-center md:items-center md:p-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -81,21 +82,12 @@ export function EnquiryModal({
             className="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm"
           />
 
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="enquiry-modal-title"
-            className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-black/5 bg-white p-7 shadow-2xl md:p-9"
-          >
+          <DismissibleSheet onClose={onClose} labelledBy="enquiry-modal-title">
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+              className="absolute top-10 right-5 flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 md:top-5"
             >
               <X className="h-5 w-5" />
             </button>
@@ -105,7 +97,10 @@ export function EnquiryModal({
                 <div className="bg-primary/10 text-primary mb-5 flex h-14 w-14 items-center justify-center rounded-full">
                   <CheckCircle2 className="h-7 w-7" strokeWidth={1.75} />
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-zinc-900">
+                <h3
+                  id="enquiry-modal-title"
+                  className="text-xl font-bold tracking-tight text-zinc-900"
+                >
                   <CmsText>Got it, thank you.</CmsText>
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-zinc-500">
@@ -201,21 +196,19 @@ export function EnquiryModal({
                         !products.some(
                           (product) => product.title === defaultProduct,
                         ) && (
-                          <option value={defaultProduct}>
-                            <CmsText>{defaultProduct}</CmsText>
-                          </option>
+                          <CmsOption value={defaultProduct}>
+                            {defaultProduct}
+                          </CmsOption>
                         )}
                       {products.map((product) => (
-                        <option key={product.title} value={product.title}>
-                          <CmsText>{product.title}</CmsText>
-                        </option>
+                        <CmsOption key={product.title} value={product.title}>
+                          {product.title}
+                        </CmsOption>
                       ))}
-                      <option value="Dealer / JV Partnership">
-                        <CmsText>Dealer / JV Partnership</CmsText>
-                      </option>
-                      <option value="Other">
-                        <CmsText>Other</CmsText>
-                      </option>
+                      <CmsOption value="Dealer / JV Partnership">
+                        Dealer / JV Partnership
+                      </CmsOption>
+                      <CmsOption value="Other">Other</CmsOption>
                     </select>
                   </label>
 
@@ -248,7 +241,7 @@ export function EnquiryModal({
                 </form>
               </>
             )}
-          </motion.div>
+          </DismissibleSheet>
         </div>
       )}
     </AnimatePresence>,

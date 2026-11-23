@@ -84,9 +84,11 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
               : "min-w-5 text-center text-[11px] tracking-wider"
           }
         >
-          <CmsText>
-            {mobile ? current.label : current.code.split("-")[0].toUpperCase()}
-          </CmsText>
+          {mobile ? (
+            <CmsText>{current.label}</CmsText>
+          ) : (
+            current.code.split("-")[0].toUpperCase()
+          )}
         </span>
         <ChevronDown
           aria-hidden="true"

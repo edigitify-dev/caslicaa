@@ -70,6 +70,7 @@ export const blogs = pgTable("blogs", {
     .notNull()
     .default([]),
   contentConclusion: text("content_conclusion").notNull().default(""),
+  revision: integer("revision").notNull().default(1),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -94,6 +95,7 @@ export const jobs = pgTable("jobs", {
     .default([]),
   requirements: json("requirements").$type<string[]>().notNull().default([]),
   isActive: boolean("is_active").default(true),
+  revision: integer("revision").notNull().default(1),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -128,6 +130,7 @@ export const caseStudies = pgTable("case_studies", {
       () => null as unknown as { quote: string; author: string; role?: string },
     ),
   cta: text("cta").notNull().default("Request a Site Assessment"),
+  revision: integer("revision").notNull().default(1),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

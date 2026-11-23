@@ -120,7 +120,7 @@ export default async function ProductsPage() {
                 </div>
                 <div className="pl-6">
                   <dd className="text-4xl font-medium tracking-[-0.04em] text-zinc-900 tabular-nums">
-                    <CmsText>{categories}</CmsText>
+                    {categories}
                   </dd>
                   <dt className="mt-1 text-xs text-zinc-500">
                     <CmsText>Specialist categories</CmsText>

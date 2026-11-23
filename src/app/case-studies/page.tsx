@@ -73,7 +73,7 @@ export default async function CaseStudiesPage() {
                 </div>
                 <div className="px-6 py-4 text-center sm:text-left md:px-8 md:py-5">
                   <div className="text-2xl font-black text-zinc-900 lg:text-3xl">
-                    <CmsText>{industryCount}</CmsText>
+                    {industryCount}
                   </div>
                   <div className="mt-1 text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
                     <CmsText>Sectors Covered</CmsText>
@@ -109,8 +109,12 @@ export default async function CaseStudiesPage() {
                         />
                       </div>
 
-                      <h2 className="text-base font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-primary sm:text-lg">
-                        <CmsText>{study.title.includes(":") ? study.title.split(":")[0].trim() : study.title}</CmsText>
+                      <h2 className="group-hover:text-primary text-base font-semibold tracking-tight text-zinc-900 transition-colors sm:text-lg">
+                        <CmsText>
+                          {study.title.includes(":")
+                            ? study.title.split(":")[0].trim()
+                            : study.title}
+                        </CmsText>
                       </h2>
 
                       {/* Summary */}
@@ -119,11 +123,11 @@ export default async function CaseStudiesPage() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-zinc-900 transition-colors group-hover:text-primary">
+                    <div className="group-hover:text-primary mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-zinc-900 transition-colors">
                       <span>
                         <CmsText>Read Case Study</CmsText>
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                      <ArrowUpRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </Link>
                 </Reveal>

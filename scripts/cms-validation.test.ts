@@ -3,17 +3,26 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import pages from "../src/config/cms/pages.json";
+import { resolveAssetUrl } from "../src/lib/asset-urls";
 import {
   contentKey,
   type WebsitePage,
   whatsappPhoneContentKey,
+  productImageContentKey,
+  productTextContentKey,
 } from "../src/lib/cms-shared";
+import { detailedProducts } from "../src/config/products";
+import {
+  buildWebsitePageDefinitions,
+  withProductFields,
+  withCollectionFields,
+} from "../src/lib/cms-catalog";
 import {
   isSafeContentUrl,
   validatePageValues,
 } from "../src/lib/cms-validation";
 
-test("local catalog images exist in public before deployment", () => {
+test("catalog images exist locally or resolve to a published asset", () => {
   const publicDirectory = path.resolve("public");
   for (const page of pages as WebsitePage[]) {
     const images = [
@@ -24,9 +33,17 @@ test("local catalog images exist in public before deployment", () => {
     ];
     for (const src of new Set(images)) {
       if (!src.startsWith("/") || src.startsWith("//")) continue;
-      const pathname = new URL(src, "https://example.com").pathname;
+      const resolved = resolveAssetUrl(src);
+      if (resolved.startsWith("https://")) continue;
       assert.ok(
-        existsSync(path.join(publicDirectory, decodeURIComponent(pathname))),
+        existsSync(
+          path.join(
+            publicDirectory,
+            decodeURIComponent(
+              new URL(resolved, "https://example.com").pathname,
+            ),
+          ),
+        ),
         `${page.path}: missing image ${src}`,
       );
     }
@@ -48,11 +65,16 @@ test("the page catalog has unique routes and keys tied to its original content",
         [
           contentKey(field.defaultValue, field.kind),
           whatsappPhoneContentKey(),
+          ...detailedProducts.flatMap((product) => [
+            productImageContentKey(product.slug),
+            productTextContentKey(product.slug, "heading"),
+            productTextContentKey(product.slug, "paragraph"),
+          ]),
         ].includes(field.key),
         `${page.id}: ${field.label} must use its content or semantic key`,
       );
       const previous = originals.get(field.key);
-      if (previous)
+      if (previous && field.key === contentKey(field.defaultValue, field.kind))
         assert.equal(
           previous,
           field.defaultValue,
@@ -61,6 +83,107 @@ test("the page catalog has unique routes and keys tied to its original content",
       originals.set(field.key, field.defaultValue);
     }
   }
+});
+
+test("database product changes and new URLs remain editable without rebuilding the manifest", () => {
+  const product = {
+    ...detailedProducts[0],
+    slug: "new-audit-product",
+    title: "New database product",
+    category: "Custom systems",
+    description: "Copy saved from the product editor",
+    mainImage: "https://example.com/new-product.webp",
+  };
+  const definitions = buildWebsitePageDefinitions(pages as WebsitePage[], [
+    product,
+  ]);
+  for (const id of [
+    "home",
+    "about",
+    "products",
+    "shared",
+    "products-new-audit-product",
+  ]) {
+    const page = definitions.find((page) => page.id === id)!;
+    assert.ok(page, `${id} must exist`);
+    for (const [value, kind] of [
+      [product.title, "text"],
+      [product.description, "text"],
+      [product.category, "text"],
+      [product.mainImage, "image"],
+      [`/products/${product.slug}`, "link"],
+    ] as const) {
+      assert.deepEqual(
+        validatePageValues(page, {
+          [contentKey(value, kind)]:
+            kind === "text" ? "Updated" : "/replacement",
+        }),
+        {
+          [contentKey(value, kind)]:
+            kind === "text" ? "Updated" : "/replacement",
+        },
+      );
+    }
+    assert.equal(
+      new Set(page.fields.map((field) => field.key)).size,
+      page.fields.length,
+    );
+  }
+  assert.ok(
+    !definitions.some(
+      (page) => page.path === `/products/${detailedProducts[0].slug}`,
+    ),
+  );
+  assert.deepEqual(
+    withProductFields(
+      (pages as WebsitePage[]).find((page) => page.id === "contact")!,
+      [product],
+    ).fields,
+    pages.find((page) => page.id === "contact")!.fields,
+  );
+});
+
+test("relative component imports and contact destinations are included in the editor", () => {
+  for (const [id, value, kind] of [
+    ["products-desiccant-dehumidifiers", "Real-time Monitoring", "text"],
+    ["products-desiccant-dehumidifiers", "Better air.", "text"],
+    ["applications-condensation-prevention", "Built around you.", "text"],
+    ["contact", "mailto:info@casilica.com", "link"],
+  ] as const) {
+    assert.ok(
+      pages
+        .find((page) => page.id === id)!
+        .fields.some((field) => field.key === contentKey(value, kind)),
+      `${id}: ${value}`,
+    );
+  }
+});
+
+test("current collection records and shortened homepage titles remain editable", () => {
+  const item = {
+    slug: "new-installation",
+    title: "New installation: engineering details",
+    summary: "Fresh database copy",
+    image: "https://example.com/installation.webp",
+  };
+  const page = withCollectionFields(
+    (pages as WebsitePage[]).find((page) => page.id === "home")!,
+    [item],
+    "/case-studies",
+  );
+  for (const [value, kind] of [
+    ["New installation", "text"],
+    [item.title, "text"],
+    [item.summary, "text"],
+    [item.image, "image"],
+    ["/case-studies/new-installation", "link"],
+  ] as const) {
+    assert.ok(
+      page.fields.some((field) => field.key === contentKey(value, kind)),
+      value,
+    );
+  }
+  assert.ok(!page.fields.some((field) => field.defaultValue === item.slug));
 });
 
 test("only known fields and bounded strings can be saved", () => {
@@ -90,8 +213,7 @@ test("statistic numbers, suffixes and card details are available to the editor",
     innovation: ["All", "Up to 35% reduction in reactivation energy input"],
     products: [
       "All products",
-      "Refrigerant Dehumidifiers",
-      "VOC Abatement & Recovery",
+      ...new Set(detailedProducts.map((product) => product.category)),
     ],
     contact: ["Request a Quote", "Technical / Engineering Question"],
     shared: ["©"],

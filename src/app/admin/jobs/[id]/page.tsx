@@ -15,6 +15,7 @@ export default function EditJob() {
   const [uploadingPdf, setUploadingPdf] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
+  const [revision, setRevision] = useState(1);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -34,6 +35,7 @@ export default function EditJob() {
         const res = await fetch(`/api/admin/jobs/${params.id}`);
         if (!res.ok) throw new Error("Failed to load");
         const data = await res.json();
+        setRevision(data.revision);
         setFormData({
           title: data.title || "",
           slug: data.slug || "",
@@ -63,9 +65,10 @@ export default function EditJob() {
       const res = await fetch(`/api/admin/jobs/${params.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, revision }),
       });
-      if (!res.ok) throw new Error("Failed to update");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update");
       router.push("/admin/jobs");
       router.refresh();
     } catch (err) {

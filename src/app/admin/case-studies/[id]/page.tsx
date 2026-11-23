@@ -14,6 +14,7 @@ export default function EditCaseStudy() {
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
+  const [revision, setRevision] = useState(1);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -38,6 +39,7 @@ export default function EditCaseStudy() {
         const res = await fetch(`/api/admin/case-studies/${params.id}`);
         if (!res.ok) throw new Error("Failed to load");
         const data = await res.json();
+        setRevision(data.revision);
         setFormData({
           title: data.title || "",
           slug: data.slug || "",
@@ -54,8 +56,8 @@ export default function EditCaseStudy() {
           solutionDetails: data.solutionDetails || [],
           results: data.results || [],
         });
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load case study");
       } finally {
         setFetching(false);
       }
@@ -72,13 +74,14 @@ export default function EditCaseStudy() {
       const res = await fetch(`/api/admin/case-studies/${params.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, revision }),
       });
-      if (!res.ok) throw new Error("Failed to update");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update");
       router.push("/admin/case-studies");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update case study");
       setLoading(false);
     }
   }

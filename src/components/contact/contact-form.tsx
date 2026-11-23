@@ -1,9 +1,6 @@
 "use client";
 
-
-
-
-import { CmsText } from "@/components/cms/content";
+import { CmsText, CmsOption, useContent } from "@/components/cms/content";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -21,6 +18,7 @@ const inputClass =
   "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 export function ContactForm() {
+  const recipient = useContent(siteConfig.email);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -40,7 +38,7 @@ export function ContactForm() {
       message,
     ].filter(Boolean);
 
-    const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
       `[${topic}] Enquiry from ${name || "website"}`,
     )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
@@ -141,9 +139,9 @@ export function ContactForm() {
           className={`${inputClass} appearance-none`}
         >
           {TOPICS.map((t) => (
-            <option key={t} value={t}>
-              <CmsText>{t}</CmsText>
-            </option>
+            <CmsOption key={t} value={t}>
+              {t}
+            </CmsOption>
           ))}
         </select>
       </div>

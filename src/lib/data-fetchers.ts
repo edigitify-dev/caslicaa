@@ -48,7 +48,7 @@ export async function getBlogs(): Promise<BlogPost[]> {
   if (db) {
     try {
       const rows = await db.select().from(blogs).orderBy(desc(blogs.createdAt));
-      if (rows.length > 0) return rows.map(mapBlog) as BlogPost[];
+      return rows.map(mapBlog) as BlogPost[];
     } catch (err) {
       console.error("DB Fetch blogs failed, falling back to static:", err);
     }
@@ -60,7 +60,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined>
   if (db) {
     try {
       const [blog] = await db.select().from(blogs).where(eq(blogs.slug, slug)).limit(1);
-      if (blog) return mapBlog(blog) as BlogPost;
+      return blog ? (mapBlog(blog) as BlogPost) : undefined;
     } catch (err) {
       console.error("DB Fetch blog by slug failed, falling back to static:", err);
     }
@@ -110,7 +110,7 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
   if (db) {
     try {
       const rows = await db.select().from(caseStudies).orderBy(desc(caseStudies.createdAt));
-      if (rows.length > 0) return rows.map(mapCaseStudy) as CaseStudy[];
+      return rows.map(mapCaseStudy) as CaseStudy[];
     } catch (err) {
       console.error("DB Fetch case studies failed, falling back to static:", err);
     }
@@ -122,7 +122,7 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | unde
   if (db) {
     try {
       const [cs] = await db.select().from(caseStudies).where(eq(caseStudies.slug, slug)).limit(1);
-      if (cs) return mapCaseStudy(cs) as CaseStudy;
+      return cs ? (mapCaseStudy(cs) as CaseStudy) : undefined;
     } catch (err) {
       console.error("DB Fetch case study by slug failed, falling back to static:", err);
     }

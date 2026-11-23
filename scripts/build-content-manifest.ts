@@ -15,6 +15,8 @@ import {
 import { detailedProducts, getRelatedProducts } from "../src/config/products";
 import { siteConfig } from "../src/config/site";
 import { industries } from "../src/config/industries";
+import { galleryCategories } from "../src/config/gallery";
+import { withProductFields } from "../src/lib/cms-catalog";
 import {
   applications,
   getAllSubApplicationSlugs,
@@ -65,6 +67,9 @@ const files = new Map<
 >();
 const identifierCounts = new Map<string, Map<string, number>>();
 const generatedRoutes: Record<string, string[]> = {
+  "#": ["overview", "specifications", "applications", "related-equipment"],
+  "tel:": [siteConfig.phone.replace(/[^\d+]/g, "")],
+  "mailto:": [siteConfig.email],
   "/products/": detailedProducts.map((item) => item.slug),
   "/applications/": [
     ...applications.map((item) => item.slug),
@@ -275,6 +280,21 @@ function scan(
       renderedValues(node.initializer.expression, "Statistic value");
     if (
       ts.isJsxAttribute(node) &&
+      ["src", "alt", "href"].includes(node.name.getText(source)) &&
+      node.initializer &&
+      ts.isJsxExpression(node.initializer) &&
+      node.initializer.expression &&
+      !ts.isTemplateExpression(node.initializer.expression)
+    ) {
+      const prop = node.name.getText(source);
+      renderedValues(
+        node.initializer.expression,
+        prop,
+        prop === "src" ? "image" : prop === "href" ? "link" : "text",
+      );
+    }
+    if (
+      ts.isJsxAttribute(node) &&
       node.name.getText(source) === "href" &&
       node.initializer &&
       ts.isJsxExpression(node.initializer) &&
@@ -460,7 +480,7 @@ function load(filename: string) {
     )
       continue;
     const name = statement.moduleSpecifier.text;
-    if (!name.startsWith("@/")) continue;
+    if (!name.startsWith("@/") && !name.startsWith(".")) continue;
     const identifiers: string[] = [];
     if (statement.importClause?.name)
       identifiers.push(statement.importClause.name.text);
@@ -476,7 +496,9 @@ function load(filename: string) {
       )
     )
       continue;
-    const base = path.join(root, "src", name.slice(2));
+    const base = name.startsWith("@/")
+      ? path.join(root, "src", name.slice(2))
+      : path.resolve(path.dirname(filename), name);
     const dep = [base + ".tsx", base + ".ts"].find((file) =>
       fs.existsSync(file),
     );
@@ -574,7 +596,6 @@ const sharedFiles = [
   "src/components/layout/dealer-modal.tsx",
 ];
 sharedFiles.forEach((file) => load(path.join(root, file)));
-const footerPhoneKey = contentKey(siteConfig.phone);
 const definitions = [
   [
     "home",
@@ -709,9 +730,37 @@ const pages: WebsitePage[] = definitions.map(
           "/config/jobs.ts",
           "/config/case-studies.ts",
         ]).filter((field) => id !== "gallery" || field.group !== "Gallery"),
-        ...siteFieldsUsedBy(filename).filter(
-          (field) => field.key !== footerPhoneKey,
-        ),
+        ...siteFieldsUsedBy(filename),
+        ...(id === "gallery"
+          ? galleryCategories.map((category) => ({
+              key: contentKey(category.label),
+              label: `${category.label} filter`,
+              group: "Gallery filters",
+              kind: "text" as const,
+              defaultValue: category.label,
+            }))
+          : []),
+        ...(id === "contact"
+          ? [
+              {
+                key: contentKey(`mailto:${siteConfig.email}`, "link"),
+                label: "Email destination",
+                group: "Contact",
+                kind: "link" as const,
+                defaultValue: `mailto:${siteConfig.email}`,
+              },
+              {
+                key: contentKey(
+                  `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`,
+                  "link",
+                ),
+                label: "Phone destination",
+                group: "Contact",
+                kind: "link" as const,
+                defaultValue: `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`,
+              },
+            ]
+          : []),
       ],
       collection: collections[id],
     };
@@ -825,6 +874,7 @@ pages.push({
     }),
 });
 for (const page of pages) {
+  page.fields = withProductFields(page, detailedProducts).fields;
   page.fields = [
     ...new Map(page.fields.map((field) => [field.key, field])).values(),
   ];

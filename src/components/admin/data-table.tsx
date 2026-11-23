@@ -16,7 +16,7 @@ interface DataTableProps<T> {
   idKey?: keyof T;
 }
 
-export function DataTable<T extends Record<string, any>>({
+export function DataTable<T extends Record<string, unknown>>({
   data,
   columns,
   onDelete,
@@ -50,7 +50,9 @@ export function DataTable<T extends Record<string, any>>({
               <tr key={i} className="transition-colors hover:bg-zinc-50/80">
                 {columns.map((col) => (
                   <td key={col.key} className="whitespace-nowrap px-6 py-4">
-                    {col.render ? col.render(item) : item[col.key]}
+                    {col.render
+                      ? col.render(item)
+                      : (item[col.key] as React.ReactNode)}
                   </td>
                 ))}
                 <td className="px-6 py-4 text-right font-medium">

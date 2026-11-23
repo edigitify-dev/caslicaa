@@ -1,33 +1,26 @@
 "use client";
 
-
-
-
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
 import React from "react";
 import { ContentImage as Image } from "@/components/ui/content-image";
 import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { caseStudies } from "@/config/case-studies";
+import { caseStudyCardTitle } from "@/lib/case-studies-shared";
 
-function getCleanTitle(title: string): string {
-  if (title.includes(":")) {
-    return title.split(":")[0].trim();
-  }
-  return (
-    title
-      .replace(
-        /\s*(?:Moisture Control Solutions|Humidity Control & Bonding Optimization|Dehumidification & Frost Elimination|Humidity & Moisture Preservation|Environmental Control & Packaging Seal Preservation|Corrosion Control|RH Control|Drying & Caking Prevention|Environmental Control|Dehumidification)\s*$/i,
-        "",
-      )
-      .trim() || title
-  );
-}
+type FeaturedCaseStudy = {
+  slug: string;
+  title: string;
+  image: string;
+  summary: string;
+};
 
-export function CaseStudiesSection() {
+export function CaseStudiesSection({
+  caseStudies,
+}: {
+  caseStudies: FeaturedCaseStudy[];
+}) {
   const featured = caseStudies.slice(0, 3);
-
   return (
     <section
       id="case-studies"
@@ -52,7 +45,7 @@ export function CaseStudiesSection() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((study, index) => {
-            const cleanTitle = getCleanTitle(study.title);
+            const cleanTitle = caseStudyCardTitle(study.title);
             return (
               <Reveal key={study.slug} delay={index * 0.08}>
                 <Link
@@ -71,7 +64,7 @@ export function CaseStudiesSection() {
                       />
                     </div>
 
-                    <h3 className="text-base font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-primary sm:text-lg">
+                    <h3 className="group-hover:text-primary text-base font-semibold tracking-tight text-zinc-900 transition-colors sm:text-lg">
                       <CmsText>{cleanTitle}</CmsText>
                     </h3>
                     <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-500 sm:text-sm">
@@ -79,11 +72,11 @@ export function CaseStudiesSection() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-zinc-900 transition-colors group-hover:text-primary">
+                  <div className="group-hover:text-primary mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-zinc-900 transition-colors">
                     <span>
                       <CmsText>Read Case Study</CmsText>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                    <ArrowUpRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </Link>
               </Reveal>

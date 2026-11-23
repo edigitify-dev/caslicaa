@@ -11,6 +11,7 @@
     "assets:sync": "node scripts/sync-r2-assets.mjs",
     "cms:manifest": "node --import tsx scripts/build-content-manifest.ts",
     "cms:migrate": "node scripts/migrate-website-pages.mjs",
+    "cms:revisions:migrate": "node scripts/migrate-content-revisions.mjs",
     "gallery:migrate": "node scripts/migrate-gallery.mjs",
     "clients:migrate": "node scripts/migrate-clients.mjs",
     "gallery:test": "node --import tsx --test scripts/gallery-validation.test.ts",

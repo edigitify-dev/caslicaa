@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+import { ImageConfigContext } from "next/dist/shared/lib/image-config-context.shared-runtime";
+import { imageConfigDefault } from "next/dist/shared/lib/image-config";
+import r2Assets from "../src/config/r2-assets.json";
 import {
   CmsImage,
   CmsLink,
   CmsText,
+  CmsOption,
   SharedContentScope,
   WebsiteContentProvider,
 } from "../src/components/cms/content";
@@ -83,4 +87,84 @@ test("page edits stay independent and shared navigation uses shared content", ()
     </PathnameContext.Provider>,
   );
   assert.equal(markup, "About headingShared heading");
+});
+
+test("published dropdown labels preserve valid option markup and form values", () => {
+  const markup = renderToStaticMarkup(
+    <PathnameContext.Provider value="/contact">
+      <WebsiteContentProvider
+        pages={{
+          "/contact": { [contentKey("Request a Quote")]: "Discuss a project" },
+        }}
+      >
+        <select>
+          <CmsOption value="quote">Request a Quote</CmsOption>
+        </select>
+      </WebsiteContentProvider>
+    </PathnameContext.Provider>,
+  );
+  assert.equal(
+    markup,
+    '<select><option value="quote">Discuss a project</option></select>',
+  );
+});
+
+test("renamed images resolve for Vercel without changing CMS lookup keys", () => {
+  const original = "/new/ChatGPT Image Sep 5, 2026 at 04_32_49 PM.png";
+  const expected =
+    (r2Assets.assets as Record<string, string>)["/new/factory-team.webp"] ??
+    "/new/factory-team.webp";
+  const imageConfig = {
+    ...imageConfigDefault,
+    remotePatterns: expected.startsWith("https:")
+      ? [{ protocol: "https" as const, hostname: new URL(expected).hostname }]
+      : [],
+  };
+  for (const source of [
+    original,
+    encodeURI(original),
+    original.split("/").map(encodeURIComponent).join("/"),
+  ]) {
+    const markup = renderToStaticMarkup(
+      <ImageConfigContext.Provider value={imageConfig}>
+        <CmsImage src={source} alt="Factory" width={20} height={20} />
+      </ImageConfigContext.Provider>,
+    );
+    const imageSrc = markup.match(/\bsrc="([^"]+)"/)?.[1];
+    assert.ok(imageSrc);
+    const url = new URL(
+      imageSrc.replaceAll("&amp;", "&"),
+      "https://example.com",
+    );
+    assert.equal(url.pathname, "/_next/image");
+    assert.equal(url.searchParams.get("url"), expected);
+  }
+
+  const markup = renderToStaticMarkup(
+    <PathnameContext.Provider value="/about">
+      <WebsiteContentProvider
+        pages={{
+          "/about": {
+            [contentKey(original, "image")]: "/new/published.webp",
+          },
+        }}
+      >
+        <CmsImage src={original} alt="Factory" width={20} height={20} />
+      </WebsiteContentProvider>
+    </PathnameContext.Provider>,
+  );
+  assert.ok(markup.includes('src="/new/published.webp"'));
+
+  const remote = "https://example.com/factory,team.png";
+  assert.ok(
+    renderToStaticMarkup(
+      <CmsImage
+        src={remote}
+        alt="Factory"
+        width={20}
+        height={20}
+        unoptimized
+      />,
+    ).includes(`src="${remote}"`),
+  );
 });

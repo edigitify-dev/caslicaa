@@ -172,15 +172,6 @@ export function ClientSection({
                   <CmsText>Enterprises served</CmsText>
                 </div>
               </div>
-              <div className="h-14 w-px bg-zinc-200" />
-              <div>
-                <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
-                  <CmsText>250+</CmsText>
-                </div>
-                <div className="text-sm text-zinc-500">
-                  <CmsText>Technology experts</CmsText>
-                </div>
-              </div>
             </div>
           </Reveal>
         </div>

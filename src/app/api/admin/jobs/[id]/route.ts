@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { jobs } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
@@ -16,7 +16,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
   try {
     const [job] = await db.select().from(jobs).where(eq(jobs.id, Number(id))).limit(1);
     if (!job) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    return NextResponse.json(job);
+    return NextResponse.json(job, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (err) {
     console.error("[JOBS GET ID]", err);
     return NextResponse.json({ error: "Failed to fetch job" }, { status: 500 });
@@ -31,15 +33,35 @@ export async function PUT(req: NextRequest, { params }: Params) {
   const { id } = await params;
   try {
     const body = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body))
+      return NextResponse.json({ error: "Invalid job update." }, { status: 400 });
+    const revision = body.revision;
+    if (!Number.isSafeInteger(revision) || revision < 1)
+      return NextResponse.json(
+        { error: "Reload this job before saving so you have its latest version." },
+        { status: 400 },
+      );
+    delete body.revision;
     if ("descriptionPdfUrl" in body) {
       body.descriptionPdfUrl = body.descriptionPdfUrl || null;
     }
     const [updated] = await db
       .update(jobs)
-      .set({ ...body, updatedAt: new Date() })
-      .where(eq(jobs.id, Number(id)))
+      .set({ ...body, revision: sql`${jobs.revision} + 1`, updatedAt: new Date() })
+      .where(and(eq(jobs.id, Number(id)), eq(jobs.revision, revision)))
       .returning();
-    if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    if (!updated) {
+      const [current] = await db
+        .select({ id: jobs.id })
+        .from(jobs)
+        .where(eq(jobs.id, Number(id)))
+        .limit(1);
+      if (!current) return NextResponse.json({ error: "Not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "This job changed in another editor. Copy your changes, reload the latest version, then apply them again." },
+        { status: 409 },
+      );
+    }
 
     revalidatePath("/careers");
     revalidatePath("/careers/[slug]", "page");
@@ -50,14 +72,35 @@ export async function PUT(req: NextRequest, { params }: Params) {
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: Params) {
+export async function DELETE(req: NextRequest, { params }: Params) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database not configured" }, { status: 503 });
 
   const { id } = await params;
+  const revision = Number(req.nextUrl.searchParams.get("revision"));
+  if (!Number.isSafeInteger(revision) || revision < 1)
+    return NextResponse.json(
+      { error: "Reload this job before deleting so you have its latest version." },
+      { status: 400 },
+    );
   try {
-    await db.delete(jobs).where(eq(jobs.id, Number(id)));
+    const [deleted] = await db
+      .delete(jobs)
+      .where(and(eq(jobs.id, Number(id)), eq(jobs.revision, revision)))
+      .returning({ id: jobs.id });
+    if (!deleted) {
+      const [current] = await db
+        .select({ id: jobs.id })
+        .from(jobs)
+        .where(eq(jobs.id, Number(id)))
+        .limit(1);
+      if (!current) return NextResponse.json({ error: "Not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "This job changed in another editor. Reload the list before deleting it." },
+        { status: 409 },
+      );
+    }
     revalidatePath("/careers");
     revalidatePath("/careers/[slug]", "page");
     return NextResponse.json({ success: true });

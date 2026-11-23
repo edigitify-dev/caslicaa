@@ -14,6 +14,7 @@ export default function EditBlog() {
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
+  const [revision, setRevision] = useState(1);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -34,6 +35,7 @@ export default function EditBlog() {
         const res = await fetch(`/api/admin/blogs/${params.id}`);
         if (!res.ok) throw new Error("Failed to load");
         const data = await res.json();
+        setRevision(data.revision);
         setFormData({
           title: data.title || "",
           slug: data.slug || "",
@@ -46,8 +48,8 @@ export default function EditBlog() {
           keyTakeaways: data.keyTakeaways || [],
           contentIntro: data.contentIntro || "",
         });
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load blog");
       } finally {
         setFetching(false);
       }
@@ -64,13 +66,14 @@ export default function EditBlog() {
       const res = await fetch(`/api/admin/blogs/${params.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, revision }),
       });
-      if (!res.ok) throw new Error("Failed to update");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update");
       router.push("/admin/blogs");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update blog");
       setLoading(false);
     }
   }

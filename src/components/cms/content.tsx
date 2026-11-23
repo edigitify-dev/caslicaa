@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
   useRef,
+  useId,
   useLayoutEffect,
   type ReactNode,
   type ComponentProps,
@@ -29,6 +30,7 @@ const VisualContext = createContext({
   shared: false,
   selectedKey: "",
   editingKey: "",
+  editingId: "",
   finishEditing: () => {},
 });
 
@@ -41,6 +43,7 @@ export function WebsiteContentProvider({
 }) {
   const pathname = usePathname();
   const [editingKey, setEditingKey] = useState("");
+  const [editingId, setEditingId] = useState("");
   const [preview, setPreview] = useState<{
     path: string;
     values: ContentValues;
@@ -124,10 +127,7 @@ export function WebsiteContentProvider({
     if (!preview?.visual) return;
     function select(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
-      const elements = document.elementsFromPoint(
-        event.clientX,
-        event.clientY,
-      );
+      const elements = document.elementsFromPoint(event.clientX, event.clientY);
       const element =
         event.target.closest<HTMLElement>(
           '[data-cms-kind="text"][data-cms-key]',
@@ -137,8 +137,7 @@ export function WebsiteContentProvider({
         ) as HTMLElement | undefined) ??
         event.target.closest<HTMLElement>("img[data-cms-key]") ??
         (elements.find((item) => item.matches("img[data-cms-key]")) as
-          | HTMLElement
-          | undefined) ??
+          HTMLElement | undefined) ??
         event.target.closest<HTMLElement>("[data-cms-key]");
       if (element) {
         if (!element.isContentEditable) event.preventDefault();
@@ -148,9 +147,10 @@ export function WebsiteContentProvider({
           preview?.editable &&
           element.dataset.cmsKind === "text" &&
           Object.hasOwn(preview.values, key)
-        )
+        ) {
+          setEditingId(element.dataset.cmsInstance ?? "");
           setEditingKey(key);
-        else setEditingKey("");
+        } else setEditingKey("");
         window.parent.postMessage(
           {
             type: "casilica:select",
@@ -203,7 +203,7 @@ export function WebsiteContentProvider({
   const values = {
     ...pages[template],
     ...pages[pathname],
-    ...(preview?.path === pathname ? preview.values : {}),
+    ...(preview?.path === pathname && !preview.shared ? preview.values : {}),
   };
   const shared = {
     ...pages["*"],
@@ -214,10 +214,11 @@ export function WebsiteContentProvider({
       <ContentContext.Provider value={values}>
         <VisualContext.Provider
           value={{
-            enabled: preview?.visual === true,
-            shared: preview?.shared === true,
+            enabled: preview?.visual === true && !preview.shared,
+            shared: preview?.visual === true && preview.shared,
             selectedKey: preview?.selectedKey ?? "",
             editingKey,
+            editingId,
             finishEditing: () => setEditingKey(""),
           }}
         >
@@ -236,9 +237,7 @@ export function SharedContentScope({ children }: { children: ReactNode }) {
   const visual = useContext(VisualContext);
   return (
     <ContentContext.Provider value={shared}>
-      <VisualContext.Provider
-        value={{ ...visual, enabled: visual.enabled && visual.shared }}
-      >
+      <VisualContext.Provider value={{ ...visual, enabled: visual.shared }}>
         {children}
       </VisualContext.Provider>
     </ContentContext.Provider>
@@ -288,10 +287,12 @@ function InlineEditableText({
 }) {
   const visual = useContext(VisualContext);
   const [initialText] = useState(text);
+  const instance = useId();
   const element = useRef<HTMLSpanElement>(null);
   const original = useRef(text);
   const composing = useRef(false);
-  const editing = visual.editingKey === fieldKey;
+  const editing =
+    visual.editingKey === fieldKey && visual.editingId === instance;
   function notify(value: string) {
     window.parent.postMessage(
       {
@@ -330,6 +331,7 @@ function InlineEditableText({
     <span
       ref={element}
       data-cms-key={fieldKey}
+      data-cms-instance={instance}
       data-cms-kind="text"
       data-cms-selected={visual.selectedKey === fieldKey ? "true" : undefined}
       contentEditable={editing ? "plaintext-only" : false}
@@ -428,6 +430,15 @@ export function CmsImage({
       }
     />
   );
+}
+
+// Native options must contain text, even inside the visual editor iframe.
+export function CmsOption({
+  children,
+  ...props
+}: Omit<ComponentProps<"option">, "children"> & { children: string }) {
+  const label = useContent(children);
+  return <option {...props}>{label}</option>;
 }
 
 export function CmsLink(props: ComponentProps<typeof Link>) {

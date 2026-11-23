@@ -6,49 +6,47 @@ import manifest from "@/config/cms/pages.json";
 import type { ContentValues, PageRecord, WebsitePage } from "@/lib/cms-shared";
 import { eq } from "drizzle-orm";
 import { getPublicProducts } from "@/lib/products";
+import { cache } from "react";
 import {
-  productImageContentKey,
-  productTextContentKey,
-} from "@/lib/cms-shared";
+  buildWebsitePageDefinitions,
+  withCollectionFields,
+} from "@/lib/cms-catalog";
+import { getBlogs, getCaseStudies, getJobs } from "@/lib/data-fetchers";
+import { getPublicGallery } from "@/lib/gallery";
 
 export const websitePageDefinitions = manifest as WebsitePage[];
 export const findWebsitePage = (id: string) =>
   websitePageDefinitions.find((page) => page.id === id);
 
-export async function getWebsitePageDefinition(id: string) {
-  const page = findWebsitePage(id);
-  if (!page || page.id !== "home") return page;
+export const getWebsitePageDefinitions = cache(async () => {
+  const [products, blogs, caseStudies, jobs, gallery] = await Promise.all([
+    getPublicProducts(),
+    getBlogs(),
+    getCaseStudies(),
+    getJobs(),
+    getPublicGallery(),
+  ]);
+  return buildWebsitePageDefinitions(websitePageDefinitions, products).map(
+    (page) => {
+      if (page.id === "home")
+        return withCollectionFields(
+          page,
+          caseStudies.slice(0, 3),
+          "/case-studies",
+        );
+      if (page.id === "case-studies")
+        return withCollectionFields(page, caseStudies, "/case-studies");
+      if (page.id === "blog") return withCollectionFields(page, blogs, "/blog");
+      if (page.id === "careers")
+        return withCollectionFields(page, jobs, "/careers");
+      if (page.id === "gallery") return withCollectionFields(page, gallery);
+      return page;
+    },
+  );
+});
 
-  const products = await getPublicProducts();
-  return {
-    ...page,
-    fields: [
-      ...page.fields,
-      ...products.map((product) => ({
-        key: productImageContentKey(product.slug),
-        label: `${product.title} image`,
-        group: "Products",
-        kind: "image" as const,
-        defaultValue: product.mainImage,
-      })),
-      ...products.flatMap((product) => [
-        {
-          key: productTextContentKey(product.slug, "heading"),
-          label: `${product.title} card heading`,
-          group: "Products",
-          kind: "text" as const,
-          defaultValue: product.title,
-        },
-        {
-          key: productTextContentKey(product.slug, "paragraph"),
-          label: `${product.title} card paragraph`,
-          group: "Products",
-          kind: "text" as const,
-          defaultValue: product.description,
-        },
-      ]),
-    ],
-  };
+export async function getWebsitePageDefinition(id: string) {
+  return (await getWebsitePageDefinitions()).find((page) => page.id === id);
 }
 
 export const emptyPageRecord: PageRecord = {
@@ -90,7 +88,12 @@ export async function getPublishedWebsiteContent(): Promise<
   return Object.fromEntries(
     records.flatMap((record) => {
       const page = findWebsitePage(record.id);
-      return page ? [[page.path, record.published]] : [];
+      const path =
+        page?.path ??
+        (/^products-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id)
+          ? `/products/${record.id.slice("products-".length)}`
+          : null);
+      return path ? [[path, record.published]] : [];
     }),
   );
 }

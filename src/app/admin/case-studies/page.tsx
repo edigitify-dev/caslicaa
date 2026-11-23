@@ -7,36 +7,48 @@ import { DataTable } from "@/components/admin/data-table";
 import Image from "next/image";
 import { resolveAssetUrl } from "@/lib/asset-urls";
 
+type CaseStudyRow = {
+  [key: string]: unknown;
+  id: number;
+  revision: number;
+  image: string;
+  title: string;
+  client: string;
+  category: string;
+};
+
 export default function CaseStudiesAdmin() {
-  const [caseStudies, setCaseStudies] = useState<any[]>([]);
+  const [caseStudies, setCaseStudies] = useState<CaseStudyRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetchCaseStudies();
+    async function fetchCaseStudies() {
+      try {
+        const res = await fetch("/api/admin/case-studies");
+        if (!res.ok) throw new Error("Failed to fetch");
+        setCaseStudies((await res.json()) as CaseStudyRow[]);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to fetch case studies");
+      } finally {
+        setLoading(false);
+      }
+    }
+    void fetchCaseStudies();
   }, []);
 
-  async function fetchCaseStudies() {
-    try {
-      const res = await fetch("/api/admin/case-studies");
-      if (!res.ok) throw new Error("Failed to fetch");
-      const data = await res.json();
-      setCaseStudies(data);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleDelete(cs: any) {
+  async function handleDelete(cs: CaseStudyRow) {
     if (!confirm(`Delete case study "${cs.title}"?`)) return;
     try {
-      const res = await fetch(`/api/admin/case-studies/${cs.id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Delete failed");
-      setCaseStudies(caseStudies.filter((c) => c.id !== cs.id));
-    } catch (err: any) {
-      alert(err.message);
+      const res = await fetch(
+        `/api/admin/case-studies/${cs.id}?revision=${cs.revision}`,
+        { method: "DELETE" },
+      );
+      const result = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(result.error || "Delete failed");
+      setCaseStudies((current) => current.filter((c) => c.id !== cs.id));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Delete failed");
     }
   }
 
@@ -44,7 +56,7 @@ export default function CaseStudiesAdmin() {
     {
       key: "image",
       header: "Image",
-      render: (cs: any) => (
+      render: (cs: CaseStudyRow) => (
         <div className="relative h-10 w-16 overflow-hidden rounded bg-zinc-100">
           {cs.image && (
             <Image
@@ -59,7 +71,7 @@ export default function CaseStudiesAdmin() {
         </div>
       ),
     },
-    { key: "title", header: "Title", render: (cs: any) => <span className="font-medium text-zinc-900">{cs.title}</span> },
+    { key: "title", header: "Title", render: (cs: CaseStudyRow) => <span className="font-medium text-zinc-900">{cs.title}</span> },
     { key: "client", header: "Client" },
     { key: "category", header: "Category" },
   ];
