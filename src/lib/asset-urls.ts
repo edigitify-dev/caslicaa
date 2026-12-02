@@ -1,6 +1,19 @@
 import imageAliases from "@/config/image-aliases.json";
 import r2Assets from "@/config/r2-assets.json";
 
+const assetOrigins = new Set(
+  Object.values(r2Assets.assets).map((url) => new URL(url).origin),
+);
+
+/** R2 site assets are already compressed WebP files; serve them directly. */
+export function isR2AssetUrl(source: string): boolean {
+  try {
+    return assetOrigins.has(new URL(source).origin);
+  } catch {
+    return false;
+  }
+}
+
 /** Resolve public image paths after CMS lookup, keeping content keys stable. */
 export function resolveAssetUrl(source: string): string {
   if (!source.startsWith("/") || source.startsWith("//")) return source;

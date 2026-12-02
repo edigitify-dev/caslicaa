@@ -9,8 +9,8 @@ const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
   },
 ];
 
-// Admin uploads already arrive optimized. Static site images stored in R2 still
-// use Next's responsive optimizer, with R2 supplying the source files.
+// R2 images are served directly by CmsImage because they are already optimized.
+// Keep these origins allowed for other callers of next/image.
 if (process.env.R2_PUBLIC_URL) {
   try {
     const { protocol, hostname } = new URL(process.env.R2_PUBLIC_URL);

@@ -21,7 +21,7 @@ import {
   type ContentKind,
 } from "@/lib/cms-shared";
 import { siteConfig } from "@/config/site";
-import { resolveAssetUrl } from "@/lib/asset-urls";
+import { isR2AssetUrl, resolveAssetUrl } from "@/lib/asset-urls";
 
 const ContentContext = createContext<ContentValues>({});
 const SharedContentContext = createContext<ContentValues>({});
@@ -407,7 +407,11 @@ export function CmsImage({
   const resolvedSrc =
     typeof contentSrc === "string" ? resolveAssetUrl(contentSrc) : contentSrc;
   const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
-  const unoptimized = changed || props.unoptimized || failedSrc === resolvedSrc;
+  const unoptimized =
+    changed ||
+    props.unoptimized ||
+    (typeof resolvedSrc === "string" && isR2AssetUrl(resolvedSrc)) ||
+    failedSrc === resolvedSrc;
   const visual = useContext(VisualContext);
   const editable = visual.enabled && cmsKey !== false;
   const key = cmsKey || contentKey(original, "image");

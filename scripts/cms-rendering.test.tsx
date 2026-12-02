@@ -183,12 +183,8 @@ test("renamed images resolve for Vercel without changing CMS lookup keys", () =>
     );
     const imageSrc = markup.match(/\bsrc="([^"]+)"/)?.[1];
     assert.ok(imageSrc);
-    const url = new URL(
-      imageSrc.replaceAll("&amp;", "&"),
-      "https://example.com",
-    );
-    assert.equal(url.pathname, "/_next/image");
-    assert.equal(url.searchParams.get("url"), expected);
+    assert.equal(imageSrc, expected);
+    assert.ok(!markup.includes("/_next/image"));
   }
 
   const markup = renderToStaticMarkup(
@@ -218,4 +214,30 @@ test("renamed images resolve for Vercel without changing CMS lookup keys", () =>
       />,
     ).includes(`src="${remote}"`),
   );
+});
+
+test("R2 product images bypass the optimizer after local path resolution", () => {
+  const original = "/products/4 (1).webp";
+  const remote = (r2Assets.assets as Record<string, string>)[original];
+  assert.ok(remote);
+  for (const src of [original, remote]) {
+    const markup = renderToStaticMarkup(
+      <CmsImage src={src} alt="Product" width={640} height={480} />,
+    );
+    assert.ok(markup.includes(`src="${remote}"`));
+    assert.ok(!markup.includes("/_next/image"));
+  }
+});
+
+test("local images still receive responsive optimization", () => {
+  const markup = renderToStaticMarkup(
+    <CmsImage
+      src="/local-test-image.webp"
+      alt="Local"
+      width={640}
+      height={480}
+    />,
+  );
+  assert.ok(markup.includes("/_next/image"));
+  assert.ok(markup.includes("srcSet="));
 });

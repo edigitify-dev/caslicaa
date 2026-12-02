@@ -1,0 +1,9 @@
+.surface {
+  background: #fff;
+  color: #18181b;
+  color-scheme: light;
+}
+
+.surface::backdrop {
+  background: #fff;
+}

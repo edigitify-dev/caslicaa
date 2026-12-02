@@ -12,10 +12,7 @@ import {
 
 import { ContentImage as Image } from "@/components/ui/content-image";
 import { EnquiryModal } from "@/components/products/enquiry-modal";
-import {
-  isProductCutout,
-  ProductGallery,
-} from "@/components/products/product-gallery";
+import { ProductGallery } from "@/components/products/product-gallery";
 import {
   MonitoringBanner,
   MonitoringFeatures,
@@ -401,15 +398,14 @@ export function ProductDetailView({
                 href={`/products/${related.slug}`}
                 className={`group flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-zinc-900/5 transition-shadow duration-300 hover:shadow-xl hover:shadow-zinc-900/10 ${focus}`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#eef1ea]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-white">
                   <Image
                     src={related.mainImage}
                     alt={related.title}
                     fill
                     sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 30vw"
-                    className={`${isProductCutout(related.mainImage) ? "object-contain p-8" : "object-cover"} transition-transform duration-700 motion-safe:group-hover:scale-[1.04]`}
+                    className="object-contain p-6 transition-transform duration-700 motion-safe:group-hover:scale-[1.04] sm:p-8"
                   />
-
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="group-hover:text-primary text-xl leading-snug font-medium tracking-tight transition-colors">
