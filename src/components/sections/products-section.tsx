@@ -128,10 +128,10 @@ function ProductCard({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-150px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative flex cursor-pointer flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2"
+      className="group hover:shadow-3xl hover:shadow-primary/20 hover:border-primary/20 relative isolate flex cursor-pointer flex-col overflow-hidden rounded-[2.5rem] border shadow-2xl transition-all duration-500 hover:-translate-y-2"
       style={{
         background:
-          "linear-gradient(160deg, #ffffff 55%, var(--crystal-50) 100%)",
+          "linear-gradient(180deg, #ffffff 0%, #ffffff 28%, var(--crystal-50) 75%, var(--crystal-50) 100%)",
         borderColor: "var(--crystal-200)",
       }}
     >
@@ -173,9 +173,9 @@ function ProductCard({
       </div>
 
       {/* Image Bottom */}
-      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-t border-zinc-100 bg-white p-6 lg:h-64">
+      <div className="relative flex h-72 w-full items-center justify-center overflow-hidden p-2 lg:h-96">
         {product.image && (
-          <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
+          <div className="relative z-10 h-full w-full mix-blend-multiply transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
             <Image
               src={product.image}
               cmsKey={false}
