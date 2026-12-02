@@ -12,6 +12,8 @@ import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { getPublicClientLogos } from "@/lib/clients";
 import { getCaseStudies } from "@/lib/data-fetchers";
+import { getPublicProducts } from "@/lib/products";
+import { toCatalogProducts } from "@/lib/products-shared";
 // import { Marquee } from "@/components/ui/marquee";
 
 const marqueeItems = [
@@ -27,9 +29,10 @@ const marqueeItems = [
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [clients, savedCaseStudies] = await Promise.all([
+  const [clients, savedCaseStudies, products] = await Promise.all([
     getPublicClientLogos(),
     getCaseStudies(),
+    getPublicProducts(),
   ]);
   const featuredCaseStudies = savedCaseStudies.slice(0, 3).map((study) => ({
     slug: study.slug,
@@ -46,7 +49,7 @@ export default async function Home() {
       <LegacySection />
       {/* <WhyUsSection /> */}
       {/* <Marquee items={marqueeItems} /> */}
-      <ProductsSection />
+      <ProductsSection products={toCatalogProducts(products)} />
       {/* <FacilitySection /> */}
       <CaseStudiesSection caseStudies={featuredCaseStudies} />
       {/* <TestimonialsSection /> */}

@@ -3,7 +3,6 @@ import { caseStudyCardTitle } from "@/lib/case-studies-shared";
 import {
   contentKey,
   normalizeContent,
-  productImageContentKey,
   productTextContentKey,
   type ContentKind,
   type WebsitePage,
@@ -17,7 +16,20 @@ export function withProductFields(
   const detail = page.path.startsWith("/products/");
   if (!detail && !["home", "about", "products", "shared"].includes(page.id))
     return page;
-  const fields = new Map(page.fields.map((field) => [field.key, field]));
+  // Homepage product images are managed by the product editor. Drop legacy
+  // image fields so the visual editor cannot publish conflicting overrides.
+  const fields = new Map(
+    page.fields
+      .filter(
+        (field) =>
+          !(
+            page.id === "home" &&
+            field.group === "Products" &&
+            field.kind === "image"
+          ),
+      )
+      .map((field) => [field.key, field]),
+  );
   function add(
     value: string,
     label: string,
@@ -56,15 +68,10 @@ export function withProductFields(
     add(product.description, `${product.title} description`);
     add(product.subtitle, `${product.title} subtitle`);
     add(product.category, `${product.title} category`);
-    add(product.mainImage, `${product.title} image`, "image");
+    if (page.id !== "home")
+      add(product.mainImage, `${product.title} image`, "image");
     add(`/products/${product.slug}`, `${product.title} link`, "link");
     if (page.id === "home") {
-      add(
-        product.mainImage,
-        `${product.title} card image`,
-        "image",
-        productImageContentKey(product.slug),
-      );
       add(
         product.title,
         `${product.title} card heading`,

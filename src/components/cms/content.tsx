@@ -396,9 +396,11 @@ function InlineEditableText({
 export function CmsImage({
   cmsKey,
   ...props
-}: ImageProps & { cmsKey?: string }) {
+}: ImageProps & { cmsKey?: string | false }) {
   const original = typeof props.src === "string" ? props.src : "";
-  const src = useContent(original, "image", cmsKey);
+  const override = useContent(original, "image", cmsKey || undefined);
+  // Catalog-managed images must follow their source even if a page has old edits.
+  const src = cmsKey === false ? original : override;
   const alt = useContent(props.alt);
   const changed = original !== src;
   const contentSrc = original ? src || original : props.src;
@@ -407,7 +409,8 @@ export function CmsImage({
   const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
   const unoptimized = changed || props.unoptimized || failedSrc === resolvedSrc;
   const visual = useContext(VisualContext);
-  const key = cmsKey ?? contentKey(original, "image");
+  const editable = visual.enabled && cmsKey !== false;
+  const key = cmsKey || contentKey(original, "image");
   return (
     <Image
       {...props}
@@ -423,10 +426,10 @@ export function CmsImage({
         }
         props.onError?.(event);
       }}
-      data-cms-key={visual.enabled ? key : undefined}
-      data-cms-alt-key={visual.enabled ? contentKey(props.alt) : undefined}
+      data-cms-key={editable ? key : undefined}
+      data-cms-alt-key={editable ? contentKey(props.alt) : undefined}
       data-cms-selected={
-        visual.enabled && visual.selectedKey === key ? "true" : undefined
+        editable && visual.selectedKey === key ? "true" : undefined
       }
     />
   );

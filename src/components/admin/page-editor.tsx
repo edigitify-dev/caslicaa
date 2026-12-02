@@ -132,7 +132,16 @@ export function PageEditor({
         const response = await fetch(`/api/admin/pages/${page.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action, values, revision: record.revision }),
+          body: JSON.stringify({
+            action,
+            // Older drafts can retain fields now managed by the product editor.
+            values: Object.fromEntries(
+              page.fields
+                .filter((field) => Object.hasOwn(values, field.key))
+                .map((field) => [field.key, values[field.key]]),
+            ),
+            revision: record.revision,
+          }),
         });
         const data = await response.json();
         if (!response.ok)
@@ -154,7 +163,7 @@ export function PageEditor({
         setBusy(null);
       }
     },
-    [busy, page.id, record.revision, storageError, values],
+    [busy, page.fields, page.id, record.revision, storageError, values],
   );
 
   useEffect(() => {

@@ -14,7 +14,58 @@ import {
   WebsiteContentProvider,
 } from "../src/components/cms/content";
 import { AnimatedCounter } from "../src/components/ui/animated-counter";
-import { contentKey, type ContentValues } from "../src/lib/cms-shared";
+import {
+  contentKey,
+  productImageContentKey,
+  productTextContentKey,
+  type ContentValues,
+} from "../src/lib/cms-shared";
+import { ProductsSection } from "../src/components/sections/products-section";
+import { ProductCatalogProvider } from "../src/components/products/catalog-provider";
+import { initialProducts, toCatalogProducts } from "../src/lib/products-shared";
+
+test("homepage cards follow saved main images despite stale layout data and CMS overrides", () => {
+  const product = initialProducts.items[0];
+  for (const mainImage of [
+    "https://example.com/updated-product.webp",
+    "https://example.com/replaced-product.webp",
+  ]) {
+    const markup = renderToStaticMarkup(
+      <PathnameContext.Provider value="/">
+        <WebsiteContentProvider
+          pages={{
+            "/": {
+              [productImageContentKey(product.slug)]:
+                "https://example.com/stale-card.webp",
+              [contentKey(mainImage, "image")]:
+                "https://example.com/stale-generic.webp",
+              [productTextContentKey(product.slug, "heading")]:
+                "Custom card heading",
+            },
+          }}
+        >
+          <ProductCatalogProvider
+            products={toCatalogProducts([
+              {
+                ...product,
+                mainImage: "https://example.com/stale-layout.webp",
+              },
+            ])}
+          >
+            <ProductsSection
+              products={toCatalogProducts([{ ...product, mainImage }])}
+            />
+          </ProductCatalogProvider>
+        </WebsiteContentProvider>
+      </PathnameContext.Provider>,
+    );
+    assert.ok(markup.includes(`src="${mainImage}"`));
+    assert.ok(!markup.includes("stale-card.webp"));
+    assert.ok(!markup.includes("stale-generic.webp"));
+    assert.ok(!markup.includes("stale-layout.webp"));
+    assert.ok(markup.includes("Custom card heading"));
+  }
+});
 
 test("published counter edits render exactly, including formatted numbers and empty copy", () => {
   for (const copy of ["25", "12.5", "1,250", "25+", "", "0"]) {

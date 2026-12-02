@@ -348,9 +348,8 @@ export function ProductEditor({ id }: { id?: string }) {
                 onUploadingChange={uploadChanged}
               />
               <p className="mt-2 text-xs leading-5 text-zinc-500">
-                Homepage Engineered Solutions card images can be changed in
-                the Home page visual editor. This image is used on the product
-                detail page.
+                This image is also used on the homepage Engineered Solutions
+                card and product listings.
               </p>
             </div>
           </fieldset>

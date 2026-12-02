@@ -113,6 +113,12 @@ test("database product changes and new URLs remain editable without rebuilding t
       [product.mainImage, "image"],
       [`/products/${product.slug}`, "link"],
     ] as const) {
+      if (id === "home" && kind === "image") {
+        assert.ok(
+          !page.fields.some((field) => field.key === contentKey(value, kind)),
+        );
+        continue;
+      }
       assert.deepEqual(
         validatePageValues(page, {
           [contentKey(value, kind)]:
@@ -140,6 +146,28 @@ test("database product changes and new URLs remain editable without rebuilding t
       [product],
     ).fields,
     pages.find((page) => page.id === "contact")!.fields,
+  );
+});
+
+test("homepage product image fields are managed only by the product editor", () => {
+  const home = (pages as WebsitePage[]).find((page) => page.id === "home")!;
+  const updated = withProductFields(home, detailedProducts);
+  for (const product of detailedProducts) {
+    assert.ok(
+      !updated.fields.some(
+        (field) => field.key === productImageContentKey(product.slug),
+      ),
+    );
+    assert.ok(
+      updated.fields.some(
+        (field) => field.key === productTextContentKey(product.slug, "heading"),
+      ),
+    );
+  }
+  assert.ok(
+    !updated.fields.some(
+      (field) => field.group === "Products" && field.kind === "image",
+    ),
   );
 });
 

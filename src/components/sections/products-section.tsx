@@ -10,15 +10,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { useProductCatalog } from "@/components/products/catalog-provider";
 import type { CatalogProduct } from "@/lib/products-shared";
-import {
-  productImageContentKey,
-  productTextContentKey,
-} from "@/lib/cms-shared";
+import { productTextContentKey } from "@/lib/cms-shared";
 
-export function ProductsSection() {
-  const { products } = useProductCatalog();
+// Read the page's fresh catalog instead of the layout, which persists on navigation.
+export function ProductsSection({ products }: { products: CatalogProduct[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [showAll, setShowAll] = useState(false);
   const { scrollYProgress } = useScroll({
@@ -158,9 +154,7 @@ function ProductCard({
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 lg:text-base">
-          <CmsText
-            cmsKey={productTextContentKey(product.slug, "paragraph")}
-          >
+          <CmsText cmsKey={productTextContentKey(product.slug, "paragraph")}>
             {product.description}
           </CmsText>
         </p>
@@ -184,7 +178,7 @@ function ProductCard({
           <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:scale-110">
             <Image
               src={product.image}
-              cmsKey={productImageContentKey(product.slug)}
+              cmsKey={false}
               alt={product.title}
               fill
               unoptimized={/^https?:\/\//.test(product.image)}
