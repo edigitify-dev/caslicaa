@@ -19,7 +19,7 @@
     "products:fix-images": "node scripts/fix-shared-product-images.mjs",
     "products:test": "node --import tsx --test scripts/products-validation.test.ts",
     "db:test": "node --import tsx --test scripts/database-fetch.test.ts scripts/database-read-retry.test.ts",
-    "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx",
+    "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx scripts/cms-conflicts.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

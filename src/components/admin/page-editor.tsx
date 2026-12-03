@@ -26,6 +26,10 @@ import {
 import { ImageUploader } from "@/components/admin/image-uploader";
 import { VisualPageEditor } from "@/components/admin/visual-page-editor";
 import {
+  reconcilePageChanges,
+  type PageContentConflict,
+} from "@/lib/cms-conflicts";
+import {
   type ContentKind,
   type ContentValues,
   type PageRecord,
@@ -62,7 +66,12 @@ export function PageEditor({
   const [preview, setPreview] = useState(false);
   const [mode, setMode] = useState<"visual" | "fields">("visual");
   const [device, setDevice] = useState("desktop");
-  const [busy, setBusy] = useState<"draft" | "publish" | null>(null);
+  const [busy, setBusy] = useState<"draft" | "publish" | "recover" | null>(
+    null,
+  );
+  const [stale, setStale] = useState(false);
+  const [conflicts, setConflicts] = useState<PageContentConflict[]>([]);
+  const saving = useRef(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [restore, setRestore] = useState(false);
@@ -70,7 +79,7 @@ export function PageEditor({
   const dirty = !sameValues(values, record.draft);
   const unpublished = !sameValues(values, record.published);
   const previewPath = page.path === "*" ? "/" : page.path;
-  const canEdit = !storageError && !busy;
+  const canEdit = !storageError && !busy && !stale && !conflicts.length;
   const matchingFields = page.fields.filter(
     (field) =>
       field.kind === kind &&
@@ -124,7 +133,8 @@ export function PageEditor({
 
   const save = useCallback(
     async (action: "draft" | "publish") => {
-      if (busy || storageError) return;
+      if (saving.current || storageError || stale || conflicts.length) return;
+      saving.current = true;
       setBusy(action);
       setError("");
       setNotice("");
@@ -144,6 +154,13 @@ export function PageEditor({
           }),
         });
         const data = await response.json();
+        if (response.status === 409) {
+          setStale(true);
+          setError(
+            "A newer version was saved while this editor was open. This save was not applied. Your changes are still here; review the latest version before saving again.",
+          );
+          return;
+        }
         if (!response.ok)
           throw new Error(
             data.error ?? "Could not save changes. Please try again.",
@@ -160,11 +177,81 @@ export function PageEditor({
           err instanceof Error ? err.message : "Could not save changes.",
         );
       } finally {
+        saving.current = false;
         setBusy(null);
       }
     },
-    [busy, page.fields, page.id, record.revision, storageError, values],
+    [
+      conflicts.length,
+      page.fields,
+      page.id,
+      record.revision,
+      stale,
+      storageError,
+      values,
+    ],
   );
+
+  async function reviewLatest() {
+    if (saving.current) return;
+    saving.current = true;
+    setBusy("recover");
+    setError("");
+    try {
+      const response = await fetch(`/api/admin/pages/${page.id}`, {
+        cache: "no-store",
+      });
+      const latest = await response.json();
+      if (!response.ok)
+        throw new Error(latest.error ?? "Could not load the latest version.");
+      const merged = reconcilePageChanges(page, record, values, latest);
+      setRecord(latest);
+      setValues(merged.values);
+      setConflicts(merged.conflicts);
+      setStale(false);
+      setNotice(
+        merged.conflicts.length
+          ? "Your changes were preserved for review. Choose which version to keep for each field below. Nothing has been saved or published."
+          : "Latest version loaded and your changes kept. Review the preview, then save or publish when ready.",
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not load the latest version.",
+      );
+    } finally {
+      saving.current = false;
+      setBusy(null);
+    }
+  }
+
+  function downloadChanges() {
+    const backup = new Blob(
+      [
+        JSON.stringify(
+          { pageId: page.id, revision: record.revision, values, conflicts },
+          null,
+          2,
+        ),
+      ],
+      { type: "application/json" },
+    );
+    const url = URL.createObjectURL(backup);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${page.id}-changes.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resolveConflict(conflict: PageContentConflict, value: string) {
+    const field = page.fields.find((field) => field.key === conflict.key)!;
+    change(conflict.key, value, field.defaultValue);
+    setConflicts((current) =>
+      current.filter((item) => item.key !== conflict.key),
+    );
+  }
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -177,7 +264,7 @@ export function PageEditor({
     return () => window.removeEventListener("keydown", shortcut);
   }, [save]);
   useEffect(() => {
-    if (!dirty) return;
+    if (!dirty && !stale && !conflicts.length) return;
     const beforeUnload = (event: BeforeUnloadEvent) => event.preventDefault();
     const beforeNavigation = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
@@ -203,7 +290,7 @@ export function PageEditor({
       window.removeEventListener("beforeunload", beforeUnload);
       document.removeEventListener("click", beforeNavigation, true);
     };
-  }, [dirty]);
+  }, [dirty, stale, conflicts.length]);
 
   function change(key: string, value: string, defaultValue: string) {
     setValues((previous) => {
@@ -264,12 +351,16 @@ export function PageEditor({
             />
           )}
           {busy
-            ? "Saving your changes…"
-            : dirty
-              ? "Unsaved changes"
-              : unpublished
-                ? "Draft saved"
-                : "All changes saved"}
+            ? busy === "recover"
+              ? "Loading latest version…"
+              : "Saving your changes…"
+            : stale || conflicts.length
+              ? "Changes need review"
+              : dirty
+                ? "Unsaved changes"
+                : unpublished
+                  ? "Draft saved"
+                  : "All changes saved"}
           {!dirty && record.updatedAt && (
             <span className="hidden text-zinc-300 xl:inline">
               · {dateLabel(record.updatedAt)}
@@ -342,6 +433,81 @@ export function PageEditor({
           <CheckCircle2 className="h-4 w-4" />
           {notice}
         </div>
+      )}
+
+      {(stale || conflicts.length > 0) && (
+        <section
+          className="space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-5"
+          aria-label="Review conflicting changes"
+        >
+          <h2 className="text-sm font-bold text-amber-950">
+            Keep your changes and review the latest version
+          </h2>
+          <p className="text-xs leading-6 text-amber-900">
+            Your changes are still in this editor. Download a backup before
+            closing this tab. Reviewing the latest version does not save or
+            publish anything.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={downloadChanges}
+              disabled={!!busy}
+              className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold disabled:opacity-40"
+            >
+              Download my changes
+            </button>
+            {stale && (
+              <button
+                type="button"
+                onClick={() => void reviewLatest()}
+                disabled={!!busy}
+                className="rounded-lg bg-[#153e35] px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
+              >
+                {busy === "recover"
+                  ? "Loading latest version…"
+                  : "Review latest version"}
+              </button>
+            )}
+          </div>
+          {conflicts.map((conflict) => {
+            const field = page.fields.find(
+              (field) => field.key === conflict.key,
+            )!;
+            return (
+              <div
+                key={conflict.key}
+                className="rounded-lg border border-amber-200 bg-white p-4"
+              >
+                <h3 className="text-xs font-bold text-zinc-900">
+                  {field.group} · {field.label}
+                </h3>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                  {[
+                    { label: "Your version", value: conflict.yours },
+                    { label: "Latest saved version", value: conflict.latest },
+                  ].map((option) => (
+                    <div key={option.label} className="min-w-0">
+                      <p className="text-xs font-semibold text-zinc-600">
+                        {option.label}
+                      </p>
+                      <p className="mt-2 text-xs leading-6 break-words whitespace-pre-wrap text-zinc-800">
+                        {option.value || "(empty text)"}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => resolveConflict(conflict, option.value)}
+                        className="mt-3 rounded-lg border border-zinc-300 px-3 py-2 text-xs font-semibold"
+                      >
+                        Use {option.label.toLowerCase()}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </section>
       )}
 
       <div className="flex items-center justify-between gap-3">
