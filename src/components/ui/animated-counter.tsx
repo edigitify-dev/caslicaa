@@ -30,7 +30,8 @@ export function AnimatedCounter({
   const showEditableText =
     editable && (visual || editableValue !== String(value));
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  // Keep the full viewport width so left-aligned counters can enter view on phones.
+  const inView = useInView(ref, { once: true, margin: "-100px 0px" });
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => Math.round(latest));
 
