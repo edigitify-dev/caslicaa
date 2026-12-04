@@ -75,12 +75,18 @@ export function Preloader() {
     >
       <video
         ref={videoRef}
-        src="/preloader.mp4"
         autoPlay
         muted
         playsInline
-        className="h-full w-full scale-110 object-cover"
-      />
+        className="h-full w-full object-cover md:scale-110"
+      >
+        <source
+          src="/preloader-mobile.mp4"
+          type="video/mp4"
+          media="(max-width: 767px)"
+        />
+        <source src="/preloader.mp4" type="video/mp4" />
+      </video>
     </div>
   );
 }
