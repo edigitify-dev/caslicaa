@@ -18,6 +18,8 @@
     "products:migrate": "node scripts/migrate-products.mjs",
     "products:fix-images": "node scripts/fix-shared-product-images.mjs",
     "products:test": "node --import tsx --test scripts/products-validation.test.ts",
+    "catalogues:migrate": "node scripts/migrate-catalogues.mjs",
+    "catalogues:test": "node --import tsx --test scripts/catalogue-downloads.test.ts",
     "db:test": "node --import tsx --test scripts/database-fetch.test.ts scripts/database-read-retry.test.ts",
     "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx scripts/cms-conflicts.test.ts",
     "format": "prettier --write .",

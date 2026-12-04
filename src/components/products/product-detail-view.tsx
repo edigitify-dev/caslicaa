@@ -13,6 +13,7 @@ import {
 import { ContentImage as Image } from "@/components/ui/content-image";
 import { EnquiryModal } from "@/components/products/enquiry-modal";
 import { ProductGallery } from "@/components/products/product-gallery";
+import { CatalogueDownload } from "@/components/products/catalogue-download";
 import {
   MonitoringBanner,
   MonitoringFeatures,
@@ -27,8 +28,6 @@ const focus =
 // Components (not complete machines) have no control panel, so the
 // monitoring-software banner and feature strip are hidden for them.
 const NO_MONITORING = new Set(["desiccant-rotor", "plate-type-heat-exchanger"]);
-
-
 
 export function ProductDetailView({
   product,
@@ -87,7 +86,9 @@ export function ProductDetailView({
     <div className="min-h-screen bg-white text-zinc-900">
       {/* ───────── Hero: summary left, gallery right ───────── */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f6f8f7_0%,#ffffff_100%)]">
-        <div className={`${container} pt-[calc(var(--site-header-height)+1.75rem)] pb-8 md:pt-[calc(var(--site-header-height)+2.25rem)] lg:pb-10`}>
+        <div
+          className={`${container} pt-[calc(var(--site-header-height)+1.75rem)] pb-8 md:pt-[calc(var(--site-header-height)+2.25rem)] lg:pb-10`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <nav
               aria-label="Breadcrumb"
@@ -165,13 +166,7 @@ export function ProductDetailView({
                   <CmsText>Request a quote</CmsText>
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </button>
-                <CmsAnchor
-                  href="#specifications"
-                  className={`inline-flex min-h-14 items-center justify-center gap-4 rounded-full border border-zinc-200/70 bg-zinc-50 px-9 text-sm font-semibold text-[#0a4636] transition-colors hover:border-[#0a4636] hover:bg-white ${focus}`}
-                >
-                  <CmsText>View specifications</CmsText>
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </CmsAnchor>
+                <CatalogueDownload slug={product.slug} title={product.title} />
               </div>
             </div>
 

@@ -71,6 +71,76 @@ Run `npm run products:migrate` once for each database, then open **Admin → Pro
 
 Run `npm run products:test` for product validation checks.
 
+## Catalogue downloads
+
+Every product detail page includes **Download catalogue**. Visitors must submit
+their name, company, email and a WhatsApp number, and consent to the request and
+WhatsApp delivery. Indian 10-digit mobile numbers are accepted without a country
+code; international numbers can include their country code. Brevo sends a
+six-digit code to the supplied email.
+The server saves the contact details and requires the correct code before
+unlocking the PDF. Only email ownership is verified; the phone format is checked
+without SMS. A verified request permits one download for five minutes.
+There are no public PDF links or verification bypasses.
+
+Setup:
+
+1. Run `npm run catalogues:migrate` against each database, including existing
+   installations. This applies the additive email-verification migration without
+   changing existing contacts, catalogue PDFs or download history. Historical
+   records are not marked email-verified, and old unverified tokens stop working.
+2. Use the existing `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+   and `R2_BUCKET_NAME`. Catalogue objects are encrypted using AES-256-GCM before
+   upload to that bucket, so its public image URLs cannot bypass the contact
+   form. The server decrypts the PDF only for an authorized download request.
+   No separate catalogue bucket is needed.
+3. Configure `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` on the server. The sender and
+   domain must be verified/authenticated in Brevo, and transactional sending must
+   be enabled for the account. `BREVO_SENDER_NAME` defaults to Casilica. Store
+   credentials in `.env.local` locally and the hosting provider's environment in
+   production; do not use `NEXT_PUBLIC_` variables for secrets.
+4. Restart the server. Open **Admin → Products → Edit product → Product catalogue
+   PDF** to upload, replace or remove the selected product's PDF (up to 10 MB).
+   Catalogue uploads publish immediately, separately from the Save product button.
+   For a new product, save it first, then reopen it to add its catalogue.
+   PDFs can also be managed in **Admin → Catalogues & Leads** (`/admin/catalogues`).
+
+The admin screen lists submitted details, email verification and download status, with 50 requests
+per page. Each downloader row has a Delete action that permanently removes that
+request and its contact details from the database after confirmation. This also
+invalidates any unused download grant for that request; catalogue PDFs and other
+leads are preserved. Removing a catalogue disables subsequent
+downloads; replaced/removed objects remain encrypted in R2 and can be cleaned up
+there. Previously downloaded copies cannot be revoked or prevented from being
+shared by their recipients.
+
+Indian 10-digit mobile numbers (e.g. `9876543210`) are stored with `+91`.
+International numbers accept 8–15 digits and are stored with a leading `+`;
+spaces, parentheses, periods and hyphens are removed before validation.
+Download tokens are stored as SHA-256 hashes.
+Missing Brevo/storage configuration, failed sends and unverified requests keep
+downloads locked. Six-digit codes expire in ten minutes and allow five checks.
+Resends invalidate the previous code, reset its attempt count and require a
+60-second wait. Up to three emails can be sent for one request and three to one
+email address per 15 minutes across all products. The app also caps total code
+emails at 250 per UTC day by default (`CATALOGUE_EMAIL_DAILY_LIMIT`). Resends and
+failed delivery attempts count toward these limits. Other Brevo emails share
+the account quota, so allow headroom for campaigns and other transactional mail.
+
+Codes are stored only as request/email-bound HMAC hashes. Set
+`CATALOGUE_OTP_SECRET` to a stable random secret, or the app uses `ADMIN_SECRET`.
+Keep it consistent across instances; changing it invalidates pending codes.
+Codes are never returned by the API or logged. Legacy phone-OTP fields remain
+unused. There is no production test mode that skips email verification.
+
+Run `npm run catalogues:test` for contact validation and download access checks.
+
+Encryption defaults to the existing `R2_SECRET_ACCESS_KEY`. Before rotating that
+credential, set `CATALOGUE_ENCRYPTION_SECRET` to its previous value on each server
+to preserve access to existing PDFs. An independent encryption secret may also
+be configured before the first upload. Back up that secret along with the files;
+changing it later requires re-uploading existing catalogues.
+
 ## Project Structure
 
 ```

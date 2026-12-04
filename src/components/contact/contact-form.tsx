@@ -4,7 +4,6 @@ import { CmsText, CmsOption, useContent } from "@/components/cms/content";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
 
 const TOPICS = [
   "Request a Quote",
@@ -17,8 +16,12 @@ const TOPICS = [
 const inputClass =
   "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
-export function ContactForm() {
-  const recipient = useContent(siteConfig.email);
+export function ContactForm({
+  recipientEmail,
+}: {
+  recipientEmail: string;
+}) {
+  const recipient = useContent(recipientEmail);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -171,11 +174,6 @@ export function ContactForm() {
         <CmsText>Send Message</CmsText>
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
       </button>
-      <p className="text-xs text-zinc-400">
-        <CmsText>Opens your email client with this addressed to </CmsText>
-        <CmsText>{siteConfig.email}</CmsText>
-        <CmsText>.</CmsText>
-      </p>
     </form>
   );
 }

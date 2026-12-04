@@ -25,6 +25,7 @@ const navItems = [
   { href: "/admin/blogs", label: "Blogs", icon: BookOpen },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/products", label: "Products", icon: Package },
+  { href: "/admin/catalogues", label: "Catalogues & Leads", icon: FileText },
   { href: "/admin/clients", label: "Client Logos", icon: UsersRound },
   { href: "/admin/jobs", label: "Job Openings", icon: Briefcase },
   { href: "/admin/case-studies", label: "Case Studies", icon: FileText },

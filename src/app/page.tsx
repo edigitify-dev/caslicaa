@@ -41,7 +41,7 @@ export default async function Home() {
     summary: study.summary,
   }));
   return (
-    <>
+    <main className="home-page">
       <HeroSection />
       <ApplicationsSection />
       <AboutSection />
@@ -55,6 +55,6 @@ export default async function Home() {
       {/* <TestimonialsSection /> */}
       <ClientSection clients={clients} />
       <CtaSection />
-    </>
+    </main>
   );
 }

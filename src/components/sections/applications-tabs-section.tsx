@@ -194,8 +194,7 @@ export function ApplicationsTabsSection() {
           <Reveal delay={0.2}>
             <p className="mt-4 max-w-xl text-base leading-relaxed font-medium text-zinc-500 md:text-lg">
               <CmsText>
-                Select a root cause on the left — the industries it affects
-                appear on the right.
+                Choose a moisture challenge to see the industries it affects.
               </CmsText>
             </p>
           </Reveal>

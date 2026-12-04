@@ -3494,18 +3494,18 @@
         "defaultValue": "/case-studies"
       },
       {
-        "key": "text-7ao2wz3qe5i3",
+        "key": "text-od5urlpvo2nx",
         "label": "Email",
-        "group": "Company & Product Details",
+        "group": "Contact Information",
         "kind": "text",
-        "defaultValue": "info@casilica.com"
+        "defaultValue": "sales@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
-        "group": "Company & Product Details",
+        "group": "Contact Information",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       },
       {
         "key": "text-n0mxf2yjtufe",
@@ -11628,13 +11628,6 @@
         "defaultValue": "Location"
       },
       {
-        "key": "text-14tpx59fxwklt",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "GET IN TOUCH"
-      },
-      {
         "key": "text-bfeajw1pl7l7a",
         "label": "Heading",
         "group": "Page Content",
@@ -11782,32 +11775,18 @@
         "defaultValue": "Send Message"
       },
       {
-        "key": "text-9lw6rm1o2gw9a",
-        "label": "Paragraph",
-        "group": "Contact Form",
-        "kind": "text",
-        "defaultValue": "Opens your email client with this addressed to"
-      },
-      {
-        "key": "text-by08hd3szv",
-        "label": "Paragraph",
-        "group": "Contact Form",
-        "kind": "text",
-        "defaultValue": "."
-      },
-      {
-        "key": "link-4j6m09bqcn6b",
+        "key": "link-1577nbj1lyt1f9",
         "label": "Email destination",
         "group": "Contact",
         "kind": "link",
-        "defaultValue": "mailto:info@casilica.com"
+        "defaultValue": "mailto:sales@casilica.com"
       },
       {
-        "key": "link-u8zm42ux8aqo",
+        "key": "link-1sfecceodvcis",
         "label": "Phone destination",
         "group": "Contact",
         "kind": "link",
-        "defaultValue": "tel:+911234567890"
+        "defaultValue": "tel:+917982745520"
       }
     ]
   },

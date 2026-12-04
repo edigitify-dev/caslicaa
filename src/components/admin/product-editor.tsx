@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { ImageUploader } from "@/components/admin/image-uploader";
+import { ProductCatalogueUpload } from "@/components/admin/product-catalogue-upload";
 import {
   productSlug,
   type ManagedProduct,
@@ -353,6 +354,12 @@ export function ProductEditor({ id }: { id?: string }) {
               </p>
             </div>
           </fieldset>
+          <ProductCatalogueUpload
+            key={id ?? "new"}
+            productId={id}
+            disabled={disabled}
+            onUploadingChange={uploadChanged}
+          />
           {sections.map((section) => (
             <fieldset
               key={section.key}

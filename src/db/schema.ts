@@ -12,6 +12,78 @@ import type { ManagedGalleryItem } from "@/lib/gallery-shared";
 import type { ManagedProduct } from "@/lib/products-shared";
 import type { ManagedClientLogo } from "@/lib/clients-shared";
 
+export const catalogueFiles = pgTable("catalogue_files", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  productId: varchar("product_id", { length: 100 }).notNull(),
+  label: varchar("label", { length: 150 }).notNull(),
+  specifications: varchar("specifications", { length: 300 }).notNull(),
+  objectKey: text("object_key").notNull(),
+  filename: varchar("filename", { length: 150 }).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const catalogueRequests = pgTable("catalogue_requests", {
+  tokenHash: varchar("token_hash", { length: 64 }).primaryKey(),
+  catalogueId: varchar("catalogue_id", { length: 100 }),
+  catalogueLabel: varchar("catalogue_label", { length: 150 })
+    .notNull()
+    .default("Standard catalogue"),
+  catalogueSpecifications: varchar("catalogue_specifications", { length: 300 })
+    .notNull()
+    .default(""),
+  productId: varchar("product_id", { length: 100 }).notNull(),
+  productTitle: text("product_title").notNull(),
+  name: varchar("name", { length: 150 }).notNull(),
+  company: varchar("company", { length: 200 }).notNull(),
+  email: varchar("email", { length: 254 }).notNull(),
+  phone: varchar("phone", { length: 16 }).notNull(),
+  whatsappConsent: boolean("whatsapp_consent").default(false).notNull(),
+  emailCodeHash: varchar("email_code_hash", { length: 64 }),
+  emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
+  emailSentAt: timestamp("email_sent_at", { withTimezone: true }),
+  emailAttempts: integer("email_attempts").default(0).notNull(),
+  emailSendCount: integer("email_send_count").default(0).notNull(),
+  emailSendPending: boolean("email_send_pending").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  downloadedAt: timestamp("downloaded_at", { withTimezone: true }),
+  customerEmailDeliveryStatus: varchar("customer_email_delivery_status", {
+    length: 20,
+  })
+    .default("pending")
+    .notNull(),
+  customerEmailDeliveredAt: timestamp("customer_email_delivered_at", {
+    withTimezone: true,
+  }),
+  whatsappDeliveryStatus: varchar("whatsapp_delivery_status", { length: 20 })
+    .default("not_consented")
+    .notNull(),
+  whatsappDeliveredAt: timestamp("whatsapp_delivered_at", {
+    withTimezone: true,
+  }),
+  salesEmailDeliveryStatus: varchar("sales_email_delivery_status", {
+    length: 20,
+  })
+    .default("pending")
+    .notNull(),
+  salesEmailDeliveredAt: timestamp("sales_email_delivered_at", {
+    withTimezone: true,
+  }),
+  consentAt: timestamp("consent_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const catalogueRateLimits = pgTable("catalogue_rate_limits", {
+  key: varchar("key", { length: 100 }).primaryKey(),
+  count: integer("count").notNull(),
+  resetsAt: timestamp("resets_at", { withTimezone: true }).notNull(),
+});
+
 export const productCatalogs = pgTable("product_catalogs", {
   id: varchar("id", { length: 100 }).primaryKey(),
   items: json("items").$type<ManagedProduct[]>().notNull(),

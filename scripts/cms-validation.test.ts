@@ -176,7 +176,8 @@ test("relative component imports and contact destinations are included in the ed
     ["products-desiccant-dehumidifiers", "Real-time Monitoring", "text"],
     ["products-desiccant-dehumidifiers", "Better air.", "text"],
     ["applications-condensation-prevention", "Built around you.", "text"],
-    ["contact", "mailto:info@casilica.com", "link"],
+    ["contact", "mailto:sales@casilica.com", "link"],
+    ["contact", "tel:+917982745520", "link"],
   ] as const) {
     assert.ok(
       pages

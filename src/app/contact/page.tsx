@@ -1,7 +1,4 @@
-
 import { CmsText, CmsAnchor } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
@@ -16,18 +13,21 @@ export const metadata: Metadata = {
     "Talk to our engineering team about your humidity control, dehumidification or air-handling requirement.",
 };
 
+const contactEmail = "sales@casilica.com";
+const contactPhone = "+91-7982745520";
+
 const contactCards = [
   {
     icon: Mail,
     label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
+    value: contactEmail,
+    href: `mailto:${contactEmail}`,
   },
   {
     icon: Phone,
     label: "Phone",
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`,
+    value: contactPhone,
+    href: `tel:${contactPhone.replace(/[^\d+]/g, "")}`,
   },
   {
     icon: MapPin,
@@ -41,7 +41,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-primary-dark relative overflow-hidden border-b border-white/5 pt-24 pb-14 pb-16 md:pt-40 md:pb-20">
+      <section className="bg-primary-dark relative overflow-hidden border-b border-white/5 pt-24 pb-16 md:pt-40 md:pb-20">
         {/* Grid Texture */}
         <div
           aria-hidden
@@ -63,11 +63,6 @@ export default function ContactPage() {
 
         <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
           <div className="max-w-3xl">
-            <Reveal>
-              <div className="text-primary-light mb-4 text-xs font-black tracking-[0.2em] uppercase">
-                <CmsText>GET IN TOUCH</CmsText>
-              </div>
-            </Reveal>
             <Reveal delay={0.1}>
               <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 <CmsText>
@@ -88,79 +83,92 @@ export default function ContactPage() {
       </section>
 
       {/* Form + Sidebar */}
-      <section className="relative bg-white py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Form */}
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="rounded-[2rem] border border-black/5 bg-zinc-50 p-6 md:p-10">
-                  <h2 className="mb-6 text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
-                    <CmsText>Send us a message</CmsText>
-                  </h2>
-                  <ContactForm />
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-5">
-              <Reveal delay={0.1}>
-                <div className="space-y-3">
-                  {contactCards.map((card) => {
-                    const Wrapper = card.href ? CmsAnchor : "div";
-                    return (
-                      <Wrapper
-                        key={card.label}
-                        {...(card.href ? { href: card.href } : {})}
-                        className="group hover:border-primary/20 flex items-center gap-4 rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                      >
-                        <div className="bg-primary/10 text-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110">
-                          <card.icon className="h-5 w-5" strokeWidth={1.75} />
-                        </div>
-                        <div>
-                          <div className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                            <CmsText>{card.label}</CmsText>
-                          </div>
-                          <div className="mt-0.5 text-sm font-bold text-zinc-900">
-                            <CmsText>{card.value}</CmsText>
-                          </div>
-                        </div>
-                      </Wrapper>
-                    );
-                  })}
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.2}>
-                <div className="mt-6 rounded-2xl border border-black/5 bg-zinc-50 p-6 md:p-7">
-                  <div className="text-primary mb-5 flex items-center gap-2">
-                    <Clock className="h-4 w-4" strokeWidth={2} />
-                    <span className="text-xs font-bold tracking-wider uppercase">
-                      <CmsText>What happens next</CmsText>
-                    </span>
+      <section className="relative bg-zinc-50/70 py-12 md:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+          <Reveal>
+            <div className="overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_24px_80px_-36px_rgba(15,23,42,0.22)]">
+              <div className="grid lg:grid-cols-12">
+                <div className="min-w-0 p-6 sm:p-8 lg:col-span-7 lg:p-10 xl:p-12">
+                  <div className="mb-8">
+                    <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+                      <CmsText>Tell us what you need.</CmsText>
+                    </h2>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">
+                      <CmsText>
+                        Share a few details and our engineering team will help
+                        you find the right solution.
+                      </CmsText>
+                    </p>
                   </div>
-                  <ol className="space-y-4">
-                    {[
-                      "We review your requirement against your RH target and load.",
-                      "An engineer reaches out directly, typically within one working day.",
-                      "We scope the right system, no generic quotes.",
-                    ].map((step, index) => (
-                      <li
-                        key={step}
-                        className="flex items-start gap-3 text-sm leading-relaxed font-medium text-zinc-600"
-                      >
-                        <span className="bg-primary/10 text-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold">
-                          {index + 1}
-                        </span>
-                        <CmsText>{step}</CmsText>
-                      </li>
-                    ))}
-                  </ol>
+                  <ContactForm recipientEmail={contactEmail} />
                 </div>
-              </Reveal>
+
+                <aside className="border-t border-zinc-200/80 bg-zinc-50/80 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-10 xl:p-12">
+                  <p className="text-primary mb-2 text-xs font-bold tracking-[0.16em] uppercase">
+                    <CmsText>Contact information</CmsText>
+                  </p>
+                  <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+                    <CmsText>Talk to our team</CmsText>
+                  </h2>
+
+                  <div className="mt-6 divide-y divide-zinc-200/80">
+                    {contactCards.map((card) => {
+                      const Wrapper = card.href ? CmsAnchor : "div";
+                      return (
+                        <Wrapper
+                          key={card.label}
+                          {...(card.href ? { href: card.href } : {})}
+                          className="group flex items-center gap-3 py-4 first:pt-0 last:pb-0"
+                        >
+                          <span className="bg-white text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80">
+                            <card.icon
+                              aria-hidden="true"
+                              className="size-[18px]"
+                              strokeWidth={1.75}
+                            />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-[10px] font-semibold tracking-[0.12em] text-zinc-400 uppercase">
+                              <CmsText>{card.label}</CmsText>
+                            </span>
+                            <span className="mt-1 block break-words text-sm font-medium text-zinc-800 transition-colors group-hover:text-primary">
+                              <CmsText>{card.value}</CmsText>
+                            </span>
+                          </span>
+                        </Wrapper>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-8 border-t border-zinc-200/80 pt-7">
+                    <div className="text-primary flex items-center gap-2">
+                      <Clock aria-hidden="true" className="size-4" />
+                      <span className="text-xs font-bold tracking-[0.12em] uppercase">
+                        <CmsText>What happens next</CmsText>
+                      </span>
+                    </div>
+                    <ol className="mt-5 space-y-4">
+                      {[
+                        "We review your requirement against your RH target and load.",
+                        "An engineer reaches out directly, typically within one working day.",
+                        "We scope the right system, no generic quotes.",
+                      ].map((step, index) => (
+                        <li
+                          key={step}
+                          className="flex items-start gap-3 text-sm leading-6 text-zinc-600"
+                        >
+                          <span className="bg-white text-primary flex size-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-[11px] font-semibold">
+                            {index + 1}
+                          </span>
+                          <CmsText>{step}</CmsText>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </aside>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
