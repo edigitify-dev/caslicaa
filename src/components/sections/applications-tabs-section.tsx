@@ -18,7 +18,10 @@ import { ThermometerColdIcon } from "@phosphor-icons/react/dist/csr/ThermometerC
 import type { Icon } from "@phosphor-icons/react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { applications } from "@/config/applications";
+import {
+  applications,
+  getIndustryApplicationHref,
+} from "@/config/applications";
 import { industries } from "@/config/industries";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -87,7 +90,7 @@ function IndustryCard({
 
   return (
     <Link
-      href={`/industries/${industry.slug}`}
+      href={getIndustryApplicationHref(industry)}
       className={`group focus-visible:outline-primary relative flex h-60 overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 sm:[grid-column:span_var(--span)] sm:h-full ${
         bg ? "border-transparent" : "hover:border-primary/20"
       }`}

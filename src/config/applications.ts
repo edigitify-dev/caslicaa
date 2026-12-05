@@ -246,7 +246,7 @@ export const applications: Application[] = [
   },
 ];
 
-import { industries, categoryIcons } from "./industries";
+import { industries, categoryIcons, type Industry } from "./industries";
 import { Factory } from "lucide-react";
 
 export function slugify(text: string): string {
@@ -265,6 +265,16 @@ export function getAllSubApplicationSlugs(): string[] {
     });
   });
   return Array.from(slugs);
+}
+
+// Industry cards open their first configured process/facility application.
+export function getIndustryApplicationHref(industry: Industry): string {
+  const candidates = [
+    ...industry.subApplications.map(slugify),
+    ...(industry.relatedApplications ?? []),
+  ];
+  const slug = candidates.find((candidate) => getApplicationBySlug(candidate));
+  return `/applications/${slug ?? applications[0].slug}`;
 }
 
 const subAppCustomDetails: Record<string, Partial<Application>> = {

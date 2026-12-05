@@ -21,6 +21,7 @@ import {
   applications,
   getAllSubApplicationSlugs,
   getApplicationBySlug,
+  getIndustryApplicationHref,
 } from "../src/config/applications";
 
 const root = process.cwd();
@@ -875,6 +876,26 @@ pages.push({
 });
 for (const page of pages) {
   page.fields = withProductFields(page, detailedProducts).fields;
+  if (page.id === "home") {
+    page.fields = page.fields.filter(
+      (field) =>
+        !(
+          field.kind === "link" && field.defaultValue.startsWith("/industries/")
+        ),
+    );
+    page.fields.push(
+      ...industries.map((industry) => {
+        const href = getIndustryApplicationHref(industry);
+        return {
+          key: contentKey(href, "link"),
+          label: `${industry.title} application link`,
+          group: "Applications Tabs",
+          kind: "link" as const,
+          defaultValue: href,
+        };
+      }),
+    );
+  }
   page.fields = [
     ...new Map(page.fields.map((field) => [field.key, field])).values(),
   ];

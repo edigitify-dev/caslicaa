@@ -5,6 +5,7 @@ import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.share
 import { ImageConfigContext } from "next/dist/shared/lib/image-config-context.shared-runtime";
 import { imageConfigDefault } from "next/dist/shared/lib/image-config";
 import r2Assets from "../src/config/r2-assets.json";
+import pages from "../src/config/cms/pages.json";
 import {
   CmsImage,
   CmsLink,
@@ -21,8 +22,57 @@ import {
   type ContentValues,
 } from "../src/lib/cms-shared";
 import { ProductsSection } from "../src/components/sections/products-section";
+import { ApplicationsTabsSection } from "../src/components/sections/applications-tabs-section";
+import {
+  getIndustryApplicationHref,
+  getApplicationBySlug,
+  slugify,
+} from "../src/config/applications";
+import { industries } from "../src/config/industries";
 import { ProductCatalogProvider } from "../src/components/products/catalog-provider";
 import { initialProducts, toCatalogProducts } from "../src/lib/products-shared";
+
+test("all homepage industry cards resolve to existing process application pages", () => {
+  const home = pages.find((page) => page.id === "home")!;
+  for (const industry of industries) {
+    const href = getIndustryApplicationHref(industry);
+    assert.equal(
+      href,
+      `/applications/${slugify(industry.subApplications[0])}`,
+      industry.title,
+    );
+    assert.ok(
+      getApplicationBySlug(href.slice("/applications/".length)),
+      industry.title,
+    );
+    assert.ok(
+      home.fields.some((field) => field.key === contentKey(href, "link")),
+      `${industry.title}: editable destination`,
+    );
+  }
+  const markup = renderToStaticMarkup(<ApplicationsTabsSection />);
+  assert.ok(!markup.includes('href="/industries/'));
+  for (const slug of [
+    "general-pharmaceutical-manufacturing",
+    "ante-rooms-in-cold-storage",
+    "hotel-club-indoor-pools",
+  ])
+    assert.ok(markup.includes(`href="/applications/${slug}"`), slug);
+});
+
+test("industry links fall back to valid related applications when process entries are missing", () => {
+  const industry = { ...industries[0], subApplications: ["Unknown process"] };
+  assert.equal(
+    getIndustryApplicationHref(industry),
+    "/applications/condensation-prevention",
+  );
+  const href = getIndustryApplicationHref({
+    ...industry,
+    subApplications: [],
+    relatedApplications: [],
+  });
+  assert.ok(getApplicationBySlug(href.slice("/applications/".length)));
+});
 
 test("homepage cards follow saved main images despite stale layout data and CMS overrides", () => {
   const product = initialProducts.items[0];
