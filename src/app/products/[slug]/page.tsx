@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 
 import { ProductDetailView } from "@/components/products/product-detail-view";
 import { getPublicProducts } from "@/lib/products";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/seo";
+import { productSchema } from "@/lib/seo-schemas";
+import { JsonLd } from "@/components/seo/json-ld";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -17,10 +19,12 @@ export async function generateMetadata({
     (product) => product.slug === slug,
   );
   if (!product) return {};
-  return {
-    title: `${product.title} | ${siteConfig.name}`,
+  return createPageMetadata({
+    path: `/products/${slug}`,
+    title: product.title,
     description: product.description,
-  };
+    image: product.mainImage,
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
@@ -30,12 +34,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   return (
-    <ProductDetailView
-      key={product.slug}
-      product={product}
-      relatedProducts={products
-        .filter((item) => item.slug !== product.slug)
-        .slice(0, 3)}
-    />
+    <>
+      <JsonLd data={productSchema(product)} />
+      <ProductDetailView
+        key={product.slug}
+        product={product}
+        relatedProducts={products
+          .filter((item) => item.slug !== product.slug)
+          .slice(0, 3)}
+      />
+    </>
   );
 }

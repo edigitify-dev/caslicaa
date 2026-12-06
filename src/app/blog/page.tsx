@@ -1,7 +1,8 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 import { ContentImage as Image } from "@/components/ui/content-image";
@@ -17,13 +18,10 @@ import {
 
 import { Reveal } from "@/components/motion/reveal";
 import { getBlogs } from "@/lib/data-fetchers";
-import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: `Engineering Blog & Technical Guides | ${siteConfig.name}`,
-  description:
-    "Explore in-depth technical guides on industrial desiccant dehumidification, dry room dew-point engineering, cleanroom RH compliance, and heat recovery technology.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/blog")!,
+);
 
 export default async function BlogPage() {
   const blogPosts = await getBlogs();
@@ -34,6 +32,7 @@ export default async function BlogPage() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
+      <StaticPageSeo path="/blog" />
       {/* 1. Hero Header Section - Pure White Background */}
       <section className="relative border-b border-zinc-200/80 bg-white pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -95,7 +94,6 @@ export default async function BlogPage() {
       {featuredPost && (
         <section className="border-b border-zinc-200 bg-zinc-50/70 py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
             <Reveal delay={0.05}>
               <div className="group hover:border-primary/40 relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl transition-all duration-500">
                 <div className="grid grid-cols-1 lg:grid-cols-12">

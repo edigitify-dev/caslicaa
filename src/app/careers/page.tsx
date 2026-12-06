@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import {
   CmsImage as Image,
   CmsText,
@@ -11,19 +14,17 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { getJobs } from "@/lib/data-fetchers";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `Careers | ${siteConfig.name}`,
-  description:
-    "Engineering-led work on the humidity control systems that keep pharma, food, EV and industrial facilities running across India.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/careers")!,
+);
 
 export default async function CareersPage() {
   const jobOpenings = await getJobs();
   return (
     <>
+      <StaticPageSeo path="/careers" />
       {/* Hero */}
       <section className="overflow-hidden border-b border-zinc-200 bg-white pt-[calc(var(--site-header-height)+2rem)] pb-12 md:pt-[calc(var(--site-header-height)+3rem)] md:pb-16">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">

@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import {
   CmsText,
   CmsImage as Image,
@@ -11,14 +14,11 @@ import { ArrowRight, Leaf } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { sdgGoals, sustainabilityPractices } from "@/config/sustainability";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `Sustainability | ${siteConfig.name}`,
-  description:
-    "Efficiency is the sustainability strategy: how Casilica designs for the least energy per kilogram of moisture removed.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/sustainability")!,
+);
 
 type Practice = (typeof sustainabilityPractices)[number] & { image?: string };
 
@@ -110,6 +110,7 @@ export default function SustainabilityPage() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
+      <StaticPageSeo path="/sustainability" />
       {/* Editorial Hero Section */}
       <section className="relative border-b border-zinc-200 bg-white pt-24 pb-10 md:pt-36">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">

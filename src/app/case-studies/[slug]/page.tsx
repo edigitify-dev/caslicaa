@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import { ContentImage as Image } from "@/components/ui/content-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  ChevronRight,
-  Quote,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronRight, Quote } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { getCaseStudies, getCaseStudyBySlug } from "@/lib/data-fetchers";
-import { siteConfig } from "@/config/site";
+import { createPageMetadata } from "@/lib/seo";
+import { detailPageSchema } from "@/lib/seo-schemas";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export async function generateStaticParams() {
   const caseStudies = await getCaseStudies();
@@ -28,10 +25,12 @@ export async function generateMetadata({
 
   if (!study) return {};
 
-  return {
-    title: `${study.client} | Case Study | ${siteConfig.name}`,
+  return createPageMetadata({
+    path: `/case-studies/${slug}`,
+    title: `${study.title} | Case Study`,
     description: study.summary,
-  };
+    image: study.image,
+  });
 }
 
 export default async function CaseStudyDetailPage({
@@ -51,14 +50,25 @@ export default async function CaseStudyDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={detailPageSchema(
+          `/case-studies/${slug}`,
+          study.title,
+          study.summary,
+          { name: "Case Studies", path: "/case-studies" },
+        )}
+      />
       {/* Hero Header Section - Pure White Background */}
-      <section className="relative border-b border-zinc-200/80 bg-white pb-10 pt-28 md:pb-14 md:pt-36">
+      <section className="relative border-b border-zinc-200/80 bg-white pt-28 pb-10 md:pt-36 md:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation & Back Link */}
           <Reveal>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <nav className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500">
-                <Link href="/" className="transition-colors hover:text-zinc-900">
+                <Link
+                  href="/"
+                  className="transition-colors hover:text-zinc-900"
+                >
                   Home
                 </Link>
                 <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
@@ -69,7 +79,7 @@ export default async function CaseStudyDetailPage({
                   Case Studies
                 </Link>
                 <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
-                <span className="font-semibold text-primary line-clamp-1">
+                <span className="text-primary line-clamp-1 font-semibold">
                   {study.client}
                 </span>
               </nav>
@@ -93,7 +103,7 @@ export default async function CaseStudyDetailPage({
             </Reveal>
 
             <Reveal delay={0.15}>
-              <p className="mt-4 text-base font-medium text-zinc-600 md:text-lg leading-relaxed">
+              <p className="mt-4 text-base leading-relaxed font-medium text-zinc-600 md:text-lg">
                 {study.summary}
               </p>
             </Reveal>
@@ -108,10 +118,10 @@ export default async function CaseStudyDetailPage({
                     key={metric.label}
                     className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5"
                   >
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    <span className="text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
                       {metric.label}
                     </span>
-                    <span className="mt-1 block text-lg font-bold text-zinc-900 sm:text-xl text-emerald-950">
+                    <span className="mt-1 block text-lg font-bold text-emerald-950 text-zinc-900 sm:text-xl">
                       {metric.value}
                     </span>
                   </div>
@@ -126,7 +136,7 @@ export default async function CaseStudyDetailPage({
       <section className="bg-white pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal delay={0.25}>
-            <div className="relative h-[300px] sm:h-[420px] w-full overflow-hidden rounded-3xl bg-zinc-950 shadow-md">
+            <div className="relative h-[300px] w-full overflow-hidden rounded-3xl bg-zinc-950 shadow-md sm:h-[420px]">
               <Image
                 src={study.image}
                 alt={study.title}
@@ -140,7 +150,6 @@ export default async function CaseStudyDetailPage({
         </div>
       </section>
 
-
       {/* Main Editorial Content Section - Pure White Background */}
       <section className="relative bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -151,27 +160,24 @@ export default async function CaseStudyDetailPage({
               <Reveal>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="h-7 w-1 bg-primary rounded-full" />
+                    <span className="bg-primary h-7 w-1 rounded-full" />
                     <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                       The Moisture Challenge
                     </h2>
                   </div>
-                  <p className="text-base md:text-lg leading-relaxed text-zinc-700 font-normal">
+                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
                     {study.challenge}
                   </p>
 
                   {study.keyIssues && study.keyIssues.length > 0 && (
                     <div className="mt-6 space-y-3">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      <span className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
                         Primary Vulnerabilities Identified:
                       </span>
                       <div className="divide-y divide-zinc-100">
                         {study.keyIssues.map((issue, idx) => (
-                          <div
-                            key={idx}
-                            className="py-3 first:pt-0 last:pb-0"
-                          >
-                            <span className="text-sm font-semibold text-zinc-800 leading-snug">
+                          <div key={idx} className="py-3 first:pt-0 last:pb-0">
+                            <span className="text-sm leading-snug font-semibold text-zinc-800">
                               {issue}
                             </span>
                           </div>
@@ -188,32 +194,33 @@ export default async function CaseStudyDetailPage({
               <Reveal delay={0.1}>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="h-7 w-1 bg-primary rounded-full" />
+                    <span className="bg-primary h-7 w-1 rounded-full" />
                     <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                       Casilica Engineered Solution
                     </h2>
                   </div>
-                  <p className="text-base md:text-lg leading-relaxed text-zinc-700 font-normal">
+                  <p className="text-base leading-relaxed font-normal text-zinc-700 md:text-lg">
                     {study.solution}
                   </p>
 
-                  {study.solutionDetails && study.solutionDetails.length > 0 && (
-                    <div className="mt-6 space-y-3">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
-                        System Configuration & Implementation Highlights:
-                      </span>
-                      <div className="space-y-2.5">
-                        {study.solutionDetails.map((detail, idx) => (
-                          <div
-                            key={idx}
-                            className="rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5 text-sm font-medium text-zinc-800"
-                          >
-                            <span>{detail}</span>
-                          </div>
-                        ))}
+                  {study.solutionDetails &&
+                    study.solutionDetails.length > 0 && (
+                      <div className="mt-6 space-y-3">
+                        <span className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+                          System Configuration & Implementation Highlights:
+                        </span>
+                        <div className="space-y-2.5">
+                          {study.solutionDetails.map((detail, idx) => (
+                            <div
+                              key={idx}
+                              className="rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5 text-sm font-medium text-zinc-800"
+                            >
+                              <span>{detail}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </div>
               </Reveal>
 
@@ -223,7 +230,7 @@ export default async function CaseStudyDetailPage({
               <Reveal delay={0.15}>
                 <div className="space-y-6">
                   <div className="flex items-center gap-3">
-                    <span className="h-7 w-1 bg-primary rounded-full" />
+                    <span className="bg-primary h-7 w-1 rounded-full" />
                     <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                       Quantifiable Results & Client Benefits
                     </h2>
@@ -231,11 +238,8 @@ export default async function CaseStudyDetailPage({
 
                   <div className="divide-y divide-zinc-100">
                     {study.results.map((result, idx) => (
-                      <div
-                        key={idx}
-                        className="py-4 first:pt-0 last:pb-0"
-                      >
-                        <p className="text-base text-zinc-800 leading-relaxed font-semibold">
+                      <div key={idx} className="py-4 first:pt-0 last:pb-0">
+                        <p className="text-base leading-relaxed font-semibold text-zinc-800">
                           {result}
                         </p>
                       </div>
@@ -247,15 +251,18 @@ export default async function CaseStudyDetailPage({
               {/* Testimonial Callout if present */}
               {study.testimonial && (
                 <Reveal delay={0.2}>
-                  <div className="rounded-2xl border-l-4 border-primary bg-zinc-50 p-6 md:p-8">
-                    <Quote className="h-7 w-7 text-primary" />
-                    <p className="mt-3 text-base md:text-lg font-medium italic text-zinc-800 leading-relaxed">
+                  <div className="border-primary rounded-2xl border-l-4 bg-zinc-50 p-6 md:p-8">
+                    <Quote className="text-primary h-7 w-7" />
+                    <p className="mt-3 text-base leading-relaxed font-medium text-zinc-800 italic md:text-lg">
                       &ldquo;{study.testimonial.quote}&rdquo;
                     </p>
-                    <div className="mt-4 text-xs font-bold uppercase tracking-wider text-zinc-900">
+                    <div className="mt-4 text-xs font-bold tracking-wider text-zinc-900 uppercase">
                       {study.testimonial.author}
                       {study.testimonial.role && (
-                        <span className="text-zinc-500 font-semibold"> — {study.testimonial.role}</span>
+                        <span className="font-semibold text-zinc-500">
+                          {" "}
+                          — {study.testimonial.role}
+                        </span>
                       )}
                     </div>
                   </div>
@@ -269,17 +276,17 @@ export default async function CaseStudyDetailPage({
                 <div className="space-y-8 lg:sticky lg:top-28">
                   {/* engineer Consultation Card */}
                   <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
-                    <h3 className="text-lg font-bold text-zinc-900 leading-snug">
+                    <h3 className="text-lg leading-snug font-bold text-zinc-900">
                       Need a similar moisture solution for your facility?
                     </h3>
-                    <p className="mt-2.5 text-xs font-medium text-zinc-600 leading-relaxed sm:text-sm">
+                    <p className="mt-2.5 text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm">
                       {study.cta}
                     </p>
 
                     <div className="mt-6">
                       <Link
                         href="/contact"
-                        className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-hover"
+                        className="group bg-primary hover:bg-primary-hover inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-all"
                       >
                         Talk to our expert
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -289,7 +296,7 @@ export default async function CaseStudyDetailPage({
 
                   {/* Summary Results Checklist */}
                   <div className="space-y-4 border-t border-zinc-200 pt-6">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <h4 className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
                       Verified Client Outcomes
                     </h4>
                     <ul className="space-y-3">
@@ -307,7 +314,7 @@ export default async function CaseStudyDetailPage({
                   {/* Related Case Studies */}
                   {related.length > 0 && (
                     <div className="space-y-4 border-t border-zinc-200 pt-6">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      <h4 className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
                         Other Industry Case Studies
                       </h4>
                       <div className="space-y-2.5">
@@ -315,10 +322,10 @@ export default async function CaseStudyDetailPage({
                           <Link
                             key={item.slug}
                             href={`/case-studies/${item.slug}`}
-                            className="group flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/70 p-3 text-xs font-semibold text-zinc-800 transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                            className="group hover:border-primary/30 hover:bg-primary/5 hover:text-primary flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/70 p-3 text-xs font-semibold text-zinc-800 transition-all"
                           >
                             <span className="line-clamp-1">{item.client}</span>
-                            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                            <ChevronRight className="group-hover:text-primary h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5" />
                           </Link>
                         ))}
                       </div>

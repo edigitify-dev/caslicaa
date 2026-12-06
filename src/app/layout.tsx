@@ -8,6 +8,11 @@ import { getSafePublishedWebsiteContent } from "@/lib/cms";
 import { getPublicProducts } from "@/lib/products";
 import { toCatalogProducts } from "@/lib/products-shared";
 import { ProductCatalogProvider } from "@/components/products/catalog-provider";
+import { createPageMetadata, organizationSchema } from "@/lib/seo";
+import { resolveSiteOrigin } from "@/lib/site-url";
+import { JsonLd } from "@/components/seo/json-ld";
+import { seoPages } from "@/config/seo-pages";
+import { contentKey } from "@/lib/cms-shared";
 
 import "./globals.css";
 
@@ -46,8 +51,14 @@ const sourceSans3 = localFont({
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.name,
-  description: siteConfig.description,
+  ...createPageMetadata(seoPages[0]),
+  metadataBase: new URL(resolveSiteOrigin()),
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   // Stops browsers (Chrome/Edge/Google Translate) from auto-translating the page.
   // The only language control is the navbar switcher.
   other: { google: "notranslate" },
@@ -68,6 +79,17 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${satoshi.variable} ${sourceSans3.variable} notranslate h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
+        <noscript>
+          <style>{`#site-preloader{display:none!important}[data-motion-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <JsonLd
+          data={organizationSchema({
+            telephone:
+              content["*"]?.[contentKey(siteConfig.phone)] ?? siteConfig.phone,
+            email:
+              content["*"]?.[contentKey(siteConfig.email)] ?? siteConfig.email,
+          })}
+        />
         <WebsiteContentProvider pages={content}>
           <ProductCatalogProvider products={toCatalogProducts(products)}>
             <SiteShell>{children}</SiteShell>

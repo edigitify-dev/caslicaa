@@ -4575,13 +4575,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-n0mxf2yjtufe",
         "label": "Label",
         "group": "Company & Product Details",
@@ -5371,6 +5364,13 @@
         "kind": "text",
         "group": "Products",
         "defaultValue": "Energy Recovery"
+      },
+      {
+        "key": "text-1org6q213bhd2m",
+        "label": "Phone",
+        "group": "Company & Product Details",
+        "kind": "text",
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -5789,13 +5789,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-uhamga6iiw1a",
         "label": "Label",
         "group": "Company & Product Details",
@@ -6564,6 +6557,13 @@
         "kind": "text",
         "group": "Products",
         "defaultValue": "Energy Recovery"
+      },
+      {
+        "key": "text-1org6q213bhd2m",
+        "label": "Phone",
+        "group": "Company & Product Details",
+        "kind": "text",
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -9488,11 +9488,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -10226,11 +10226,18 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1cj7fppozfuw7",
+        "label": "Heading",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "R&D & Engineering Innovation"
+      },
+      {
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -10775,11 +10782,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -11429,11 +11436,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -11565,13 +11572,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-10mjbfw4h0fqe",
         "label": "Facilities filter",
         "group": "Gallery filters",
@@ -11591,6 +11591,13 @@
         "group": "Gallery filters",
         "kind": "text",
         "defaultValue": "Industries We Serve"
+      },
+      {
+        "key": "text-1org6q213bhd2m",
+        "label": "Phone",
+        "group": "Company & Product Details",
+        "kind": "text",
+        "defaultValue": "+91-7982745520"
       }
     ],
     "collection": {
@@ -11654,13 +11661,6 @@
         "group": "Company & Product Details",
         "kind": "text",
         "defaultValue": "info@casilica.com"
-      },
-      {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Phone",
-        "group": "Company & Product Details",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
       },
       {
         "key": "text-nb82w5ailinl",
@@ -11787,6 +11787,41 @@
         "group": "Contact",
         "kind": "link",
         "defaultValue": "tel:+917982745520"
+      },
+      {
+        "key": "text-71f8ev3pr5wt",
+        "label": "Heading",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Registered office"
+      },
+      {
+        "key": "text-1kjxs2q1atp7mu",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "37/5B, Gwalior House, Rajpur Road, Civil Lines, Delhi-110054"
+      },
+      {
+        "key": "text-ew3h47r4kgj",
+        "label": "Heading",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Communication address"
+      },
+      {
+        "key": "text-16sblemoc7juq",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "B6, Sector A3, Tronica City, Loni, Uttar Pradesh-201102"
+      },
+      {
+        "key": "text-1org6q213bhd2m",
+        "label": "Phone",
+        "group": "Company & Product Details",
+        "kind": "text",
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -12072,11 +12107,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ],
     "collection": {
@@ -12226,11 +12261,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ],
     "collection": {
@@ -12373,11 +12408,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ],
     "collection": {
@@ -12429,11 +12464,11 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
+        "key": "text-1org6q213bhd2m",
         "label": "Phone",
         "group": "Company & Product Details",
         "kind": "text",
-        "defaultValue": "+91 123 456 7890"
+        "defaultValue": "+91-7982745520"
       }
     ]
   },
@@ -65742,13 +65777,6 @@
         "defaultValue": "info@casilica.com"
       },
       {
-        "key": "text-5gzxhfyk2ukn",
-        "label": "Footer phone number",
-        "group": "Footer",
-        "kind": "text",
-        "defaultValue": "+91 123 456 7890"
-      },
-      {
         "key": "text-n0mxf2yjtufe",
         "label": "Label",
         "group": "Site",
@@ -68605,13 +68633,6 @@
         "defaultValue": "mailto:info@casilica.com"
       },
       {
-        "key": "link-u8zm42ux8aqo",
-        "label": "Link Destination",
-        "group": "Footer",
-        "kind": "link",
-        "defaultValue": "tel:+911234567890"
-      },
-      {
         "key": "text-1bqird03swc",
         "label": "Paragraph",
         "group": "Footer",
@@ -68946,6 +68967,20 @@
         "kind": "text",
         "group": "Products",
         "defaultValue": "Cross-flow and counter-flow air-to-air heat exchangers recovering waste energy from HVAC exhaust."
+      },
+      {
+        "key": "text-1org6q213bhd2m",
+        "label": "Footer phone number",
+        "group": "Footer",
+        "kind": "text",
+        "defaultValue": "+91-7982745520"
+      },
+      {
+        "key": "link-1sfecceodvcis",
+        "label": "Link Destination",
+        "group": "Footer",
+        "kind": "link",
+        "defaultValue": "tel:+917982745520"
       }
     ]
   }

@@ -22,6 +22,7 @@ export type CaseStudyMetric = {
 };
 
 export type CaseStudy = {
+  updatedAt?: string | Date;
   slug: string;
   client: string;
   industry: string;

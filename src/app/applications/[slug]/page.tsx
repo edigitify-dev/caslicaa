@@ -12,8 +12,10 @@ import {
   getApplicationBySlug,
   getAllSubApplicationSlugs,
 } from "@/config/applications";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
+import { createPageMetadata } from "@/lib/seo";
+import { detailPageSchema } from "@/lib/seo-schemas";
+import { JsonLd } from "@/components/seo/json-ld";
 
 const container =
   "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20";
@@ -36,10 +38,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const application = getApplicationBySlug(slug);
   if (!application) return {};
-  return {
-    title: `${application.title} | ${siteConfig.name}`,
+  return createPageMetadata({
+    path: `/applications/${slug}`,
+    title: application.title,
     description: application.summary,
-  };
+    image: application.heroImage ?? application.image,
+  });
 }
 
 export default async function ApplicationDetailPage({
@@ -67,6 +71,14 @@ export default async function ApplicationDetailPage({
 
   return (
     <div className="bg-[#fafaf7] text-[#293c35]">
+      <JsonLd
+        data={detailPageSchema(
+          `/applications/${slug}`,
+          application.title,
+          application.summary,
+          { name: "Industries & Applications", path: "/industries" },
+        )}
+      />
       <section
         aria-labelledby="application-heading"
         className="pt-(--site-header-height) pb-8 md:pb-12"
@@ -131,7 +143,6 @@ export default async function ApplicationDetailPage({
                   className="object-cover"
                 />
               </div>
-
             </figure>
             <aside
               aria-labelledby="application-environments"
@@ -353,7 +364,6 @@ export default async function ApplicationDetailPage({
                       sizes="(max-width: 767px) 90vw, 30vw"
                       className="object-contain p-8 transition-transform duration-500 motion-safe:group-hover:scale-[1.04] sm:p-10"
                     />
-
                   </div>
                   <div className="flex flex-1 flex-col border-b border-[#dce1d9] pt-5 pb-6">
                     <h3 className="group-hover:text-primary max-w-sm text-xl leading-7 font-medium tracking-tight transition-colors">

@@ -1,3 +1,9 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
+
+export const metadata = createPageMetadata(seoPages[0]);
+
 import { AboutSection } from "@/components/sections/about-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FacilitySection } from "@/components/sections/facility-section";
@@ -41,7 +47,8 @@ export default async function Home() {
     summary: study.summary,
   }));
   return (
-    <main className="home-page">
+    <div className="home-page">
+      <StaticPageSeo path="/" />
       <HeroSection />
       <ApplicationsSection />
       <AboutSection />
@@ -55,6 +62,6 @@ export default async function Home() {
       {/* <TestimonialsSection /> */}
       <ClientSection clients={clients} />
       <CtaSection />
-    </main>
+    </div>
   );
 }

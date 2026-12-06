@@ -113,6 +113,7 @@ export function HeroSection() {
     >
       <AnimatePresence initial={false}>
         <motion.div
+          data-motion-reveal=""
           key={slide.image}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -148,6 +149,7 @@ export function HeroSection() {
         <div className="flex w-full max-w-2xl flex-col items-start gap-5 text-left sm:gap-6">
           <AnimatePresence mode="wait">
             <motion.div
+              data-motion-reveal=""
               key={slide.image}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}

@@ -10,6 +10,7 @@ import {
 import { siteLanguages } from "../src/lib/language";
 import glossary from "../src/i18n/glossary.json";
 import manifest from "../src/i18n/source-manifest.json";
+import { expandTranslationTerminology } from "../src/lib/translation-terminology";
 
 test("matching normalizes line breaks, non-breaking spaces, and curly quotes", () => {
   const dictionary = createTranslationLookup({
@@ -46,6 +47,36 @@ test("dynamic labels translate variable values without changing numbers or addre
   assert.equal(
     dictionary.translate("customer@example.com"),
     "customer@example.com",
+  );
+});
+
+test("uppercase and mixed-case copy uses existing translations, preserving exact keys", () => {
+  const dictionary = createTranslationLookup({
+    "About Us": "À propos de nous",
+    Name: "Nom",
+    NAME: "NOM",
+    "Resend in {{0}}s": "Renvoyer dans {{0}}s",
+    "Enquire about {{0}}": "Demander des informations sur {{0}}",
+    "Desiccant Rotor": "Roue dessiccante",
+    The: "",
+    "Büşra Salkım": "Büşra Salkım",
+  });
+  assert.equal(dictionary.translate("ABOUT US"), "À propos de nous");
+  assert.equal(dictionary.translate("aBoUt Us"), "À propos de nous");
+  assert.equal(dictionary.translate("  ABOUT\nUS  "), "  À propos de nous  ");
+  assert.equal(dictionary.translate("Name"), "Nom");
+  assert.equal(dictionary.translate("NAME"), "NOM");
+  assert.equal(dictionary.translate("RESEND IN 37S"), "Renvoyer dans 37s");
+  assert.equal(
+    dictionary.translate("ENQUIRE ABOUT DESICCANT ROTOR"),
+    "Demander des informations sur Roue dessiccante",
+  );
+  assert.equal(dictionary.translate("THE"), "");
+  assert.equal(dictionary.translate("BÜŞRA SALKIM"), "Büşra Salkım");
+  assert.equal(dictionary.translate("HVAC"), "HVAC");
+  assert.equal(
+    dictionary.translate("UNKNOWN NEW CONTENT"),
+    "UNKNOWN NEW CONTENT",
   );
 });
 
@@ -88,6 +119,35 @@ test("the audited inventory includes every public route category", () => {
   assert.ok(Object.keys(manifest.pages).length >= 118);
 });
 
+test("product terminology expands without changing brands, model codes, numbers, or unit scales", () => {
+  assert.equal(
+    expandTranslationTerminology("FBD-AirMaXX – AHU for Process Drying"),
+    "FBD-AirMaXX – air handling unit for Process Drying",
+  );
+  assert.equal(
+    expandTranslationTerminology("Air Handling Units (AHU)"),
+    "Air Handling Units",
+  );
+  assert.equal(
+    expandTranslationTerminology("800 CFM to 8500 CFM Once Through"),
+    "800 cubic feet per minute to 8500 cubic feet per minute Once Through",
+  );
+  assert.equal(
+    expandTranslationTerminology(
+      "Temperature Range 42-85degC, Lowest Dew Point upto +8degC.",
+    ),
+    "Temperature Range 42-85°C, Lowest Dew Point upto +8°C.",
+  );
+  assert.equal(
+    expandTranslationTerminology("CAHU-100, CRD, R80, R98, EU13 HEPA, AHRI"),
+    "CAHU-100, CRD, R80, R98, EU13 high-efficiency particulate air filter, AHRI",
+  );
+  assert.equal(isTranslatableText("AHU"), true);
+  assert.equal(isTranslatableText("500 CFM"), true);
+  assert.equal(isTranslatableText("500CFM"), true);
+  assert.equal(isTranslatableText("42–85degC"), true);
+});
+
 for (const language of siteLanguages.filter(
   (language) => language.code !== "en",
 )) {
@@ -114,6 +174,14 @@ for (const language of siteLanguages.filter(
           lookup.resolve(text) !== undefined,
           `${language.code} ${route}: ${text}`,
         );
+    for (const source of manifest.sources) {
+      if (!isTranslatableText(source)) continue;
+      for (const variant of [source.toUpperCase(), source.toLowerCase()])
+        assert.ok(
+          lookup.resolve(variant) !== undefined,
+          `${language.code}: missing case variant ${variant}`,
+        );
+    }
     for (const [source, target] of Object.entries(dictionary)) {
       assert.ok(target.trim() || /^(the|a|an)$/i.test(source), source);
       assert.ok(
@@ -132,5 +200,59 @@ for (const language of siteLanguages.filter(
         translations[language.code as keyof typeof translations],
         term,
       );
+    assert.equal(
+      lookup.translate("AHU"),
+      glossary.AHU[language.code as keyof typeof glossary.AHU],
+    );
+    assert.equal(
+      lookup.translate("12345 CFM"),
+      `12345 ${glossary.CFM[language.code as keyof typeof glossary.CFM]}`,
+    );
+    assert.equal(
+      lookup.translate("12345CFM"),
+      `12345 ${glossary.CFM[language.code as keyof typeof glossary.CFM]}`,
+    );
+    assert.equal(lookup.translate("42–85degC"), "42–85°C");
+    assert.equal(
+      lookup.translate("FBD-AirMaXX"),
+      glossary["FBD-AirMaXX"][
+        language.code as keyof (typeof glossary)["FBD-AirMaXX"]
+      ],
+    );
+    const productTitle = lookup.translate(
+      "FBD-AirMaXX – AHU for Process Drying",
+    );
+    assert.ok(
+      productTitle.includes(
+        glossary["FBD-AirMaXX"][
+          language.code as keyof (typeof glossary)["FBD-AirMaXX"]
+        ],
+      ),
+      "Product title must use the localized display name",
+    );
+    assert.ok(
+      !/FBD-AirMaXX/i.test(productTitle),
+      "English product display name must be localized",
+    );
+    assert.ok(
+      !/\bAHUs?\b/.test(productTitle),
+      `${language.code}: untranslated AHU in product heading`,
+    );
+    const airflow = lookup.translate("800 CFM to 8500 CFM Once Through");
+    const airflowValues = [...airflow.matchAll(/\d[\d.,\s]*/g)].map(
+      ([number]) => number.replace(/\D/g, ""),
+    );
+    assert.deepEqual(airflowValues, ["800", "8500"], airflow);
+    assert.ok(
+      !/\bCFM\b/.test(airflow),
+      `${language.code}: untranslated airflow unit`,
+    );
+    const temperature = lookup.translate(
+      "Temperature Range 42-85degC, Lowest Dew Point upto +8degC.",
+    );
+    assert.ok(
+      !/degC/.test(temperature),
+      `${language.code}: temperature notation was not normalized`,
+    );
   });
 }

@@ -11,15 +11,15 @@ export function normalizeTranslationText(text: string) {
 /** Keep addresses, links, identifiers, and numeric measurements out of translation. */
 export function isTranslatableText(text: string) {
   const value = normalizeTranslationText(text);
+  const hasLocalizedUnit = /(?:^|[^a-z])(?:CFM|RH)\b|deg\s*C\b/i.test(value);
   return (
     /[a-zA-Z]{2}/.test(value) &&
     !/^(?:\[data-cms-key\]|@keyframes|@media)/.test(value) &&
     !/^(?:https?:|mailto:|tel:|\/|#|[\w.+-]+@)/i.test(value) &&
     !/^[\w.+-]+@[^\s]+$/.test(value) &&
-    !/^(?:Casilica|CRD|R80|R98|AHU|AHRI|HVAC|RH|HEPA|MOF|DST|PDF|NCR|CNC|VOC|FBD-AirMaXX)$/i.test(
-      value,
-    ) &&
-    !/^[\d\s.,+−–×/%°()\-]+(?:[a-zA-Z³²]+)?$/.test(value) &&
+    !/^(?:Casilica|CRD|R80|R98|AHRI|MOF|DST|PDF|NCR|CNC)$/i.test(value) &&
+    (!/^[\d\s.,+−–×/%°()\-]+(?:[a-zA-Z³²]+)?$/.test(value) ||
+      hasLocalizedUnit) &&
     !/^[\w.() -]+\.(?:pdf|docx?|png|jpe?g|webp|mp4)$/i.test(value)
   );
 }
@@ -33,15 +33,19 @@ type Template = {
 const escapeRegex = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// Uppercase also matches source names containing a dotless i or sharp s.
+const caseInsensitiveKey = (value: string) =>
+  value.toUpperCase().normalize("NFC");
+
 export function createTranslationLookup(input: TranslationDictionary) {
   const dictionary = new Map<string, string>();
-  const caseInsensitiveValues = new Map<string, string>();
+  const caseInsensitiveDictionary = new Map<string, string>();
   const templates: Template[] = [];
   for (const [source, target] of Object.entries(input)) {
     const key = normalizeTranslationText(source);
     if (key && typeof target === "string") {
       dictionary.set(key, target);
-      caseInsensitiveValues.set(key.toLowerCase(), target);
+      caseInsensitiveDictionary.set(caseInsensitiveKey(key), target);
     }
   }
   // Longer, more specific sentences win over generic labels such as "View {{0}}".
@@ -66,13 +70,17 @@ export function createTranslationLookup(input: TranslationDictionary) {
         return "(.+?)";
       })
       .join("");
-    templates.push({ match: new RegExp(`^${pattern}$`), target, slots });
+    templates.push({ match: new RegExp(`^${pattern}$`, "i"), target, slots });
   }
 
   function resolve(source: string): string | undefined {
     const key = normalizeTranslationText(source);
-    const exact = dictionary.get(key);
-    if (exact !== undefined) return exact;
+    // Preserve explicit wording for an exact key, then accept CMS/style casing
+    // variants such as "ABOUT US" for the existing "About Us" translation.
+    const direct =
+      dictionary.get(key) ??
+      caseInsensitiveDictionary.get(caseInsensitiveKey(key));
+    if (direct !== undefined) return direct;
     for (const template of templates) {
       const match = key.match(template.match);
       if (!match) continue;
@@ -84,8 +92,8 @@ export function createTranslationLookup(input: TranslationDictionary) {
         return value === undefined
           ? token
           : (dictionary.get(normalizeTranslationText(value)) ??
-              caseInsensitiveValues.get(
-                normalizeTranslationText(value).toLowerCase(),
+              caseInsensitiveDictionary.get(
+                caseInsensitiveKey(normalizeTranslationText(value)),
               ) ??
               value);
       });

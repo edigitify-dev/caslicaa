@@ -1,23 +1,22 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 
 import { CmsText } from "@/components/cms/content";
-
-
 
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/reveal";
 import { PsychrometricCalculator } from "@/components/tools/psychrometric-calculator";
-import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: `Psychrometric Calculator | ${siteConfig.name}`,
-  description:
-    "Convert dry-bulb temperature and relative humidity into dew point and moisture content: a quick estimate for scoping a dehumidification requirement.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/tools")!,
+);
 
 export default function ToolsPage() {
   return (
     <section className="relative overflow-hidden bg-zinc-50 pt-24 pb-14 md:pt-40 md:pb-24">
+      <StaticPageSeo path="/tools" />
       {/* Grid Texture */}
       <div
         aria-hidden

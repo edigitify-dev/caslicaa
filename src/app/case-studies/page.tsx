@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import { CmsText, CmsLink as Link } from "@/components/cms/content";
 
 import type { Metadata } from "next";
@@ -7,14 +10,11 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { getCaseStudies } from "@/lib/data-fetchers";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `Industrial Case Studies | ${siteConfig.name}`,
-  description:
-    "Real engineering installations: moisture problems solved, desiccant solutions deployed, and quantifiable client outcomes achieved across 14 industrial sectors.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/case-studies")!,
+);
 
 export default async function CaseStudiesPage() {
   const caseStudies = await getCaseStudies();
@@ -23,6 +23,7 @@ export default async function CaseStudiesPage() {
 
   return (
     <>
+      <StaticPageSeo path="/case-studies" />
       {/* Hero Header Section - Pure White Background */}
       <section className="relative border-b border-zinc-200/80 bg-white pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -19,6 +19,7 @@ export function Reveal({
 }) {
   return (
     <motion.div
+      data-motion-reveal=""
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
@@ -47,6 +48,7 @@ export function SlideIn({
 }) {
   return (
     <motion.div
+      data-motion-reveal=""
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
@@ -84,6 +86,7 @@ export function StaggerGroup({
 }) {
   return (
     <motion.div
+      data-motion-reveal=""
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
@@ -103,7 +106,11 @@ export function StaggerItem({
   className?: string;
 }) {
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div
+      data-motion-reveal=""
+      variants={itemVariants}
+      className={className}
+    >
       {children}
     </motion.div>
   );

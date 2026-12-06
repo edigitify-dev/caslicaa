@@ -6,6 +6,7 @@ import manifest from "@/config/cms/pages.json";
 import type { ContentValues, PageRecord, WebsitePage } from "@/lib/cms-shared";
 import { eq } from "drizzle-orm";
 import { getPublicProducts } from "@/lib/products";
+import { migrateLegacyContactValues } from "@/lib/cms-contact-values";
 import { cache } from "react";
 import {
   buildWebsitePageDefinitions,
@@ -69,8 +70,8 @@ export async function getPageRecord(id: string): Promise<PageRecord> {
     .limit(1);
   return record
     ? {
-        draft: record.draft,
-        published: record.published,
+        draft: migrateLegacyContactValues(record.draft),
+        published: migrateLegacyContactValues(record.published),
         revision: record.revision,
         updatedAt: record.updatedAt.toISOString(),
         publishedAt: record.publishedAt?.toISOString() ?? null,
@@ -93,7 +94,7 @@ export async function getPublishedWebsiteContent(): Promise<
         (/^products-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id)
           ? `/products/${record.id.slice("products-".length)}`
           : null);
-      return path ? [[path, record.published]] : [];
+      return path ? [[path, migrateLegacyContactValues(record.published)]] : [];
     }),
   );
 }

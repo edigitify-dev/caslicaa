@@ -27,7 +27,9 @@
     "i18n:test": "node --import tsx scripts/i18n-collect.ts --check && node --import tsx --test scripts/i18n.test.ts",
     "i18n:browser": "playwright test --config playwright.i18n.config.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seo:test": "node --import tsx --test scripts/seo.test.ts",
+    "seo:audit": "node --import tsx scripts/seo-audit.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1127.0",

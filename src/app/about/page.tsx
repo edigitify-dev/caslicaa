@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import { CmsText, CmsImage as Image } from "@/components/cms/content";
 
 import type { Metadata } from "next";
@@ -12,11 +15,9 @@ import { legacyPrinciples } from "@/config/legacy";
 import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `About Us | ${siteConfig.name}`,
-  description:
-    "Casilica is backed by over four decades of air-treatment engineering heritage. Learn about our manufacturing roots, engineering principles, facilities, and product portfolio.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/about")!,
+);
 
 const companyMilestones = [
   {
@@ -83,6 +84,7 @@ const principleCards = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-zinc-900">
+      <StaticPageSeo path="/about" />
       <AboutHero />
 
       {/* 2. Products Showcase Carousel */}

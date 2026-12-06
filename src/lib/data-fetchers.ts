@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { db } from "@/db";
 import { blogs, jobs, caseStudies } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
@@ -44,7 +45,7 @@ function mapCaseStudy(dbCs: any): CaseStudy {
 
 // ─── Blogs ────────────────────────────────────────────────────────────────────
 
-export async function getBlogs(): Promise<BlogPost[]> {
+export const getBlogs = cache(async function getBlogs(): Promise<BlogPost[]> {
   if (db) {
     try {
       const rows = await db.select().from(blogs).orderBy(desc(blogs.createdAt));
@@ -54,23 +55,32 @@ export async function getBlogs(): Promise<BlogPost[]> {
     }
   }
   return staticBlogs;
-}
+});
 
-export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
+export const getBlogBySlug = cache(async function getBlogBySlug(
+  slug: string,
+): Promise<BlogPost | undefined> {
   if (db) {
     try {
-      const [blog] = await db.select().from(blogs).where(eq(blogs.slug, slug)).limit(1);
+      const [blog] = await db
+        .select()
+        .from(blogs)
+        .where(eq(blogs.slug, slug))
+        .limit(1);
       return blog ? (mapBlog(blog) as BlogPost) : undefined;
     } catch (err) {
-      console.error("DB Fetch blog by slug failed, falling back to static:", err);
+      console.error(
+        "DB Fetch blog by slug failed, falling back to static:",
+        err,
+      );
     }
   }
   return staticBlogs.find((b) => b.slug === slug);
-}
+});
 
 // ─── Jobs ─────────────────────────────────────────────────────────────────────
 
-export async function getJobs(): Promise<JobOpening[]> {
+export const getJobs = cache(async function getJobs(): Promise<JobOpening[]> {
   if (db) {
     try {
       const rows = await db
@@ -85,9 +95,11 @@ export async function getJobs(): Promise<JobOpening[]> {
     }
   }
   return staticJobs;
-}
+});
 
-export async function getJobBySlug(slug: string): Promise<JobOpening | undefined> {
+export const getJobBySlug = cache(async function getJobBySlug(
+  slug: string,
+): Promise<JobOpening | undefined> {
   if (db) {
     try {
       const [job] = await db
@@ -102,30 +114,47 @@ export async function getJobBySlug(slug: string): Promise<JobOpening | undefined
     }
   }
   return staticJobs.find((j) => j.slug === slug);
-}
+});
 
 // ─── Case Studies ─────────────────────────────────────────────────────────────
 
-export async function getCaseStudies(): Promise<CaseStudy[]> {
+export const getCaseStudies = cache(async function getCaseStudies(): Promise<
+  CaseStudy[]
+> {
   if (db) {
     try {
-      const rows = await db.select().from(caseStudies).orderBy(desc(caseStudies.createdAt));
+      const rows = await db
+        .select()
+        .from(caseStudies)
+        .orderBy(desc(caseStudies.createdAt));
       return rows.map(mapCaseStudy) as CaseStudy[];
     } catch (err) {
-      console.error("DB Fetch case studies failed, falling back to static:", err);
+      console.error(
+        "DB Fetch case studies failed, falling back to static:",
+        err,
+      );
     }
   }
   return staticCaseStudies;
-}
+});
 
-export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | undefined> {
+export const getCaseStudyBySlug = cache(async function getCaseStudyBySlug(
+  slug: string,
+): Promise<CaseStudy | undefined> {
   if (db) {
     try {
-      const [cs] = await db.select().from(caseStudies).where(eq(caseStudies.slug, slug)).limit(1);
+      const [cs] = await db
+        .select()
+        .from(caseStudies)
+        .where(eq(caseStudies.slug, slug))
+        .limit(1);
       return cs ? (mapCaseStudy(cs) as CaseStudy) : undefined;
     } catch (err) {
-      console.error("DB Fetch case study by slug failed, falling back to static:", err);
+      console.error(
+        "DB Fetch case study by slug failed, falling back to static:",
+        err,
+      );
     }
   }
   return staticCaseStudies.find((c) => c.slug === slug);
-}
+});

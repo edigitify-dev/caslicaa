@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { normalizeTranslationText } from "../src/lib/translation";
+import { expandTranslationTerminology } from "../src/lib/translation-terminology";
 
 const languages = ["ar", "es", "fr", "it", "ja", "pt", "ru", "sv", "zh-CN"];
 const source: { sources: string[] } = JSON.parse(
@@ -11,11 +12,14 @@ const glossary: Record<string, Record<string, string>> = JSON.parse(
 const selected = process.argv
   .find((argument) => argument.startsWith("--language="))
   ?.split("=")[1];
+const refreshTechnical = process.argv.includes("--refresh-technical");
+const refreshBrands = process.argv.includes("--refresh-brands");
+const localizedBrand = /^FBD[-–—\s]?AirMaX{1,2}$/i;
 const pending: { code: string; texts: string[] }[] = [];
 const dictionaries = new Map<string, Record<string, string>>();
 const files = new Map<string, string>();
 const brands =
-  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD-AirMaXX|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|HVAC|MOF|HEPA|NCR|CNC|VOC|PVB|DST)\b|\{\{\d+\}\}/gi;
+  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD[-–—\s]?AirMaX{1,2}|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|MOF|NCR|CNC|PVB|DST)\b|\{\{\d+\}\}/gi;
 for (const code of languages.filter((code) => !selected || code === selected)) {
   const file = `src/i18n/messages/complete.${code}.json`;
   const dictionary: Record<string, string> = fs.existsSync(file)
@@ -30,15 +34,20 @@ for (const code of languages.filter((code) => !selected || code === selected)) {
   }
   for (const [term, translations] of Object.entries(glossary)) {
     dictionary[normalizeTranslationText(term)] = translations[code];
-    dictionary[`${term} | Casilica`] = `${translations[code]} | Casilica`;
-    dictionary[`${term} | {{0}}`] = `${translations[code]} | {{0}}`;
+    if (!/\{\{\d+\}\}/.test(term)) {
+      dictionary[`${term} | Casilica`] = `${translations[code]} | Casilica`;
+      dictionary[`${term} | {{0}}`] = `${translations[code]} | {{0}}`;
+    }
   }
   dictionaries.set(code, dictionary);
   files.set(code, file);
   let batch: string[] = [],
     length = 0;
   for (const text of source.sources.filter(
-    (text) => dictionary[text] === undefined,
+    (text) =>
+      dictionary[text] === undefined ||
+      (refreshTechnical && expandTranslationTerminology(text) !== text) ||
+      (refreshBrands && /\bFBD[-–—\s]?AirMaX{1,2}\b/i.test(text)),
   )) {
     if (batch.length && (length + text.length > 4500 || batch.length >= 40)) {
       pending.push({ code, texts: batch });
@@ -72,7 +81,7 @@ async function translate(code: string, texts: string[]): Promise<string[]> {
     tokens[index] = [];
     body.append(
       "q",
-      text.replace(brands, (term) => {
+      expandTranslationTerminology(text).replace(brands, (term) => {
         const id = tokens[index].push(term) - 1;
         return `ZXQTERM${id}QXZ`;
       }),
@@ -108,7 +117,12 @@ async function translate(code: string, texts: string[]): Promise<string[]> {
       return translated.map((value: string, index: number) => {
         const restored = value.replace(
           /ZXQ\s*TERM\s*(\d+)\s*QXZ/gi,
-          (_, id) => tokens[index][Number(id)] ?? "",
+          (_, id) => {
+            const term = tokens[index][Number(id)] ?? "";
+            return localizedBrand.test(term)
+              ? glossary["FBD-AirMaXX"][code]
+              : term;
+          },
         );
         if (
           /ZXQ|QXZ/.test(restored) ||
@@ -170,7 +184,12 @@ async function main() {
       }
     }),
   );
-  for (const code of dictionaries.keys()) save(code);
+  // The glossary is authoritative even for refreshed technical abbreviations.
+  for (const [code, dictionary] of dictionaries) {
+    for (const [term, translations] of Object.entries(glossary))
+      dictionary[normalizeTranslationText(term)] = translations[code];
+    save(code);
+  }
   if (errors.length) throw new Error(errors.join("\n"));
   console.log(`Completed ${complete} batches. All language files saved.`);
 }

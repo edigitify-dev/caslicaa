@@ -108,5 +108,181 @@
     "ru": "Подробнее о {{0}}",
     "sv": "Visa information om {{0}}",
     "zh-CN": "查看{{0}}详情"
+  },
+  "AHU": {
+    "ar": "وحدة مناولة الهواء",
+    "es": "Unidad de tratamiento de aire",
+    "fr": "Centrale de traitement d’air",
+    "it": "Unità di trattamento dell’aria",
+    "ja": "空気調和機",
+    "pt": "Unidade de tratamento de ar",
+    "ru": "Приточно-вытяжная установка",
+    "sv": "Luftbehandlingsaggregat",
+    "zh-CN": "空气处理机组"
+  },
+  "AHUs": {
+    "ar": "وحدات مناولة الهواء",
+    "es": "Unidades de tratamiento de aire",
+    "fr": "Centrales de traitement d’air",
+    "it": "Unità di trattamento dell’aria",
+    "ja": "空気調和機",
+    "pt": "Unidades de tratamento de ar",
+    "ru": "Приточно-вытяжные установки",
+    "sv": "Luftbehandlingsaggregat",
+    "zh-CN": "空气处理机组"
+  },
+  "CFM": {
+    "ar": "قدم مكعب/دقيقة",
+    "es": "pies cúbicos/min",
+    "fr": "pieds cubes/min",
+    "it": "piedi cubi/min",
+    "ja": "立方フィート/分",
+    "pt": "pés cúbicos/min",
+    "ru": "куб. фут/мин",
+    "sv": "kubikfot/min",
+    "zh-CN": "立方英尺/分钟"
+  },
+  "RH": {
+    "ar": "الرطوبة النسبية",
+    "es": "Humedad relativa",
+    "fr": "Humidité relative",
+    "it": "Umidità relativa",
+    "ja": "相対湿度",
+    "pt": "Umidade relativa",
+    "ru": "Относительная влажность",
+    "sv": "Relativ luftfuktighet",
+    "zh-CN": "相对湿度"
+  },
+  "HVAC": {
+    "ar": "التدفئة والتهوية وتكييف الهواء",
+    "es": "Calefacción, ventilación y aire acondicionado",
+    "fr": "Chauffage, ventilation et climatisation",
+    "it": "Riscaldamento, ventilazione e condizionamento dell’aria",
+    "ja": "暖房・換気・空調",
+    "pt": "Aquecimento, ventilação e ar condicionado",
+    "ru": "Отопление, вентиляция и кондиционирование воздуха",
+    "sv": "Värme, ventilation och luftkonditionering",
+    "zh-CN": "暖通空调"
+  },
+  "VOC": {
+    "ar": "المركبات العضوية المتطايرة",
+    "es": "Compuestos orgánicos volátiles",
+    "fr": "Composés organiques volatils",
+    "it": "Composti organici volatili",
+    "ja": "揮発性有機化合物",
+    "pt": "Compostos orgânicos voláteis",
+    "ru": "Летучие органические соединения",
+    "sv": "Flyktiga organiska föreningar",
+    "zh-CN": "挥发性有机化合物"
+  },
+  "VOCs": {
+    "ar": "المركبات العضوية المتطايرة",
+    "es": "Compuestos orgánicos volátiles",
+    "fr": "Composés organiques volatils",
+    "it": "Composti organici volatili",
+    "ja": "揮発性有機化合物",
+    "pt": "Compostos orgânicos voláteis",
+    "ru": "Летучие органические соединения",
+    "sv": "Flyktiga organiska föreningar",
+    "zh-CN": "挥发性有机化合物"
+  },
+  "HEPA": {
+    "ar": "مرشح هواء للجسيمات عالي الكفاءة",
+    "es": "Filtro de partículas de alta eficiencia",
+    "fr": "Filtre à particules à haute efficacité",
+    "it": "Filtro per particelle ad alta efficienza",
+    "ja": "高性能微粒子エアフィルター",
+    "pt": "Filtro de partículas de alta eficiência",
+    "ru": "Высокоэффективный фильтр частиц воздуха",
+    "sv": "Högeffektivt partikelfilter",
+    "zh-CN": "高效微粒空气过滤器"
+  },
+  "{{0}} CFM": {
+    "ar": "{{0}} قدم مكعب/دقيقة",
+    "es": "{{0}} pies cúbicos/min",
+    "fr": "{{0}} pieds cubes/min",
+    "it": "{{0}} piedi cubi/min",
+    "ja": "{{0}} 立方フィート/分",
+    "pt": "{{0}} pés cúbicos/min",
+    "ru": "{{0}} куб. фут/мин",
+    "sv": "{{0}} kubikfot/min",
+    "zh-CN": "{{0}} 立方英尺/分钟"
+  },
+  "{{0}}CFM": {
+    "ar": "{{0}} قدم مكعب/دقيقة",
+    "es": "{{0}} pies cúbicos/min",
+    "fr": "{{0}} pieds cubes/min",
+    "it": "{{0}} piedi cubi/min",
+    "ja": "{{0}} 立方フィート/分",
+    "pt": "{{0}} pés cúbicos/min",
+    "ru": "{{0}} куб. фут/мин",
+    "sv": "{{0}} kubikfot/min",
+    "zh-CN": "{{0}} 立方英尺/分钟"
+  },
+  "{{0}}degC": {
+    "ar": "{{0}}°C",
+    "es": "{{0}}°C",
+    "fr": "{{0}}°C",
+    "it": "{{0}}°C",
+    "ja": "{{0}}°C",
+    "pt": "{{0}}°C",
+    "ru": "{{0}}°C",
+    "sv": "{{0}}°C",
+    "zh-CN": "{{0}}°C"
+  },
+  "{{0}} degC": {
+    "ar": "{{0}}°C",
+    "es": "{{0}}°C",
+    "fr": "{{0}}°C",
+    "it": "{{0}}°C",
+    "ja": "{{0}}°C",
+    "pt": "{{0}}°C",
+    "ru": "{{0}}°C",
+    "sv": "{{0}}°C",
+    "zh-CN": "{{0}}°C"
+  },
+  "FBD-AirMaXX – AHU for Process Drying": {
+    "ar": "إف بي دي إيرماكس — وحدة مناولة الهواء للتجفيف الصناعي",
+    "es": "AireMáximo de lecho fluidizado — unidad de tratamiento de aire para secado de procesos",
+    "fr": "AirMax à lit fluidisé — centrale de traitement d’air pour le séchage industriel",
+    "it": "AriaMax a letto fluido — unità di trattamento dell’aria per l’essiccazione di processo",
+    "ja": "流動層エアマックス — プロセス乾燥用空気調和機",
+    "pt": "ArMáximo de leito fluidizado — unidade de tratamento de ar para secagem de processos",
+    "ru": "ФБД-ЭйрМакс — приточно-вытяжная установка для технологической сушки",
+    "sv": "MaxLuft för fluidbädd — luftbehandlingsaggregat för processtorkning",
+    "zh-CN": "流化床艾尔迈克斯 — 工艺干燥用空气处理机组"
+  },
+  "800 CFM to 8500 CFM Once Through": {
+    "ar": "تدفق هواء بمرور واحد: 800–8500 قدم مكعب/دقيقة",
+    "es": "Caudal de aire de paso único: 800–8500 pies cúbicos/min",
+    "fr": "Débit d’air en passage unique : 800–8500 pieds cubes/min",
+    "it": "Portata d’aria a passaggio singolo: 800–8500 piedi cubi/min",
+    "ja": "ワンスルー風量：800～8500 立方フィート/分",
+    "pt": "Vazão de ar de passagem única: 800–8500 pés cúbicos/min",
+    "ru": "Однопроходный расход воздуха: 800–8500 куб. фут/мин",
+    "sv": "Luftflöde med enkel genomströmning: 800–8500 kubikfot/min",
+    "zh-CN": "单程风量：800–8500 立方英尺/分钟"
+  },
+  "Temperature Range 42-85degC, Lowest Dew Point upto +8degC.": {
+    "ar": "نطاق درجة الحرارة: 42–85°C؛ أدنى نقطة ندى: +8°C.",
+    "es": "Rango de temperatura: 42–85°C; punto de rocío mínimo: +8°C.",
+    "fr": "Plage de température : 42–85°C ; point de rosée minimal : +8°C.",
+    "it": "Intervallo di temperatura: 42–85°C; punto di rugiada minimo: +8°C.",
+    "ja": "温度範囲：42～85°C、最低露点：+8°C。",
+    "pt": "Faixa de temperatura: 42–85°C; ponto de orvalho mínimo: +8°C.",
+    "ru": "Температура: 42–85°C; минимальная точка росы: +8°C.",
+    "sv": "Temperaturområde: 42–85°C; lägsta daggpunkt: +8°C.",
+    "zh-CN": "温度范围：42–85°C；最低露点：+8°C。"
+  },
+  "FBD-AirMaXX": {
+    "ar": "إف بي دي إيرماكس",
+    "es": "AireMáximo de lecho fluidizado",
+    "fr": "AirMax à lit fluidisé",
+    "it": "AriaMax a letto fluido",
+    "ja": "流動層エアマックス",
+    "pt": "ArMáximo de leito fluidizado",
+    "ru": "ФБД-ЭйрМакс",
+    "sv": "MaxLuft för fluidbädd",
+    "zh-CN": "流化床艾尔迈克斯"
   }
 }

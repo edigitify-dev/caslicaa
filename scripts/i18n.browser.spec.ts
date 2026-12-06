@@ -141,6 +141,139 @@ test("all nine languages translate headings, forms, and new content, and restore
   );
 });
 
+test("uppercase headings, labels, attributes, and dynamic copy translate in every language", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const section = document.createElement("section");
+    section.id = "uppercase";
+    section.innerHTML = `
+      <h2>PSYCHROMETRIC <span>CALCULATOR</span></h2>
+      <a href="/about">ABOUT US</a>
+      <button>REQUEST A QUOTE</button>
+      <p>RESEND IN 37S</p>
+      <span style="text-transform:uppercase">About Us</span>
+      <input value="CLIENT ENTERED UPPERCASE" placeholder="COMPANY" aria-label="FULL NAME" title="DESICCANT ROTOR">
+      <select><option value="quote">REQUEST A QUOTE</option></select>`;
+    document.body.append(section);
+  });
+  const section = page.locator("#uppercase");
+  for (const language of siteLanguages.filter((item) => item.code !== "en")) {
+    const dictionary = JSON.parse(
+      fs.readFileSync(
+        `src/i18n/messages/complete.${language.code}.json`,
+        "utf8",
+      ),
+    );
+    await page.evaluate(
+      async (code) => window.setSiteTranslation!(code),
+      language.code,
+    );
+    await expect(section.locator("h2")).toHaveText(
+      dictionary["Psychrometric Calculator"],
+    );
+    await expect(section.locator("a")).toHaveText(dictionary["About Us"]);
+    await expect(section.locator("a")).toHaveAttribute("href", "/about");
+    await expect(section.locator("button")).toHaveText(
+      dictionary["Request a Quote"],
+    );
+    await expect(section.locator("p")).toHaveText(
+      dictionary["Resend in {{0}}s"].replace("{{0}}", "37"),
+    );
+    await expect(section.locator("[style]")).toHaveText(dictionary["About Us"]);
+    await expect(section.locator("input")).toHaveAttribute(
+      "placeholder",
+      dictionary.Company,
+    );
+    await expect(section.locator("input")).toHaveAttribute(
+      "aria-label",
+      dictionary["Full Name"],
+    );
+    await expect(section.locator("input")).toHaveAttribute(
+      "title",
+      dictionary["Desiccant Rotor"],
+    );
+    await expect(section.locator("input")).toHaveValue(
+      "CLIENT ENTERED UPPERCASE",
+    );
+    await expect(section.locator("option")).toHaveText(
+      dictionary["Request a Quote"],
+    );
+    await expect(section.locator("select")).toHaveValue("quote");
+  }
+  await page.evaluate(async () => window.setSiteTranslation!("en"));
+  await expect(section.locator("h2")).toHaveText("PSYCHROMETRIC CALCULATOR");
+  await expect(section.locator("a")).toHaveText("ABOUT US");
+  await expect(section.locator("button")).toHaveText("REQUEST A QUOTE");
+  await expect(section.locator("p")).toHaveText("RESEND IN 37S");
+  await expect(section.locator("input")).toHaveAttribute(
+    "placeholder",
+    "COMPANY",
+  );
+});
+
+test("product headings and technical specifications use localized terms in every language", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const section = document.createElement("section");
+    section.id = "product-terms";
+    section.innerHTML = `
+      <h2>FBD-AirMaXX – AHU for Process Drying</h2>
+      <p class="airflow">800 CFM to 8500 CFM Once Through</p>
+      <p class="temperature">Temperature Range 42-85degC, Lowest Dew Point upto +8degC.</p>
+      <span class="ahu">AHU</span>
+      <span class="brand">FBD-AirMaXX</span>
+      <span class="unit">12345CFM</span>
+      <span class="degrees">42–85degC</span>
+      <span class="model">CAHU-100 / R80 / AHRI</span>`;
+    document.body.append(section);
+  });
+  const section = page.locator("#product-terms");
+  for (const language of siteLanguages.filter((item) => item.code !== "en")) {
+    const dictionary = JSON.parse(
+      fs.readFileSync(
+        `src/i18n/messages/complete.${language.code}.json`,
+        "utf8",
+      ),
+    );
+    await page.evaluate(
+      async (code) => window.setSiteTranslation!(code),
+      language.code,
+    );
+    await expect(section.locator("h2")).toHaveText(
+      dictionary["FBD-AirMaXX – AHU for Process Drying"],
+    );
+    await expect(section.locator("h2")).not.toContainText(/\bAHU\b/);
+    await expect(section.locator(".airflow")).toHaveText(
+      dictionary["800 CFM to 8500 CFM Once Through"],
+    );
+    await expect(section.locator(".temperature")).toHaveText(
+      dictionary["Temperature Range 42-85degC, Lowest Dew Point upto +8degC."],
+    );
+    await expect(section.locator(".ahu")).toHaveText(dictionary.AHU);
+    await expect(section.locator(".brand")).toHaveText(
+      dictionary["FBD-AirMaXX"],
+    );
+    await expect(section.locator(".unit")).toHaveText(
+      `12345 ${dictionary.CFM}`,
+    );
+    await expect(section.locator(".degrees")).toHaveText("42–85°C");
+    await expect(section.locator(".model")).toHaveText("CAHU-100 / R80 / AHRI");
+  }
+  await page.evaluate(async () => window.setSiteTranslation!("en"));
+  await expect(section.locator("h2")).toHaveText(
+    "FBD-AirMaXX – AHU for Process Drying",
+  );
+  await expect(section.locator(".airflow")).toHaveText(
+    "800 CFM to 8500 CFM Once Through",
+  );
+  await expect(section.locator(".ahu")).toHaveText("AHU");
+  await expect(section.locator(".brand")).toHaveText("FBD-AirMaXX");
+  await expect(section.locator(".unit")).toHaveText("12345CFM");
+  await expect(section.locator(".degrees")).toHaveText("42–85degC");
+});
+
 test("React interaction and rapid language changes preserve text sources and the latest choice", async ({
   page,
 }) => {

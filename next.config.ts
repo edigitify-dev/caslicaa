@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import imageAliases from "./src/config/image-aliases.json";
 import r2Assets from "./src/config/r2-assets.json";
+import { legacyRedirects } from "./src/config/legacy-redirects";
 
 const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
   {
@@ -43,6 +44,34 @@ for (const [original, canonical] of Object.entries(imageAliases)) {
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      ...legacyRedirects.map((redirect) => ({ ...redirect, permanent: true })),
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www.casilica.com" }],
+        destination: "https://casilica.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "query" as const, key: "cms-preview" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   // Preserve public and legacy PNG URLs, fetching their sources from R2.
   // New local files take priority until they are synced to the manifest.
   async rewrites() {

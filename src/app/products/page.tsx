@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import {
   CmsText,
   CmsAnchor,
@@ -10,15 +13,12 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { ProductsCatalog } from "@/components/products/products-catalog";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 import { getPublicProducts } from "@/lib/products";
 
-export const metadata: Metadata = {
-  title: `Products | ${siteConfig.name}`,
-  description:
-    "Explore Casilica's full range of engineered dehumidification, air handling, and heat recovery equipment.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/products")!,
+);
 
 // Faint engineering-paper grid, faded out toward the edges.
 const gridBackground = {
@@ -43,6 +43,7 @@ export default async function ProductsPage() {
 
   return (
     <>
+      <StaticPageSeo path="/products" />
       <section className="relative isolate overflow-hidden border-b border-zinc-200/80 bg-white">
         <div
           aria-hidden="true"

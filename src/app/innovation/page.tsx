@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import {
   CmsText,
   CmsImage as Image,
@@ -24,14 +27,11 @@ import {
 
 import { Reveal } from "@/components/motion/reveal";
 import { InnovationCatalog } from "@/components/innovation/innovation-catalog";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `R&D & Engineering Innovation | ${siteConfig.name}`,
-  description:
-    "Explore Casilica's desiccant dehumidification breakthroughs: R80 MOF rotors, heat pump reactivation loops, VD2.0 heat recovery, and thyristor controls.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/innovation")!,
+);
 
 /* ---------- Pillar building blocks ---------- */
 
@@ -110,8 +110,14 @@ function Chip({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 export default function InnovationPage() {
   return (
     <>
+      <StaticPageSeo path="/innovation" />
       {/* Hero banner */}
       <section className="relative bg-white">
+        <div className="mx-auto max-w-7xl px-5 pt-24 pb-6 md:pt-36">
+          <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 md:text-5xl">
+            <CmsText>R&D & Engineering Innovation</CmsText>
+          </h1>
+        </div>
         <Reveal delay={0.1}>
           <div className="relative w-full overflow-hidden">
             <Image

@@ -17,6 +17,7 @@ export type BlogPost = {
     | "Food Processing";
   readTime: string;
   publishedAt: string;
+  updatedAt?: string | Date;
   author: BlogAuthor;
   image: string;
   tags: string[];

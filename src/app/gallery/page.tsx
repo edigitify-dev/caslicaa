@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import { CmsText, CmsImage as Image } from "@/components/cms/content";
 
 import type { Metadata } from "next";
@@ -5,16 +8,13 @@ import type { Metadata } from "next";
 import { GalleryView } from "@/components/gallery/gallery-view";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/motion/reveal";
-import { siteConfig } from "@/config/site";
 import { getPublicGallery } from "@/lib/gallery";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: `Gallery | ${siteConfig.name}`,
-  description:
-    "Browse photos of Casilica's manufacturing plants, dehumidification systems and the industries we serve across pharmaceuticals, lithium battery, food processing and more.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/gallery")!,
+);
 
 // Hero photo on the right — swap this path for any building / plant exterior.
 const HERO_IMAGE = "/new/factory.png";
@@ -23,6 +23,7 @@ export default async function GalleryPage() {
   const items = await getPublicGallery();
   return (
     <div className="min-h-screen bg-white text-zinc-900">
+      <StaticPageSeo path="/gallery" />
       {/* Hero */}
       <section
         className="relative overflow-hidden border-b border-zinc-200 pt-28 pb-12 md:pt-36 md:pb-16"

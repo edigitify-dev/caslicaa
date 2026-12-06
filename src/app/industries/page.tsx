@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import {
   CmsText,
   CmsImage as Image,
@@ -12,24 +15,21 @@ import { Reveal } from "@/components/motion/reveal";
 import { IndustriesCatalog } from "@/components/industries/industries-catalog";
 import { ApplicationsTable } from "@/components/industries/applications-table";
 import { applications } from "@/config/applications";
-import { siteConfig } from "@/config/site";
 import { CtaSection } from "@/components/sections/cta-section";
 
-export const metadata: Metadata = {
-  title: `Industries & Applications | ${siteConfig.name}`,
-  description:
-    "The sectors Casilica designs for, and the specific moisture problem, condensation, corrosion, drying or mould, that shows up in each one.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/industries")!,
+);
 
 export default function IndustriesPage() {
-
   return (
     <>
+      <StaticPageSeo path="/industries" />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-[#0b3329] pt-28 pb-24 md:pt-40 md:pb-32 lg:min-h-[760px]">
         {/* Photo: right side on desktop, faint backdrop on mobile */}
         <div aria-hidden className="absolute inset-0 -z-20">
-          <div className="absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[58%] md:translate-x-8 lg:translate-x-14">
+          <div className="absolute inset-y-0 right-0 w-full md:w-[62%] md:translate-x-8 lg:w-[58%] lg:translate-x-14">
             <Image
               src="/images/industries-hero-enhanced.jpg"
               alt="Casilica CRD-300 industrial dehumidification system in a modern cleanroom facility"

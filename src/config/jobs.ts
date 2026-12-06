@@ -1,4 +1,5 @@
 export type JobOpening = {
+  updatedAt?: string | Date;
   slug: string;
   title: string;
   department: string;

@@ -8,7 +8,11 @@ const MAX_DURATION_MS = 9000;
 
 function readShouldPlay() {
   if (typeof window === "undefined") return true;
-  if (window.parent !== window && new URLSearchParams(window.location.search).has("cms-preview")) return false;
+  if (
+    window.parent !== window &&
+    new URLSearchParams(window.location.search).has("cms-preview")
+  )
+    return false;
   try {
     const last = window.localStorage.getItem(STORAGE_KEY);
     return !last || Date.now() - Number(last) > COOLDOWN_MS;
@@ -69,6 +73,7 @@ export function Preloader() {
 
   return (
     <div
+      id="site-preloader"
       className={`bg-primary-dark fixed inset-0 z-100 flex items-center justify-center overflow-hidden transition-opacity duration-500 ${
         fading ? "opacity-0" : "opacity-100"
       }`}

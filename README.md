@@ -141,6 +141,11 @@ to preserve access to existing PDFs. An independent encryption secret may also
 be configured before the first upload. Back up that secret along with the files;
 changing it later requires re-uploading existing catalogues.
 
+## SEO and AI search
+
+For canonical-domain settings, metadata, sitemaps, structured data, legacy URL
+redirects and deployment checks, see [SEO and generative search](docs/seo-geo.md).
+
 ## Multilingual content
 
 The public website supports English and nine translated languages. Translation
@@ -155,6 +160,11 @@ editable CMS text are preserved. Arabic sets the document direction to RTL.
 CMS content, and the page audit. `complete.<language>.json` files contain the
 translations. Existing curated translations are retained; technical terms in
 `src/i18n/glossary.json` take precedence over automatically generated wording.
+Technical abbreviations such as AHU, RH, and CFM use localized descriptions.
+Generation expands these terms before translating complete sentences, preserving
+numeric values, measurement scales, and model identifiers. FBD-AirMaXX has
+localized display names in the glossary; product URLs and stored identifiers
+retain their original spelling.
 
 After changing public copy:
 
@@ -168,6 +178,9 @@ After changing public copy:
    retries. The endpoint is used only during generation; its availability does
    not affect the deployed website. Translations can also be edited directly.
    `-- --language=fr` limits generation to one language.
+   Use `-- --refresh-technical` after changing engineering terminology rules to
+   regenerate affected existing entries.
+   `-- --refresh-brands` updates entries containing localized product display names.
 3. Run `npm run i18n:test`. It detects newly added source copy, missing entries
    across every audited page/language, lost placeholders, and glossary regressions.
 

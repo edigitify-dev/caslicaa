@@ -45,6 +45,9 @@ const manifest = JSON.parse(
 for (const page of manifest)
   for (const field of page.fields)
     if (field.kind === "text") add(field.defaultValue);
+Object.keys(
+  JSON.parse(fs.readFileSync("src/i18n/glossary.json", "utf8")),
+).forEach((term) => add(term));
 for (const filename of fs.readdirSync("src/i18n/messages")) {
   if (
     /^(?:home\.|content\.)?(?:ar|es|fr|it|ja|pt|ru|sv|zh-CN)\.json$/.test(

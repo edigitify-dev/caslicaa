@@ -1,5 +1,11 @@
 import { getSession } from "@/lib/auth";
 import { AdminSidebar } from "@/components/admin/sidebar";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Casilica administration",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

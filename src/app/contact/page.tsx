@@ -1,3 +1,6 @@
+import { StaticPageSeo } from "@/components/seo/static-page-seo";
+import { createPageMetadata } from "@/lib/seo";
+import { seoPages } from "@/config/seo-pages";
 import { CmsText, CmsAnchor } from "@/components/cms/content";
 
 import type { Metadata } from "next";
@@ -7,11 +10,9 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: `Get in Touch | ${siteConfig.name}`,
-  description:
-    "Talk to our engineering team about your humidity control, dehumidification or air-handling requirement.",
-};
+export const metadata: Metadata = createPageMetadata(
+  seoPages.find((page) => page.path === "/contact")!,
+);
 
 const contactEmail = "sales@casilica.com";
 const contactPhone = "+91-7982745520";
@@ -40,6 +41,7 @@ const contactCards = [
 export default function ContactPage() {
   return (
     <>
+      <StaticPageSeo path="/contact" />
       {/* Hero */}
       <section className="bg-primary-dark relative overflow-hidden border-b border-white/5 pt-24 pb-16 md:pt-40 md:pb-20">
         {/* Grid Texture */}
@@ -120,7 +122,7 @@ export default function ContactPage() {
                           {...(card.href ? { href: card.href } : {})}
                           className="group flex items-center gap-3 py-4 first:pt-0 last:pb-0"
                         >
-                          <span className="bg-white text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80">
+                          <span className="text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-white">
                             <card.icon
                               aria-hidden="true"
                               className="size-[18px]"
@@ -131,13 +133,31 @@ export default function ContactPage() {
                             <span className="block text-[10px] font-semibold tracking-[0.12em] text-zinc-400 uppercase">
                               <CmsText>{card.label}</CmsText>
                             </span>
-                            <span className="mt-1 block break-words text-sm font-medium text-zinc-800 transition-colors group-hover:text-primary">
+                            <span className="group-hover:text-primary mt-1 block text-sm font-medium break-words text-zinc-800 transition-colors">
                               <CmsText>{card.value}</CmsText>
                             </span>
                           </span>
                         </Wrapper>
                       );
                     })}
+                  </div>
+                  <div className="mt-6 space-y-5 border-t border-zinc-200/80 pt-6 text-sm leading-relaxed text-zinc-600">
+                    <div>
+                      <h3 className="font-semibold text-zinc-900">
+                        <CmsText>Registered office</CmsText>
+                      </h3>
+                      <p>
+                        <CmsText>{siteConfig.registeredAddress}</CmsText>
+                      </p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-zinc-900">
+                        <CmsText>Communication address</CmsText>
+                      </h3>
+                      <p>
+                        <CmsText>{siteConfig.communicationAddress}</CmsText>
+                      </p>
+                    </div>
                   </div>
 
                   <div className="mt-8 border-t border-zinc-200/80 pt-7">
@@ -157,7 +177,7 @@ export default function ContactPage() {
                           key={step}
                           className="flex items-start gap-3 text-sm leading-6 text-zinc-600"
                         >
-                          <span className="bg-white text-primary flex size-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-[11px] font-semibold">
+                          <span className="text-primary flex size-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-[11px] font-semibold">
                             {index + 1}
                           </span>
                           <CmsText>{step}</CmsText>
