@@ -141,6 +141,44 @@ to preserve access to existing PDFs. An independent encryption secret may also
 be configured before the first upload. Back up that secret along with the files;
 changing it later requires re-uploading existing catalogues.
 
+## Multilingual content
+
+The public website supports English and nine translated languages. Translation
+uses bundled language files; visitors' text is never sent to a translation
+provider. Only the selected language is downloaded. English source text remains
+available for switching back, navigation, and updates from React or the CMS.
+Headings, paragraphs, buttons, dropdown labels, placeholders, image descriptions,
+and accessible labels are covered. Form values, URLs, model identifiers, and
+editable CMS text are preserved. Arabic sets the document direction to RTL.
+
+`src/i18n/source-manifest.json` records public copy from source files, published
+CMS content, and the page audit. `complete.<language>.json` files contain the
+translations. Existing curated translations are retained; technical terms in
+`src/i18n/glossary.json` take precedence over automatically generated wording.
+
+After changing public copy:
+
+1. Run `npm run i18n:collect` to collect source defaults. To include current
+   published CMS copy and all public URLs, run `npm run i18n:collect -- --live`
+   with `DATABASE_URL` in `.env.local`. `I18N_AUDIT_ORIGIN` overrides the public
+   site origin. Drafts and catalogue leads are never read by the audit.
+2. Run `npm run i18n:generate` and review the changed language files. This
+   maintenance command sends only public copy to Google's public translation
+   endpoint, preserves brand names and placeholders, and saves progress for
+   retries. The endpoint is used only during generation; its availability does
+   not affect the deployed website. Translations can also be edited directly.
+   `-- --language=fr` limits generation to one language.
+3. Run `npm run i18n:test`. It detects newly added source copy, missing entries
+   across every audited page/language, lost placeholders, and glossary regressions.
+
+For browser checks, install Chromium once with `npx playwright install chromium`
+and run `npm run i18n:browser`. Tests cover all language switches, controls,
+reactive content, source restoration, and CMS preview protection. An existing
+Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+For a full rendered-page check, set `I18N_AUDIT_CACHE_DIR` to a local directory
+when collecting live pages, then use the same variable for `i18n:browser`.
+These captured HTML files and browser results are local audit artifacts.
+
 ## Project Structure
 
 ```

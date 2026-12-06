@@ -65,7 +65,7 @@ export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTit
         </div>
         <h3 className="text-base font-bold text-zinc-900">Application received</h3>
         <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
-          Thanks for applying for {jobTitle}. Our team will review it and reach out if there&apos;s a fit.
+          {`Thanks for applying for ${jobTitle}. Our team will review it and reach out if there's a fit.`}
         </p>
       </div>
     );

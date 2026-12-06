@@ -77,7 +77,9 @@ function MarqueeRow({
   );
 
   return (
-    <div className="relative overflow-hidden" style={edgeFadeStyle}>
+    // Keep the track's origin and logo order stable when the page is RTL.
+    // The translated section heading still follows the page's direction.
+    <div dir="ltr" className="relative overflow-hidden" style={edgeFadeStyle}>
       <div
         className={`client-marquee-track flex w-max ${
           direction === "left" ? "client-marquee-left" : "client-marquee-right"

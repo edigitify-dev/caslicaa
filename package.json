@@ -22,6 +22,10 @@
     "catalogues:test": "node --import tsx --test scripts/catalogue-downloads.test.ts",
     "db:test": "node --import tsx --test scripts/database-fetch.test.ts scripts/database-read-retry.test.ts",
     "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx scripts/cms-conflicts.test.ts",
+    "i18n:collect": "node --import tsx scripts/i18n-collect.ts",
+    "i18n:generate": "node --import tsx scripts/i18n-generate.ts",
+    "i18n:test": "node --import tsx scripts/i18n-collect.ts --check && node --import tsx --test scripts/i18n.test.ts",
+    "i18n:browser": "playwright test --config playwright.i18n.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -44,13 +48,16 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^3.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cheerio": "^1.0.0",
     "dotenv": "^17.4.2",
     "drizzle-kit": "^0.31.10",
+    "esbuild": "^0.25.12",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "prettier": "^3.9.6",

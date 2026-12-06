@@ -1,0 +1,112 @@
+{
+  "Psychrometric": {
+    "ar": "خواص الهواء الرطب",
+    "es": "Psicrométrico",
+    "fr": "Psychrométrique",
+    "it": "Psicrometrico",
+    "ja": "湿り空気",
+    "pt": "Psicrométrico",
+    "ru": "Психрометрический",
+    "sv": "Psykrometrisk",
+    "zh-CN": "湿空气"
+  },
+  "Psychrometric Calculator": {
+    "ar": "حاسبة خواص الهواء الرطب",
+    "es": "Calculadora psicrométrica",
+    "fr": "Calculateur psychrométrique",
+    "it": "Calcolatore psicrometrico",
+    "ja": "湿り空気計算機",
+    "pt": "Calculadora psicrométrica",
+    "ru": "Психрометрический калькулятор",
+    "sv": "Psykrometrisk kalkylator",
+    "zh-CN": "湿空气参数计算器"
+  },
+  "Desiccant Dehumidifiers": {
+    "ar": "أجهزة إزالة الرطوبة بالامتزاز",
+    "es": "Deshumidificadores por adsorción",
+    "fr": "Déshumidificateurs à adsorption",
+    "it": "Deumidificatori ad adsorbimento",
+    "ja": "デシカント除湿機",
+    "pt": "Desumidificadores por adsorção",
+    "ru": "Адсорбционные осушители",
+    "sv": "Adsorptionsavfuktare",
+    "zh-CN": "转轮除湿机"
+  },
+  "Desiccant Rotor": {
+    "ar": "دوّار إزالة الرطوبة بالامتزاز",
+    "es": "Rotor desecante",
+    "fr": "Roue dessiccante",
+    "it": "Rotore essiccante",
+    "ja": "デシカントローター",
+    "pt": "Rotor dessecante",
+    "ru": "Адсорбционный ротор",
+    "sv": "Sorptionsrotor",
+    "zh-CN": "除湿转轮"
+  },
+  "Relative Humidity": {
+    "ar": "الرطوبة النسبية",
+    "es": "Humedad relativa",
+    "fr": "Humidité relative",
+    "it": "Umidità relativa",
+    "ja": "相対湿度",
+    "pt": "Umidade relativa",
+    "ru": "Относительная влажность",
+    "sv": "Relativ luftfuktighet",
+    "zh-CN": "相对湿度"
+  },
+  "Absolute Humidity": {
+    "ar": "الرطوبة المطلقة",
+    "es": "Humedad absoluta",
+    "fr": "Humidité absolue",
+    "it": "Umidità assoluta",
+    "ja": "絶対湿度",
+    "pt": "Umidade absoluta",
+    "ru": "Абсолютная влажность",
+    "sv": "Absolut luftfuktighet",
+    "zh-CN": "绝对湿度"
+  },
+  "Dew Point": {
+    "ar": "نقطة الندى",
+    "es": "Punto de rocío",
+    "fr": "Point de rosée",
+    "it": "Punto di rugiada",
+    "ja": "露点",
+    "pt": "Ponto de orvalho",
+    "ru": "Точка росы",
+    "sv": "Daggpunkt",
+    "zh-CN": "露点"
+  },
+  "Dry-Bulb Temperature": {
+    "ar": "درجة حرارة البصيلة الجافة",
+    "es": "Temperatura de bulbo seco",
+    "fr": "Température du bulbe sec",
+    "it": "Temperatura a bulbo secco",
+    "ja": "乾球温度",
+    "pt": "Temperatura de bulbo seco",
+    "ru": "Температура по сухому термометру",
+    "sv": "Torrtemperatur",
+    "zh-CN": "干球温度"
+  },
+  "View {{0}} details": {
+    "ar": "عرض تفاصيل {{0}}",
+    "es": "Ver detalles de {{0}}",
+    "fr": "Voir les détails de {{0}}",
+    "it": "Visualizza i dettagli di {{0}}",
+    "ja": "{{0}}の詳細を見る",
+    "pt": "Ver detalhes de {{0}}",
+    "ru": "Подробнее о {{0}}",
+    "sv": "Visa information om {{0}}",
+    "zh-CN": "查看{{0}}详情"
+  },
+  "View details for {{0}}": {
+    "ar": "عرض تفاصيل {{0}}",
+    "es": "Ver detalles de {{0}}",
+    "fr": "Voir les détails de {{0}}",
+    "it": "Visualizza i dettagli di {{0}}",
+    "ja": "{{0}}の詳細を見る",
+    "pt": "Ver detalhes de {{0}}",
+    "ru": "Подробнее о {{0}}",
+    "sv": "Visa information om {{0}}",
+    "zh-CN": "查看{{0}}详情"
+  }
+}

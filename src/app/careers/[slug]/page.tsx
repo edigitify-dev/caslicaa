@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 
 import { ApplicationForm } from "@/components/careers/application-form";
@@ -8,16 +9,12 @@ import { Reveal } from "@/components/motion/reveal";
 import { getJobs, getJobBySlug } from "@/lib/data-fetchers";
 import { siteConfig } from "@/config/site";
 
-export async function generateStaticParams() {
-  const jobOpenings = await getJobs();
-  return jobOpenings.map((job) => ({ slug: job.slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
   const job = await getJobBySlug(slug);
 
@@ -34,6 +31,9 @@ export default async function JobDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  // Jobs are managed in the CMS and read without caching. Wait for a request
+  // so a failed build-time database read cannot turn this into a static route.
+  await connection();
   const { slug } = await params;
   const job = await getJobBySlug(slug);
 
