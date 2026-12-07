@@ -27,9 +27,9 @@ export default function IndustriesPage() {
       <StaticPageSeo path="/industries" />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-[#0b3329] pt-28 pb-24 md:pt-40 md:pb-32 lg:min-h-[760px]">
-        {/* Photo: right side on desktop, faint backdrop on mobile */}
+        {/* Photo follows the reading direction; mobile keeps a full backdrop. */}
         <div aria-hidden className="absolute inset-0 -z-20">
-          <div className="absolute inset-y-0 right-0 w-full md:w-[62%] md:translate-x-8 lg:w-[58%] lg:translate-x-14">
+          <div className="absolute inset-y-0 end-0 w-full md:w-[62%] md:translate-x-8 lg:w-[58%] lg:translate-x-14 md:rtl:-translate-x-8 lg:rtl:-translate-x-14">
             <Image
               src="/images/industries-hero-enhanced.jpg"
               alt="Casilica CRD-300 industrial dehumidification system in a modern cleanroom facility"
@@ -42,12 +42,12 @@ export default function IndustriesPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b3329]/70 via-transparent to-transparent" />
         </div>
 
-        {/* Curved green sweep that masks the photo's left edge */}
+        {/* Mirror the decorative sweep without reversing the equipment photo. */}
         <svg
           aria-hidden
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block"
+          className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block rtl:-scale-x-100"
         >
           <defs>
             <linearGradient id="heroSweep" x1="0" y1="0" x2="1" y2="0">
@@ -87,7 +87,7 @@ export default function IndustriesPage() {
         </svg>
 
         <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl text-start">
             <Reveal delay={0.1}>
               <h1 className="mt-8 text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
                 <CmsText>Built for the room</CmsText>
@@ -115,17 +115,17 @@ export default function IndustriesPage() {
               <div className="mt-9 flex flex-wrap items-center gap-x-9 gap-y-5">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-6 rounded-full bg-gradient-to-r from-emerald-200 to-emerald-300 py-4 pr-5 pl-8 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/25 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-6 rounded-full bg-gradient-to-r from-emerald-200 to-emerald-300 py-4 ps-8 pe-5 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/25 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <CmsText>Talk to an Expert</CmsText>
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
                 <Link
                   href="#applications"
                   className="group inline-flex items-center gap-4 border-b border-white/40 pb-2 text-sm text-white/70 transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <CmsText>Explore Solutions</CmsText>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
               </div>
             </Reveal>
