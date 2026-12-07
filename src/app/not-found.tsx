@@ -10,6 +10,7 @@ export default function NotFound() {
       aria-labelledby="not-found-heading"
       className="bg-primary-dark relative isolate flex min-h-[85svh] flex-1 items-center overflow-hidden px-5 pt-[calc(var(--site-header-height)+3rem)] pb-16 text-white sm:px-6 md:py-36"
     >
+      <meta name="robots" content="noindex, follow" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(50,182,153,0.2),transparent_65%)]"
