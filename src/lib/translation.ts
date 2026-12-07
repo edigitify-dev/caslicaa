@@ -18,7 +18,7 @@ export function isTranslatableText(text: string) {
     !/^(?:\[data-cms-key\]|@keyframes|@media)/.test(value) &&
     !/^(?:https?:|mailto:|tel:|\/|#|[\w.+-]+@)/i.test(value) &&
     !/^[\w.+-]+@[^\s]+$/.test(value) &&
-    !/^(?:Casilica|CRD|R80|R98|AHRI|MOF|DST|PDF|CNC)$/i.test(value) &&
+    !/^(?:Casilica|CRD|R80|R98|AHRI|DST|PDF|CNC)$/i.test(value) &&
     (!/^[\d\s.,+−–×/%°()\-]+(?:[a-zA-Z³²]+)?$/.test(value) ||
       hasLocalizedUnit) &&
     !/^[\w.() -]+\.(?:pdf|docx?|png|jpe?g|webp|mp4)$/i.test(value)
@@ -82,6 +82,15 @@ export function createTranslationLookup(input: TranslationDictionary) {
       dictionary.get(key) ??
       caseInsensitiveDictionary.get(caseInsensitiveKey(key));
     if (direct !== undefined) return direct;
+    // Abbreviations may be rendered as a separate parenthesized text node.
+    const wrapped = key.match(/^\(([^()]+)\)$|^（([^（）]+)）$/);
+    if (wrapped) {
+      const inner = (wrapped[1] ?? wrapped[2]).trim();
+      const target =
+        dictionary.get(inner) ??
+        caseInsensitiveDictionary.get(caseInsensitiveKey(inner));
+      if (target !== undefined) return `${key[0]}${target}${key.at(-1)}`;
+    }
     for (const template of templates) {
       const match = key.match(template.match);
       if (!match) continue;

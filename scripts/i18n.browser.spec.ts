@@ -249,6 +249,55 @@ test("navbar abbreviations and footer locations translate and restore in every l
   }
 });
 
+test("innovation headings, abbreviations and expanded notes translate in every language", async ({
+  page,
+}) => {
+  const sources = [
+    "MOF",
+    "(MOF)",
+    "（MOF）",
+    "R80 Metal-Organic Framework (MOF) Rotor",
+    "R80 MOF rotor",
+    "COP elevated to > 4.2 in combined drying & reactivation",
+    "Stepless PID Control",
+    "Pharma FBD",
+    "Integrated dual-wheel dehumidification with high-efficiency EC fan matrices.",
+    "PID loop integrated directly with dew point sensor feedback to prevent over-heating.",
+  ];
+  await page.evaluate((sources) => {
+    const section = document.createElement("section");
+    section.id = "innovation";
+    for (const [index, source] of sources.entries()) {
+      const node = document.createElement(index < 3 ? "h3" : "p");
+      node.id = `innovation-${index}`;
+      node.textContent = source;
+      section.append(node);
+    }
+    document.body.append(section);
+  }, sources);
+  for (const { code } of siteLanguages.filter(({ code }) => code !== "en")) {
+    const dictionary = JSON.parse(
+      fs.readFileSync(`src/i18n/messages/complete.${code}.json`, "utf8"),
+    );
+    await page.evaluate(async (code) => window.setSiteTranslation!(code), code);
+    for (const [index, source] of sources.entries()) {
+      await expect(page.locator(`#innovation-${index}`)).toHaveText(
+        source === "(MOF)"
+          ? `(${dictionary.MOF})`
+          : source === "（MOF）"
+            ? `（${dictionary.MOF}）`
+            : dictionary[source],
+      );
+      expect(
+        await page.locator(`#innovation-${index}`).textContent(),
+      ).not.toMatch(/\b(?:MOF|PID|COP|FBD|EC)\b/);
+    }
+    await page.evaluate(async () => window.setSiteTranslation!("en"));
+    for (const [index, source] of sources.entries())
+      await expect(page.locator(`#innovation-${index}`)).toHaveText(source);
+  }
+});
+
 test("product headings and technical specifications use localized terms in every language", async ({
   page,
 }) => {

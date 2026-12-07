@@ -11,6 +11,7 @@ import { siteLanguages } from "../src/lib/language";
 import glossary from "../src/i18n/glossary.json";
 import manifest from "../src/i18n/source-manifest.json";
 import { expandTranslationTerminology } from "../src/lib/translation-terminology";
+import { innovations } from "../src/config/innovations";
 
 test("matching normalizes line breaks, non-breaking spaces, and curly quotes", () => {
   const dictionary = createTranslationLookup({
@@ -113,6 +114,15 @@ test("abbreviated labels with punctuation and regional names remain translatable
   }
 });
 
+test("parenthesized technical abbreviations translate with either punctuation style", () => {
+  const lookup = createTranslationLookup({ MOF: "金属有机框架" });
+  assert.equal(lookup.translate("MOF"), "金属有机框架");
+  assert.equal(lookup.translate("(MOF)"), "(金属有机框架)");
+  assert.equal(lookup.translate(" （MOF） "), " （金属有机框架） ");
+  assert.equal(lookup.translate("（mof）"), "（金属有机框架）");
+  assert.equal(lookup.translate("(R80)"), "(R80)");
+});
+
 test("the audited inventory includes every public route category", () => {
   for (const route of [
     "/",
@@ -167,6 +177,21 @@ test("product terminology expands without changing brands, model codes, numbers,
     expandTranslationTerminology("R&D facilities in Delhi NCR"),
     "research and development facilities in Delhi National Capital Region",
   );
+  assert.equal(
+    expandTranslationTerminology("R80 Metal-Organic Framework (MOF) Rotor"),
+    "R80 Metal-Organic Framework Rotor",
+  );
+  assert.equal(
+    expandTranslationTerminology(
+      "Metal-Organic Frameworks (MOF), PID, COP, EC, IT",
+    ),
+    "Metal-Organic Frameworks, proportional-integral-derivative, coefficient of performance, electronically commutated, information technology",
+  );
+  assert.equal(
+    expandTranslationTerminology("Fluid Bed Dryers (FBD), Pharma FBD"),
+    "Fluid Bed Dryers, Pharma fluid bed dryer",
+  );
+  assert.equal(isTranslatableText("MOF"), true);
 });
 
 for (const language of siteLanguages.filter(
@@ -229,6 +254,28 @@ for (const language of siteLanguages.filter(
       const target = lookup.translate(label);
       assert.notEqual(target, label, `${language.code}: untranslated ${label}`);
       assert.ok(!/\bNCR\b/.test(target), `${language.code}: ${target}`);
+    }
+    for (const term of ["MOF", "PID", "COP", "FBD", "EC", "IT"] as const)
+      assert.equal(lookup.translate(term), glossary[term][language.code]);
+    const innovationCopy = [
+      ...manifest.pages["/innovation"],
+      ...innovations.flatMap(({ title, description, stat, technicalNote }) =>
+        [title, description, stat, technicalNote].filter(
+          (text): text is string => typeof text === "string",
+        ),
+      ),
+    ];
+    for (const text of innovationCopy) {
+      const translated = lookup.translate(text);
+      assert.ok(
+        !/\b(?:MOFs?|PID|COP|EC|IT)\b|\bFBD\b(?![-–—]?AirMaX)/.test(translated),
+        `${language.code}: untranslated innovation terminology: ${text} => ${translated}`,
+      );
+      for (const [model] of text.matchAll(/\bR(?:80|98)\b/g))
+        assert.ok(
+          translated.includes(model),
+          `${language.code}: lost ${model}`,
+        );
     }
     assert.equal(
       lookup.translate("12345 CFM"),

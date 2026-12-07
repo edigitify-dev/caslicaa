@@ -3,9 +3,8 @@ import { normalizeTranslationText } from "../src/lib/translation";
 import { expandTranslationTerminology } from "../src/lib/translation-terminology";
 
 const languages = ["ar", "es", "fr", "it", "ja", "pt", "ru", "sv", "zh-CN"];
-const source: { sources: string[] } = JSON.parse(
-  fs.readFileSync("src/i18n/source-manifest.json", "utf8"),
-);
+const source: { sources: string[]; pages: Record<string, string[]> } =
+  JSON.parse(fs.readFileSync("src/i18n/source-manifest.json", "utf8"));
 const glossary: Record<string, Record<string, string>> = JSON.parse(
   fs.readFileSync("src/i18n/glossary.json", "utf8"),
 );
@@ -14,12 +13,18 @@ const selected = process.argv
   ?.split("=")[1];
 const refreshTechnical = process.argv.includes("--refresh-technical");
 const refreshBrands = process.argv.includes("--refresh-brands");
+const selectedPage = process.argv
+  .find((argument) => argument.startsWith("--page="))
+  ?.slice("--page=".length);
+if (selectedPage && !source.pages[selectedPage])
+  throw new Error(`No audited translation sources for page: ${selectedPage}`);
+const sourceTexts = selectedPage ? source.pages[selectedPage] : source.sources;
 const localizedBrand = /^FBD[-–—\s]?AirMaX{1,2}$/i;
 const pending: { code: string; texts: string[] }[] = [];
 const dictionaries = new Map<string, Record<string, string>>();
 const files = new Map<string, string>();
 const brands =
-  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD[-–—\s]?AirMaX{1,2}|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|MOF|CNC|PVB|DST)\b|\{\{\d+\}\}/gi;
+  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD[-–—\s]?AirMaX{1,2}|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|CNC|PVB|DST)\b|\{\{\d+\}\}/gi;
 for (const code of languages.filter((code) => !selected || code === selected)) {
   const file = `src/i18n/messages/complete.${code}.json`;
   const dictionary: Record<string, string> = fs.existsSync(file)
@@ -43,7 +48,7 @@ for (const code of languages.filter((code) => !selected || code === selected)) {
   files.set(code, file);
   let batch: string[] = [],
     length = 0;
-  for (const text of source.sources.filter(
+  for (const text of sourceTexts.filter(
     (text) =>
       dictionary[text] === undefined ||
       (refreshTechnical && expandTranslationTerminology(text) !== text) ||

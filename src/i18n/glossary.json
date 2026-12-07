@@ -328,5 +328,71 @@
     "ru": "Исследования и разработки",
     "sv": "Forskning och utveckling",
     "zh-CN": "研究与开发"
+  },
+  "MOF": {
+    "ar": "إطار فلزي عضوي",
+    "es": "estructura metalorgánica",
+    "fr": "réseau métallo-organique",
+    "it": "struttura metallorganica",
+    "ja": "金属有機構造体",
+    "pt": "estrutura metalorgânica",
+    "ru": "металлорганический каркас",
+    "sv": "metallorganiskt ramverk",
+    "zh-CN": "金属有机框架"
+  },
+  "PID": {
+    "ar": "التناسب والتكامل والتفاضل",
+    "es": "proporcional-integral-derivativo",
+    "fr": "proportionnel-intégral-dérivé",
+    "it": "proporzionale-integrale-derivativo",
+    "ja": "比例・積分・微分",
+    "pt": "proporcional-integral-derivativo",
+    "ru": "пропорционально-интегрально-дифференциальное регулирование",
+    "sv": "proportionell-integrerande-deriverande",
+    "zh-CN": "比例积分微分"
+  },
+  "COP": {
+    "ar": "معامل الأداء",
+    "es": "coeficiente de rendimiento",
+    "fr": "coefficient de performance",
+    "it": "coefficiente di prestazione",
+    "ja": "成績係数",
+    "pt": "coeficiente de desempenho",
+    "ru": "коэффициент производительности",
+    "sv": "värmefaktor",
+    "zh-CN": "性能系数"
+  },
+  "FBD": {
+    "ar": "مجفف الطبقة المميعة",
+    "es": "secador de lecho fluidizado",
+    "fr": "sécheur à lit fluidisé",
+    "it": "essiccatore a letto fluido",
+    "ja": "流動層乾燥機",
+    "pt": "secador de leito fluidizado",
+    "ru": "сушилка с псевдоожиженным слоем",
+    "sv": "fluidbäddstork",
+    "zh-CN": "流化床干燥机"
+  },
+  "EC": {
+    "ar": "ذو تبديل إلكتروني",
+    "es": "conmutado electrónicamente",
+    "fr": "à commutation électronique",
+    "it": "a commutazione elettronica",
+    "ja": "電子整流式",
+    "pt": "com comutação eletrônica",
+    "ru": "с электронной коммутацией",
+    "sv": "elektroniskt kommuterad",
+    "zh-CN": "电子换向"
+  },
+  "IT": {
+    "ar": "تكنولوجيا المعلومات",
+    "es": "tecnologías de la información",
+    "fr": "technologies de l’information",
+    "it": "tecnologia dell’informazione",
+    "ja": "情報技術",
+    "pt": "tecnologia da informação",
+    "ru": "информационные технологии",
+    "sv": "informationsteknik",
+    "zh-CN": "信息技术"
   }
 }

@@ -112,12 +112,10 @@ export default function InnovationPage() {
     <>
       <StaticPageSeo path="/innovation" />
       {/* Hero banner */}
-      <section className="relative bg-white">
-        <div className="mx-auto max-w-7xl px-5 pt-24 pb-6 md:pt-36">
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 md:text-5xl">
-            <CmsText>R&D & Engineering Innovation</CmsText>
-          </h1>
-        </div>
+      <section className="relative bg-white pt-[var(--site-header-height)]">
+        <h1 className="sr-only">
+          <CmsText>R&D & Engineering Innovation</CmsText>
+        </h1>
         <Reveal delay={0.1}>
           <div className="relative w-full overflow-hidden">
             <Image
