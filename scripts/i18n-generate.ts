@@ -19,7 +19,7 @@ const pending: { code: string; texts: string[] }[] = [];
 const dictionaries = new Map<string, Record<string, string>>();
 const files = new Map<string, string>();
 const brands =
-  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD[-–—\s]?AirMaX{1,2}|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|MOF|NCR|CNC|PVB|DST)\b|\{\{\d+\}\}/gi;
+  /Casilica DH Pvt\. Ltd\.|Seibu Giken DST|Seibu Giken|FBD[-–—\s]?AirMaX{1,2}|Casilica|Rajnigandha|DS Group|\b(?:CRD|R80|R98|AHRI|MOF|CNC|PVB|DST)\b|\{\{\d+\}\}/gi;
 for (const code of languages.filter((code) => !selected || code === selected)) {
   const file = `src/i18n/messages/complete.${code}.json`;
   const dictionary: Record<string, string> = fs.existsSync(file)

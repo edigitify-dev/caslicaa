@@ -13,11 +13,12 @@ export function isTranslatableText(text: string) {
   const value = normalizeTranslationText(text);
   const hasLocalizedUnit = /(?:^|[^a-z])(?:CFM|RH)\b|deg\s*C\b/i.test(value);
   return (
-    /[a-zA-Z]{2}/.test(value) &&
+    // Labels such as R&D and Q&A have letters separated by punctuation.
+    /[a-zA-Z].*[a-zA-Z]/.test(value) &&
     !/^(?:\[data-cms-key\]|@keyframes|@media)/.test(value) &&
     !/^(?:https?:|mailto:|tel:|\/|#|[\w.+-]+@)/i.test(value) &&
     !/^[\w.+-]+@[^\s]+$/.test(value) &&
-    !/^(?:Casilica|CRD|R80|R98|AHRI|MOF|DST|PDF|NCR|CNC)$/i.test(value) &&
+    !/^(?:Casilica|CRD|R80|R98|AHRI|MOF|DST|PDF|CNC)$/i.test(value) &&
     (!/^[\d\s.,+−–×/%°()\-]+(?:[a-zA-Z³²]+)?$/.test(value) ||
       hasLocalizedUnit) &&
     !/^[\w.() -]+\.(?:pdf|docx?|png|jpe?g|webp|mp4)$/i.test(value)

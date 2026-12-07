@@ -96,6 +96,23 @@ test("measurements, links, filenames, model identifiers, and the brand stay inta
   assert.equal(isTranslatableText("Relative Humidity"), true);
 });
 
+test("abbreviated labels with punctuation and regional names remain translatable", () => {
+  const lookup = createTranslationLookup({
+    "R&D": "البحث والتطوير",
+    "Q&A": "أسئلة وأجوبة",
+    "U.S.": "الولايات المتحدة",
+    NCR: "منطقة العاصمة الوطنية",
+  });
+  for (const source of ["R&D", "Q&A", "U.S.", "NCR"]) {
+    assert.equal(isTranslatableText(source), true, source);
+    assert.notEqual(lookup.translate(source), source, source);
+    assert.equal(
+      lookup.translate(source.toLowerCase()),
+      lookup.resolve(source),
+    );
+  }
+});
+
 test("the audited inventory includes every public route category", () => {
   for (const route of [
     "/",
@@ -146,6 +163,10 @@ test("product terminology expands without changing brands, model codes, numbers,
   assert.equal(isTranslatableText("500 CFM"), true);
   assert.equal(isTranslatableText("500CFM"), true);
   assert.equal(isTranslatableText("42–85degC"), true);
+  assert.equal(
+    expandTranslationTerminology("R&D facilities in Delhi NCR"),
+    "research and development facilities in Delhi National Capital Region",
+  );
 });
 
 for (const language of siteLanguages.filter(
@@ -204,6 +225,11 @@ for (const language of siteLanguages.filter(
       lookup.translate("AHU"),
       glossary.AHU[language.code as keyof typeof glossary.AHU],
     );
+    for (const label of ["R&D", "NCR", "Delhi NCR", "Delhi NCR, India"]) {
+      const target = lookup.translate(label);
+      assert.notEqual(target, label, `${language.code}: untranslated ${label}`);
+      assert.ok(!/\bNCR\b/.test(target), `${language.code}: ${target}`);
+    }
     assert.equal(
       lookup.translate("12345 CFM"),
       `12345 ${glossary.CFM[language.code as keyof typeof glossary.CFM]}`,

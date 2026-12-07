@@ -284,5 +284,49 @@
     "ru": "ФБД-ЭйрМакс",
     "sv": "MaxLuft för fluidbädd",
     "zh-CN": "流化床艾尔迈克斯"
+  },
+  "NCR": {
+    "ar": "منطقة العاصمة الوطنية",
+    "es": "Región de la Capital Nacional",
+    "fr": "région de la capitale nationale",
+    "it": "Regione della Capitale Nazionale",
+    "ja": "国家首都圏",
+    "pt": "Região da Capital Nacional",
+    "ru": "Национальный столичный регион",
+    "sv": "nationella huvudstadsregionen",
+    "zh-CN": "国家首都辖区"
+  },
+  "Delhi NCR": {
+    "ar": "منطقة العاصمة الوطنية في دلهي",
+    "es": "Región de la Capital Nacional de Delhi",
+    "fr": "Région de la capitale nationale de Delhi",
+    "it": "Regione della Capitale Nazionale di Delhi",
+    "ja": "デリー首都圏",
+    "pt": "Região da Capital Nacional de Deli",
+    "ru": "Национальный столичный регион Дели",
+    "sv": "Delhis nationella huvudstadsregion",
+    "zh-CN": "德里国家首都辖区"
+  },
+  "Delhi NCR, India": {
+    "ar": "منطقة العاصمة الوطنية في دلهي، الهند",
+    "es": "Región de la Capital Nacional de Delhi, India",
+    "fr": "Région de la capitale nationale de Delhi, Inde",
+    "it": "Regione della Capitale Nazionale di Delhi, India",
+    "ja": "デリー首都圏、インド",
+    "pt": "Região da Capital Nacional de Deli, Índia",
+    "ru": "Национальный столичный регион Дели, Индия",
+    "sv": "Delhis nationella huvudstadsregion, Indien",
+    "zh-CN": "印度德里国家首都辖区"
+  },
+  "R&D": {
+    "ar": "البحث والتطوير",
+    "es": "Investigación y desarrollo",
+    "fr": "Recherche et développement",
+    "it": "Ricerca e sviluppo",
+    "ja": "研究開発",
+    "pt": "Pesquisa e desenvolvimento",
+    "ru": "Исследования и разработки",
+    "sv": "Forskning och utveckling",
+    "zh-CN": "研究与开发"
   }
 }

@@ -3,6 +3,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./scripts",
   testMatch: "i18n.browser.spec.ts",
+  outputDir: "./test-results/i18n-browser",
   timeout: 60000,
   workers: 1,
   use: {

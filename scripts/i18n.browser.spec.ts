@@ -212,6 +212,43 @@ test("uppercase headings, labels, attributes, and dynamic copy translate in ever
   );
 });
 
+test("navbar abbreviations and footer locations translate and restore in every language", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const nav = document.createElement("nav");
+    nav.innerHTML = '<a id="research" href="/innovation" title="R&D">R&D</a>';
+    const footer = document.createElement("footer");
+    footer.innerHTML =
+      '<address>Delhi NCR, India</address><span id="region">NCR</span>';
+    document.body.append(nav, footer);
+  });
+  for (const { code } of siteLanguages.filter(({ code }) => code !== "en")) {
+    const dictionary = JSON.parse(
+      fs.readFileSync(`src/i18n/messages/complete.${code}.json`, "utf8"),
+    );
+    await page.evaluate(async (code) => window.setSiteTranslation!(code), code);
+    await expect(page.locator("#research")).toHaveText(dictionary["R&D"]);
+    await expect(page.locator("#research")).toHaveAttribute(
+      "title",
+      dictionary["R&D"],
+    );
+    await expect(page.locator("#research")).toHaveAttribute(
+      "href",
+      "/innovation",
+    );
+    await expect(page.locator("footer address")).toHaveText(
+      dictionary["Delhi NCR, India"],
+    );
+    await expect(page.locator("#region")).toHaveText(dictionary.NCR);
+    await page.evaluate(async () => window.setSiteTranslation!("en"));
+    await expect(page.locator("#research")).toHaveText("R&D");
+    await expect(page.locator("#research")).toHaveAttribute("title", "R&D");
+    await expect(page.locator("footer address")).toHaveText("Delhi NCR, India");
+    await expect(page.locator("#region")).toHaveText("NCR");
+  }
+});
+
 test("product headings and technical specifications use localized terms in every language", async ({
   page,
 }) => {

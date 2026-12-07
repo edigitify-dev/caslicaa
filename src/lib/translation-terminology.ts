@@ -3,6 +3,8 @@
  */
 export function expandTranslationTerminology(source: string) {
   return source
+    .replace(/\bR\s*&\s*D\b/gi, "research and development")
+    .replace(/\bNCR\b/gi, "National Capital Region")
     .replace(/\b(air handling units?)\s*\(AHUs?\)/gi, "$1")
     .replace(/\b(relative humidity)\s*\(RH\)/gi, "$1")
     .replace(/\bAHUs\b/gi, "air handling units")
