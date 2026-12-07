@@ -11,6 +11,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Play } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import {
+  LANGUAGE_EVENT,
+  getStoredLanguage,
+  isSiteLanguage,
+} from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -83,6 +88,18 @@ const SLIDE_INTERVAL = 5500;
 export function HeroSection() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isArabic, setIsArabic] = useState(false);
+
+  useEffect(() => {
+    setIsArabic(getStoredLanguage() === "ar");
+    const onLanguageChange = (event: Event) => {
+      const code = (event as CustomEvent<string>).detail;
+      const next = isSiteLanguage(code) ? code : getStoredLanguage();
+      setIsArabic(next === "ar");
+    };
+    window.addEventListener(LANGUAGE_EVENT, onLanguageChange);
+    return () => window.removeEventListener(LANGUAGE_EVENT, onLanguageChange);
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -93,14 +110,22 @@ export function HeroSection() {
   }, [paused]);
 
   const slide = HERO_SLIDES[index];
+  const heroImageSrc = isArabic ? "/home/hero-ar.webp" : slide.image;
+  const desktopObjectPosition = isArabic
+    ? "object-[25%_center]"
+    : (slide.objectPosition ?? "object-center");
+  const mobileObjectPosition = isArabic
+    ? "object-[30%_center]"
+    : "object-[70%_center]";
 
   const backgroundImage = (
     <Image
-      src={slide.image}
+      src={heroImageSrc}
       alt={slide.alt}
       fill
       priority={index === 0}
-      className={cn("object-cover", slide.objectPosition ?? "object-center")}
+      unoptimized={isArabic}
+      className={cn("object-cover", desktopObjectPosition)}
       sizes="100vw"
     />
   );
@@ -116,7 +141,7 @@ export function HeroSection() {
         <AnimatePresence initial={false}>
           <motion.div
             data-motion-reveal=""
-            key={`mobile-${slide.image}`}
+            key={`mobile-${heroImageSrc}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -124,11 +149,12 @@ export function HeroSection() {
             className="absolute inset-0"
           >
             <Image
-              src={slide.image}
+              src={heroImageSrc}
               alt={slide.alt}
               fill
               priority={index === 0}
-              className="object-cover object-[70%_center]"
+              unoptimized={isArabic}
+              className={cn("object-cover", mobileObjectPosition)}
               sizes="100vw"
             />
           </motion.div>
@@ -142,7 +168,7 @@ export function HeroSection() {
         <AnimatePresence initial={false}>
           <motion.div
             data-motion-reveal=""
-            key={slide.image}
+            key={heroImageSrc}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -170,12 +196,19 @@ export function HeroSection() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/25 to-transparent" />
+        <div
+          className={cn(
+            "absolute inset-0 to-transparent",
+            isArabic
+              ? "bg-linear-to-l from-black/55 via-black/25"
+              : "bg-linear-to-r from-black/50 via-black/25",
+          )}
+        />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-5 pt-2 sm:px-6 md:px-12 md:pt-0 lg:px-24">
-        <div className="flex w-full max-w-2xl flex-col items-start gap-5 text-left sm:gap-6">
+        <div className="flex w-full max-w-2xl flex-col items-start gap-5 text-start sm:gap-6">
           <AnimatePresence mode="wait">
             <motion.div
               data-motion-reveal=""
