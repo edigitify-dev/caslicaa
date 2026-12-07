@@ -14,10 +14,23 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative flex min-h-[550px] flex-col justify-center overflow-hidden border-t border-zinc-200/80 py-20 md:py-28"
+      className="relative flex flex-col justify-center overflow-hidden border-t border-zinc-200/80 bg-[#0f241f] pb-12 md:min-h-[550px] md:bg-transparent md:py-28"
     >
-      {/* Background Image Container */}
-      <div className="absolute inset-0 z-0 [clip-path:inset(0)]">
+      {/* Mobile-only 3:2 full-frame facility visual (matches 1536x1024 natural aspect ratio) */}
+      <div className="relative aspect-[3/2] w-full overflow-hidden md:hidden">
+        <Image
+          src="/home/backdrop.png"
+          alt="Casilica industrial climate control manufacturing facility"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          priority
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0f241f] via-[#0f241f]/55 to-transparent" />
+      </div>
+
+      {/* Desktop Background Image Container (fixed parallax) */}
+      <div className="absolute inset-0 z-0 hidden [clip-path:inset(0)] md:block">
         <div className="fixed inset-0 h-screen w-full">
           <Image
             src="/home/backdrop.png"
@@ -32,7 +45,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-24">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1800px] flex-col items-center justify-center px-5 pt-2 sm:px-6 md:px-12 md:pt-0 lg:px-24">
         {/* Direct Text Layer with Soft Lighter Central Overlay */}
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <Reveal delay={0.1}>

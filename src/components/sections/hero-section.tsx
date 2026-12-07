@@ -107,45 +107,74 @@ export function HeroSection() {
 
   return (
     <section
-      className="bg-primary-dark relative flex min-h-svh w-full items-center overflow-hidden pt-[calc(var(--site-header-height)+3rem)] pb-12 md:pt-[calc(var(--site-header-height)+4rem)] md:pb-16"
+      className="bg-primary-dark relative flex w-full flex-col justify-start overflow-hidden pt-[var(--site-header-height)] pb-12 md:min-h-svh md:flex-row md:items-center md:pt-[calc(var(--site-header-height)+4rem)] md:pb-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <AnimatePresence initial={false}>
-        <motion.div
-          data-motion-reveal=""
-          key={slide.image}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
-          className="absolute inset-0"
-        >
-          {slide.href ? (
-            <Link
-              href={slide.href}
-              target={slide.external ? "_blank" : undefined}
-              rel={slide.external ? "noopener noreferrer" : undefined}
-              aria-label={slide.label}
-              className="absolute inset-0 block"
-            >
-              {backgroundImage}
-              {slide.external && (
-                <span className="absolute top-1/2 right-16 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/15 p-5 backdrop-blur-sm transition-transform duration-300 hover:scale-110 lg:flex">
-                  <Play className="h-6 w-6 fill-white text-white" />
-                </span>
-              )}
-            </Link>
-          ) : (
-            backgroundImage
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {/* Mobile-only uncropped hero visual stage */}
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden md:hidden">
+        <AnimatePresence initial={false}>
+          <motion.div
+            data-motion-reveal=""
+            key={`mobile-${slide.image}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8 }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              className="object-cover object-[70%_center]"
+              sizes="100vw"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="from-primary-dark/60 pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b to-transparent" />
+        <div className="from-primary-dark via-primary-dark/30 pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t to-transparent" />
+      </div>
 
-      <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/25 to-transparent" />
-      <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
+      {/* Desktop full-bleed background */}
+      <div className="hidden md:block">
+        <AnimatePresence initial={false}>
+          <motion.div
+            data-motion-reveal=""
+            key={slide.image}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+            className="absolute inset-0"
+          >
+            {slide.href ? (
+              <Link
+                href={slide.href}
+                target={slide.external ? "_blank" : undefined}
+                rel={slide.external ? "noopener noreferrer" : undefined}
+                aria-label={slide.label}
+                className="absolute inset-0 block"
+              >
+                {backgroundImage}
+                {slide.external && (
+                  <span className="absolute top-1/2 right-16 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/15 p-5 backdrop-blur-sm transition-transform duration-300 hover:scale-110 lg:flex">
+                    <Play className="h-6 w-6 fill-white text-white" />
+                  </span>
+                )}
+              </Link>
+            ) : (
+              backgroundImage
+            )}
+          </motion.div>
+        </AnimatePresence>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+        <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/25 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1800px] px-5 pt-2 sm:px-6 md:px-12 md:pt-0 lg:px-24">
         <div className="flex w-full max-w-2xl flex-col items-start gap-5 text-left sm:gap-6">
           <AnimatePresence mode="wait">
             <motion.div
@@ -213,22 +242,24 @@ export function HeroSection() {
       </div>
 
       {/* Slide indicators */}
-      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-        {HERO_SLIDES.map((s, i) => (
-          <button
-            key={s.image}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-300",
-              i === index
-                ? "w-8 bg-white"
-                : "w-1.5 bg-white/40 hover:bg-white/60",
-            )}
-          />
-        ))}
-      </div>
+      {HERO_SLIDES.length > 1 && (
+        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+          {HERO_SLIDES.map((s, i) => (
+            <button
+              key={s.image}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-300",
+                i === index
+                  ? "w-8 bg-white"
+                  : "w-1.5 bg-white/40 hover:bg-white/60",
+              )}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
