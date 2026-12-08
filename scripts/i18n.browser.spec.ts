@@ -4,9 +4,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { load } from "cheerio";
 import { siteLanguages } from "../src/lib/language";
-import { normalizeTranslationText } from "../src/lib/translation";
+import {
+  createTranslationLookup,
+  normalizeTranslationText,
+} from "../src/lib/translation";
 
 let fixture: string;
+let careersFixture: string;
 test.beforeAll(async () => {
   const bundle = await build({
     stdin: {
@@ -15,12 +19,13 @@ test.beforeAll(async () => {
       contents: `
       import React,{useState} from 'react'; import {createRoot} from 'react-dom/client';
       import {SiteTranslator} from './src/components/layout/site-translator';
+      import {LanguageSwitcher} from './src/components/layout/language-switcher';
       import {setSiteLanguage} from './src/lib/language';
       import {createSiteTranslator} from './src/lib/translation-dom';
       import {createTranslationLookup,isTranslatableText,normalizeTranslationText} from './src/lib/translation';
       import {loadTranslationDictionary} from './src/i18n/dictionaries';
       function App(){const[open,setOpen]=useState(false);const[value,setValue]=useState('');const[count,setCount]=useState(0);
-        return <><SiteTranslator/><h1>Psychrometric{" "}<span>Calculator</span></h1>
+        return <><SiteTranslator/><LanguageSwitcher/><h1>Psychrometric{" "}<span>Calculator</span></h1>
         <h2>Engineered for <strong>decades</strong>, not just dispatch.</h2>
         <p id="multiline">Choose a moisture challenge to see\n the industries it affects.</p>
         <input id="name" placeholder="Name" aria-label="Name" value={value} onChange={e=>setValue(e.target.value)}/>
@@ -58,6 +63,32 @@ test.beforeAll(async () => {
     define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" },
   });
   fixture = bundle.outputFiles[0].text;
+  const careersBundle = await build({
+    stdin: {
+      resolveDir: process.cwd(),
+      loader: "tsx",
+      contents: `
+        import React from 'react'; import {createRoot} from 'react-dom/client';
+        import {SiteTranslator} from './src/components/layout/site-translator';
+        import {JobOpenings} from './src/components/careers/job-openings';
+        import {ApplicationForm} from './src/components/careers/application-form';
+        import {ApplicationProcess} from './src/components/careers/application-process';
+        import {jobOpenings} from './src/config/jobs';
+        createRoot(document.getElementById('root')).render(<>
+          <SiteTranslator/>
+          <JobOpenings jobs={jobOpenings}/>
+          <ApplicationProcess/>
+          <section id="apply"><ApplicationForm jobSlug={jobOpenings[0].slug} jobTitle={jobOpenings[0].title}/></section>
+        </>);
+      `,
+    },
+    bundle: true,
+    write: false,
+    format: "iife",
+    platform: "browser",
+    define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" },
+  });
+  careersFixture = careersBundle.outputFiles[0].text;
 });
 
 test.beforeEach(async ({ page }) => {
@@ -72,6 +103,266 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(
     () => typeof window.setSiteTranslation === "function",
   );
+});
+
+for (const { code } of siteLanguages.filter(({ code }) => code !== "en")) {
+  test(`${code}: careers controls, hiring steps and application states translate completely`, async ({
+    page,
+  }) => {
+    await page.goto("https://i18n.test/careers");
+    await page.addScriptTag({ content: careersFixture });
+    await page.waitForFunction(
+      () => typeof window.setSiteTranslation === "function",
+    );
+    const dictionary = JSON.parse(
+      fs.readFileSync(`src/i18n/messages/complete.${code}.json`, "utf8"),
+    );
+    const lookup = createTranslationLookup(dictionary);
+    const checks: [string, string, string?][] = [
+      ["#open-positions-heading", "Open opportunities."],
+      ["label[for='job-search']", "Search openings"],
+      ["#job-search", "Job title, keyword or skill", "placeholder"],
+      ["label[for='job-department']", "Department"],
+      ["#job-department option[value='']", "All departments"],
+      ["label[for='job-location']", "Location"],
+      ["#job-location option[value='']", "All locations"],
+      [
+        "#open-positions li:first-child a:nth-child(1)",
+        "Design & R&D Engineer",
+      ],
+      [
+        "#open-positions li:first-child div:last-child a:first-child",
+        "View role",
+      ],
+      ["#open-positions li:first-child a[href$='#apply']", "Apply now"],
+      ["#hiring-process-heading", "A straightforward way to apply."],
+      ["#hiring-process-heading + ol li:nth-child(1) h3", "Find your fit"],
+      [
+        "#hiring-process-heading + ol li:nth-child(1) p",
+        "Explore our openings and read the responsibilities and experience for each role.",
+      ],
+      ["#hiring-process-heading + ol li:nth-child(2) h3", "Introduce yourself"],
+      [
+        "#hiring-process-heading + ol li:nth-child(2) p",
+        "Share your contact details and CV. Add a short note if there is more you would like us to know.",
+      ],
+      [
+        "#hiring-process-heading + ol li:nth-child(3) h3",
+        "Let’s start a conversation",
+      ],
+      [
+        "#hiring-process-heading + ol li:nth-child(3) p",
+        "Our HR team reviews your application and gets in touch if your experience fits the role.",
+      ],
+      ["label[for='app-name']", "Full name"],
+      ["label[for='app-email']", "Email address"],
+      ["label[for='app-phone']", "Phone number"],
+      ["label[for='app-resume']", "Resume / CV"],
+      ["#resume-help", "PDF, DOC or DOCX · Maximum 5MB"],
+      [
+        "#app-message",
+        "Relevant experience, what interests you, or a portfolio link…",
+        "placeholder",
+      ],
+      ["#apply button[type='submit']", "Send application"],
+    ];
+    await page.locator("#app-name").fill("Asha Rao");
+    await page.locator("#app-email").fill("asha@example.com");
+    await page.locator("#app-phone").fill("9876543210");
+    await page.evaluate(
+      async (language) => window.setSiteTranslation!(language),
+      code,
+    );
+    for (const [selector, source, attribute] of checks) {
+      expect(
+        dictionary[normalizeTranslationText(source)],
+        `${code}: exact translation for ${source}`,
+      ).toBeDefined();
+      if (attribute)
+        await expect(page.locator(selector)).toHaveAttribute(
+          attribute,
+          lookup.translate(source),
+        );
+      else
+        await expect(page.locator(selector)).toHaveText(
+          lookup.translate(source),
+        );
+    }
+    await expect(page.locator("label[for='app-email']")).toHaveCount(1);
+    await expect(page.locator("label[for='app-phone']")).toHaveCount(1);
+    await expect(page.locator("#app-name")).toHaveValue("Asha Rao");
+    await expect(page.locator("#app-email")).toHaveValue("asha@example.com");
+    await expect(page.locator("#app-phone")).toHaveValue("9876543210");
+    await page
+      .locator("#job-department")
+      .selectOption("Manufacturing & Assembly");
+    await expect(page.locator("#job-department")).toHaveValue(
+      "Manufacturing & Assembly",
+    );
+    await expect(page.locator("#open-positions [role='status']")).toHaveText(
+      lookup.translate("1 opening matching your search"),
+    );
+    await page.locator("#open-positions button").first().click();
+    await expect(page.locator("#open-positions [role='status']")).toHaveText(
+      lookup.translate("4 openings available"),
+    );
+    const file = page.locator("#app-resume");
+    await file.setInputFiles({
+      name: "invalid.exe",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from("invalid"),
+    });
+    await expect(page.locator("#resume-error")).toHaveText(
+      lookup.translate("Please choose a PDF or Word document (.doc or .docx)."),
+    );
+    await file.setInputFiles({
+      name: "Asha-CV.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("%PDF-1.4 Test CV"),
+    });
+    await expect(page.locator("#apply p[translate='no']")).toHaveText(
+      "Asha-CV.pdf",
+    );
+    await expect(page.locator("#apply [role='status']").first()).toContainText(
+      lookup.translate("1 KB · Ready to send"),
+    );
+    let requests = 0;
+    let release: () => void = () => {};
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const deliveryError =
+      "We could not send your application. Please try again or email hr@casilica.com.";
+    await page.route("**/api/applications", async (route) => {
+      requests++;
+      const submitted = route.request().postDataBuffer()!.toString();
+      for (const value of [
+        "Asha Rao",
+        "asha@example.com",
+        "9876543210",
+        "Asha-CV.pdf",
+        "design-rd-engineer",
+      ])
+        expect(submitted).toContain(value);
+      if (requests === 1)
+        return route.fulfill({ status: 503, json: { error: deliveryError } });
+      await pending;
+      return route.fulfill({ status: 200, json: { ok: true } });
+    });
+    await page.locator("#apply button[type='submit']").click();
+    await expect(page.locator("#apply [role='alert']")).toHaveText(
+      lookup.translate(deliveryError),
+    );
+    await page.locator("#apply button[type='submit']").click();
+    await expect(page.locator("#apply button[type='submit']")).toHaveText(
+      lookup.translate("Sending application…"),
+    );
+    release();
+    await expect(page.locator("#apply h3")).toHaveText(
+      lookup.translate("Application received"),
+    );
+    const confirmation =
+      "Thank you, Asha Rao. Your application for Design & R&D Engineer has been sent to our HR team with your CV.";
+    const followUp =
+      "We’ll get in touch at asha@example.com if your experience fits the role.";
+    await expect(page.locator("#apply p").nth(0)).toHaveText(
+      lookup.translate(confirmation),
+    );
+    await expect(page.locator("#apply p").nth(1)).toHaveText(
+      lookup.translate(followUp),
+    );
+    await page.evaluate(async () => window.setSiteTranslation!("en"));
+    await expect(page.locator("#open-positions-heading")).toHaveText(
+      "Open opportunities.",
+    );
+    await expect(page.locator("#apply p").nth(0)).toHaveText(confirmation);
+    await expect(page.locator("#apply p").nth(1)).toHaveText(followUp);
+  });
+}
+
+test("new visits ignore old Arabic preferences and use English with left-to-right layout", async ({
+  page,
+}) => {
+  await page.evaluate(() => localStorage.setItem("casilica-language", "ar"));
+  await page.reload();
+  await page.addScriptTag({ content: fixture });
+  await page.waitForFunction(
+    () => typeof window.setSiteTranslation === "function",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.locator("h1")).toHaveText("Psychrometric Calculator");
+  await expect(
+    page.getByRole("button", {
+      name: "Choose language, current language: English",
+    }),
+  ).toBeVisible();
+});
+
+test("explicit language choices survive reloads in the same tab, and new visits start in English", async ({
+  page,
+  context,
+}) => {
+  await page.locator("#fr").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  expect(
+    await page.evaluate(() => sessionStorage.getItem("casilica-language")),
+  ).toBe("fr");
+  expect(
+    await page.evaluate(() => localStorage.getItem("casilica-language")),
+  ).toBeNull();
+  await page.reload();
+  await page.addScriptTag({ content: fixture });
+  await page.waitForFunction(
+    () => typeof window.setSiteTranslation === "function",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  const other = await context.newPage();
+  try {
+    await other.route("https://i18n.test/**", (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: '<!doctype html><html lang="en"><body><div id="root"></div></body></html>',
+      }),
+    );
+    await other.goto("https://i18n.test/");
+    await other.addScriptTag({ content: fixture });
+    await other.waitForFunction(
+      () => typeof window.setSiteTranslation === "function",
+    );
+    await expect(other.locator("html")).toHaveAttribute("lang", "en");
+    await expect(other.locator("html")).toHaveAttribute("dir", "ltr");
+  } finally {
+    await other.close();
+  }
+  await page.locator("#en").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(
+    await page.evaluate(() => sessionStorage.getItem("casilica-language")),
+  ).toBeNull();
+});
+
+test("blocked browser storage still allows explicit language changes", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    for (const key of ["sessionStorage", "localStorage"])
+      Object.defineProperty(window, key, {
+        configurable: true,
+        get() {
+          throw new Error("Storage blocked");
+        },
+      });
+  });
+  await page.locator("#fr").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await expect(
+    page.getByRole("button", {
+      name: /Choose language, current language: Français/,
+    }),
+  ).toBeVisible();
+  await page.locator("#en").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("all nine languages translate headings, forms, and new content, and restore English", async ({

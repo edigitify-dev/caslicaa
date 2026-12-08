@@ -64,6 +64,8 @@ const allowedAttributes =
   /^(?:alt|title|placeholder|aria-label|aria-description|label)$/;
 const visibleProperty =
   /^(?:title|subtitle|description|summary|label|text|caption|unit|name|message|placeholder|heading|category|error|notice|department|location|type)$/i;
+const messageCall =
+  /(?:set(?:File)?Error|setNotice|Error|alert|confirm|useContent)$/;
 function files(directory: string): string[] {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const filename = path.join(directory, entry.name);
@@ -95,7 +97,30 @@ for (const filename of [
     true,
     filename.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
+  // Follow local message variables as well as inline strings. Validation often
+  // assigns an error to a variable before passing it to setError/setFileError.
+  const messageVariables = new Set<string>();
+  function findMessageVariables(node: ts.Node) {
+    if (
+      (ts.isCallExpression(node) || ts.isNewExpression(node)) &&
+      /^(?:set(?:File)?Error|setNotice|Error|alert|confirm)$/.test(
+        node.expression.getText(source),
+      )
+    ) {
+      const argument = node.arguments?.[0];
+      if (argument && ts.isIdentifier(argument))
+        messageVariables.add(argument.text);
+    }
+    ts.forEachChild(node, findMessageVariables);
+  }
+  findMessageVariables(source);
   function rendered(node: ts.Node): boolean {
+    if (
+      ts.isBinaryExpression(node.parent) &&
+      (ts.isTypeOfExpression(node.parent.left) ||
+        ts.isTypeOfExpression(node.parent.right))
+    )
+      return false;
     let attribute: ts.Node | undefined = node;
     while (attribute && !ts.isStatement(attribute)) {
       if (ts.isJsxAttribute(attribute))
@@ -104,6 +129,19 @@ for (const filename of [
     }
     let current: ts.Node | undefined = node;
     while (current && !ts.isStatement(current)) {
+      if (
+        ts.isVariableDeclaration(current) &&
+        ts.isIdentifier(current.name) &&
+        messageVariables.has(current.name.text)
+      )
+        return true;
+      if (
+        ts.isBinaryExpression(current) &&
+        current.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+        ts.isIdentifier(current.left) &&
+        messageVariables.has(current.left.text)
+      )
+        return true;
       if (ts.isJsxAttribute(current))
         return allowedAttributes.test(current.name.getText(source));
       if (
@@ -114,9 +152,7 @@ for (const filename of [
       if (ts.isJsxExpression(current)) return true;
       if (
         ts.isCallExpression(current) &&
-        /(?:setError|setNotice|Error|alert|confirm|useContent)$/.test(
-          current.expression.getText(source),
-        )
+        messageCall.test(current.expression.getText(source))
       )
         return true;
       if (

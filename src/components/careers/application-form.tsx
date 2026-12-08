@@ -113,12 +113,10 @@ export function ApplicationForm({
           Application received
         </h3>
         <p className="mt-3 text-sm leading-7 text-zinc-600">
-          Thank you, {name.trim()}. Your application for{" "}
-          <strong className="font-semibold text-zinc-800">{jobTitle}</strong>{" "}
-          has been sent to our HR team with your CV.
+          {`Thank you, ${name.trim()}. Your application for ${jobTitle} has been sent to our HR team with your CV.`}
         </p>
         <p className="mt-3 text-sm leading-7 text-zinc-600">
-          We’ll get in touch at {email.trim()} if your experience fits the role.
+          {`We’ll get in touch at ${email.trim()} if your experience fits the role.`}
         </p>
         <Link
           href="/careers#open-positions"
@@ -134,7 +132,7 @@ export function ApplicationForm({
   return (
     <form onSubmit={handleSubmit} aria-busy={submitting}>
       <fieldset disabled={submitting} className="min-w-0 space-y-6">
-        <legend className="sr-only">Application for {jobTitle}</legend>
+        <legend className="sr-only">{`Application for ${jobTitle}`}</legend>
         <p className="text-xs text-zinc-500">
           All fields are required unless marked optional.
         </p>
@@ -245,12 +243,14 @@ export function ApplicationForm({
                 className="text-primary h-5 w-5 shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-zinc-800">
+                <p
+                  translate="no"
+                  className="truncate text-sm font-medium text-zinc-800"
+                >
                   {resume.name}
                 </p>
                 <p className="mt-0.5 text-xs text-zinc-500">
-                  {Math.max(1, Math.ceil(resume.size / 1024))} KB · Ready to
-                  send
+                  {`${Math.max(1, Math.ceil(resume.size / 1024))} KB · Ready to send`}
                 </p>
               </div>
               <button

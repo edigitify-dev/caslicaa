@@ -4,6 +4,8 @@
  * The language can ONLY change through `setSiteLanguage()`, which is called
  * from the navbar language button. Nothing else (browser locale, keyboard
  * events on a focused control, stale observers) is allowed to change it.
+ * New visits start in English. Explicit choices last only in the current tab;
+ * old localStorage preferences must never override that default.
  */
 export const siteLanguages = [
   { code: "en", label: "English" },
@@ -22,6 +24,7 @@ export type SiteLanguageCode = (typeof siteLanguages)[number]["code"];
 
 export const LANGUAGE_STORAGE_KEY = "casilica-language";
 export const LANGUAGE_EVENT = "casilica:language-change";
+let currentLanguage: SiteLanguageCode = "en";
 
 export function isSiteLanguage(code: unknown): code is SiteLanguageCode {
   return siteLanguages.some((item) => item.code === code);
@@ -29,21 +32,29 @@ export function isSiteLanguage(code: unknown): code is SiteLanguageCode {
 
 export function getStoredLanguage(): SiteLanguageCode {
   try {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    const saved = window.sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
     return isSiteLanguage(saved) ? saved : "en";
   } catch {
-    return "en";
+    return currentLanguage;
   }
 }
 
-/** Persist the visitor's explicit choice and notify the translator + switchers. */
+/** Keep the visitor's explicit choice in this tab and notify the site. */
 export function setSiteLanguage(code: SiteLanguageCode) {
   if (!isSiteLanguage(code)) return;
+  currentLanguage = code;
   try {
-    if (code === "en") window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-    else window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+    if (code === "en") window.sessionStorage.removeItem(LANGUAGE_STORAGE_KEY);
+    else window.sessionStorage.setItem(LANGUAGE_STORAGE_KEY, code);
   } catch {
     // Storage can be blocked (private mode); the choice still applies for this page view.
   }
-  window.dispatchEvent(new CustomEvent<SiteLanguageCode>(LANGUAGE_EVENT, { detail: code }));
+  try {
+    window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    // Ignore legacy preferences when persistent storage is blocked.
+  }
+  window.dispatchEvent(
+    new CustomEvent<SiteLanguageCode>(LANGUAGE_EVENT, { detail: code }),
+  );
 }

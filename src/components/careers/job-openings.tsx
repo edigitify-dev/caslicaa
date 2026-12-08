@@ -157,11 +157,13 @@ export function JobOpenings({ jobs }: { jobs: Opening[] }) {
             aria-atomic="true"
             className="text-sm text-zinc-600"
           >
-            <span className="font-semibold text-zinc-950">
-              {filtered.length}
-            </span>{" "}
-            {filtered.length === 1 ? "opening" : "openings"}
-            {hasFilters ? ` matching your search` : " available"}
+            {hasFilters
+              ? filtered.length === 1
+                ? "1 opening matching your search"
+                : `${filtered.length} openings matching your search`
+              : filtered.length === 1
+                ? "1 opening available"
+                : `${filtered.length} openings available`}
           </p>
           {hasFilters && (
             <button
