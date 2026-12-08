@@ -66,6 +66,48 @@ async function sendTransactionalEmail(
   }
 }
 
+export async function sendJobApplicationEmail(
+  input: {
+    email: string;
+    name: string;
+    phone: string;
+    jobSlug: string;
+    jobTitle: string;
+    message: string;
+    filename: string;
+    bytes: Buffer;
+    deliveryId: string;
+  },
+  options: { config?: BrevoConfig; fetch?: typeof fetch } = {},
+) {
+  await sendTransactionalEmail(
+    {
+      to: [{ email: "hr@casilica.com", name: "Casilica HR" }],
+      replyTo: { email: input.email, name: input.name },
+      subject: `Job application: ${input.jobTitle} — ${input.name}`,
+      textContent: [
+        "A candidate applied through the Casilica careers page.",
+        "",
+        `Position: ${input.jobTitle}`,
+        `Job reference: ${input.jobSlug}`,
+        `Name: ${input.name}`,
+        `Email: ${input.email}`,
+        `Phone: ${input.phone}`,
+        "",
+        "Message:",
+        input.message || "Not provided",
+        "",
+        "The candidate's resume/CV is attached.",
+      ].join("\n"),
+      attachment: [
+        { name: input.filename, content: input.bytes.toString("base64") },
+      ],
+    },
+    input.deliveryId,
+    options,
+  );
+}
+
 export async function sendCataloguePdfEmail(
   input: {
     email: string;

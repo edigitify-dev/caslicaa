@@ -1,42 +1,75 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2, Paperclip } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  Upload,
+  X,
+} from "lucide-react";
 
 const inputClass =
-  "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
-
+  "min-h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-zinc-50";
+const labelClass = "mb-2 block text-sm font-medium text-zinc-800";
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const SEND_ERROR =
+  "We could not send your application. Please try again or email hr@casilica.com.";
 
-export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTitle: string }) {
+export function ApplicationForm({
+  jobSlug,
+  jobTitle,
+}: {
+  jobSlug: string;
+  jobTitle: string;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [resume, setResume] = useState<File | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [error, setError] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const successPanel = useRef<HTMLDivElement>(null);
+  const submitting = status === "submitting";
 
-  const handleFile = (file: File | null) => {
-    if (file && file.size > MAX_RESUME_SIZE) {
-      setError("Resume must be under 5MB.");
-      setResume(null);
-      return;
-    }
+  useEffect(() => {
+    if (status === "success") successPanel.current?.focus();
+  }, [status]);
+
+  function handleFile(file: File | null) {
+    if (submitting) return;
+    let problem: string | null = null;
+    if (file && !/\.(pdf|doc|docx)$/i.test(file.name))
+      problem = "Please choose a PDF or Word document (.doc or .docx).";
+    else if (file && file.size === 0)
+      problem = "This file is empty. Please choose your resume/CV.";
+    else if (file && file.size > MAX_RESUME_SIZE)
+      problem = "Your file is too large. Please choose a resume under 5MB.";
+    setFileError(problem);
     setError(null);
-    setResume(file);
-  };
+    setResume(problem ? null : file);
+    if (fileInput.current && (problem || !file)) fileInput.current.value = "";
+  }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
     if (!resume) {
-      setError("Please attach your resume/CV.");
+      setFileError("Please attach your resume/CV before submitting.");
+      fileInput.current?.focus();
       return;
     }
-
     setError(null);
     setStatus("submitting");
-
     try {
       const formData = new FormData();
       formData.append("jobSlug", jobSlug);
@@ -46,131 +79,259 @@ export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTit
       formData.append("phone", phone);
       formData.append("message", message);
       formData.append("resume", resume);
-
-      const res = await fetch("/api/applications", { method: "POST", body: formData });
-      if (!res.ok) throw new Error("Submission failed");
-
+      const response = await fetch("/api/applications", {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        setError(typeof data?.error === "string" ? data.error : SEND_ERROR);
+        setStatus("error");
+        return;
+      }
       setStatus("success");
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again, or email us directly.");
+      setError(SEND_ERROR);
     }
-  };
+  }
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-6 py-10 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
-        </div>
-        <h3 className="text-base font-bold text-zinc-900">Application received</h3>
-        <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
-          {`Thanks for applying for ${jobTitle}. Our team will review it and reach out if there's a fit.`}
+      <div
+        ref={successPanel}
+        tabIndex={-1}
+        role="status"
+        className="border-primary/20 bg-primary/5 rounded-2xl border px-6 py-9 text-center outline-none"
+      >
+        <CheckCircle2
+          aria-hidden="true"
+          className="text-primary mx-auto h-11 w-11"
+          strokeWidth={1.5}
+        />
+        <h3 className="mt-5 text-xl font-semibold tracking-tight text-zinc-950">
+          Application received
+        </h3>
+        <p className="mt-3 text-sm leading-7 text-zinc-600">
+          Thank you, {name.trim()}. Your application for{" "}
+          <strong className="font-semibold text-zinc-800">{jobTitle}</strong>{" "}
+          has been sent to our HR team with your CV.
         </p>
+        <p className="mt-3 text-sm leading-7 text-zinc-600">
+          We’ll get in touch at {email.trim()} if your experience fits the role.
+        </p>
+        <Link
+          href="/careers#open-positions"
+          className="text-primary focus-visible:outline-primary mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          Explore other openings
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="app-name" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Full Name
-        </label>
-        <input
-          id="app-name"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Your name"
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="app-email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Email
-        </label>
-        <input
-          id="app-email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="app-phone" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Phone
-        </label>
-        <input
-          id="app-phone"
-          type="tel"
-          required
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="+91"
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="app-resume" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Resume / CV
-        </label>
-        <label
-          htmlFor="app-resume"
-          className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-black/15 bg-white px-4 py-3 text-sm font-medium text-zinc-500 transition-colors hover:border-primary/40 hover:text-primary"
-        >
-          <Paperclip className="h-4 w-4 shrink-0" />
-          <span className="truncate">{resume ? resume.name : "Upload PDF or Word document (max 5MB)"}</span>
-        </label>
-        <input
-          id="app-resume"
-          type="file"
-          required
-          accept=".pdf,.doc,.docx"
-          onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
-          className="sr-only"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="app-message" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-500">
-          Anything you&apos;d like to add? <span className="normal-case text-zinc-400">(optional)</span>
-        </label>
-        <textarea
-          id="app-message"
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="A short note, relevant experience, or a portfolio link."
-          className={`${inputClass} resize-none`}
-        />
-      </div>
-
-      {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-hover hover:shadow-primary/40 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {status === "submitting" ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Submitting...
-          </>
-        ) : (
-          <>
-            Submit Application
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </>
+    <form onSubmit={handleSubmit} aria-busy={submitting}>
+      <fieldset disabled={submitting} className="min-w-0 space-y-6">
+        <legend className="sr-only">Application for {jobTitle}</legend>
+        <p className="text-xs text-zinc-500">
+          All fields are required unless marked optional.
+        </p>
+        <div>
+          <label htmlFor="app-name" className={labelClass}>
+            Full name
+          </label>
+          <input
+            id="app-name"
+            name="name"
+            autoComplete="name"
+            required
+            maxLength={150}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Your full name"
+            className={inputClass}
+          />
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div>
+            <label htmlFor="app-email" className={labelClass}>
+              Email address
+            </label>
+            <input
+              id="app-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="app-phone" className={labelClass}>
+              Phone number
+            </label>
+            <input
+              id="app-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              placeholder="+91 98765 43210"
+              className={inputClass}
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="app-resume" className={labelClass}>
+            Resume / CV
+          </label>
+          <div
+            onDragOver={(event) => {
+              event.preventDefault();
+              if (!submitting) setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              handleFile(event.dataTransfer.files[0] ?? null);
+            }}
+            className={`focus-within:outline-primary relative rounded-xl border border-dashed p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 ${fileError ? "border-red-400 bg-red-50/50" : dragging ? "border-primary bg-primary/10" : "border-primary/35 bg-primary/[0.03] hover:bg-primary/[0.06]"}`}
+          >
+            <Upload
+              aria-hidden="true"
+              className="text-primary mx-auto h-6 w-6"
+              strokeWidth={1.5}
+            />
+            <p className="mt-3 text-sm font-semibold text-zinc-800">
+              {resume
+                ? "Choose a different file"
+                : "Choose a file or drag it here"}
+            </p>
+            <p
+              id="resume-help"
+              className="mt-1.5 text-xs leading-5 text-zinc-500"
+            >
+              PDF, DOC or DOCX · Maximum 5MB
+            </p>
+            <input
+              ref={fileInput}
+              id="app-resume"
+              name="resume"
+              type="file"
+              accept=".pdf,.doc,.docx"
+              aria-required="true"
+              aria-invalid={Boolean(fileError)}
+              aria-describedby={`resume-help${fileError ? " resume-error" : ""}`}
+              onChange={(event) => handleFile(event.target.files?.[0] ?? null)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-wait"
+            />
+          </div>
+          {resume && (
+            <div
+              className="mt-3 flex items-center gap-3 rounded-xl border border-zinc-200 bg-white py-2 pr-1 pl-3"
+              role="status"
+            >
+              <FileText
+                aria-hidden="true"
+                className="text-primary h-5 w-5 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-zinc-800">
+                  {resume.name}
+                </p>
+                <p className="mt-0.5 text-xs text-zinc-500">
+                  {Math.max(1, Math.ceil(resume.size / 1024))} KB · Ready to
+                  send
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleFile(null)}
+                aria-label="Remove resume"
+                className="focus-visible:outline-primary inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+          {fileError && (
+            <p
+              id="resume-error"
+              role="alert"
+              className="mt-2 text-sm leading-6 text-red-700"
+            >
+              {fileError}
+            </p>
+          )}
+        </div>
+        <div>
+          <label htmlFor="app-message" className={labelClass}>
+            A little about you{" "}
+            <span className="font-normal text-zinc-500">(optional)</span>
+          </label>
+          <textarea
+            id="app-message"
+            name="message"
+            rows={3}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder="Relevant experience, what interests you, or a portfolio link…"
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+        {error && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+          >
+            {error}
+          </div>
         )}
-      </button>
+        <div>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="bg-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-70"
+          >
+            {submitting ? (
+              <>
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+                Sending application…
+              </>
+            ) : (
+              <>
+                Send application
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </>
+            )}
+          </button>
+          <p className="mt-3 text-center text-xs leading-5 text-zinc-500">
+            Your details and CV are shared with Casilica’s HR team to review
+            your application.
+          </p>
+        </div>
+      </fieldset>
+      <p className="sr-only" role="status">
+        {submitting ? "Sending your application. Please wait." : ""}
+      </p>
+      <p className="mt-6 border-t border-zinc-200 pt-5 text-center text-xs leading-6 text-zinc-500">
+        Need help applying?{" "}
+        <a
+          href="mailto:hr@casilica.com"
+          className="text-primary focus-visible:outline-primary inline-block rounded-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          hr@casilica.com
+        </a>
+      </p>
     </form>
   );
 }

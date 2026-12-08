@@ -20,6 +20,8 @@
     "products:test": "node --import tsx --test scripts/products-validation.test.ts",
     "catalogues:migrate": "node scripts/migrate-catalogues.mjs",
     "catalogues:test": "node --import tsx --test scripts/catalogue-downloads.test.ts",
+    "careers:test": "node --import tsx --test scripts/job-applications.test.ts",
+    "careers:browser": "node scripts/careers-browser-check.mjs",
     "db:test": "node --import tsx --test scripts/database-fetch.test.ts scripts/database-read-retry.test.ts",
     "cms:test": "node --import tsx --test scripts/cms-validation.test.ts scripts/cms-rendering.test.tsx scripts/cms-conflicts.test.ts",
     "i18n:collect": "node --import tsx scripts/i18n-collect.ts",

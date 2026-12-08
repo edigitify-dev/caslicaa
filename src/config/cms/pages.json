@@ -11855,41 +11855,6 @@
         "defaultValue": "Join a growing engineering company where the work is real, the scope is still being written, and you can help shape what comes next."
       },
       {
-        "key": "image-1tpx4jw1j7zbwc",
-        "label": "Image",
-        "group": "Page Content",
-        "kind": "image",
-        "defaultValue": "/banner/csr-training-india-v1.webp"
-      },
-      {
-        "key": "text-yv5nvj68elnt",
-        "label": "Image Description",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "Apprentices learning industrial automation in a technical training workshop"
-      },
-      {
-        "key": "text-f9vgt13t07",
-        "label": "Statistic Value",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "2"
-      },
-      {
-        "key": "text-1waj45711nlz0l",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "Pre-engineered factories"
-      },
-      {
-        "key": "text-oikaox1v8io4b",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "Open positions"
-      },
-      {
         "key": "link-11eq3sb10y2bh1",
         "label": "Link Destination",
         "group": "Page Content",
@@ -11911,11 +11876,39 @@
         "defaultValue": "#why-join-us"
       },
       {
-        "key": "text-1ymx31v1xlcbp7",
+        "key": "text-13pbryn4042i1",
         "label": "Text",
         "group": "Page Content",
         "kind": "text",
-        "defaultValue": "Our approach"
+        "defaultValue": "Life at Casilica"
+      },
+      {
+        "key": "text-bo0mse3szu",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "/"
+      },
+      {
+        "key": "image-1tpx4jw1j7zbwc",
+        "label": "Image",
+        "group": "Page Content",
+        "kind": "image",
+        "defaultValue": "/banner/csr-training-india-v1.webp"
+      },
+      {
+        "key": "text-yv5nvj68elnt",
+        "label": "Image Description",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Apprentices learning industrial automation in a technical training workshop"
+      },
+      {
+        "key": "text-12ci9jt5cqmyv",
+        "label": "Paragraph",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Good engineering starts with curious people."
       },
       {
         "key": "text-1khmgu51czrq15",
@@ -12002,102 +11995,410 @@
         "defaultValue": "What that means in practice, ownership comes early, decisions move fast, and the ceiling on a role is set by the person in it, not by a job description. It also means this isn't the place for someone looking for a fixed lane and a quiet decade. We're honest about that upfront, because the people who do well here are the ones who wanted exactly this."
       },
       {
-        "key": "text-1i1o1r91jnywgt",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "role open right now."
-      },
-      {
-        "key": "text-fi0l921u9sln2",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "roles open right now."
-      },
-      {
-        "key": "text-bo0mse3szu",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "/"
-      },
-      {
-        "key": "text-1hzqobq1c1lhiy",
-        "label": "Text",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "View & Apply"
-      },
-      {
-        "key": "text-1nb45e61czmdzu",
-        "label": "Paragraph",
-        "group": "Page Content",
-        "kind": "text",
-        "defaultValue": "There are no open positions right now."
-      },
-      {
-        "key": "image-c5v7y3f34915",
-        "label": "Image",
-        "group": "Cta",
-        "kind": "image",
-        "defaultValue": "/product/cta-dehumidifier-ai-v1.webp"
-      },
-      {
-        "key": "text-g939noj3abno",
-        "label": "Image Description",
-        "group": "Cta",
-        "kind": "text",
-        "defaultValue": "Casilica CCD-60 industrial dehumidifier in a green studio setting"
-      },
-      {
-        "key": "text-cbp4ab1ydjmp",
+        "key": "text-4un3791j015yv",
         "label": "Heading",
-        "group": "Cta",
+        "group": "Page Content",
         "kind": "text",
-        "defaultValue": "Better air."
+        "defaultValue": "A straightforward way to apply."
       },
       {
-        "key": "text-q459unz6fai5",
+        "key": "text-94wj3u3hl38",
+        "label": "Number",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "01"
+      },
+      {
+        "key": "text-jt4acq14cfhwq",
         "label": "Text",
-        "group": "Cta",
+        "group": "Page Content",
         "kind": "text",
-        "defaultValue": "Built around you."
+        "defaultValue": "Find your fit"
       },
       {
-        "key": "text-1u3yg1wjaun5a",
+        "key": "text-19otwhy1tlug5e",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Explore our openings and read the responsibilities and experience for each role."
+      },
+      {
+        "key": "text-8uwxev3hl3b",
+        "label": "Number",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "02"
+      },
+      {
+        "key": "text-1500jlb2qbz9t",
+        "label": "Title",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Introduce yourself"
+      },
+      {
+        "key": "text-12ibav6waz82s",
+        "label": "Description",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Share your contact details and CV. Add a short note if there is more you would like us to know."
+      },
+      {
+        "key": "text-8kxbpw3hl3a",
+        "label": "Number",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "03"
+      },
+      {
+        "key": "text-16cycs0cigmfy",
+        "label": "Title",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Let’s start a conversation"
+      },
+      {
+        "key": "text-sx86111i77djj",
+        "label": "Description",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Our HR team reviews your application and gets in touch if your experience fits the role."
+      },
+      {
+        "key": "text-15ly1xr1gtqzid",
+        "label": "Text",
+        "group": "Page Content",
+        "kind": "text",
+        "defaultValue": "Find your role"
+      },
+      {
+        "key": "text-md5z5exi2qqa",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/products"
+      },
+      {
+        "key": "text-cgtmp81un437a",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/industries"
+      },
+      {
+        "key": "text-1gr7zxi1o3i0c",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/blog"
+      },
+      {
+        "key": "text-1yikw3yahm3q2",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/case-studies"
+      },
+      {
+        "key": "text-1hlqq34132gnwi",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/gallery"
+      },
+      {
+        "key": "text-1qic3phpbocjf",
+        "label": "List Item",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "/careers"
+      },
+      {
+        "key": "text-n0mxf2yjtufe",
+        "label": "Name",
+        "group": "Static Page Seo",
+        "kind": "text",
+        "defaultValue": "Home"
+      },
+      {
+        "key": "text-v7kbcjdbrecn",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Industrial Dehumidifiers & Humidity Control | Casilica"
+      },
+      {
+        "key": "text-a6vbt11bqfmj3",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Casilica manufactures industrial dehumidifiers, air handling units and humidity-control systems for pharmaceutical, food, battery and industrial applications."
+      },
+      {
+        "key": "text-yiq2g2wywk92",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "About Casilica | Industrial Air-Treatment Engineering"
+      },
+      {
+        "key": "text-14actmo1kjlmlm",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Learn about Casilica's air-treatment engineering, manufacturing facilities in Delhi NCR, industrial dehumidification systems and equipment portfolio."
+      },
+      {
+        "key": "text-1q5n5uxpjnmyx",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Industrial Dehumidifiers, Humidifiers & Air Handling Units"
+      },
+      {
+        "key": "text-whdm2xx0ax7",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Explore Casilica's desiccant and refrigerant dehumidifiers, humidifiers, air handling units, desiccant rotors and air-to-air heat exchangers."
+      },
+      {
+        "key": "text-148oqjuegpjvc",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Industrial Humidity-Control Applications"
+      },
+      {
+        "key": "text-47z5h7193zgyl",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Find humidity-control and dehumidification applications for pharmaceuticals, food processing, lithium battery dry rooms, storage and other industries."
+      },
+      {
+        "key": "text-75oba0rrf3t6",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Dehumidification Research & Engineering Innovation"
+      },
+      {
+        "key": "text-1n7cgcfsh6qnf",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Explore Casilica's desiccant dehumidification engineering, rotor technologies, low-temperature reactivation, heat recovery and control systems."
+      },
+      {
+        "key": "text-oin1uh1o8sxbz",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Energy Efficiency & Sustainable Dehumidification"
+      },
+      {
+        "key": "text-yra6y8dhhqda",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "See how Casilica approaches heat recovery, energy-efficient dehumidification and lower energy use in industrial humidity-control systems."
+      },
+      {
+        "key": "text-1ls8buoj8j6tg",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Community & Corporate Social Responsibility"
+      },
+      {
+        "key": "text-1tivhhna5obh5",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Learn about Casilica's community initiatives, industrial apprenticeships, workplace safety and responsible manufacturing."
+      },
+      {
+        "key": "text-1t90i6k5tpeme",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Industrial Equipment & Manufacturing Gallery"
+      },
+      {
+        "key": "text-1v8pkbrhxnsoj",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Browse Casilica's manufacturing facilities, dehumidification systems, air-treatment equipment and industrial application photographs."
+      },
+      {
+        "key": "text-nkrxc01ub71t8",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Contact Casilica | Humidity-Control Engineering"
+      },
+      {
+        "key": "text-mhdv29ccz75",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Contact Casilica's engineering team to discuss industrial dehumidification, humidity control, air handling and process-drying requirements."
+      },
+      {
+        "key": "text-knyj4f10a2ifj",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Engineering, Manufacturing & Sales Careers"
+      },
+      {
+        "key": "text-4wg6rh1moivqb",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Explore Casilica job opportunities in design, manufacturing, service engineering and business development for industrial humidity-control systems."
+      },
+      {
+        "key": "text-1pyr1x6jmht1e",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Dehumidification Engineering Blog & Technical Guides"
+      },
+      {
+        "key": "text-1x6s6u95to0e",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Read technical guides on industrial dehumidification, dry-room dew points, cleanroom humidity, condensation control and heat recovery."
+      },
+      {
+        "key": "text-dtym798pzri3",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Industrial Dehumidification Case Studies"
+      },
+      {
+        "key": "text-1elb0jf1pkcnb1",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Explore Casilica case studies covering industrial moisture challenges, engineered dehumidification systems and published project outcomes."
+      },
+      {
+        "key": "text-1tkkuy293rq4o",
+        "label": "Title",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Psychrometric Calculator | Dew Point & Humidity"
+      },
+      {
+        "key": "text-1k94bja1js5o5a",
+        "label": "Description",
+        "group": "Seo Pages",
+        "kind": "text",
+        "defaultValue": "Estimate dew point and moisture content from temperature and relative humidity using Casilica's psychrometric calculator for dehumidification scoping."
+      },
+      {
+        "key": "text-83msoywq5hhc",
+        "label": "Heading",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Open opportunities."
+      },
+      {
+        "key": "text-1sihd6e16sis0c",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Search openings"
+      },
+      {
+        "key": "text-1430r53k5d6yp",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Department"
+      },
+      {
+        "key": "text-11cffbvna0klv",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "All departments"
+      },
+      {
+        "key": "text-pghivawof33s",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Location"
+      },
+      {
+        "key": "text-1sszrxk6c483u",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "All locations"
+      },
+      {
+        "key": "text-a043pl16w7sdr",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Clear filters"
+      },
+      {
+        "key": "text-18nnjrs1tvoqgs",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "View role"
+      },
+      {
+        "key": "text-17y4a1f20ef7r",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Apply now"
+      },
+      {
+        "key": "text-9ct38oflrz2o",
+        "label": "Text",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "See all openings"
+      },
+      {
+        "key": "text-17o2omu4swq4c",
+        "label": "Heading",
+        "group": "Job Openings",
+        "kind": "text",
+        "defaultValue": "Can’t find the right fit?"
+      },
+      {
+        "key": "text-13tzqo1q89kv8",
         "label": "Paragraph",
-        "group": "Cta",
+        "group": "Job Openings",
         "kind": "text",
-        "defaultValue": "Your humidity challenge. Our engineering expertise."
+        "defaultValue": "Send your CV and tell us where you could make a difference."
       },
       {
-        "key": "link-8tq7hql7osbu",
+        "key": "link-1oezz1d9i2ar3",
         "label": "Link Destination",
-        "group": "Cta",
+        "group": "Job Openings",
         "kind": "link",
-        "defaultValue": "/contact"
+        "defaultValue": "mailto:hr@casilica.com?subject=Career%20opportunity%20at%20Casilica"
       },
       {
-        "key": "text-27k7nttgcxa5",
+        "key": "text-qdcjrt1oaxk6n",
         "label": "Text",
-        "group": "Cta",
+        "group": "Job Openings",
         "kind": "text",
-        "defaultValue": "Explore the selection tool"
-      },
-      {
-        "key": "link-rpfa8p1qe0o15",
-        "label": "Link Destination",
-        "group": "Cta",
-        "kind": "link",
-        "defaultValue": "https://casilica.com/casix/public/login"
-      },
-      {
-        "key": "text-143hn1m178un4a",
-        "label": "Text",
-        "group": "Cta",
-        "kind": "text",
-        "defaultValue": "Talk to our expert"
+        "defaultValue": "hr@casilica.com"
       },
       {
         "key": "text-7ao2wz3qe5i3",

@@ -1,20 +1,15 @@
 import { StaticPageSeo } from "@/components/seo/static-page-seo";
 import { createPageMetadata } from "@/lib/seo";
 import { seoPages } from "@/config/seo-pages";
-import {
-  CmsImage as Image,
-  CmsText,
-  CmsLink as Link,
-} from "@/components/cms/content";
+import { CmsImage as Image, CmsText } from "@/components/cms/content";
 
 import type { Metadata } from "next";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { JobOpenings } from "@/components/careers/job-openings";
 import { getJobs } from "@/lib/data-fetchers";
-import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = createPageMetadata(
   seoPages.find((page) => page.path === "/careers")!,
@@ -25,94 +20,85 @@ export default async function CareersPage() {
   return (
     <>
       <StaticPageSeo path="/careers" />
-      {/* Hero */}
-      <section className="overflow-hidden border-b border-zinc-200 bg-white pt-[calc(var(--site-header-height)+2rem)] pb-12 md:pt-[calc(var(--site-header-height)+3rem)] md:pb-16">
-        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <Reveal delay={0.05}>
-            <h1 className="max-w-6xl text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[1.02] font-medium tracking-[-0.05em] text-zinc-950">
-              <CmsText>The next five years are</CmsText>
-              <br />
+      <section className="overflow-hidden bg-white pt-[calc(var(--site-header-height)+2rem)] pb-12 md:pt-[calc(var(--site-header-height)+3rem)] md:pb-16">
+        <div className="mx-auto grid max-w-[1800px] items-center gap-10 px-5 sm:px-6 md:px-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-24">
+          <div>
+            <h1 className="max-w-3xl text-[clamp(2.75rem,5vw,5rem)] leading-[1.04] font-medium tracking-[-0.055em] text-zinc-950">
+              <CmsText>The next five years are</CmsText>{" "}
               <span className="text-primary">
                 <CmsText>ours to build.</CmsText>
               </span>
             </h1>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="mt-5 max-w-4xl text-base leading-relaxed text-zinc-600 sm:text-lg md:mt-6 md:text-xl">
+            <p className="mt-6 max-w-xl text-base leading-7 text-zinc-600 md:text-lg">
               <CmsText>
                 Join a growing engineering company where the work is real, the
                 scope is still being written, and you can help shape what comes
                 next.
               </CmsText>
             </p>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <div className="relative mt-10 aspect-[2/1] min-h-[260px] overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-zinc-100 shadow-[0_18px_45px_rgba(15,23,42,0.08)] sm:mt-14 sm:aspect-[2.8/1] sm:min-h-[360px] md:rounded-[2rem]">
-              <Image
-                src="/banner/csr-training-india-v1.webp"
-                alt="Apprentices learning industrial automation in a technical training workshop"
-                fill
-                preload
-                unoptimized
-                sizes="(max-width: 768px) 100vw, 1800px"
-                className="object-cover object-center"
-              />
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#open-positions"
+                className="group bg-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex min-h-12 items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                <CmsText>Explore open roles</CmsText>
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <a
+                href="#why-join-us"
+                className="hover:text-primary focus-visible:outline-primary inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                <CmsText>Life at Casilica</CmsText>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
             </div>
-          </Reveal>
-
-          <div className="mt-7 flex flex-col gap-6 border-b border-zinc-200 pb-7 sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
-            <Reveal delay={0.25}>
-              <div className="flex divide-x divide-zinc-200">
-                <div className="pr-6 sm:pr-8">
-                  <div className="flex items-baseline text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-                    <AnimatedCounter value={2} />
-                  </div>
-                  <div className="mt-1 text-[10px] leading-snug font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-[11px]">
-                    <CmsText>Pre-engineered factories</CmsText>
-                  </div>
-                </div>
-                <div className="pl-6 sm:pl-8">
-                  <div className="flex items-baseline text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-                    <AnimatedCounter
-                      value={jobOpenings.length}
-                      editable={false}
-                    />
-                  </div>
-                  <div className="mt-1 text-[10px] leading-snug font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-[11px]">
-                    <CmsText>Open positions</CmsText>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="#open-positions"
-                  className="group bg-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  <CmsText>Explore open roles</CmsText>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="#why-join-us"
-                  className="group hover:border-primary/40 hover:text-primary focus-visible:outline-primary inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm font-bold text-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  <CmsText>Our approach</CmsText>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            </Reveal>
+            <p className="mt-7 flex flex-wrap items-center gap-2 text-sm text-zinc-600">
+              <span
+                aria-hidden="true"
+                className="bg-primary h-2 w-2 rounded-full"
+              />
+              <span className="font-semibold text-zinc-900">
+                {jobOpenings.length}
+              </span>
+              {jobOpenings.length === 1 ? "open position" : "open positions"}
+            </p>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-zinc-100 lg:aspect-[1.1/1]">
+            <Image
+              src="/banner/csr-training-india-v1.webp"
+              alt="Apprentices learning industrial automation in a technical training workshop"
+              fill
+              preload
+              unoptimized
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-6 pt-20 pb-7 sm:px-8">
+              <p className="max-w-xs text-xl leading-snug font-medium tracking-tight text-white sm:text-2xl">
+                <CmsText>Good engineering starts with curious people.</CmsText>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
+      <JobOpenings
+        jobs={jobOpenings.map(
+          ({ slug, title, department, location, type, summary }) => ({
+            slug,
+            title,
+            department,
+            location,
+            type,
+            summary,
+          }),
+        )}
+      />
+
       <section
         id="why-join-us"
         aria-labelledby="why-join-us-heading"
-        className="bg-white py-16 md:py-24 lg:py-28"
+        className="scroll-mt-[calc(var(--site-header-height)+1.5rem)] bg-white py-16 md:py-24 lg:py-28"
       >
         <div className="mx-auto grid max-w-[1800px] gap-8 px-5 sm:px-6 md:px-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-24">
           <Reveal>
@@ -218,82 +204,60 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      {/* Open Positions */}
       <section
-        id="open-positions"
-        aria-labelledby="open-positions-heading"
-        className="relative bg-white py-16 md:py-20 lg:py-24"
+        aria-labelledby="hiring-process-heading"
+        className="bg-white py-16 md:py-20"
       >
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <Reveal>
-            <div className="mb-10 max-w-2xl md:mb-12">
-              <h2
-                id="open-positions-heading"
-                className="text-3xl leading-[1.2] tracking-tight text-zinc-900 sm:text-4xl"
-              >
-                {jobOpenings.length}
-                {jobOpenings.length === 1 ? (
-                  <CmsText> role open right now.</CmsText>
-                ) : (
-                  <CmsText> roles open right now.</CmsText>
-                )}
-              </h2>
-            </div>
-          </Reveal>
-
-          {jobOpenings.length > 0 ? (
-            <ul className="grid grid-cols-1 border-t border-zinc-900 md:grid-cols-2">
-              {jobOpenings.map((job) => (
-                <li
-                  key={job.slug}
-                  className="min-w-0 border-b border-zinc-200 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14"
-                >
-                  <Link
-                    href={`/careers/${job.slug}`}
-                    aria-labelledby={`position-${job.slug}`}
-                    className="group focus-visible:outline-primary flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-8"
-                  >
-                    <h3
-                      id={`position-${job.slug}`}
-                      className="group-hover:text-primary group-focus-visible:text-primary max-w-[26ch] text-2xl leading-snug tracking-tight text-zinc-900 transition-colors lg:text-3xl"
-                    >
-                      <CmsText>{job.title}</CmsText>
-                    </h3>
-                    <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-zinc-600">
-                      <CmsText>{job.summary}</CmsText>
-                    </p>
-                    <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-5 pt-8 md:pt-10">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500">
-                        <span>
-                          <CmsText>{job.location}</CmsText>
-                        </span>
-                        <span aria-hidden="true" className="text-zinc-300">
-                          /
-                        </span>
-                        <span>
-                          <CmsText>{job.type}</CmsText>
-                        </span>
-                      </div>
-                      <span className="text-primary inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
-                        <span className="decoration-primary/40 underline-offset-4 group-hover:underline group-focus-visible:underline">
-                          <CmsText>View & Apply</CmsText>
-                        </span>
-                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="border-t border-zinc-900 py-8 text-base text-zinc-600">
-              <CmsText>There are no open positions right now.</CmsText>
-            </p>
-          )}
+          <h2
+            id="hiring-process-heading"
+            className="text-3xl font-medium tracking-tight text-zinc-950 sm:text-4xl"
+          >
+            <CmsText>A straightforward way to apply.</CmsText>
+          </h2>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+            {[
+              {
+                number: "01",
+                title: "Find your fit",
+                description:
+                  "Explore our openings and read the responsibilities and experience for each role.",
+              },
+              {
+                number: "02",
+                title: "Introduce yourself",
+                description:
+                  "Share your contact details and CV. Add a short note if there is more you would like us to know.",
+              },
+              {
+                number: "03",
+                title: "Let’s start a conversation",
+                description:
+                  "Our HR team reviews your application and gets in touch if your experience fits the role.",
+              },
+            ].map((step) => (
+              <li key={step.number} className="border-t border-zinc-200 pt-6">
+                <span className="text-primary text-sm font-semibold">
+                  {step.number}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight text-zinc-950">
+                  <CmsText>{step.title}</CmsText>
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-600">
+                  <CmsText>{step.description}</CmsText>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <a
+            href="#open-positions"
+            className="bg-primary hover:bg-primary-hover focus-visible:outline-primary mt-9 inline-flex min-h-12 items-center gap-3 rounded-full px-6 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <CmsText>Find your role</CmsText>
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
         </div>
       </section>
-
-      <CtaSection />
     </>
   );
 }

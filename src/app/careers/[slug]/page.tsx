@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Download,
+  MapPin,
+} from "lucide-react";
 
 import { ApplicationForm } from "@/components/careers/application-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -55,102 +61,65 @@ export default async function JobDetailPage({
           path: "/careers",
         })}
       />
-      {/* Hero */}
-      <section className="bg-primary-dark relative overflow-hidden border-b border-white/5 pt-24 pb-14 md:pt-40 md:pb-20">
-        {/* Grid Texture */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%)",
-          }}
-        />
-
-        {/* Background Glow */}
-        <div className="bg-primary/20 pointer-events-none absolute top-1/3 -left-40 h-[500px] w-[500px] rounded-full blur-[140px]" />
-        <div className="bg-primary-light/20 pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full blur-[140px]" />
-
-        <div className="relative z-10 mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <Reveal>
-            <Link
-              href="/careers"
-              className="group mb-10 inline-flex items-center gap-2 text-sm font-semibold text-zinc-400 transition-colors hover:text-white"
+      <section className="relative border-b border-zinc-200 bg-[#f5f7f4] pt-[calc(var(--site-header-height)+1.5rem)] pb-10 md:pt-[calc(var(--site-header-height)+2.5rem)] md:pb-14">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
+          <Link
+            href="/careers#open-positions"
+            className="hover:text-primary focus-visible:outline-primary mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            All openings
+          </Link>
+          <h1 className="max-w-4xl text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.045em] text-zinc-950">
+            {job.title}
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-600 md:text-lg md:leading-8">
+            {job.summary}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm text-zinc-700">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2">
+              <MapPin aria-hidden="true" className="text-primary h-4 w-4" />
+              {job.location}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2">
+              <BriefcaseBusiness
+                aria-hidden="true"
+                className="text-primary h-4 w-4"
+              />
+              {job.type}
+            </span>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#apply"
+              className="bg-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-              Back to Careers
-            </Link>
-          </Reveal>
-
-          <div className="max-w-3xl">
-            <Reveal delay={0.1}>
-              <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {job.title}
-              </h1>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="mt-6 text-base leading-relaxed font-medium text-zinc-400 lg:text-lg">
-                {job.summary}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <dl className="mt-10 grid max-w-3xl grid-cols-1 border-y border-white/15 sm:grid-cols-2">
-                {[
-                  { label: "Location", value: job.location },
-                  { label: "Employment", value: job.type },
-                ].map((detail, index) => (
-                  <div
-                    key={detail.label}
-                    className={`py-4 sm:py-5 ${index > 0 ? "border-t border-white/15 sm:border-t-0 sm:border-l sm:pl-6" : "sm:pr-6"} ${index < 2 ? "sm:pr-6" : ""}`}
-                  >
-                    <dt className="text-[10px] font-semibold tracking-[0.18em] text-zinc-400 uppercase">
-                      {detail.label}
-                    </dt>
-                    <dd className="mt-1.5 text-sm leading-relaxed font-medium text-white">
-                      {detail.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-
+              Apply for this role
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
             {job.descriptionPdfUrl && (
-              <Reveal delay={0.25}>
-                <a
-                  href={job.descriptionPdfUrl}
-                  download
-                  className="text-primary-dark hover:border-primary-light hover:bg-primary-light mt-8 inline-flex min-h-14 items-center gap-4 rounded-lg border border-white bg-white px-6 py-4 text-base font-semibold shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  <Download
-                    aria-hidden="true"
-                    className="text-primary h-5 w-5"
-                  />
-                  <span>Download job description</span>
-                  <span className="bg-primary-dark/5 text-primary-dark/70 rounded px-2 py-1 text-[11px] font-bold tracking-[0.12em] uppercase">
-                    PDF
-                  </span>
-                </a>
-              </Reveal>
+              <a
+                href={job.descriptionPdfUrl}
+                download
+                className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-12 items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                <Download aria-hidden="true" className="h-4 w-4" />
+                Download job description
+                <span className="text-xs font-normal text-zinc-500">PDF</span>
+              </a>
             )}
           </div>
         </div>
       </section>
 
       {/* Content */}
-      <section className="relative bg-white py-16 md:py-20 lg:py-24">
+      <section className="relative bg-white py-10 md:py-14 lg:py-16">
         <div className="mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-20">
             {/* Main Column */}
-            <div className="lg:col-span-7">
+            <div className="space-y-12 lg:col-span-7">
               <Reveal>
                 <EditorialSection
-                  eyebrow="The role"
                   title="Responsibilities"
                   items={job.responsibilities}
                 />
@@ -158,28 +127,33 @@ export default async function JobDetailPage({
 
               <Reveal delay={0.1}>
                 <EditorialSection
-                  eyebrow="Your experience"
-                  title={"What We're Looking For"}
+                  title="What you’ll bring"
                   items={job.requirements}
                 />
               </Reveal>
             </div>
 
-            {/* Sidebar: Apply */}
-            <div className="lg:col-span-5">
-              <Reveal delay={0.15}>
-                <div className="rounded-3xl border border-black/5 bg-zinc-50 p-6 md:p-8 lg:sticky lg:top-32">
-                  <h3 className="mb-1 text-lg font-bold tracking-tight text-zinc-900">
-                    Apply for this role
-                  </h3>
-                  <p className="mb-6 text-sm leading-relaxed text-zinc-500">
-                    Fill this in and attach your resume. We review every
-                    application.
-                  </p>
-                  <ApplicationForm jobSlug={job.slug} jobTitle={job.title} />
-                </div>
-              </Reveal>
-            </div>
+            <aside
+              id="apply"
+              aria-labelledby="apply-heading"
+              className="scroll-mt-[calc(var(--site-header-height)+1.5rem)] rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_-16px_rgba(35,74,65,0.16)] lg:col-span-5"
+            >
+              <div className="rounded-t-2xl border-b border-zinc-200 bg-[#f5f7f4] p-6 sm:p-8">
+                <h2
+                  id="apply-heading"
+                  className="text-2xl font-semibold tracking-tight text-zinc-950"
+                >
+                  Apply for this role
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Share a few details and your CV. Our HR team will take it from
+                  here.
+                </p>
+              </div>
+              <div className="p-6 sm:p-8">
+                <ApplicationForm jobSlug={job.slug} jobTitle={job.title} />
+              </div>
+            </aside>
           </div>
 
           {/* Other Roles */}
@@ -188,7 +162,7 @@ export default async function JobDetailPage({
               <section className="mt-20 border-t border-zinc-200 pt-10 md:pt-14">
                 <div className="mb-7 md:mb-9">
                   <h3 className="text-2xl leading-tight font-medium tracking-tight text-zinc-900 md:text-3xl">
-                    Other Open Roles
+                    More opportunities
                   </h3>
                 </div>
                 <ul className="grid grid-cols-1 divide-y divide-zinc-200 border-y border-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -224,25 +198,20 @@ export default async function JobDetailPage({
 }
 
 function EditorialSection({
-  eyebrow,
   title,
   items,
 }: {
-  eyebrow: string;
   title: string;
   items: string[];
 }) {
   return (
-    <section className="grid gap-6 border-t border-zinc-200 pt-7 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] xl:gap-14 xl:pt-8">
+    <section className="border-t border-zinc-200 pt-6">
       <div>
-        <p className="text-primary mb-2 text-[10px] font-semibold tracking-[0.18em] uppercase">
-          {eyebrow}
-        </p>
         <h2 className="text-2xl leading-tight font-medium tracking-tight text-zinc-900 md:text-[1.75rem]">
           {title}
         </h2>
       </div>
-      <ul>
+      <ul className="mt-5">
         {items.map((item) => (
           <li
             key={item}
