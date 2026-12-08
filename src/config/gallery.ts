@@ -5,6 +5,7 @@ export type GalleryCategory = {
 
 export type GalleryItem = {
   id?: string;
+  mediaType?: "image" | "video"; // existing items without a type are images
   src: string;
   alt: string;
   caption: string;

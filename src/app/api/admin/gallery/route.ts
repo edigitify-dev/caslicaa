@@ -47,7 +47,7 @@ export async function PUT(req: NextRequest) {
   }
 
   try {
-    // The revision check makes concurrent edits fail safely instead of overwriting photos.
+    // The revision check makes concurrent edits fail safely instead of overwriting media.
     const values = { items: record.items, updatedAt: new Date() };
     const [saved] =
       record.revision === 0

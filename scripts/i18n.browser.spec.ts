@@ -126,10 +126,7 @@ for (const { code } of siteLanguages.filter(({ code }) => code !== "en")) {
       ["#job-department option[value='']", "All departments"],
       ["label[for='job-location']", "Location"],
       ["#job-location option[value='']", "All locations"],
-      [
-        "#open-positions li:first-child a:nth-child(1)",
-        "Design & R&D Engineer",
-      ],
+      ["#open-positions li:first-child h3 a", "Design & R&D Engineer"],
       [
         "#open-positions li:first-child div:last-child a:first-child",
         "View role",

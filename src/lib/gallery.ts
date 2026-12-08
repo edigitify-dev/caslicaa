@@ -22,7 +22,7 @@ export async function getPublicGallery() {
   try {
     return (await getGalleryRecord()).items;
   } catch (error) {
-    console.error("[Gallery] Could not load saved photos", error);
+    console.error("[Gallery] Could not load saved media", error);
     return initialGallery.items;
   }
 }

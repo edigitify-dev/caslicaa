@@ -59,9 +59,9 @@ excluded from uploads.
 
 ## Gallery management
 
-Run `npm run gallery:migrate` once for each database before using **Admin → Gallery** (`/admin/gallery`). This creates gallery storage without changing existing content. Configure `DATABASE_URL` and the R2 variables from `.env.example` for saving photos and uploading images.
+Run `npm run gallery:migrate` once for each database before using **Admin → Gallery** (`/admin/gallery`). This creates gallery storage without changing existing content. Configure `DATABASE_URL` and the R2 variables from `.env.example` for saving gallery entries and uploading media.
 
-Admins can add images, change titles, categories, subtitles and image descriptions, replace images, and remove photos. Saved changes appear on `/gallery`. Existing photos are retained on first use, and removing every photo leaves the gallery empty. Removal only removes the gallery entry; shared image files remain available elsewhere on the site.
+Admins can use **Add photo** or **Add video**, change titles, categories, subtitles and media descriptions, replace uploads, and remove entries. Videos support MP4 and WebM files up to 100 MB, or a direct HTTPS video URL. Saved changes appear on `/gallery`, where video tiles open a player with playback controls alongside the existing photo previews. Existing photos are retained on first use, and removing every entry leaves the gallery empty. Removal only removes the gallery entry; shared media files remain available elsewhere on the site. Video support uses the existing gallery JSON storage and requires no additional database migration.
 
 Run `npm run gallery:test` for gallery validation checks.
 

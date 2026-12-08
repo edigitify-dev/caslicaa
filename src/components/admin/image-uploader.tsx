@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Upload, X, Loader2 } from "lucide-react";
+import { videoUploadError } from "@/lib/video-upload";
 
 interface ImageUploaderProps {
   value: string;
@@ -10,6 +11,7 @@ interface ImageUploaderProps {
   label?: string;
   onUploadingChange?: (uploading: boolean) => void;
   disabled?: boolean;
+  mediaType?: "image" | "video";
 }
 
 export function ImageUploader({
@@ -18,7 +20,9 @@ export function ImageUploader({
   label = "Image",
   onUploadingChange,
   disabled = false,
+  mediaType = "image",
 }: ImageUploaderProps) {
+  const isVideo = mediaType === "video";
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +46,16 @@ export function ImageUploader({
 
   async function handleFile(file: File) {
     if (disabled || uploadLock.current) return;
+    if (isVideo) {
+      const validationError = videoUploadError(file);
+      if (validationError) {
+        setError(validationError);
+        return;
+      }
+    } else if (!file.type.startsWith("image/")) {
+      setError("Choose an image file.");
+      return;
+    }
     uploadLock.current = true;
     setUploading(true);
     onUploadingChange?.(true);
@@ -80,16 +94,34 @@ export function ImageUploader({
       {value && canPreview ? (
         <div className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
           <div className="relative aspect-[16/9] w-full bg-zinc-100">
-            <Image
-              src={value}
-              alt="Preview"
-              fill
-              className="object-cover"
-              unoptimized
-              sizes="600px"
-            />
+            {isVideo ? (
+              <video
+                key={value}
+                src={value}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Video preview"
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              <Image
+                src={value}
+                alt="Preview"
+                fill
+                className="object-cover"
+                unoptimized
+                sizes="600px"
+              />
+            )}
           </div>
-          <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+          <div
+            className={
+              isVideo
+                ? "flex items-center justify-center gap-2 bg-zinc-100 p-3"
+                : "absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+            }
+          >
             <button
               type="button"
               disabled={disabled || uploading}
@@ -141,7 +173,9 @@ export function ImageUploader({
                   Click or drag & drop
                 </p>
                 <p className="text-xs text-zinc-500">
-                  PNG, JPG, WebP · max 10MB
+                  {isVideo
+                    ? "MP4, WebM · max 100MB"
+                    : "PNG, JPG, WebP · max 10MB"}
                 </p>
               </div>
             </>
@@ -152,7 +186,8 @@ export function ImageUploader({
       <input
         ref={inputRef}
         type="file"
-        accept="image/*"
+        accept={isVideo ? "video/mp4,video/webm,.mp4,.webm" : "image/*"}
+        aria-label={`Choose ${label.toLowerCase()} file`}
         disabled={disabled || uploading}
         className="hidden"
         onChange={(e) => {
@@ -167,7 +202,9 @@ export function ImageUploader({
         type="text"
         aria-label={`${label} URL`}
         disabled={disabled || uploading}
-        placeholder="Or paste an image URL…"
+        placeholder={
+          isVideo ? "Or paste a direct video URL…" : "Or paste an image URL…"
+        }
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="focus:border-primary focus:ring-primary/10 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-700 shadow-sm transition outline-none placeholder:text-zinc-400 focus:ring-4"

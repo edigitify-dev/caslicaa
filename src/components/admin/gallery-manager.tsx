@@ -11,6 +11,7 @@ import {
   Plus,
   Save,
   Trash2,
+  Video,
 } from "lucide-react";
 import { galleryCategories } from "@/config/gallery";
 import {
@@ -102,7 +103,7 @@ export function GalleryManager() {
     event.preventDefault();
     if (!editor || !record || uploading) return;
     if (!editor.src.trim()) {
-      setError("Upload an image or paste an image URL before saving.");
+      setError("Upload a photo or video, or paste its URL before saving.");
       return;
     }
     const exists = record.items.some((item) => item.id === editor.id);
@@ -110,7 +111,7 @@ export function GalleryManager() {
       exists
         ? record.items.map((item) => (item.id === editor.id ? editor : item))
         : [...record.items, editor],
-      exists ? "Photo updated on the gallery." : "Photo added to the gallery.",
+      exists ? "Gallery item updated." : "Item added to the gallery.",
     );
   }
 
@@ -122,7 +123,7 @@ export function GalleryManager() {
       return;
     void persist(
       record.items.filter((photo) => photo.id !== item.id),
-      "Photo removed from the gallery.",
+      "Item removed from the gallery.",
     );
   }
 
@@ -137,7 +138,7 @@ export function GalleryManager() {
             Gallery
           </h1>
           <p className="mt-2 text-sm text-zinc-500">
-            Add photos, edit their titles, and remove images from your public
+            Add photos and videos, edit their titles, and manage your public
             gallery.
           </p>
         </div>
@@ -156,6 +157,7 @@ export function GalleryManager() {
             onClick={() =>
               edit({
                 id: crypto.randomUUID(),
+                mediaType: "image",
                 src: "",
                 alt: "",
                 caption: "",
@@ -167,6 +169,25 @@ export function GalleryManager() {
             className={`${buttonClass} bg-primary hover:bg-primary-hover text-white`}
           >
             <Plus className="h-4 w-4" /> Add photo
+          </button>
+          <button
+            type="button"
+            disabled={!record || disabled || !!editor}
+            onClick={() =>
+              edit({
+                id: crypto.randomUUID(),
+                mediaType: "video",
+                src: "",
+                alt: "",
+                caption: "",
+                subtitle: "",
+                category: galleryCategories[0].slug,
+                featured: false,
+              })
+            }
+            className={`${buttonClass} bg-primary hover:bg-primary-hover text-white`}
+          >
+            <Video className="h-4 w-4" /> Add video
           </button>
         </div>
       </div>
@@ -193,11 +214,20 @@ export function GalleryManager() {
           className="scroll-mt-6 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
         >
           <h2 className="mb-5 text-xl font-semibold text-zinc-900">
-            {exists ? "Edit photo" : "Add photo"}
+            {editor.mediaType === "video"
+              ? exists
+                ? "Edit video"
+                : "Add video"
+              : exists
+                ? "Edit photo"
+                : "Add photo"}
           </h2>
           <fieldset disabled={busy} className="grid gap-6 lg:grid-cols-2">
             <ImageUploader
-              label="Gallery image"
+              label={
+                editor.mediaType === "video" ? "Gallery video" : "Gallery image"
+              }
+              mediaType={editor.mediaType}
               disabled={busy}
               value={editor.src}
               onChange={(src) =>
@@ -261,7 +291,7 @@ export function GalleryManager() {
                 className="block text-sm font-medium text-zinc-700"
                 htmlFor="photo-alt"
               >
-                Image description (optional)
+                Media description (optional)
                 <input
                   id="photo-alt"
                   maxLength={500}
@@ -316,14 +346,16 @@ export function GalleryManager() {
         </p>
       ) : (
         record && (
-          <section aria-label="Gallery photos">
+          <section aria-label="Gallery photos and videos">
             <h2 className="mb-4 font-semibold text-zinc-700">
-              All photos ({record.items.length})
+              All photos and videos ({record.items.length})
             </h2>
             {record.items.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-zinc-300 bg-white py-16 text-center text-zinc-500">
                 <Images className="mx-auto mb-3 h-8 w-8" />
-                <p>No photos yet. Add your first photo to get started.</p>
+                <p>
+                  No media yet. Add your first photo or video to get started.
+                </p>
               </div>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -333,14 +365,25 @@ export function GalleryManager() {
                     className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm"
                   >
                     <div className="relative aspect-[4/3] bg-zinc-100">
-                      <Image
-                        src={item.src}
-                        alt={item.alt}
-                        fill
-                        unoptimized
-                        sizes="(min-width: 1280px) 33vw, 50vw"
-                        className="object-cover"
-                      />
+                      {item.mediaType === "video" ? (
+                        <video
+                          src={item.src}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          aria-label={item.alt || item.caption}
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <Image
+                          src={item.src}
+                          alt={item.alt}
+                          fill
+                          unoptimized
+                          sizes="(min-width: 1280px) 33vw, 50vw"
+                          className="object-cover"
+                        />
+                      )}
                     </div>
                     <div className="space-y-3 p-4">
                       <div>

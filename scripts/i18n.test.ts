@@ -207,7 +207,10 @@ for (const language of siteLanguages.filter(
     const lookup = createTranslationLookup(dictionary);
     const missing = manifest.sources.filter(
       (source) =>
-        isTranslatableText(source) && lookup.resolve(source) === undefined,
+        // Generic templates can translate only an opening word and leave the
+        // rest in English. Recorded copy needs its own complete translation.
+        isTranslatableText(source) &&
+        !Object.hasOwn(dictionary, normalizeTranslationText(source)),
     );
     assert.deepEqual(
       missing,
@@ -217,7 +220,7 @@ for (const language of siteLanguages.filter(
     for (const [route, texts] of Object.entries(manifest.pages))
       for (const text of texts)
         assert.ok(
-          lookup.resolve(text) !== undefined,
+          Object.hasOwn(dictionary, normalizeTranslationText(text)),
           `${language.code} ${route}: ${text}`,
         );
     for (const source of manifest.sources) {

@@ -4,7 +4,7 @@ import { CmsText, CmsImage as Image } from "@/components/cms/content";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Search, X } from "lucide-react";
 
 import { galleryCategories, type GalleryItem } from "@/config/gallery";
 
@@ -51,6 +51,48 @@ function LazyImage({
           loaded ? "opacity-100" : "opacity-0"
         } ${className}`}
       />
+    </>
+  );
+}
+
+function GalleryThumbnail({
+  item,
+  sizes,
+  className = "",
+}: {
+  item: GalleryItem;
+  sizes: string;
+  className?: string;
+}) {
+  if (item.mediaType !== "video") {
+    return (
+      <LazyImage
+        src={item.src}
+        alt={item.alt}
+        sizes={sizes}
+        className={className}
+      />
+    );
+  }
+  return (
+    <>
+      <video
+        src={item.src}
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${className}`}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/15"
+      >
+        <span className="rounded-full bg-black/60 p-3 text-white">
+          <Play className="h-5 w-5 fill-current" />
+        </span>
+      </span>
     </>
   );
 }
@@ -107,6 +149,8 @@ function Lightbox({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      // Let the native player use its arrow keys for seeking and volume.
+      else if (e.target instanceof HTMLVideoElement) return;
       else if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
     };
@@ -134,7 +178,7 @@ function Lightbox({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Image preview"
+      aria-label={item.caption}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -172,25 +216,38 @@ function Lightbox({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE }}
-            drag="x"
+            drag={item.mediaType === "video" ? false : "x"}
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.25}
             onDragEnd={(_, info) => {
               if (info.offset.x < -80) go(1);
               else if (info.offset.x > 80) go(-1);
             }}
-            className="relative h-full w-full cursor-grab active:cursor-grabbing"
+            className={`relative h-full w-full ${item.mediaType === "video" ? "" : "cursor-grab active:cursor-grabbing"}`}
           >
-            <Image
-              src={item.src}
-              alt={item.alt}
-              fill
-              priority
-              unoptimized={item.src.startsWith("https://")}
-              sizes="100vw"
-              draggable={false}
-              className="object-contain select-none"
-            />
+            {item.mediaType === "video" ? (
+              <video
+                src={item.src}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={item.alt || item.caption}
+                className="h-full w-full object-contain"
+              >
+                <a href={item.src}>Open video</a>
+              </video>
+            ) : (
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                priority
+                unoptimized={item.src.startsWith("https://")}
+                sizes="100vw"
+                draggable={false}
+                className="object-contain select-none"
+              />
+            )}
           </motion.div>
         </AnimatePresence>
 
@@ -247,7 +304,7 @@ function Lightbox({
               key={t.id ?? `${t.src}-${i}`}
               type="button"
               onClick={() => onChange(i)}
-              aria-label={`View image ${i + 1}: ${t.alt}`}
+              aria-label={`View ${t.mediaType === "video" ? "video" : "image"} ${i + 1}: ${t.alt}`}
               aria-current={i === index}
               className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200 sm:h-16 sm:w-24 ${
                 i === index
@@ -255,9 +312,8 @@ function Lightbox({
                   : "border-transparent opacity-50 hover:opacity-90"
               }`}
             >
-              <LazyImage
-                src={t.src}
-                alt=""
+              <GalleryThumbnail
+                item={{ ...t, alt: "" }}
                 sizes="96px"
                 className="object-cover"
               />
@@ -270,14 +326,14 @@ function Lightbox({
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Gallery — category filter + search + numbered photo grid + shared lightbox
+// Gallery — category filter + search + media grid + shared lightbox
 // ─────────────────────────────────────────────────────────────────────────────
 export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
   const [active, setActive] = useState<string>(ALL);
   const [query, setQuery] = useState("");
   const [lightbox, setLightbox] = useState<LightboxState>(null);
 
-  // Only show tabs for categories that actually have photos
+  // Only show tabs for categories that actually have media
   const tabs = useMemo(
     () => [
       { slug: ALL, label: "All", count: galleryItems.length },
@@ -369,7 +425,7 @@ export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
           </label>
         </div>
 
-        {/* Photo grid */}
+        {/* Photo and video grid */}
         <motion.div
           layout
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
@@ -387,12 +443,11 @@ export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
                 <button
                   type="button"
                   onClick={() => open(i)}
-                  aria-label={`Preview: ${item.alt}`}
+                  aria-label={`Preview${item.mediaType === "video" ? " video" : ""}: ${item.alt}`}
                   className="group focus-visible:ring-primary/50 relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  <LazyImage
-                    src={item.src}
-                    alt={item.alt}
+                  <GalleryThumbnail
+                    item={item}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -404,7 +459,7 @@ export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
 
         {visible.length === 0 && (
           <div className="py-20 text-center text-sm text-zinc-500">
-            <CmsText>No photos match your search.</CmsText>
+            <CmsText>No photos or videos match your search.</CmsText>
           </div>
         )}
       </div>
