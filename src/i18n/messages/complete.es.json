@@ -2835,5 +2835,17 @@
   "Русский (Russian)": "Русский (ruso)",
   "العربية (Arabic)": "العربية (árabe)",
   "中文 (Chinese)": "中文 (chino)",
-  "日本語 (Japanese)": "日本語 (japonés)"
+  "日本語 (Japanese)": "日本語 (japonés)",
+  "video": "vídeo",
+  "Open video": "Abrir vídeo",
+  "View {{0}} {{1}}: {{2}}": "Ver {{0}} {{1}}: {{2}}",
+  "Preview{{0}}: {{1}}": "Vista previa{{0}}: {{1}}",
+  "No photos or videos match your search.": "Ninguna foto ni vídeo coincide con tu búsqueda.",
+  "The gallery can contain up to 500 items.": "La galería puede contener hasta 500 elementos.",
+  "Invalid gallery item.": "Elemento de galería no válido.",
+  "Each gallery item needs a valid {{0}} (max {{1}} characters).": "Cada elemento de la galería necesita un {{0}} válido (máximo {{1}} caracteres).",
+  "Gallery item IDs must be unique.": "Los identificadores de los elementos de la galería deben ser únicos.",
+  "Use a local media path or an HTTPS media URL.": "Usa una ruta de medios local o una URL de medios HTTPS.",
+  "Choose a valid gallery category.": "Elige una categoría de galería válida.",
+  "Choose image or video as the media type.": "Elige imagen o vídeo como tipo de medio."
 }

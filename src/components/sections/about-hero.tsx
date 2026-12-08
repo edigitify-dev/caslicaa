@@ -50,9 +50,6 @@ const dotStyle: React.CSSProperties = {
   backgroundSize: "14px 14px",
 };
 
-// Diagonal left edge only - the card's own rounded corners clip the photo.
-const photoClip = "polygon(46% 0, 100% 0, 100% 100%, 0 100%)";
-
 export function AboutHero() {
   return (
     <section
@@ -65,12 +62,11 @@ export function AboutHero() {
       {/* dotted accent, top-right */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-10 right-10 hidden h-24 w-48 opacity-70 lg:block"
+        className="pointer-events-none absolute end-10 top-10 hidden h-24 w-48 opacity-70 lg:block"
         style={dotStyle}
       />
 
       <div className="relative mx-auto max-w-[1800px] px-5 sm:px-6 md:px-12 lg:px-24">
-
         {/* Heading + intro */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
@@ -84,7 +80,7 @@ export function AboutHero() {
                     aria-hidden
                     viewBox="0 0 300 20"
                     preserveAspectRatio="none"
-                    className="absolute -bottom-3 left-0 h-4 w-[110%]"
+                    className="absolute start-0 -bottom-3 h-4 w-[110%]"
                     fill="none"
                   >
                     <path
@@ -110,7 +106,7 @@ export function AboutHero() {
 
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
-              <p className="border-zinc-300 text-base leading-relaxed text-zinc-500 md:text-lg lg:max-w-lg lg:border-l lg:pl-10">
+              <p className="border-zinc-300 text-base leading-relaxed text-zinc-500 md:text-lg lg:max-w-lg lg:border-s lg:ps-10">
                 <CmsText>
                   Casilica applies over four decades of group engineering
                   heritage specifically to precision moisture control and
@@ -157,10 +153,7 @@ export function AboutHero() {
                 <div className="relative lg:px-3">
                   <div className="relative isolate h-[240px] [transform:translateZ(0)] overflow-hidden rounded-[28px] border border-zinc-200/70 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.05)] sm:h-[260px]">
                     {/* photo: diagonal edge, fades into the card */}
-                    <div
-                      className="absolute inset-y-0 right-0 w-[60%]"
-                      style={{ clipPath: photoClip }}
-                    >
+                    <div className="absolute inset-y-0 end-0 w-[60%] [clip-path:polygon(46%_0,100%_0,100%_100%,0_100%)] rtl:w-1/2 rtl:[clip-path:polygon(0_0,54%_0,100%_100%,0_100%)]">
                       <Image
                         src={stat.image}
                         alt=""
@@ -168,15 +161,20 @@ export function AboutHero() {
                         className="object-cover"
                         sizes="(min-width: 1024px) 15vw, 50vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/10 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/10 to-transparent rtl:bg-gradient-to-l" />
                     </div>
 
                     {/* content */}
                     <div className="relative z-10 flex h-full flex-col p-6 sm:p-7">
                       <div className="my-auto">
-                        <div className="text-primary flex items-baseline text-5xl font-bold tracking-tight">
-                          <AnimatedCounter value={stat.value} />
-                          <CmsText>{stat.suffix}</CmsText>
+                        <div className="text-primary text-5xl font-bold tracking-tight lg:rtl:text-4xl xl:rtl:text-5xl">
+                          <span
+                            dir="ltr"
+                            className="inline-flex items-baseline whitespace-nowrap"
+                          >
+                            <AnimatedCounter value={stat.value} />
+                            <CmsText>{stat.suffix}</CmsText>
+                          </span>
                         </div>
                         <div className="mt-1 text-2xl font-medium text-zinc-900">
                           <CmsText>{stat.unit}</CmsText>
@@ -193,7 +191,7 @@ export function AboutHero() {
                   {i < heroStats.length - 1 && (
                     <span
                       aria-hidden
-                      className="absolute top-1/4 right-0 hidden h-1/2 w-px bg-zinc-200 lg:block"
+                      className="absolute end-0 top-1/4 hidden h-1/2 w-px bg-zinc-200 lg:block"
                     />
                   )}
                 </div>
@@ -213,7 +211,6 @@ export function AboutHero() {
               className="object-cover"
               sizes="(max-width: 1200px) 100vw, 1800px"
             />
-
           </div>
         </Reveal>
       </div>

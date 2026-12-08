@@ -185,7 +185,7 @@ export default function AboutPage() {
                     }`}
                   >
                     {/* Text side */}
-                    <div className="relative z-10 flex h-full flex-col p-7 sm:w-[58%] md:p-8">
+                    <div className="relative z-10 flex h-full flex-col p-7 sm:me-auto sm:w-[58%] md:p-8">
                       {/* Number */}
                       <div className="w-fit">
                         <span
@@ -228,14 +228,14 @@ export default function AboutPage() {
                       >
                         <CmsText>Learn more</CmsText>
                         <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                           strokeWidth={1.75}
                         />
                       </Link>
                     </div>
 
                     {/* Image side — fades into the card */}
-                    <div className="pointer-events-none relative h-48 w-full [mask-image:linear-gradient(to_bottom,transparent,black_35%)] sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[56%] sm:[mask-image:linear-gradient(to_right,transparent,black_30%)]">
+                    <div className="pointer-events-none relative h-48 w-full [mask-image:linear-gradient(to_bottom,transparent,black_35%)] sm:absolute sm:inset-y-0 sm:end-0 sm:h-auto sm:w-[56%] sm:[mask-image:linear-gradient(to_right,transparent,black_30%)] rtl:sm:[mask-image:linear-gradient(to_left,transparent,black_30%)]">
                       <Image
                         src={card.image}
                         alt={p.title}

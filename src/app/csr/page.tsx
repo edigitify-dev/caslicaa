@@ -225,7 +225,7 @@ export default function CsrPage() {
         {/* Landscape + product backdrop (desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 -z-10 hidden h-full w-full lg:block"
+          className="pointer-events-none absolute right-0 bottom-0 -z-10 hidden h-full w-full lg:block rtl:-scale-x-100"
         >
           <Image
             src="/bg_img.png"

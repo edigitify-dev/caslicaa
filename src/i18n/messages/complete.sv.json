@@ -2835,5 +2835,17 @@
   "Русский (Russian)": "Русский (ryska)",
   "العربية (Arabic)": "العربية (arabiska)",
   "中文 (Chinese)": "中文 (kinesiska)",
-  "日本語 (Japanese)": "日本語 (japanska)"
+  "日本語 (Japanese)": "日本語 (japanska)",
+  "video": "video",
+  "Open video": "Öppna video",
+  "View {{0}} {{1}}: {{2}}": "Visa {{0}} {{1}}: {{2}}",
+  "Preview{{0}}: {{1}}": "Förhandsvisning{{0}}: {{1}}",
+  "No photos or videos match your search.": "Inga foton eller videor matchar din sökning.",
+  "The gallery can contain up to 500 items.": "Galleriet kan innehålla upp till 500 objekt.",
+  "Invalid gallery item.": "Ogiltigt galleriobjekt.",
+  "Each gallery item needs a valid {{0}} (max {{1}} characters).": "Varje galleriobjekt behöver ett giltigt {{0}} (högst {{1}} tecken).",
+  "Gallery item IDs must be unique.": "Galleriobjektens ID:n måste vara unika.",
+  "Use a local media path or an HTTPS media URL.": "Använd en lokal mediesökväg eller en HTTPS-adress till mediefilen.",
+  "Choose a valid gallery category.": "Välj en giltig gallerikategori.",
+  "Choose image or video as the media type.": "Välj bild eller video som medietyp."
 }
