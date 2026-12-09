@@ -89,6 +89,17 @@ export function Header() {
         <nav
           aria-label="Main navigation"
           onMouseLeave={() => setHoveredNav(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setHoveredNav(null);
+          }}
+          onClick={(event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.closest("a[href]")
+            )
+              setHoveredNav(null);
+          }}
           className="hidden h-full min-w-0 flex-1 items-center justify-center gap-1 xl:flex"
         >
           {navigation.map((item) => {
@@ -111,6 +122,7 @@ export function Header() {
               <Link
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
+                aria-expanded={children ? hoveredNav === item.label : undefined}
                 onMouseEnter={() => setHoveredNav(item.label)}
                 onFocus={() => setHoveredNav(item.label)}
                 className={`relative inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:px-4 2xl:text-sm ${
@@ -137,7 +149,11 @@ export function Header() {
                 {children && (
                   <ChevronDown
                     aria-hidden="true"
-                    className="relative h-3 w-3 shrink-0 opacity-50 transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180 group-hover:opacity-100"
+                    className={`relative h-3 w-3 shrink-0 transition-transform duration-200 ${
+                      hoveredNav === item.label
+                        ? "rotate-180 opacity-100"
+                        : "opacity-50"
+                    }`}
                   />
                 )}
               </Link>
@@ -153,7 +169,13 @@ export function Header() {
                 {link}
 
                 {/* Dropdown wrapper: pt bridges the hover gap */}
-                <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition-[opacity,translate,visibility] duration-200 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div
+                  className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2 transition-[opacity,translate,visibility] duration-200 ease-out ${
+                    hoveredNav === item.label
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-2 opacity-0"
+                  }`}
+                >
                   <div
                     className={`max-h-[calc(100dvh-100px)] max-w-[calc(100vw-48px)] overflow-hidden overflow-y-auto rounded-2xl bg-white text-zinc-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/5 ${
                       isProducts
