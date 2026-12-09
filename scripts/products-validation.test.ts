@@ -30,6 +30,44 @@ test("an empty saved catalog stays empty", () => {
   });
 });
 
+test("product SEO overrides survive a storage round trip and can be cleared", () => {
+  const record = parseProductsRecord({
+    revision: 4,
+    items: [
+      {
+        ...product,
+        seoTitle: " Custom search title ",
+        seoDescription: " Custom search summary. ",
+      },
+    ],
+  });
+  const restored = parseProductsRecord(JSON.parse(JSON.stringify(record)));
+  assert.equal(restored.items[0].seoTitle, "Custom search title");
+  assert.equal(restored.items[0].seoDescription, "Custom search summary.");
+  const cleared = parseProductsRecord({
+    ...restored,
+    items: [{ ...restored.items[0], seoTitle: " ", seoDescription: "" }],
+  });
+  assert.equal(cleared.items[0].seoTitle, "");
+  assert.equal(cleared.items[0].seoDescription, "");
+  const legacy = parseProductsRecord({ revision: 0, items: [product] });
+  assert.equal(legacy.items[0].seoTitle, "");
+  assert.equal(legacy.items[0].seoDescription, "");
+});
+
+test("invalid SEO fields are rejected before saving products", () => {
+  for (const fields of [
+    { seoTitle: "x".repeat(251) },
+    { seoDescription: "x".repeat(501) },
+    { seoTitle: {} },
+    { seoDescription: ["summary"] },
+  ]) {
+    assert.throws(() =>
+      parseProductsRecord({ revision: 0, items: [{ ...product, ...fields }] }),
+    );
+  }
+});
+
 test("catalog links use explicit slugs even after renaming products", () => {
   const renamed = { ...product, title: "A completely different title" };
   assert.equal(toCatalogProducts([renamed])[0].slug, "test-product");

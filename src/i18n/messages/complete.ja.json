@@ -2847,5 +2847,13 @@
   "Gallery item IDs must be unique.": "ギャラリー項目のIDは一意である必要があります。",
   "Use a local media path or an HTTPS media URL.": "ローカルのメディアパスまたはHTTPSのメディアURLを使用してください。",
   "Choose a valid gallery category.": "有効なギャラリーカテゴリーを選択してください。",
-  "Choose image or video as the media type.": "メディアの種類として画像または動画を選択してください。"
+  "Choose image or video as the media type.": "メディアの種類として画像または動画を選択してください。",
+  "A closer look": "さらに詳しく見てみる",
+  "Engineering, in motion.": "エンジニアリングが動き出す。",
+  "See how Casilica brings AI-driven dehumidifier design and selection to life.": "Casilica が AI を活用した除湿機の設計と選択をどのように実現するかをご覧ください。",
+  "Watch the film": "映画を見る",
+  "Watch on YouTube": "YouTubeで見る",
+  "Close video": "ビデオを閉じる",
+  "Loading video…": "ビデオを読み込み中…",
+  "Casilica: AI-driven dehumidifier design and selection": "Casilica: AI を活用した除湿機の設計と選択"
 }

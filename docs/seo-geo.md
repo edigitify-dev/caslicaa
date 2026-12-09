@@ -36,6 +36,19 @@ it does not change the development server's address.
   It is an optional reference file, not an indexing requirement or a promise of
   inclusion in AI-generated answers.
 
+## Product SEO settings
+
+Open **Admin → Products → Edit product → Google SEO** to set an optional
+SEO title and meta description for each product. The search preview updates as
+you type, including the Casilica title suffix and canonical product URL. Click
+**Save product** to publish these settings with the product. Blank fields fall
+back independently to the product title and description; clearing a field
+restores that automatic value. Existing products need no migration.
+
+These settings update the page title, meta description, Open Graph and Twitter
+metadata. Product structured data continues to describe the visible product
+details. Google may choose different wording for its results.
+
 ## Validation
 
 ```bash

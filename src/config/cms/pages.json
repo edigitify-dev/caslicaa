@@ -4351,6 +4351,48 @@
         "defaultValue": "Casilica Heavy Industrial Dehumidifier Unit Assembly"
       },
       {
+        "key": "text-uwq3nr1n8dt3b",
+        "label": "Heading",
+        "group": "About Video",
+        "kind": "text",
+        "defaultValue": "Engineering, in motion."
+      },
+      {
+        "key": "text-5s99girqe86y",
+        "label": "Paragraph",
+        "group": "About Video",
+        "kind": "text",
+        "defaultValue": "See how Casilica brings AI-driven dehumidifier design and selection to life."
+      },
+      {
+        "key": "text-1qv3bhqqojjuc",
+        "label": "Text",
+        "group": "About Video",
+        "kind": "text",
+        "defaultValue": "Loading video…"
+      },
+      {
+        "key": "image-i1grav1rocqlj",
+        "label": "Image",
+        "group": "About Video",
+        "kind": "image",
+        "defaultValue": "/about/casilica-video-poster.webp"
+      },
+      {
+        "key": "text-ezx5lztx7v97",
+        "label": "Text",
+        "group": "About Video",
+        "kind": "text",
+        "defaultValue": "Watch the film"
+      },
+      {
+        "key": "text-11ihdwova4lqa",
+        "label": "Text",
+        "group": "About Video",
+        "kind": "text",
+        "defaultValue": "Close video"
+      },
+      {
         "key": "text-ngy6otuyqnkb",
         "label": "Heading",
         "group": "Products Carousel",

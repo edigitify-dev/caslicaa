@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ProductDetailView } from "@/components/products/product-detail-view";
 import { getPublicProducts } from "@/lib/products";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, getProductSeo } from "@/lib/seo";
 import { productSchema } from "@/lib/seo-schemas";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -19,12 +19,7 @@ export async function generateMetadata({
     (product) => product.slug === slug,
   );
   if (!product) return {};
-  return createPageMetadata({
-    path: `/products/${slug}`,
-    title: product.title,
-    description: product.description,
-    image: product.mainImage,
-  });
+  return createPageMetadata(getProductSeo(product));
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {

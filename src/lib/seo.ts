@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ProductDetail } from "@/config/products";
 import { resolveAssetUrl } from "./asset-urls";
 import { isSiteIndexable, resolveSiteOrigin } from "./site-url";
 
@@ -54,6 +55,21 @@ export function isoDate(value?: string | Date | null) {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
+function pageTitle(title: string) {
+  return title.includes("Casilica") ? title : `${title} | Casilica`;
+}
+
+export function getProductSeo(product: ProductDetail) {
+  return {
+    path: `/products/${product.slug}`,
+    title: pageTitle(plainText(product.seoTitle?.trim() || product.title)),
+    description: plainText(
+      product.seoDescription?.trim() || product.description,
+    ),
+    image: product.mainImage,
+  };
+}
+
 export function createPageMetadata({
   path,
   title,
@@ -67,7 +83,7 @@ export function createPageMetadata({
   image?: string;
   article?: { publishedTime?: string; author?: string };
 }): Metadata {
-  const fullTitle = title.includes("Casilica") ? title : `${title} | Casilica`;
+  const fullTitle = pageTitle(title);
   const summary = plainText(description);
   const url = absoluteUrl(path);
   const images = [

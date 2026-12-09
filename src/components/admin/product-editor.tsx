@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { ImageUploader } from "@/components/admin/image-uploader";
 import { ProductCatalogueUpload } from "@/components/admin/product-catalogue-upload";
+import { absoluteUrl, getProductSeo } from "@/lib/seo";
 import {
   productSlug,
   type ManagedProduct,
@@ -67,6 +68,8 @@ const blank: Omit<ManagedProduct, "id"> = {
   dewPointRating: "",
   subtitle: "",
   description: "",
+  seoTitle: "",
+  seoDescription: "",
   overview: "",
   mainImage: "",
   gallery: [],
@@ -180,6 +183,7 @@ export function ProductEditor({ id }: { id?: string }) {
   }
 
   const disabled = saving || uploads > 0;
+  const seo = product ? getProductSeo(product) : null;
   return (
     <form onSubmit={save} className="space-y-6 pb-12">
       <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
@@ -353,6 +357,79 @@ export function ProductEditor({ id }: { id?: string }) {
                 card and product listings.
               </p>
             </div>
+          </fieldset>
+          <fieldset
+            disabled={saving}
+            className="space-y-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
+          >
+            <legend className="sr-only">Google SEO</legend>
+            <div>
+              <h2 className="text-lg font-semibold text-zinc-900">
+                Google SEO
+              </h2>
+              <p className="mt-2 text-sm text-zinc-500">
+                Customize this product’s search title and description. Leave a
+                field blank to use the product details automatically.
+              </p>
+            </div>
+            <label className="block text-sm font-medium text-zinc-700">
+              SEO title
+              <input
+                maxLength={250}
+                value={product.seoTitle ?? ""}
+                placeholder={product.title}
+                aria-describedby="seo-title-help"
+                onChange={(event) => update("seoTitle", event.target.value)}
+                className={inputClass}
+              />
+              <span
+                id="seo-title-help"
+                className="mt-1 block text-xs font-normal text-zinc-500"
+              >
+                {seo?.title.length ?? 0} characters including the Casilica
+                brand. Aim for about 50–60 characters.
+              </span>
+            </label>
+            <label className="block text-sm font-medium text-zinc-700">
+              Meta description
+              <textarea
+                maxLength={500}
+                rows={3}
+                value={product.seoDescription ?? ""}
+                placeholder={product.description}
+                aria-describedby="seo-description-help"
+                onChange={(event) =>
+                  update("seoDescription", event.target.value)
+                }
+                className={inputClass}
+              />
+              <span
+                id="seo-description-help"
+                className="mt-1 block text-xs font-normal text-zinc-500"
+              >
+                {seo?.description.length ?? 0} characters. Aim for about 150–160
+                characters.
+              </span>
+            </label>
+            {seo && (
+              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                <h3 className="text-sm font-semibold text-zinc-700">
+                  Search preview
+                </h3>
+                <p className="mt-3 text-xs break-all text-zinc-600">
+                  {absoluteUrl(seo.path)}
+                </p>
+                <p className="mt-1 text-xl break-words text-blue-800">
+                  {seo.title}
+                </p>
+                <p className="mt-1 text-sm leading-6 break-words text-zinc-600">
+                  {seo.description || "Add a description to preview it here."}
+                </p>
+                <p className="mt-3 text-xs text-zinc-500">
+                  Preview only. Google may display different wording.
+                </p>
+              </div>
+            )}
           </fieldset>
           <ProductCatalogueUpload
             key={id ?? "new"}

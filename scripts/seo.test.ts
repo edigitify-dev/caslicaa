@@ -4,6 +4,7 @@ import { resolveSiteOrigin, DEFAULT_SITE_ORIGIN } from "../src/lib/site-url";
 import {
   absoluteUrl,
   createPageMetadata,
+  getProductSeo,
   serializeJsonLd,
   isoDate,
   organizationSchema,
@@ -73,6 +74,62 @@ test("JSON-LD serialization cannot close its script element", () => {
   const serialized = serializeJsonLd(value);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), value);
+});
+
+test("product SEO overrides update search and social metadata while keeping the product URL", () => {
+  const product = {
+    ...detailedProducts[0],
+    seoTitle: " Industrial Moisture Control ",
+    seoDescription: " Engineered <b>humidity control</b> for industry. ",
+  };
+  const metadata = createPageMetadata(getProductSeo(product));
+  assert.deepEqual(metadata.title, {
+    absolute: "Industrial Moisture Control | Casilica",
+  });
+  assert.equal(
+    metadata.description,
+    "Engineered humidity control for industry.",
+  );
+  assert.equal(
+    metadata.openGraph?.title,
+    "Industrial Moisture Control | Casilica",
+  );
+  assert.equal(metadata.openGraph?.description, metadata.description);
+  assert.equal(
+    metadata.twitter?.title,
+    "Industrial Moisture Control | Casilica",
+  );
+  assert.equal(metadata.twitter?.description, metadata.description);
+  assert.equal(
+    metadata.alternates?.canonical,
+    absoluteUrl(`/products/${product.slug}`),
+  );
+  assert.equal(productSchema(product)["@graph"][0].name, product.title);
+  assert.equal(
+    productSchema(product)["@graph"][0].description,
+    product.description,
+  );
+});
+
+test("legacy and cleared product SEO fields fall back independently to product details", () => {
+  const product = detailedProducts[0];
+  for (const overrides of [{}, { seoTitle: " ", seoDescription: "" }]) {
+    const seo = getProductSeo({ ...product, ...overrides });
+    assert.equal(seo.title, `${product.title} | Casilica`);
+    assert.equal(seo.description, product.description);
+  }
+  assert.equal(
+    getProductSeo({ ...product, seoTitle: "Casilica Dehumidifiers" }).title,
+    "Casilica Dehumidifiers",
+  );
+  assert.equal(
+    getProductSeo({ ...product, seoTitle: "Custom title" }).description,
+    product.description,
+  );
+  assert.equal(
+    getProductSeo({ ...product, seoDescription: "Custom summary" }).title,
+    `${product.title} | Casilica`,
+  );
 });
 
 test("product schema matches real specifications and never invents prices or ratings", () => {

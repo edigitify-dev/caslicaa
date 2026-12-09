@@ -3,6 +3,7 @@ import { CmsImage as Image } from "@/components/cms/content";
 
 import { Reveal } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { AboutVideo } from "@/components/sections/about-video";
 
 type HeroStat = {
   value: number;
@@ -200,18 +201,9 @@ export function AboutHero() {
           </div>
         </div>
 
-        {/* Panoramic frame */}
+        {/* Company video */}
         <Reveal delay={0.15}>
-          <div className="relative isolate mt-12 aspect-[21/9] min-h-[320px] w-full [transform:translateZ(0)] overflow-hidden rounded-[2rem] border border-zinc-200 bg-zinc-100 shadow-xl sm:min-h-[420px]">
-            <Image
-              src="/new/factory.png"
-              alt="Casilica Heavy Industrial Dehumidifier Unit Assembly"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1200px) 100vw, 1800px"
-            />
-          </div>
+          <AboutVideo />
         </Reveal>
       </div>
     </section>

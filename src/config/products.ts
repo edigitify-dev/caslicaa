@@ -22,6 +22,8 @@ export type ProductDetail = {
   dewPointRating: string;
   subtitle: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   overview: string;
   mainImage: string;
   gallery: ProductGalleryItem[];

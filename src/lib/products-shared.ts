@@ -117,6 +117,8 @@ export function parseProductsRecord(value: unknown): ProductsRecord {
       dewPointRating: text(item, "dewPointRating", 500),
       subtitle: text(item, "subtitle", 1000),
       description: text(item, "description", 5000, true),
+      seoTitle: text(item, "seoTitle", 250),
+      seoDescription: text(item, "seoDescription", 500),
       overview: text(item, "overview", 20000),
       mainImage: image(text(item, "mainImage", 2048, true)),
       gallery: rows(item.gallery, (row) => ({
