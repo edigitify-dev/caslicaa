@@ -18,6 +18,7 @@
     "products:migrate": "node scripts/migrate-products.mjs",
     "products:fix-images": "node scripts/fix-shared-product-images.mjs",
     "products:test": "node --import tsx --test scripts/products-validation.test.ts",
+    "products:browser": "node scripts/product-editor-browser-check.mjs",
     "catalogues:migrate": "node scripts/migrate-catalogues.mjs",
     "catalogues:test": "node --import tsx --test scripts/catalogue-downloads.test.ts",
     "careers:test": "node --import tsx --test scripts/job-applications.test.ts",

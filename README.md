@@ -70,6 +70,8 @@ Run `npm run gallery:test` for gallery validation checks.
 Run `npm run products:migrate` once for each database, then open **Admin → Products** (`/admin/products`). Admins can add, edit and delete products, including their URLs, images, descriptions, specifications, features and application links. Existing products are available on first use. Saved changes update the public catalog, detail pages, navigation and homepage product sections. Deleting products keeps shared image files intact.
 
 Run `npm run products:test` for product validation checks.
+With a local development server running, `npm run products:browser` checks the
+product editor's separate save and catalogue-upload forms using mocked APIs.
 
 ## Catalogue downloads
 

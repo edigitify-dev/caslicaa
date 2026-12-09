@@ -254,7 +254,11 @@ export function ProductCatalogueUpload({
             </p>
           )}
 
-          <form onSubmit={upload} className="space-y-3 rounded-2xl bg-zinc-50 p-4">
+          <form
+            onSubmit={upload}
+            aria-label="Add product catalogue"
+            className="space-y-3 rounded-2xl bg-zinc-50 p-4"
+          >
             <p className="flex items-center gap-2 text-sm font-semibold text-zinc-800">
               <Plus aria-hidden="true" className="size-4 text-primary" />
               Add catalogue option
