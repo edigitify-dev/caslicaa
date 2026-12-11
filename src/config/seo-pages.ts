@@ -30,6 +30,12 @@ export const seoPages = [
       "Explore Casilica's desiccant dehumidification engineering, rotor technologies, low-temperature reactivation, heat recovery and control systems.",
   },
   {
+    path: "/innovation/casix",
+    title: "Softwares | Casilica",
+    description:
+      "Access Casilica's software portal and sign in to continue.",
+  },
+  {
     path: "/sustainability",
     title: "Energy Efficiency & Sustainable Dehumidification",
     description:

@@ -92,6 +92,7 @@ export const siteConfig = {
       children: [
         { label: "R&D", href: "/innovation" },
         { label: "Tools", href: "/tools" },
+        { label: "Softwares", href: "/innovation/casix" },
       ],
     },
     {
