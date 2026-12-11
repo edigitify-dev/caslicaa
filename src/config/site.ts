@@ -12,7 +12,7 @@ export const siteConfig = {
   email: "info@casilica.com",
   phone: "+91-7982745520",
   registeredAddress: "37/5B, Gwalior House, Rajpur Road, Civil Lines, Delhi-110054",
-  communicationAddress: "B6, Sector A3, Tronica City, Loni, Uttar Pradesh-201102",
+  communicationAddress: "B6, Sector A2, Tronica City, Loni, UP 201102",
   url: resolveSiteOrigin(),
   nav: [
     { label: "Home", href: "/" },

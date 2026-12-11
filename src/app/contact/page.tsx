@@ -34,7 +34,7 @@ const contactCards = [
     icon: MapPin,
     label: "Location",
     value: siteConfig.location,
-    href: undefined,
+    href: "https://maps.app.goo.gl/w6SbtVt3QpQKzTso9",
   },
 ];
 
@@ -120,6 +120,9 @@ export default function ContactPage() {
                         <Wrapper
                           key={card.label}
                           {...(card.href ? { href: card.href } : {})}
+                          {...(card.label === "Location"
+                            ? { target: "_blank", rel: "noreferrer" }
+                            : {})}
                           className="group flex items-center gap-3 py-4 first:pt-0 last:pb-0"
                         >
                           <span className="text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-white">
@@ -144,18 +147,17 @@ export default function ContactPage() {
                   <div className="mt-6 space-y-5 border-t border-zinc-200/80 pt-6 text-sm leading-relaxed text-zinc-600">
                     <div>
                       <h3 className="font-semibold text-zinc-900">
-                        <CmsText>Registered office</CmsText>
-                      </h3>
-                      <p>
-                        <CmsText>{siteConfig.registeredAddress}</CmsText>
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-zinc-900">
                         <CmsText>Communication address</CmsText>
                       </h3>
                       <p>
-                        <CmsText>{siteConfig.communicationAddress}</CmsText>
+                        <CmsAnchor
+                          href="https://maps.app.goo.gl/w6SbtVt3QpQKzTso9"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="transition-colors hover:text-primary"
+                        >
+                          <CmsText>{siteConfig.communicationAddress}</CmsText>
+                        </CmsAnchor>
                       </p>
                     </div>
                   </div>
@@ -187,6 +189,38 @@ export default function ContactPage() {
                   </div>
                 </aside>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white pb-12 md:pb-16 lg:pb-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+          <Reveal>
+            <div className="overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_24px_80px_-36px_rgba(15,23,42,0.18)]">
+              <div className="flex flex-col gap-3 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+                <div>
+                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
+                    <CmsText>{siteConfig.communicationAddress}</CmsText>
+                  </h2>
+                </div>
+                <CmsAnchor
+                  href="https://maps.app.goo.gl/w6SbtVt3QpQKzTso9"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary text-sm font-semibold hover:underline"
+                >
+                  <CmsText>Open in Google Maps</CmsText>
+                </CmsAnchor>
+              </div>
+              <iframe
+                title="Map to Casilica at B6, Sector A2, Tronica City, Loni"
+                src="https://www.google.com/maps?q=B6%2C%20Sector%20A2%2C%20Tronica%20City%2C%20Loni%2C%20UP%20201102&output=embed"
+                className="h-[320px] w-full border-0 sm:h-[400px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </Reveal>
         </div>
