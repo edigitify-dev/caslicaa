@@ -38,15 +38,22 @@ export function Footer() {
                   <CmsText>{siteConfig.description}</CmsText>
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-3 sm:pt-1 xl:pt-0">
-                {/* Social placeholders */}
-                <div className="hover:border-primary-light/40 hover:bg-primary-light/10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-xs font-bold text-zinc-300 transition-all hover:text-white">
-                  <CmsText>In</CmsText>
-                </div>
-                <div className="hover:border-primary-light/40 hover:bg-primary-light/10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-xs font-bold text-zinc-300 transition-all hover:text-white">
-                  <CmsText>Tw</CmsText>
-                </div>
-              </div>
+              <CmsAnchor
+                href="https://www.linkedin.com/company/casilica/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Casilica on LinkedIn (opens in a new tab)"
+                className="group flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-zinc-200 transition-colors hover:border-primary-light/40 hover:bg-primary-light/10 hover:text-white sm:self-start xl:mt-8"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-[18px] w-[18px]"
+                >
+                  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56c0 .95.79 1.72 1.77 1.72h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+                </svg>
+              </CmsAnchor>
             </div>
 
             {/* Links Columns */}
