@@ -2,6 +2,7 @@
 
 import { CmsText } from "@/components/cms/content";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -165,7 +166,7 @@ export function ClientSection({
           </div>
 
           <Reveal delay={0.3}>
-            <div className="flex items-center gap-8 md:gap-12 lg:pr-4">
+            <div className="flex flex-wrap items-center gap-8 md:gap-12 lg:pr-4">
               <div>
                 <div className="text-primary mb-1 text-2xl font-bold md:text-4xl">
                   <CmsText>2,300+</CmsText>
@@ -174,6 +175,13 @@ export function ClientSection({
                   <CmsText>Enterprises served</CmsText>
                 </div>
               </div>
+              <Link
+                href="/clients"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-primary"
+              >
+                <CmsText>View all clients</CmsText>
+                <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </Reveal>
         </div>

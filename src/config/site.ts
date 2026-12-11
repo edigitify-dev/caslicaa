@@ -137,6 +137,7 @@ export const siteConfig = {
       ],
     },
     { label: "Case Studies", href: "/case-studies" },
+    { label: "Clients", href: "/clients" },
     // { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
   ],

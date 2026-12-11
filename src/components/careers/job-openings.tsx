@@ -23,28 +23,32 @@ const selectClass =
   "min-h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-base text-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:text-sm";
 
 export function JobOpenings({ jobs }: { jobs: Opening[] }) {
-  const [query, setQuery] = useState("");
+  const [jobTitle, setJobTitle] = useState("");
   const [department, setDepartment] = useState("");
   const [location, setLocation] = useState("");
+  const jobTitles = [...new Set(jobs.map((job) => job.title))].sort();
   const departments = [
-    ...new Set(jobs.map((job) => job.department).filter(Boolean)),
-  ].sort();
+    ...Array.from(
+      new Set(
+        jobs
+          .map((job) => job.department)
+          .filter((value) => value && value !== "Other"),
+      ),
+    ).sort(),
+    "Other",
+  ];
   const locations = [
     ...new Set(jobs.map((job) => job.location).filter(Boolean)),
   ].sort();
-  const search = query.trim().toLowerCase();
   const filtered = jobs.filter(
     (job) =>
+      (!jobTitle || job.title === jobTitle) &&
       (!department || job.department === department) &&
-      (!location || job.location === location) &&
-      (!search ||
-        `${job.title} ${job.department} ${job.location} ${job.summary} ${job.type}`
-          .toLowerCase()
-          .includes(search)),
+      (!location || job.location === location),
   );
-  const hasFilters = Boolean(query || department || location);
+  const hasFilters = Boolean(jobTitle || department || location);
   function resetFilters() {
-    setQuery("");
+    setJobTitle("");
     setDepartment("");
     setLocation("");
   }
@@ -69,26 +73,31 @@ export function JobOpenings({ jobs }: { jobs: Opening[] }) {
 
         {jobs.length > 0 && (
           <div className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5">
-            <div className="grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               <div>
                 <label
-                  htmlFor="job-search"
+                  htmlFor="job-title"
                   className="mb-2 block text-xs font-semibold text-zinc-700"
                 >
-                  <CmsText>Search openings</CmsText>
+                  <CmsText>Job title</CmsText>
                 </label>
                 <div className="relative">
-                  <Search
+                  <select
+                    id="job-title"
+                    value={jobTitle}
+                    onChange={(event) => setJobTitle(event.target.value)}
+                    className={`${selectClass} appearance-none pr-11 forced-colors:appearance-auto`}
+                  >
+                    <option value="">All job titles</option>
+                    {jobTitles.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-4 left-4 h-4 w-4 text-zinc-400"
-                  />
-                  <input
-                    id="job-search"
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Job title, keyword or skill"
-                    className={`${selectClass} pl-11`}
+                    className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-zinc-500 forced-colors:hidden"
                   />
                 </div>
               </div>
@@ -159,8 +168,8 @@ export function JobOpenings({ jobs }: { jobs: Opening[] }) {
           >
             {hasFilters
               ? filtered.length === 1
-                ? "1 opening matching your search"
-                : `${filtered.length} openings matching your search`
+                ? "1 opening matching your filters"
+                : `${filtered.length} openings matching your filters`
               : filtered.length === 1
                 ? "1 opening available"
                 : `${filtered.length} openings available`}

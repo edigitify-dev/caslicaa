@@ -78,6 +78,12 @@ export const seoPages = [
       "Explore Casilica case studies covering industrial moisture challenges, engineered dehumidification systems and published project outcomes.",
   },
   {
+    path: "/clients",
+    title: "Our Clients | Casilica",
+    description:
+      "Explore the organizations and businesses represented in Casilica's client portfolio.",
+  },
+  {
     path: "/tools",
     title: "Psychrometric Calculator | Dew Point & Humidity",
     description:

@@ -50,7 +50,6 @@ export default async function Home() {
     <div className="home-page">
       <StaticPageSeo path="/" />
       <HeroSection />
-      <ClientSection clients={clients} />
       <ProductsSection products={toCatalogProducts(products)} />
 
       <AboutSection />
@@ -62,6 +61,7 @@ export default async function Home() {
       {/* <FacilitySection /> */}
       <CaseStudiesSection caseStudies={featuredCaseStudies} />
       {/* <TestimonialsSection /> */}
+      <ClientSection clients={clients} />
 
       <CtaSection />
     </div>

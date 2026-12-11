@@ -100,13 +100,29 @@ export default async function CareersPage() {
       <section
         id="why-join-us"
         aria-labelledby="why-join-us-heading"
-        className="scroll-mt-[calc(var(--site-header-height)+1.5rem)] bg-white py-16 md:py-24 lg:py-28"
+        className="scroll-mt-[calc(var(--site-header-height)+1.5rem)] relative isolate overflow-hidden bg-[#10251f] py-16 text-white md:py-24 lg:py-28"
       >
+        <Image
+          src="/banner/csr-training-india-v1.webp"
+          alt=""
+          fill
+          aria-hidden="true"
+          sizes="100vw"
+          className="absolute inset-0 -z-20 object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0c201a]/95 via-[#10251f]/88 to-[#10251f]/68"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#10251f]/40 via-transparent to-[#10251f]/25"
+        />
         <div className="mx-auto grid max-w-[1800px] gap-8 px-5 sm:px-6 md:px-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-24">
           <Reveal>
             <h2
               id="why-join-us-heading"
-              className="max-w-md text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl"
+              className="max-w-md text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
               <CmsText>
                 This is a growing company. That&apos;s the whole pitch.
@@ -114,7 +130,7 @@ export default async function CareersPage() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="space-y-5 text-base leading-relaxed text-zinc-600 md:text-lg">
+            <div className="space-y-5 text-base leading-relaxed text-white/85 md:text-lg">
               <p>
                 <CmsText>
                   We&apos;re not a hundred-year-old name with a settled
