@@ -30,6 +30,7 @@ export function Footer() {
                     alt={siteConfig.name}
                     width={176}
                     height={37}
+                    style={{ width: "auto" }}
                     className="h-8 w-auto"
                   />
                 </Link>

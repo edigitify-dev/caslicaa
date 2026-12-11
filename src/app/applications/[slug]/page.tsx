@@ -13,6 +13,7 @@ import {
   getAllSubApplicationSlugs,
 } from "@/config/applications";
 import { CtaSection } from "@/components/sections/cta-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { createPageMetadata } from "@/lib/seo";
 import { detailPageSchema } from "@/lib/seo-schemas";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -66,6 +67,7 @@ export default async function ApplicationDetailPage({
     ...(recommendedProducts.length
       ? [{ href: "#recommended-equipment", title: "Equipment" }]
       : []),
+    { href: "#frequently-asked-questions", title: "FAQs" },
     { href: "#related-applications", title: "More applications" },
   ];
 
@@ -386,6 +388,32 @@ export default async function ApplicationDetailPage({
           </div>
         </section>
       )}
+
+      <FaqSection
+        items={[
+          {
+            question: `Why is humidity control important for ${application.title.toLowerCase()}?`,
+            answer: application.whyItHappens,
+          },
+          {
+            question: `How can Casilica help with ${application.title.toLowerCase()}?`,
+            answer: application.howWeAddressIt,
+          },
+          {
+            question: `Where is ${application.title.toLowerCase()} relevant?`,
+            answer: application.whereItShowsUp.join(", ") + ".",
+          },
+          ...(application.generalRecommendation
+            ? [
+                {
+                  question: `What humidity conditions should I consider for ${application.title.toLowerCase()}?`,
+                  answer: application.generalRecommendation,
+                },
+              ]
+            : []),
+        ]}
+        className="border-t border-[#dce1d9] bg-[#fafaf7]"
+      />
 
       <section
         id="related-applications"

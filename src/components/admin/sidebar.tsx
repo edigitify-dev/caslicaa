@@ -16,18 +16,21 @@ import {
   Menu,
   X,
   UsersRound,
+  Inbox,
 } from "lucide-react";
 import Image from "next/image";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/pages", label: "Website Pages", icon: PanelsTopLeft },
+  { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { href: "/admin/blogs", label: "Blogs", icon: BookOpen },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/catalogues", label: "Catalogues & Leads", icon: FileText },
   { href: "/admin/clients", label: "Client Logos", icon: UsersRound },
   { href: "/admin/jobs", label: "Job Openings", icon: Briefcase },
+  { href: "/admin/applications", label: "Career Applications", icon: FileText },
   { href: "/admin/case-studies", label: "Case Studies", icon: FileText },
 ];
 

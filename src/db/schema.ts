@@ -8,9 +8,67 @@ import {
   varchar,
   integer,
 } from "drizzle-orm/pg-core";
+import type { GalleryCategory } from "@/config/gallery";
 import type { ManagedGalleryItem } from "@/lib/gallery-shared";
 import type { ManagedProduct } from "@/lib/products-shared";
 import type { ManagedClientLogo } from "@/lib/clients-shared";
+import type { EnquirySource, EnquiryStatus } from "@/lib/enquiries-shared";
+
+export const enquiries = pgTable("enquiries", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: varchar("name", { length: 150 }).notNull(),
+  email: varchar("email", { length: 254 }).notNull(),
+  company: varchar("company", { length: 200 }).notNull().default(""),
+  phone: varchar("phone", { length: 40 }).notNull().default(""),
+  topic: varchar("topic", { length: 150 }).notNull(),
+  product: varchar("product", { length: 250 }).notNull().default(""),
+  message: text("message").notNull(),
+  source: varchar("source", { length: 20 }).$type<EnquirySource>().notNull(),
+  pagePath: varchar("page_path", { length: 500 }).notNull(),
+  status: varchar("status", { length: 20 })
+    .$type<EnquiryStatus>()
+    .notNull()
+    .default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export const enquiryRateLimits = pgTable("enquiry_rate_limits", {
+  key: varchar("key", { length: 64 }).primaryKey(),
+  count: integer("count").notNull(),
+  resetsAt: timestamp("resets_at", { withTimezone: true }).notNull(),
+});
+
+export const careerApplications = pgTable("career_applications", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  jobSlug: varchar("job_slug", { length: 255 }).notNull(),
+  jobTitle: varchar("job_title", { length: 200 }).notNull(),
+  name: varchar("name", { length: 150 }).notNull(),
+  email: varchar("email", { length: 254 }).notNull(),
+  phone: varchar("phone", { length: 40 }).notNull(),
+  message: text("message").notNull().default(""),
+  resumeFilename: varchar("resume_filename", { length: 150 }).notNull(),
+  resumeContentType: varchar("resume_content_type", { length: 100 }).notNull(),
+  resumeSize: integer("resume_size").notNull(),
+  hrEmailStatus: varchar("hr_email_status", { length: 20 })
+    .notNull()
+    .default("pending"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+// Keep file contents out of inbox queries. CVs are served only by an authenticated route.
+export const careerApplicationResumes = pgTable("career_application_resumes", {
+  applicationId: varchar("application_id", { length: 36 })
+    .primaryKey()
+    .references(() => careerApplications.id, { onDelete: "cascade" }),
+  contentBase64: text("content_base64").notNull(),
+});
 
 export const catalogueFiles = pgTable("catalogue_files", {
   id: varchar("id", { length: 100 }).primaryKey(),
@@ -94,6 +152,10 @@ export const productCatalogs = pgTable("product_catalogs", {
 export const galleryCollections = pgTable("gallery_collections", {
   id: varchar("id", { length: 100 }).primaryKey(),
   items: json("items").$type<ManagedGalleryItem[]>().notNull(),
+  categories: json("categories")
+    .$type<GalleryCategory[]>()
+    .notNull()
+    .default([]),
   revision: integer("revision").notNull().default(0),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

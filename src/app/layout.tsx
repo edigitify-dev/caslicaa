@@ -75,6 +75,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   ]);
   return (
     <html
+      data-scroll-behavior="smooth"
       lang="en"
       className={`${satoshi.variable} ${sourceSans3.variable} notranslate h-full antialiased`}
     >

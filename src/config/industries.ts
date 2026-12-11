@@ -79,7 +79,7 @@ export const industries: Industry[] = [
     category: "Energy & EV",
     title: "Lithium Battery Dry Rooms",
     description:
-      "LLithium-ion battery production requires ultra-low humidity to ensure safety, performance, and shelf life.",
+      "Lithium-ion battery production requires ultra-low humidity to ensure safety, performance, and shelf life.",
     subApplications: [
       "Cell Manufacturing Dry Rooms (ultra-low dew point)",
       "Battery Pack Assembly Areas",

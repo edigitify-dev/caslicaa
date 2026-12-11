@@ -6,6 +6,18 @@ Header and footer content has a separate entry, **Header, footer & site details*
 
 The editor also loads current database product and collection fields. New product URLs appear in the page library automatically. Page-specific visual edits override that page's presentation; use the collection editors to change a product, article, job, or case study everywhere it appears. Site settings preview enables editing only in the shared header and footer.
 
+Open **Admin → Gallery** to create categories and add photos or videos to them. Select a category before adding media to assign it automatically, or change the category in the media editor. Categories containing media appear as filters on the public gallery. Empty categories remain available in the CMS.
+
+Open **Admin → Enquiries** for submissions from the contact page, the floating **Enquire now** button, and product enquiry forms. Entries include contact details, requirements, source page, and a New/Contacted/Closed status. Search or filter by source and status to manage follow-up. Submissions are stored only in the admin inbox; they do not send email or WhatsApp messages.
+
+Open **Admin → Career Applications** for new applications submitted through the careers form. Applicant details and CVs are saved together before the existing HR email notification is attempted. CV downloads require an admin session. Both inboxes offer a confirmed delete action; deleting a career application also deletes its stored CV. Existing HR email copies are managed separately in the HR mailbox.
+
+Run `npm run careers:migrate` once per database to add application and private CV storage. `npm run careers:test` covers persistence, HR notification behavior, retries, validation, authenticated downloads and deletion. `npm run applications:browser` checks the career form and deletion in both inboxes on desktop and mobile using mocked submissions. Set `APPLICATIONS_CHECK_ORIGIN` for a local port other than 3000.
+
+Run `npm run enquiries:migrate` once per database to create the inbox tables. `npm run enquiries:test` checks validation, persistence, retries and failures with a mocked database transport. `npm run enquiries:browser` checks desktop and mobile forms and inbox flows with mocked submissions. Set `ENQUIRIES_CHECK_ORIGIN` for a local port other than 3000.
+
+Run `npm run gallery:migrate` once per database before using gallery categories. This additive migration preserves existing media and adds category storage. `npm run gallery:test` checks validation and public rendering; `npm run gallery:browser` checks the CMS flow against a local server with mocked saves and uploads. Set `GALLERY_CHECK_ORIGIN` if the server uses a port other than 3000.
+
 ## Storage
 
 `website_pages` stores sparse draft and published overrides, revision numbers, and timestamps. Existing source content remains the default. Saves require an admin session and same-origin requests. Optimistic locking rejects stale edits. Publishing invalidates the root layout so the next website request renders the published values. Draft content is never sent to public pages.

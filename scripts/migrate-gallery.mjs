@@ -9,8 +9,13 @@ const migration = await readFile(
   new URL("../migrations/0002_gallery.sql", import.meta.url),
   "utf8",
 );
+const categoriesMigration = await readFile(
+  new URL("../migrations/0011_gallery_categories.sql", import.meta.url),
+  "utf8",
+);
 try {
   await sql.query(migration);
+  await sql.query(categoriesMigration);
   console.log(
     "Gallery storage is ready. Existing photos and content were preserved.",
   );

@@ -1,12 +1,30 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendJobApplicationEmail } from "@/lib/brevo";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { careerApplications, careerApplicationResumes } from "@/db/schema";
+import { isEnquiryId } from "@/lib/enquiries-shared";
+import { MAX_RESUME_SIZE, resumeContentType } from "@/lib/applications-shared";
 
 export const runtime = "nodejs";
 
-const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const headers = { "Cache-Control": "private, no-store" };
 
 export async function POST(request: Request) {
+  if (
+    request.headers.get("origin") &&
+    request.headers.get("origin") !== new URL(request.url).origin
+  )
+    return NextResponse.json(
+      { error: "Invalid request origin." },
+      { status: 403, headers },
+    );
+  if (Number(request.headers.get("content-length")) > MAX_RESUME_SIZE + 65536)
+    return NextResponse.json(
+      { error: "Application is too large." },
+      { status: 413, headers },
+    );
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -24,6 +42,13 @@ export async function POST(request: Request) {
   const jobTitle = formData.get("jobTitle");
   const message = formData.get("message");
   const resume = formData.get("resume");
+  const reference = formData.get("id");
+  if (reference !== null && !isEnquiryId(reference))
+    return NextResponse.json(
+      { error: "Invalid application reference." },
+      { status: 400, headers },
+    );
+  const id = reference === null ? randomUUID() : String(reference);
 
   if (
     typeof name !== "string" ||
@@ -48,6 +73,14 @@ export async function POST(request: Request) {
     email.length > 254 ||
     name.length > 150 ||
     jobTitle.length > 200 ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(jobSlug) ||
+    jobSlug.length > 255 ||
+    phone.length > 40 ||
+    !/^[+\d\s().-]+$/.test(phone) ||
+    phone.replace(/\D/g, "").length < 7 ||
+    phone.replace(/\D/g, "").length > 15 ||
+    (message !== null &&
+      (typeof message !== "string" || message.length > 5000)) ||
     /[\r\n]/.test(name + jobTitle)
   ) {
     return NextResponse.json(
@@ -77,27 +110,90 @@ export async function POST(request: Request) {
     );
   }
 
+  const bytes = Buffer.from(await resume.arrayBuffer());
+  let contentType;
   try {
-    await sendJobApplicationEmail({
-      jobSlug: jobSlug.trim(),
-      jobTitle: jobTitle.trim(),
-      name: name.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      message: typeof message === "string" ? message.trim() : "",
-      filename: resume.name.replace(/[^a-zA-Z0-9._-]/g, "_"),
-      bytes: Buffer.from(await resume.arrayBuffer()),
-      deliveryId: `application-${randomUUID()}`,
-    });
-  } catch {
+    contentType = resumeContentType(resume.name, bytes);
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Invalid resume." },
+      { status: 400, headers },
+    );
+  }
+  const filename = resume.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-150);
+  if (!db)
+    return NextResponse.json(
+      { error: "We could not save your application. Please try again later." },
+      { status: 503, headers },
+    );
+  const details = {
+    id,
+    jobSlug: jobSlug.trim(),
+    jobTitle: jobTitle.trim(),
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    phone: phone.trim(),
+    message: typeof message === "string" ? message.trim() : "",
+    resumeFilename: filename,
+    resumeContentType: contentType,
+    resumeSize: bytes.length,
+  };
+  try {
+    const [existing] = await db
+      .select({ id: careerApplications.id })
+      .from(careerApplications)
+      .where(eq(careerApplications.id, id))
+      .limit(1);
+    if (existing) return NextResponse.json({ ok: true }, { headers });
+    // The record and CV are committed together; deleting the record cascades to its CV.
+    const [inserted] = await db.batch([
+      db
+        .insert(careerApplications)
+        .values(details)
+        .onConflictDoNothing()
+        .returning({ id: careerApplications.id }),
+      db
+        .insert(careerApplicationResumes)
+        .values({ applicationId: id, contentBase64: bytes.toString("base64") })
+        .onConflictDoNothing(),
+    ]);
+    if (!inserted.length) return NextResponse.json({ ok: true }, { headers });
+  } catch (error) {
+    console.error(
+      "[Application storage]",
+      error instanceof Error ? error.name : "Unknown error",
+    );
     return NextResponse.json(
       {
         error:
-          "We could not send your application. Please try again or email hr@casilica.com.",
+          "We could not save your application. Please try again or email hr@casilica.com.",
       },
-      { status: 503 },
+      { status: 503, headers },
     );
   }
-
-  return NextResponse.json({ ok: true });
+  let hrEmailStatus = "sent";
+  try {
+    await sendJobApplicationEmail({
+      ...details,
+      filename,
+      bytes,
+      deliveryId: `application-${id}`,
+    });
+  } catch {
+    hrEmailStatus = "failed";
+    console.error(
+      "[Application HR notification] Delivery failed; application is saved in the admin inbox.",
+    );
+  }
+  try {
+    await db
+      .update(careerApplications)
+      .set({ hrEmailStatus })
+      .where(eq(careerApplications.id, id));
+  } catch {
+    console.error(
+      "[Application HR notification] Could not update delivery status.",
+    );
+  }
+  return NextResponse.json({ ok: true }, { headers });
 }

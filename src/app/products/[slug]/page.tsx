@@ -19,7 +19,10 @@ export async function generateMetadata({
     (product) => product.slug === slug,
   );
   if (!product) return {};
-  return createPageMetadata(getProductSeo(product));
+  return createPageMetadata({
+    ...getProductSeo(product),
+    description: product.seoDescription?.trim() || product.subtitle,
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {

@@ -24,6 +24,27 @@ import { migrateLegacyContactValues } from "../src/lib/cms-contact-values";
 import { contentKey } from "../src/lib/cms-shared";
 import { siteConfig } from "../src/config/site";
 
+test("industry copy corrections preserve saved CMS edits and cleared text", () => {
+  const previous = contentKey(
+    "LLithium-ion battery production requires ultra-low humidity to ensure safety, performance, and shelf life.",
+  );
+  const current = contentKey(
+    "Lithium-ion battery production requires ultra-low humidity to ensure safety, performance, and shelf life.",
+  );
+  for (const value of ["Saved industry description", ""]) {
+    assert.deepEqual(migrateLegacyContactValues({ [previous]: value }), {
+      [current]: value,
+    });
+  }
+  assert.deepEqual(
+    migrateLegacyContactValues({
+      [previous]: "Old override",
+      [current]: "New override",
+    }),
+    { [current]: "New override" },
+  );
+});
+
 test("canonical origin rejects localhost, malformed values and embedded credentials", () => {
   for (const value of [
     "http://localhost:3000",

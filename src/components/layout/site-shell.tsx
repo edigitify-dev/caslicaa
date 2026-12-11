@@ -9,6 +9,7 @@ import { Preloader } from "@/components/preloader";
 import { SiteTranslator } from "@/components/layout/site-translator";
 import { SharedContentScope } from "@/components/cms/content";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
+import { EnquiryFloat } from "@/components/layout/enquiry-float";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -25,6 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SharedContentScope>
         <Header />
         <WhatsAppFloat />
+        <EnquiryFloat />
       </SharedContentScope>
       <main className="flex min-h-screen flex-1 flex-col">{children}</main>
       <SharedContentScope>

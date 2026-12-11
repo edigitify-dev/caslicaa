@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { initialGallery, parseGalleryRecord } from "../src/lib/gallery-shared";
+import {
+  createGalleryCategorySlug,
+  initialGallery,
+  parseGalleryRecord,
+} from "../src/lib/gallery-shared";
 import {
   hasVideoSignature,
   MAX_VIDEO_UPLOAD_BYTES,
@@ -105,7 +109,50 @@ test("empty gallery stays empty after deleting the last photo", () => {
   assert.deepEqual(parseGalleryRecord({ revision: 3, items: [] }), {
     revision: 3,
     items: [],
+    categories: initialGallery.categories,
   });
+});
+
+test("custom categories and their photos survive saves and deletion of the last photo", () => {
+  const category = { slug: "events", label: "Events" };
+  const saved = parseGalleryRecord({
+    revision: 1,
+    categories: [category],
+    items: [{ ...photo, category: category.slug }],
+  });
+  assert.deepEqual(saved.categories, [...initialGallery.categories, category]);
+  assert.equal(saved.items[0].category, category.slug);
+  assert.deepEqual(parseGalleryRecord(saved), saved);
+  const empty = parseGalleryRecord({ ...saved, items: [] });
+  assert.deepEqual(empty.categories, saved.categories);
+  assert.deepEqual(empty.items, []);
+});
+
+test("category slugs normalize names and invalid or duplicate categories are rejected", () => {
+  assert.equal(createGalleryCategorySlug("  Café & Events  "), "cafe-events");
+  for (const categories of [
+    [{ slug: "all", label: "All" }],
+    [{ slug: "bad slug", label: "Bad slug" }],
+    [{ slug: "events", label: " " }],
+    [{ slug: "events", label: "x".repeat(81) }],
+    [
+      { slug: "events", label: "Events" },
+      { slug: "events", label: "Other" },
+    ],
+    [
+      { slug: "events", label: "Events" },
+      { slug: "other", label: "EVENTS" },
+    ],
+    [{ slug: "other", label: "Facilities" }],
+    Array.from({ length: 98 }, (_, index) => ({
+      slug: `category-${index}`,
+      label: `Category ${index}`,
+    })),
+  ]) {
+    assert.throws(() =>
+      parseGalleryRecord({ revision: 0, categories, items: [] }),
+    );
+  }
 });
 
 test("titles are trimmed and provide the default image description", () => {

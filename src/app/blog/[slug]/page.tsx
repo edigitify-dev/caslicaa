@@ -41,7 +41,10 @@ export async function generateMetadata({
   return createPageMetadata({
     path: `/blog/${slug}`,
     title: post.title,
-    description: post.excerpt,
+    description:
+      slug === "lithium-ion-dry-room-dew-point-engineering"
+        ? "A practical overview of lithium-ion dry-room design, dew-point targets, airflow control, and moisture-load management."
+        : post.excerpt,
     image: post.image,
     article: {
       publishedTime: isoDate(post.publishedAt),

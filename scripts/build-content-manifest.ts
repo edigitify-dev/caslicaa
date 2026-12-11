@@ -207,6 +207,29 @@ function scan(
   }
   function visit(node: ts.Node) {
     if (
+      ts.isTemplateExpression(node) &&
+      ts.isPropertyAssignment(node.parent) &&
+      node.parent.name.getText(source) === "href"
+    ) {
+      let destination = node.head.text;
+      let resolved = true;
+      for (const span of node.templateSpans) {
+        const declaration = checker.getSymbolAtLocation(
+          span.expression,
+        )?.valueDeclaration;
+        const value =
+          declaration && ts.isVariableDeclaration(declaration)
+            ? declaration.initializer
+            : span.expression;
+        if (!value || !ts.isStringLiteralLike(value)) {
+          resolved = false;
+          break;
+        }
+        destination += value.text + span.literal.text;
+      }
+      if (resolved) add(destination, "Link destination", "link");
+    }
+    if (
       ts.isPropertyAssignment(node) &&
       node.name.getText(source) === "value" &&
       ts.isNumericLiteral(node.initializer) &&
@@ -595,6 +618,7 @@ const sharedFiles = [
   "src/components/layout/footer.tsx",
   "src/components/layout/mobile-nav.tsx",
   "src/components/layout/dealer-modal.tsx",
+  "src/components/layout/enquiry-float.tsx",
 ];
 sharedFiles.forEach((file) => load(path.join(root, file)));
 const definitions = [

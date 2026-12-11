@@ -59,6 +59,58 @@ function pageTitle(title: string) {
   return title.includes("Casilica") ? title : `${title} | Casilica`;
 }
 
+const searchTitleOverrides: Record<string, string> = {
+  "/products": "Industrial Dehumidifiers & Humidifiers | Casilica",
+  "/blog": "Industrial Dehumidification Guides | Casilica",
+  "/innovation": "Casilica R&D for Industrial Dehumidification",
+  "/products/refrigerant-dehumidifier": "Refrigerant Dehumidifier | Casilica",
+  "/applications/tyre-creel-room-wire-storage-see-the-tyre-creel-room-industry":
+    "Tyre Creel Room & Wire Storage | Casilica",
+  "/applications/seed-processing-facilities-cleaning-grading-treatment":
+    "Seed Processing Humidity Control | Casilica",
+  "/applications/cell-manufacturing-dry-rooms-ultra-low-dew-point":
+    "Lithium Battery Dry Room Humidity Control | Casilica",
+  "/blog/controlled-product-drying-in-food-and-agricultural-processing":
+    "Drying Spices, Seeds & Confectionery",
+  "/blog/optimizing-energy-efficiency-in-industrial-dehumidification":
+    "Industrial Dehumidifier Energy Efficiency",
+  "/blog/pharmaceutical-cleanroom-rh-control-and-cgmp-compliance":
+    "Humidity Control for Tablet Presses & Dryers",
+  "/blog/condensation-prevention-in-cold-chain-warehouses":
+    "Cold Storage Condensation & Ice Control",
+  "/blog/preventing-corrosion-in-electrical-switchgear-and-marine-vaults":
+    "Humidity Control for Corrosion Prevention",
+  "/blog/lithium-ion-dry-room-dew-point-engineering":
+    "Lithium Battery Dry Room Dew Point Control",
+  "/case-studies/tobacco-katha-drying-dsgroup":
+    "Tobacco & Katha Drying | Case Study",
+  "/case-studies/diagnostic-kit-manufacturing":
+    "Diagnostic Kit Manufacturing | Case Study",
+  "/case-studies/hvdc-hall-dehumidification":
+    "HVDC Valve Hall Dehumidification | Case Study",
+  "/case-studies/ammonium-nitrate-drying":
+    "Ammonium Nitrate Drying | Case Study",
+  "/case-studies/effervescent-powder-production":
+    "Effervescent Powder RH Control | Case Study",
+  "/case-studies/data-center-corrosion-prevention":
+    "Data Center Corrosion Control | Case Study",
+  "/case-studies/cephalosporin-manufacturing":
+    "Cephalosporin Moisture Control | Case Study",
+  "/case-studies/warehouse-profit-preservation":
+    "Warehouse Storage Humidity Control | Case Study",
+  "/case-studies/packing-hall-humidity-control":
+    "Packing Hall Humidity Control | Case Study",
+  "/case-studies/cold-storage-integrity":
+    "Cold Storage Dehumidification | Case Study",
+  "/case-studies/glass-lamination-dehumidification":
+    "Glass Lamination Humidity Control | Case Study",
+  "/case-studies/rajnigandha-tobacco-katha":
+    "Rajnigandha Humidity Control | Case Study",
+  "/case-studies/seed-drying-solutions": "Seed Drying & Storage | Case Study",
+  "/case-studies/li-ion-battery-production":
+    "Lithium Battery Dry Room | Case Study",
+};
+
 export function getProductSeo(product: ProductDetail) {
   return {
     path: `/products/${product.slug}`,
@@ -83,7 +135,7 @@ export function createPageMetadata({
   image?: string;
   article?: { publishedTime?: string; author?: string };
 }): Metadata {
-  const fullTitle = pageTitle(title);
+  const fullTitle = pageTitle(searchTitleOverrides[path] ?? title);
   const summary = plainText(description);
   const url = absoluteUrl(path);
   const images = [

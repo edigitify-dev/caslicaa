@@ -39,6 +39,8 @@ export function ApplicationForm({
   const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const successPanel = useRef<HTMLDivElement>(null);
+  const submitLock = useRef(false);
+  const reference = useRef<string | null>(null);
   const submitting = status === "submitting";
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function ApplicationForm({
   }, [status]);
 
   function handleFile(file: File | null) {
-    if (submitting) return;
+    if (submitLock.current) return;
     let problem: string | null = null;
     if (file && !/\.(pdf|doc|docx)$/i.test(file.name))
       problem = "Please choose a PDF or Word document (.doc or .docx).";
@@ -62,16 +64,19 @@ export function ApplicationForm({
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting) return;
+    if (submitLock.current) return;
     if (!resume) {
       setFileError("Please attach your resume/CV before submitting.");
       fileInput.current?.focus();
       return;
     }
     setError(null);
+    submitLock.current = true;
     setStatus("submitting");
     try {
+      reference.current ??= crypto.randomUUID();
       const formData = new FormData();
+      formData.append("id", reference.current);
       formData.append("jobSlug", jobSlug);
       formData.append("jobTitle", jobTitle);
       formData.append("name", name);
@@ -83,8 +88,8 @@ export function ApplicationForm({
         method: "POST",
         body: formData,
       });
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
+      const data = await response.json().catch(() => null);
+      if (!response.ok || data?.ok !== true) {
         setError(typeof data?.error === "string" ? data.error : SEND_ERROR);
         setStatus("error");
         return;
@@ -93,6 +98,8 @@ export function ApplicationForm({
     } catch {
       setStatus("error");
       setError(SEND_ERROR);
+    } finally {
+      submitLock.current = false;
     }
   }
 
@@ -113,7 +120,7 @@ export function ApplicationForm({
           Application received
         </h3>
         <p className="mt-3 text-sm leading-7 text-zinc-600">
-          {`Thank you, ${name.trim()}. Your application for ${jobTitle} has been sent to our HR team with your CV.`}
+          {`Thank you, ${name.trim()}. Your application for ${jobTitle} and your CV have been received for our HR team to review.`}
         </p>
         <p className="mt-3 text-sm leading-7 text-zinc-600">
           {`We’ll get in touch at ${email.trim()} if your experience fits the role.`}
@@ -178,6 +185,7 @@ export function ApplicationForm({
               id="app-phone"
               name="phone"
               type="tel"
+              maxLength={40}
               autoComplete="tel"
               required
               value={phone}
@@ -282,6 +290,7 @@ export function ApplicationForm({
             id="app-message"
             name="message"
             rows={3}
+            maxLength={5000}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Relevant experience, what interests you, or a portfolio link…"

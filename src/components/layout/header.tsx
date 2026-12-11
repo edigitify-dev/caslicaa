@@ -79,6 +79,7 @@ export function Header() {
             width={130}
             height={28}
             priority
+            style={{ width: "auto" }}
             className={`w-auto transition-all duration-300 ${
               scrolled ? "h-[22px] md:h-6" : "h-[26px] md:h-7"
             }`}

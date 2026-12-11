@@ -20,7 +20,7 @@ export const metadata: Metadata = createPageMetadata(
 const HERO_IMAGE = "/new/factory.png";
 
 export default async function GalleryPage() {
-  const items = await getPublicGallery();
+  const gallery = await getPublicGallery();
   return (
     <div className="min-h-screen bg-white text-zinc-900">
       <StaticPageSeo path="/gallery" />
@@ -76,7 +76,7 @@ export default async function GalleryPage() {
       </section>
 
       {/* Filters + photo grid + lightbox */}
-      <GalleryView items={items} />
+      <GalleryView items={gallery.items} categories={gallery.categories} />
 
       {/* CTA */}
       <CtaSection />

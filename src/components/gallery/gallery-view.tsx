@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, Search, X } from "lucide-react";
 
-import { galleryCategories, type GalleryItem } from "@/config/gallery";
+import { type GalleryCategory, type GalleryItem } from "@/config/gallery";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const ALL = "all";
@@ -328,7 +328,13 @@ function Lightbox({
 // ─────────────────────────────────────────────────────────────────────────────
 // Gallery — category filter + search + media grid + shared lightbox
 // ─────────────────────────────────────────────────────────────────────────────
-export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
+export function GalleryView({
+  items: galleryItems,
+  categories,
+}: {
+  items: GalleryItem[];
+  categories: GalleryCategory[];
+}) {
   const [active, setActive] = useState<string>(ALL);
   const [query, setQuery] = useState("");
   const [lightbox, setLightbox] = useState<LightboxState>(null);
@@ -337,7 +343,7 @@ export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
   const tabs = useMemo(
     () => [
       { slug: ALL, label: "All", count: galleryItems.length },
-      ...galleryCategories
+      ...categories
         .map((c) => ({
           slug: c.slug,
           label: c.label,
@@ -345,7 +351,7 @@ export function GalleryView({ items: galleryItems }: { items: GalleryItem[] }) {
         }))
         .filter((t) => t.count > 0),
     ],
-    [galleryItems],
+    [galleryItems, categories],
   );
 
   const visible = useMemo(() => {

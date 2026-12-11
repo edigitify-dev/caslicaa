@@ -48,7 +48,11 @@ export async function PUT(req: NextRequest) {
 
   try {
     // The revision check makes concurrent edits fail safely instead of overwriting media.
-    const values = { items: record.items, updatedAt: new Date() };
+    const values = {
+      items: record.items,
+      categories: record.categories,
+      updatedAt: new Date(),
+    };
     const [saved] =
       record.revision === 0
         ? await db
@@ -82,7 +86,11 @@ export async function PUT(req: NextRequest) {
         { status: 409 },
       );
     revalidatePath("/gallery");
-    return NextResponse.json({ items: saved.items, revision: saved.revision });
+    return NextResponse.json({
+      items: saved.items,
+      categories: saved.categories,
+      revision: saved.revision,
+    });
   } catch (error) {
     console.error("[Gallery PUT]", error);
     return NextResponse.json(

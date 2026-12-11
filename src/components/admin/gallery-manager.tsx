@@ -13,8 +13,9 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
-import { galleryCategories } from "@/config/gallery";
+import type { GalleryCategory } from "@/config/gallery";
 import {
+  createGalleryCategorySlug,
   type GalleryRecord,
   type ManagedGalleryItem,
 } from "@/lib/gallery-shared";
@@ -33,6 +34,8 @@ export function GalleryManager() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [categoryName, setCategoryName] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
   const lock = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -71,8 +74,13 @@ export function GalleryManager() {
     });
   }
 
-  async function persist(items: ManagedGalleryItem[], message: string) {
-    if (!record || lock.current) return;
+  async function persist(
+    items: ManagedGalleryItem[],
+    message: string,
+    categories: GalleryCategory[] = record?.categories ?? [],
+    closeEditor = true,
+  ) {
+    if (!record || lock.current) return false;
     lock.current = true;
     setBusy(true);
     setError("");
@@ -81,21 +89,58 @@ export function GalleryManager() {
       const response = await fetch("/api/admin/gallery", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items, revision: record.revision }),
+        body: JSON.stringify({ items, categories, revision: record.revision }),
       });
       const data = await response.json();
       if (!response.ok)
         throw new Error(data.error || "Could not save the gallery.");
       setRecord(data);
-      setEditor(null);
+      if (closeEditor) setEditor(null);
       setNotice(message);
+      return true;
     } catch (error) {
       setError(
         error instanceof Error ? error.message : "Could not save the gallery.",
       );
+      return false;
     } finally {
       lock.current = false;
       setBusy(false);
+    }
+  }
+
+  async function createCategory(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!record || lock.current || uploading) return;
+    const label = categoryName.trim();
+    const slug =
+      createGalleryCategorySlug(label) || `category-${crypto.randomUUID()}`;
+    if (!label) {
+      setError("Enter a category name.");
+      return;
+    }
+    if (
+      slug === "all" ||
+      record.categories.some(
+        (category) =>
+          category.slug === slug ||
+          category.label.toLowerCase() === label.toLowerCase(),
+      )
+    ) {
+      setError("Choose a unique category name other than All.");
+      return;
+    }
+    if (
+      await persist(
+        record.items,
+        `Category "${label}" created. You can now add photos to it.`,
+        [...record.categories, { slug, label }],
+        false,
+      )
+    ) {
+      setCategoryName("");
+      setActiveCategory(slug);
+      setEditor((current) => (current ? { ...current, category: slug } : null));
     }
   }
 
@@ -129,6 +174,10 @@ export function GalleryManager() {
 
   const disabled = busy || uploading;
   const exists = editor && record?.items.some((item) => item.id === editor.id);
+  const visibleItems =
+    record?.items.filter(
+      (item) => activeCategory === "all" || item.category === activeCategory,
+    ) ?? [];
 
   return (
     <div className="w-full space-y-6">
@@ -138,8 +187,7 @@ export function GalleryManager() {
             Gallery
           </h1>
           <p className="mt-2 text-sm text-zinc-500">
-            Add photos and videos, edit their titles, and manage your public
-            gallery.
+            Create categories and organize your gallery photos and videos.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -162,7 +210,10 @@ export function GalleryManager() {
                 alt: "",
                 caption: "",
                 subtitle: "",
-                category: galleryCategories[0].slug,
+                category:
+                  activeCategory === "all"
+                    ? record!.categories[0].slug
+                    : activeCategory,
                 featured: false,
               })
             }
@@ -181,7 +232,10 @@ export function GalleryManager() {
                 alt: "",
                 caption: "",
                 subtitle: "",
-                category: galleryCategories[0].slug,
+                category:
+                  activeCategory === "all"
+                    ? record!.categories[0].slug
+                    : activeCategory,
                 featured: false,
               })
             }
@@ -206,6 +260,71 @@ export function GalleryManager() {
         >
           {notice}
         </p>
+      )}
+      {record && (
+        <section
+          aria-label="Gallery categories"
+          className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
+        >
+          <h2 className="text-xl font-semibold text-zinc-900">Categories</h2>
+          <p className="mt-2 text-sm text-zinc-500">
+            Select a category to view its media or add photos directly to it.
+          </p>
+          <form
+            onSubmit={createCategory}
+            aria-label="Create gallery category"
+            className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+          >
+            <label
+              className="block flex-1 text-sm font-medium text-zinc-700"
+              htmlFor="category-name"
+            >
+              Category name
+              <input
+                id="category-name"
+                required
+                maxLength={80}
+                disabled={disabled}
+                value={categoryName}
+                onChange={(event) => setCategoryName(event.target.value)}
+                placeholder="e.g. Events"
+                className={inputClass}
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={disabled || record.categories.length >= 100}
+              className={`${buttonClass} bg-primary hover:bg-primary-hover text-white`}
+            >
+              <Plus className="h-4 w-4" /> Create category
+            </button>
+          </form>
+          <div
+            aria-label="Filter gallery by category"
+            className="mt-5 flex flex-wrap gap-2"
+          >
+            {[{ slug: "all", label: "All" }, ...record.categories].map(
+              (category) => (
+                <button
+                  key={category.slug}
+                  type="button"
+                  aria-pressed={activeCategory === category.slug}
+                  disabled={disabled || !!editor}
+                  onClick={() => setActiveCategory(category.slug)}
+                  className={`${buttonClass} border ${activeCategory === category.slug ? "border-primary bg-primary/10 text-primary" : "border-zinc-200 text-zinc-700 hover:bg-zinc-50"}`}
+                >
+                  {category.label} (
+                  {category.slug === "all"
+                    ? record.items.length
+                    : record.items.filter(
+                        (item) => item.category === category.slug,
+                      ).length}
+                  )
+                </button>
+              ),
+            )}
+          </div>
+        </section>
       )}
       {editor && (
         <form
@@ -265,7 +384,7 @@ export function GalleryManager() {
                   }
                   className={inputClass}
                 >
-                  {galleryCategories.map((category) => (
+                  {record?.categories.map((category) => (
                     <option key={category.slug} value={category.slug}>
                       {category.label}
                     </option>
@@ -348,18 +467,24 @@ export function GalleryManager() {
         record && (
           <section aria-label="Gallery photos and videos">
             <h2 className="mb-4 font-semibold text-zinc-700">
-              All photos and videos ({record.items.length})
+              {activeCategory === "all"
+                ? "All photos and videos"
+                : record.categories.find(
+                    (category) => category.slug === activeCategory,
+                  )?.label}{" "}
+              ({visibleItems.length})
             </h2>
-            {record.items.length === 0 ? (
+            {visibleItems.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-zinc-300 bg-white py-16 text-center text-zinc-500">
                 <Images className="mx-auto mb-3 h-8 w-8" />
                 <p>
-                  No media yet. Add your first photo or video to get started.
+                  No media in this category yet. Add a photo or video to get
+                  started.
                 </p>
               </div>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {record.items.map((item) => (
+                {visibleItems.map((item) => (
                   <article
                     key={item.id}
                     className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm"
@@ -389,7 +514,7 @@ export function GalleryManager() {
                       <div>
                         <p className="text-xs text-zinc-500">
                           {
-                            galleryCategories.find(
+                            record.categories.find(
                               (category) => category.slug === item.category,
                             )?.label
                           }

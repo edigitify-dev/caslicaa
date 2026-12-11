@@ -40,7 +40,11 @@ export const getWebsitePageDefinitions = cache(async () => {
       if (page.id === "blog") return withCollectionFields(page, blogs, "/blog");
       if (page.id === "careers")
         return withCollectionFields(page, jobs, "/careers");
-      if (page.id === "gallery") return withCollectionFields(page, gallery);
+      if (page.id === "gallery")
+        return withCollectionFields(page, [
+          ...gallery.items,
+          ...gallery.categories,
+        ]);
       return page;
     },
   );

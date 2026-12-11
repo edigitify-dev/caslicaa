@@ -102,7 +102,7 @@ export default function ContactPage() {
                       </CmsText>
                     </p>
                   </div>
-                  <ContactForm recipientEmail={contactEmail} />
+                  <ContactForm />
                 </div>
 
                 <aside className="border-t border-zinc-200/80 bg-zinc-50/80 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-10 xl:p-12">

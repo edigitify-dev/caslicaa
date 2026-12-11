@@ -14,6 +14,7 @@ import { ContentImage as Image } from "@/components/ui/content-image";
 import { EnquiryModal } from "@/components/products/enquiry-modal";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CatalogueDownload } from "@/components/products/catalogue-download";
+import { FaqSection } from "@/components/sections/faq-section";
 import {
   MonitoringBanner,
   MonitoringFeatures,
@@ -44,6 +45,7 @@ export function ProductDetailView({
     { label: "Overview", id: "overview" },
     { label: "Specifications", id: "specifications" },
     ...(hasApplications ? [{ label: "Applications", id: "applications" }] : []),
+    { label: "FAQs", id: "frequently-asked-questions" },
     { label: "Related equipment", id: "related-equipment" },
   ];
   const gallery = product.gallery.length
@@ -55,6 +57,36 @@ export function ProductDetailView({
           caption: product.modelSeries,
         },
       ];
+  const applicationNames = product.applications
+    .map((application) => application.title)
+    .join(", ");
+  const keySpecifications = product.specifications
+    .slice(0, 4)
+    .map((specification) => `${specification.label}: ${specification.value}`)
+    .join("; ");
+  const faqItems = [
+    {
+      question: `What is the ${product.title} designed to do?`,
+      answer: product.description,
+    },
+    {
+      question: `Where is the ${product.title} used?`,
+      answer: applicationNames
+        ? `Typical applications include ${applicationNames}.`
+        : `${product.subtitle} Casilica can review your process and site conditions to assess whether this equipment is suitable.`,
+    },
+    {
+      question: `What technical details are available for the ${product.title}?`,
+      answer: keySpecifications
+        ? `Published product details include ${keySpecifications}. The final selection should be checked against your process requirements.`
+        : product.overview,
+    },
+    {
+      question: `What information should I share to get a recommendation?`,
+      answer:
+        "Share the process or room being served, required airflow, target temperature or humidity conditions, and relevant site constraints. The engineering team can use these details to review a suitable configuration.",
+    },
+  ];
 
   // Highlight the section tab that is currently in view
   useEffect(() => {
@@ -62,6 +94,7 @@ export function ProductDetailView({
       "overview",
       "specifications",
       ...(hasApplications ? ["applications"] : []),
+      "frequently-asked-questions",
       "related-equipment",
     ];
     const elements = ids
@@ -363,6 +396,11 @@ export function ProductDetailView({
           </div>
         </section>
       )}
+
+      <FaqSection
+        items={faqItems}
+        className="border-t border-zinc-200 bg-white"
+      />
 
       {/* ───────── Related equipment ───────── */}
       <section

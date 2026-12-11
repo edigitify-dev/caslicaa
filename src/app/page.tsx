@@ -50,17 +50,19 @@ export default async function Home() {
     <div className="home-page">
       <StaticPageSeo path="/" />
       <HeroSection />
-      <ApplicationsSection />
+      <ClientSection clients={clients} />
+      <ProductsSection products={toCatalogProducts(products)} />
+
       <AboutSection />
       <ApplicationsTabsSection />
       <LegacySection />
       {/* <WhyUsSection /> */}
       {/* <Marquee items={marqueeItems} /> */}
-      <ProductsSection products={toCatalogProducts(products)} />
+      <ApplicationsSection />
       {/* <FacilitySection /> */}
       <CaseStudiesSection caseStudies={featuredCaseStudies} />
       {/* <TestimonialsSection /> */}
-      <ClientSection clients={clients} />
+
       <CtaSection />
     </div>
   );
