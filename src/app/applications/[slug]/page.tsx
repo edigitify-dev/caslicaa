@@ -17,6 +17,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { createPageMetadata } from "@/lib/seo";
 import { detailPageSchema } from "@/lib/seo-schemas";
 import { JsonLd } from "@/components/seo/json-ld";
+import { getPublicProducts } from "@/lib/products";
 
 const container =
   "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20";
@@ -57,7 +58,18 @@ export default async function ApplicationDetailPage({
   if (!application) notFound();
 
   const effects = application.effectsOfUncontrolledHumidity ?? [];
-  const recommendedProducts = application.recommendedProducts ?? [];
+  const catalogProducts = await getPublicProducts();
+  const recommendedProducts = (application.recommendedProducts ?? []).map(
+    (product) => {
+      const productSlug = product.href.split("/").filter(Boolean).pop();
+      const catalogProduct = catalogProducts.find(
+        (item) => item.slug === productSlug,
+      );
+      return catalogProduct
+        ? { ...product, image: catalogProduct.mainImage }
+        : product;
+    },
+  );
   const relatedApps = applications
     .filter((item) => item.slug !== application.slug)
     .slice(0, 4);
@@ -360,6 +372,7 @@ export default async function ApplicationDetailPage({
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#eef0e9]">
                     <Image
+                      cmsKey={false}
                       src={product.image}
                       alt={product.title}
                       fill
