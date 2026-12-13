@@ -91,7 +91,7 @@ export function Footer() {
                     { label: "About Us", href: "/about" },
                     { label: "Blog", href: "/blog" },
                     { label: "Sustainability", href: "/sustainability" },
-                    { label: "Our Facility", href: "/about#facility" },
+                    { label: "Our Facility", href: "/innovation/casix" },
                     { label: "Gallery", href: "/gallery" },
                     { label: "Careers", href: "/careers" },
                     { label: "Contact", href: "/contact" },
