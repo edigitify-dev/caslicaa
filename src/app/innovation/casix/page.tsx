@@ -8,8 +8,6 @@ import { StaticPageSeo } from "@/components/seo/static-page-seo";
 import { createPageMetadata } from "@/lib/seo";
 import { seoPages } from "@/config/seo-pages";
 
-const loginUrl = "https://casilica.com/casix/public/login";
-
 export const metadata: Metadata = createPageMetadata(
   seoPages.find((page) => page.path === "/innovation/casix")!,
 );
@@ -44,17 +42,15 @@ export default function CasixPage() {
                   </CmsText>
                 </p>
                 <div aria-hidden="true" className="mt-7 h-px w-16 bg-[#17483b]/30" />
-                <a
-                  href={loginUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href="/contact"
                   className="group mt-9 inline-flex min-h-14 items-center gap-8 rounded-full bg-[#17483b] py-2 pr-2 pl-6 text-sm font-semibold text-white transition-colors hover:bg-[#10382e]"
                 >
                   <CmsText>Access the portal</CmsText>
                   <span className="flex size-10 items-center justify-center rounded-full bg-white/10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </span>
-                </a>
+                </Link>
               </Reveal>
 
               <Reveal delay={0.08} className="lg:col-span-6">
