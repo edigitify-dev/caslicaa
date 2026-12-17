@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { Download, FileText, Loader2, Upload, X } from "lucide-react";
 
 interface PdfUploaderProps {
+  label?: string;
+  description?: string;
   value: string;
   onChange: (url: string) => void;
   onUploadingChange?: (uploading: boolean) => void;
@@ -11,6 +13,8 @@ interface PdfUploaderProps {
 }
 
 export function PdfUploader({
+  label = "Job description PDF",
+  description = "Add a document for applicants",
   value,
   onChange,
   onUploadingChange,
@@ -49,7 +53,9 @@ export function PdfUploader({
       onChange(result.url);
     } catch (uploadError) {
       setError(
-        uploadError instanceof Error ? uploadError.message : "PDF upload failed",
+        uploadError instanceof Error
+          ? uploadError.message
+          : "PDF upload failed",
       );
     } finally {
       setUploading(false);
@@ -61,7 +67,7 @@ export function PdfUploader({
     <div className="space-y-3">
       <div>
         <p className="text-[11px] font-semibold tracking-[0.24em] text-zinc-500 uppercase">
-          Job description PDF
+          {label}
         </p>
         <p className="mt-1 text-sm text-zinc-500">
           Optional. PDF only, up to 10 MB.
@@ -70,7 +76,7 @@ export function PdfUploader({
 
       <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             {uploading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
@@ -82,11 +88,11 @@ export function PdfUploader({
               {uploading
                 ? "Uploading PDF…"
                 : value
-                  ? "Job description attached"
+                  ? `${label} attached`
                   : "No PDF attached"}
             </p>
             <p className="text-xs text-zinc-500">
-              {value ? "Ready to download on the job page" : "Add a document for applicants"}
+              {value ? "Document uploaded" : description}
             </p>
           </div>
         </div>
@@ -97,7 +103,7 @@ export function PdfUploader({
               href={value}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700 transition-colors hover:border-primary/30 hover:text-primary"
+              className="hover:border-primary/30 hover:text-primary inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700 transition-colors"
             >
               <Download className="h-4 w-4" />
               View PDF
@@ -107,7 +113,7 @@ export function PdfUploader({
             type="button"
             disabled={disabled || uploading}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-3 text-xs font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover inline-flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Upload className="h-4 w-4" />
             {value ? "Replace" : "Upload PDF"}
@@ -117,7 +123,7 @@ export function PdfUploader({
               type="button"
               disabled={disabled || uploading}
               onClick={() => onChange("")}
-              aria-label="Remove job description PDF"
+              aria-label={`Remove ${label.toLowerCase()}`}
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-red-200 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <X className="h-4 w-4" />
@@ -135,6 +141,7 @@ export function PdfUploader({
       <input
         ref={inputRef}
         type="file"
+        aria-label={`Choose ${label.toLowerCase()} file`}
         accept="application/pdf,.pdf"
         disabled={disabled || uploading}
         className="hidden"

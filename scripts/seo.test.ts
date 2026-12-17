@@ -71,9 +71,12 @@ test("canonical paths exclude fragments and query strings without allowing anoth
   assert.throws(() => absoluteUrl("/\\example.com/products"));
 });
 
-test("all 13 main pages have distinct titles, canonical URLs and complete social previews", () => {
-  assert.equal(seoPages.length, 13);
-  assert.equal(new Set(seoPages.map((page) => page.title)).size, 13);
+test("all main pages have distinct titles, canonical URLs and complete social previews", () => {
+  assert.ok(seoPages.some((page) => page.path === "/certifications"));
+  assert.equal(
+    new Set(seoPages.map((page) => page.title)).size,
+    seoPages.length,
+  );
   for (const page of seoPages) {
     const metadata = createPageMetadata(page);
     assert.equal(metadata.alternates?.canonical, absoluteUrl(page.path));

@@ -57,6 +57,26 @@ for builds. Do not move image files back into `public/`, because that would add
 them to Vercel deployment output again. Local caches and secrets are also
 excluded from uploads.
 
+## Certifications
+
+The public `/certifications` page displays certificates published through
+**Admin → Certifications** (`/admin/certifications`). Administrators can add,
+edit, reorder, unpublish and remove certificates, upload an image and/or PDF,
+and set issuer, certificate number, description and validity dates. Images open
+in an enlarged preview; attached PDFs are available to download. Drafts stay
+out of the public collection. Removing an entry retains its uploaded R2 files
+so shared documents are not deleted.
+
+Run `npm run certifications:migrate` once against each database before using
+the manager. This creates only the certificate table and preserves existing
+content. The feature uses the existing database, admin session and R2 settings;
+no additional credentials are required. The collection starts empty until real
+certificates are uploaded. Run `npm run certifications:test` for validation,
+admin access, persistence and concurrent-edit checks.
+With the site running locally, `npm run certifications:browser` checks the
+desktop and mobile flows using mocked writes and uploads. Set
+`CERTIFICATIONS_CHECK_ORIGIN` for a local port other than 3106.
+
 ## Gallery management
 
 Run `npm run gallery:migrate` once for each database before using **Admin → Gallery** (`/admin/gallery`). This creates gallery storage without changing existing content. Configure `DATABASE_URL` and the R2 variables from `.env.example` for saving gallery entries and uploading media.

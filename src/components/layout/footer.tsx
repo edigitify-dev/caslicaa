@@ -43,7 +43,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Casilica on LinkedIn (opens in a new tab)"
-                className="group flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-zinc-200 transition-colors hover:border-primary-light/40 hover:bg-primary-light/10 hover:text-white sm:self-start xl:mt-8"
+                className="group hover:border-primary-light/40 hover:bg-primary-light/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-zinc-200 transition-colors hover:text-white sm:self-start xl:mt-8"
               >
                 <svg
                   aria-hidden="true"
@@ -91,6 +91,7 @@ export function Footer() {
                     { label: "About Us", href: "/about" },
                     { label: "Blog", href: "/blog" },
                     { label: "Sustainability", href: "/sustainability" },
+                    { label: "Certifications", href: "/certifications" },
                     { label: "Our Facility", href: "/innovation/casix" },
                     { label: "Gallery", href: "/gallery" },
                     { label: "Careers", href: "/careers" },

@@ -17,6 +17,7 @@ export function StaticPageSeo({ path }: { path: string }) {
               "/blog",
               "/case-studies",
               "/gallery",
+              "/certifications",
               "/careers",
             ].includes(path)
           ? "CollectionPage"

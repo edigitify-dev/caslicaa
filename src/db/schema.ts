@@ -12,6 +12,7 @@ import type { GalleryCategory } from "@/config/gallery";
 import type { ManagedGalleryItem } from "@/lib/gallery-shared";
 import type { ManagedProduct } from "@/lib/products-shared";
 import type { ManagedClientLogo } from "@/lib/clients-shared";
+import type { Certificate } from "@/lib/certifications-shared";
 import type { EnquirySource, EnquiryStatus } from "@/lib/enquiries-shared";
 
 export const enquiries = pgTable("enquiries", {
@@ -156,6 +157,13 @@ export const galleryCollections = pgTable("gallery_collections", {
     .$type<GalleryCategory[]>()
     .notNull()
     .default([]),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const certificationCollections = pgTable("certification_collections", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  items: json("items").$type<Certificate[]>().notNull(),
   revision: integer("revision").notNull().default(0),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

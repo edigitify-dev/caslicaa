@@ -2,7 +2,7 @@
 export const legacyRedirects = [
   { source: "/index.html", destination: "/" },
   { source: "/about.html", destination: "/about" },
-  { source: "/certification.html", destination: "/about" },
+  { source: "/certification.html", destination: "/certifications" },
   { source: "/gallery.html", destination: "/gallery" },
   { source: "/research.html", destination: "/innovation" },
   { source: "/system_integrators.html", destination: "/contact" },

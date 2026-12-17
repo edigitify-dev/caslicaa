@@ -32,8 +32,7 @@ export const seoPages = [
   {
     path: "/innovation/casix",
     title: "Softwares | Casilica",
-    description:
-      "Access Casilica's software portal and sign in to continue.",
+    description: "Access Casilica's software portal and sign in to continue.",
   },
   {
     path: "/sustainability",
@@ -82,6 +81,12 @@ export const seoPages = [
     title: "Our Clients | Casilica",
     description:
       "Explore the organizations and businesses represented in Casilica's client portfolio.",
+  },
+  {
+    path: "/certifications",
+    title: "Certifications & Credentials | Casilica",
+    description:
+      "Explore Casilica's published certificates and credentials, including issuing organizations, certificate documents and validity dates.",
   },
   {
     path: "/tools",
