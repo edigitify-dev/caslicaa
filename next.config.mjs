@@ -1,9 +1,13 @@
-import type { NextConfig } from "next";
-import imageAliases from "./src/config/image-aliases.json";
-import r2Assets from "./src/config/r2-assets.json";
-import { legacyRedirects } from "./src/config/legacy-redirects";
+import { createRequire } from "node:module";
 
-const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
+// Load configuration without SWC: older Linux hosts need its WASM fallback.
+const require = createRequire(import.meta.url);
+const imageAliases = require("./src/config/image-aliases.json");
+const r2Assets = require("./src/config/r2-assets.json");
+const legacyRedirects = require("./src/config/legacy-redirects.json");
+
+/** @type {NonNullable<import("next").NextConfig["images"]>["remotePatterns"]} */
+const remotePatterns = [
   {
     protocol: "https",
     hostname: "images.unsplash.com",
@@ -33,7 +37,8 @@ for (const origin of new Set(
   }
 }
 
-const assetPaths: Record<string, string> = { ...r2Assets.assets };
+/** @type {Record<string, string>} */
+const assetPaths = { ...r2Assets.assets };
 for (const [pathname, url] of Object.entries(r2Assets.assets)) {
   if (pathname.endsWith(".webp")) {
     assetPaths[pathname.replace(/\.webp$/, ".png")] ??= url;
@@ -43,13 +48,14 @@ for (const [original, canonical] of Object.entries(imageAliases)) {
   assetPaths[original] = assetPaths[canonical] ?? canonical;
 }
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   async redirects() {
     return [
       ...legacyRedirects.map((redirect) => ({ ...redirect, permanent: true })),
       {
         source: "/:path*",
-        has: [{ type: "host" as const, value: "www.casilica.com" }],
+        has: [{ type: "host", value: "www.casilica.com" }],
         destination: "https://casilica.com/:path*",
         permanent: true,
       },
@@ -67,7 +73,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:path*",
-        has: [{ type: "query" as const, key: "cms-preview" }],
+        has: [{ type: "query", key: "cms-preview" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

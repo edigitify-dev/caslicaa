@@ -8,9 +8,11 @@ The editor also loads current database product and collection fields. New produc
 
 Open **Admin → Gallery** to create categories and add photos or videos to them. Select a category before adding media to assign it automatically, or change the category in the media editor. Categories containing media appear as filters on the public gallery. Empty categories remain available in the CMS.
 
-Open **Admin → Enquiries** for submissions from the contact page, the floating **Enquire now** button, and product enquiry forms. Entries include contact details, requirements, source page, and a New/Contacted/Closed status. Search or filter by source and status to manage follow-up. Submissions are stored only in the admin inbox; they do not send email or WhatsApp messages.
+Open **Admin → Enquiries** for submissions from the contact page, the floating **Enquire now** button, and product enquiry forms. Entries include contact details, requirements, source page, and a New/Contacted/Closed status. Search or filter by source and status to manage follow-up. Submissions are saved in the admin inbox before emailing their details to Sales at `sales@casilica.com`. If email delivery fails, the saved enquiry remains available in the inbox.
 
 Open **Admin → Career Applications** for new applications submitted through the careers form. Applicant details and CVs are saved together before the existing HR email notification is attempted. CV downloads require an admin session. Both inboxes offer a confirmed delete action; deleting a career application also deletes its stored CV. Existing HR email copies are managed separately in the HR mailbox.
+
+Both notifications use the server's `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (a verified Brevo sender), and optional `BREVO_SENDER_NAME`. Recipients default to `sales@casilica.com` for enquiries and `hr@casilica.com` for careers; override them with `ENQUIRY_SALES_EMAIL` and `CAREERS_HR_EMAIL`. Replies go directly to the person who submitted the form. Configure these variables on the production host as well as locally, then restart the server.
 
 Run `npm run careers:migrate` once per database to add application and private CV storage. `npm run careers:test` covers persistence, HR notification behavior, retries, validation, authenticated downloads and deletion. `npm run applications:browser` checks the career form and deletion in both inboxes on desktop and mobile using mocked submissions. Set `APPLICATIONS_CHECK_ORIGIN` for a local port other than 3000.
 

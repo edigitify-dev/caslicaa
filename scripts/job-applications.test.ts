@@ -17,15 +17,19 @@ const id = "d3db9023-92ce-45e8-a0f0-7fb2c9769193";
 const resumeBytes = Buffer.from("%PDF-1.4\nTest resume\n%%EOF");
 const originalApiKey = process.env.BREVO_API_KEY;
 const originalSender = process.env.BREVO_SENDER_EMAIL;
+const originalRecipient = process.env.CAREERS_HR_EMAIL;
 beforeEach(() => {
   process.env.BREVO_API_KEY = "test-only-key";
   process.env.BREVO_SENDER_EMAIL = "sender@example.com";
+  delete process.env.CAREERS_HR_EMAIL;
 });
 afterEach(() => {
   if (originalApiKey === undefined) delete process.env.BREVO_API_KEY;
   else process.env.BREVO_API_KEY = originalApiKey;
   if (originalSender === undefined) delete process.env.BREVO_SENDER_EMAIL;
   else process.env.BREVO_SENDER_EMAIL = originalSender;
+  if (originalRecipient === undefined) delete process.env.CAREERS_HR_EMAIL;
+  else process.env.CAREERS_HR_EMAIL = originalRecipient;
 });
 
 function application(overrides: Record<string, string | File> = {}) {
@@ -157,6 +161,15 @@ test("HR email failure does not lose an application already saved in the CMS", a
     assert.ok(database.at(-1)?.params?.includes("failed"));
     t.mock.restoreAll();
   }
+});
+
+test("the configured HR recipient receives applications", async (t) => {
+  process.env.CAREERS_HR_EMAIL = "recruitment@example.com";
+  const { emails } = transport(t);
+  assert.equal((await POST(application())).status, 200);
+  assert.deepEqual(emails[0].to, [
+    { email: "recruitment@example.com", name: "Casilica HR" },
+  ]);
 });
 
 test("missing email configuration still saves the application for HR in the CMS", async (t) => {

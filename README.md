@@ -30,6 +30,22 @@ The production server starts on [http://localhost:3000](http://localhost:3000). 
 
 ## Deployment storage
 
+For Hostinger's managed Node.js web app hosting, select the **Next.js** preset,
+**Node.js 22.x**, and **Bun**, with the project root as the root directory.
+Use `bun run build` as the build command and retain the preset's `.next` output.
+The build script uses Webpack so hosts with older glibc versions can fall back
+to Next.js's WebAssembly compiler. `next.config.mjs` and its JSON data load
+directly in Node.js, without requiring native SWC to compile configuration.
+
+You can deploy from GitHub or upload a source ZIP through **Web App → Upload
+your files**. Exclude `.env.local`, `node_modules`, and `.next` from uploads.
+Set production values from `.env.example` in Hostinger's environment settings;
+keep existing database, R2, and catalogue encryption settings when migrating.
+Vercel-specific environment variables are not required on Hostinger.
+Test on a temporary domain with `SITE_NOINDEX=true` before connecting the live
+domain, then set the production `NEXT_PUBLIC_SITE_URL` and `SITE_NOINDEX=false`
+and redeploy. Preserve HostGator's email DNS records when changing website DNS.
+
 Site image sources live in `assets/images/`, outside the deployed `public/`
 directory. Their public copies are stored in Cloudflare R2 with immutable,
 content-hashed filenames. `src/config/r2-assets.json` records the verified public
@@ -238,14 +254,14 @@ src/
 
 ## Scripts
 
-| Command             | Description                       |
-| ------------------- | --------------------------------- |
-| `bun run dev`          | Start the frontend and backend dev server |
-| `bun run build`        | Build for production                     |
+| Command                | Description                                    |
+| ---------------------- | ---------------------------------------------- |
+| `bun run dev`          | Start the frontend and backend dev server      |
+| `bun run build`        | Build for production                           |
 | `bun run start`        | Run the frontend and backend production server |
-| `bun run lint`         | Run ESLint                               |
-| `bun run format`       | Format the codebase with Prettier        |
-| `bun run format:check` | Check formatting without writing        |
+| `bun run lint`         | Run ESLint                                     |
+| `bun run format`       | Format the codebase with Prettier              |
+| `bun run format:check` | Check formatting without writing               |
 
 ## Learn More
 

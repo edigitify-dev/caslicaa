@@ -14,6 +14,7 @@
 /coverage     
 /test-results/
 /playwright-report/
+/output/certifications-check/
  
 # next.js
 /.next/
@@ -21,6 +22,7 @@
 
 # production
 /build
+/output/hostinger/
 
 # Full-resolution authoring images are backed up in R2, not versioned or deployed.
 /assets/images/

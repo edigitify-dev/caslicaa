@@ -1,4 +1,5 @@
 import { CatalogueError } from "./catalogue-validation";
+import { enquirySourceLabels, type EnquiryInput } from "./enquiries-shared";
 
 type BrevoConfig = { apiKey: string; senderEmail: string; senderName: string };
 export function getBrevoConfig(
@@ -66,6 +67,52 @@ async function sendTransactionalEmail(
   }
 }
 
+function notificationRecipient(setting: string, fallback: string) {
+  const email = process.env[setting]?.trim() || fallback;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    throw new Error("Notification recipient is not configured correctly.");
+  return email;
+}
+
+export async function sendEnquiryEmail(
+  input: EnquiryInput,
+  options: { config?: BrevoConfig; fetch?: typeof fetch } = {},
+) {
+  await sendTransactionalEmail(
+    {
+      to: [
+        {
+          email: notificationRecipient(
+            "ENQUIRY_SALES_EMAIL",
+            "sales@casilica.com",
+          ),
+          name: "Casilica Sales",
+        },
+      ],
+      replyTo: { email: input.email, name: input.name },
+      subject: "New website enquiry",
+      textContent: [
+        "A visitor submitted an enquiry on the Casilica website.",
+        "",
+        `Name: ${input.name}`,
+        `Email: ${input.email}`,
+        `Company: ${input.company || "Not provided"}`,
+        `Phone: ${input.phone || "Not provided"}`,
+        `Topic: ${input.topic}`,
+        `Product: ${input.product || "Not provided"}`,
+        `Source: ${enquirySourceLabels[input.source]}`,
+        `Page: ${input.pagePath}`,
+        `Reference: ${input.id}`,
+        "",
+        "Message:",
+        input.message,
+      ].join("\n"),
+    },
+    `enquiry-${input.id}`,
+    options,
+  );
+}
+
 export async function sendJobApplicationEmail(
   input: {
     email: string;
@@ -82,7 +129,12 @@ export async function sendJobApplicationEmail(
 ) {
   await sendTransactionalEmail(
     {
-      to: [{ email: "hr@casilica.com", name: "Casilica HR" }],
+      to: [
+        {
+          email: notificationRecipient("CAREERS_HR_EMAIL", "hr@casilica.com"),
+          name: "Casilica HR",
+        },
+      ],
       replyTo: { email: input.email, name: input.name },
       subject: `Job application: ${input.jobTitle} — ${input.name}`,
       textContent: [

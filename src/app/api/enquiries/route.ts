@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { enquiries, enquiryRateLimits } from "@/db/schema";
 import { parseEnquiry } from "@/lib/enquiries-shared";
+import { sendEnquiryEmail } from "@/lib/brevo";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store" };
@@ -84,11 +85,19 @@ export async function POST(request: Request) {
         { error: "Too many enquiries. Please try again in 15 minutes." },
         { status: 429, headers: { ...headers, "Retry-After": "900" } },
       );
-    await db
+    const [inserted] = await db
       .insert(enquiries)
       .values(input)
-      .onConflictDoNothing({ target: enquiries.id });
-    // Contact details stay in the admin inbox. No email or messaging delivery.
+      .onConflictDoNothing({ target: enquiries.id })
+      .returning({ id: enquiries.id });
+    if (!inserted) return NextResponse.json({ ok: true }, { headers });
+    try {
+      await sendEnquiryEmail(input);
+    } catch {
+      console.error(
+        "[Enquiry sales notification] Delivery failed; enquiry is saved in the admin inbox.",
+      );
+    }
     return NextResponse.json({ ok: true }, { status: 201, headers });
   } catch (error) {
     console.error(

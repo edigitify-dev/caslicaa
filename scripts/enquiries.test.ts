@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import test, { before } from "node:test";
+import test, { before, beforeEach, afterEach } from "node:test";
 import { parseEnquiry } from "../src/lib/enquiries-shared";
+import { sendEnquiryEmail } from "../src/lib/brevo";
 
 // Use a fake connection and mock its HTTP transport: no database or delivery calls.
 let POST: typeof import("../src/app/api/enquiries/route").POST;
@@ -8,6 +9,19 @@ before(async () => {
   process.env.DATABASE_URL =
     "postgresql://test:test@enquiries.example.com/test";
   POST = (await import("../src/app/api/enquiries/route")).POST;
+});
+const settings = ["BREVO_API_KEY", "BREVO_SENDER_EMAIL", "ENQUIRY_SALES_EMAIL"];
+const originalSettings = settings.map((key) => process.env[key]);
+beforeEach(() => {
+  process.env.BREVO_API_KEY = "test-only-key";
+  process.env.BREVO_SENDER_EMAIL = "sender@example.com";
+  delete process.env.ENQUIRY_SALES_EMAIL;
+});
+afterEach(() => {
+  settings.forEach((key, i) => {
+    if (originalSettings[i] === undefined) delete process.env[key];
+    else process.env[key] = originalSettings[i];
+  });
 });
 const details = {
   id: "d3db9023-92ce-45e8-a0f0-7fb2c9769193",
@@ -105,37 +119,148 @@ test("public endpoint validates requests before any storage or delivery call", a
   assert.equal(transport.mock.callCount(), 0);
 });
 
-test("successful enquiries are stored with their source and only acknowledge persistence", async (t) => {
+test("enquiries are saved before emailing all submitted details to Sales", async (t) => {
   const queries: { query: string; params: unknown[] }[] = [];
+  const emails: Record<string, unknown>[] = [];
   t.mock.method(
     globalThis,
     "fetch",
     async (url: Parameters<typeof fetch>[0], init?: RequestInit) => {
-      assert.match(String(url), /\/sql$/);
       const body = JSON.parse(String(init?.body));
+      if (String(url) === "https://api.brevo.com/v3/smtp/email") {
+        assert.equal(queries.length % 3, 0, "Save the enquiry before sending");
+        emails.push(body);
+        return Response.json({ messageId: "test-accepted" });
+      }
+      assert.match(String(url), /\/sql$/);
       queries.push(body);
       if (body.query.startsWith("select")) return databaseResult();
       if (body.query.includes('"enquiry_rate_limits"'))
         return databaseResult([["quota"]], "key");
       assert.match(body.query, /^insert into "enquiries"/);
-      return databaseResult();
+      return databaseResult([[details.id]]);
     },
   );
-  const response = await POST(request());
-  assert.equal(response.status, 201);
-  assert.deepEqual(await response.json(), { ok: true });
-  assert.equal(response.headers.get("cache-control"), "private, no-store");
-  assert.equal(queries.length, 3);
+  for (const source of ["contact", "floating", "product"] as const) {
+    const response = await POST(request({ ...details, source }));
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+  }
+  assert.equal(queries.length, 9);
+  assert.equal(emails.length, 3);
+  for (const payload of emails) {
+    assert.deepEqual(payload.to, [
+      { email: "sales@casilica.com", name: "Casilica Sales" },
+    ]);
+    assert.deepEqual(payload.replyTo, {
+      email: "asha@example.com",
+      name: "Asha Rao",
+    });
+    assert.deepEqual(payload.headers, {
+      IdempotencyKey: `enquiry-${details.id}`,
+    });
+    for (const value of [
+      "Asha Rao",
+      "asha@example.com",
+      "Example Ltd",
+      details.phone,
+      details.topic,
+      details.product,
+      "Need a dry room.",
+      details.pagePath,
+      details.id,
+    ])
+      assert.ok(String(payload.textContent).includes(value));
+  }
+  assert.match(String(emails[0].textContent), /Source: Contact page/);
   const saved = queries[2];
   for (const value of [
     "Asha Rao",
     "asha@example.com",
     "Need a dry room.",
-    "floating",
+    "contact",
     details.pagePath,
   ])
     assert.ok(saved.params.includes(value));
   assert.match(saved.query, /on conflict \("id"\) do nothing/);
+});
+
+test("email failures preserve the saved enquiry and do not expose private errors", async (t) => {
+  for (const failure of [
+    "rejected",
+    "unconfirmed",
+    "network",
+    "missing-config",
+  ]) {
+    if (failure === "missing-config") delete process.env.BREVO_API_KEY;
+    const log = t.mock.method(console, "error", () => {});
+    let saved = false;
+    t.mock.method(
+      globalThis,
+      "fetch",
+      async (url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body));
+        if (String(url).endsWith("/sql")) {
+          if (body.query.startsWith("select")) return databaseResult();
+          if (body.query.includes('"enquiry_rate_limits"'))
+            return databaseResult([["quota"]], "key");
+          saved = true;
+          return databaseResult([[details.id]]);
+        }
+        assert.ok(saved);
+        if (failure === "network") throw new Error("PRIVATE_PROVIDER_DETAILS");
+        if (failure === "rejected")
+          return new Response("PRIVATE_PROVIDER_DETAILS", { status: 503 });
+        return Response.json({});
+      },
+    );
+    const response = await POST(request());
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.ok(saved);
+    assert.equal(log.mock.callCount(), 1);
+    assert.doesNotMatch(
+      JSON.stringify(log.mock.calls),
+      /PRIVATE_PROVIDER_DETAILS|asha@example/,
+    );
+    t.mock.restoreAll();
+  }
+});
+
+test("a concurrent duplicate insert does not send another Sales notification", async (t) => {
+  const transport = t.mock.method(
+    globalThis,
+    "fetch",
+    async (url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      assert.match(String(url), /\/sql$/);
+      const body = JSON.parse(String(init?.body));
+      if (body.query.includes('"enquiry_rate_limits"'))
+        return databaseResult([["quota"]], "key");
+      return databaseResult();
+    },
+  );
+  assert.equal((await POST(request())).status, 200);
+  assert.equal(transport.mock.callCount(), 3);
+});
+
+test("Sales recipient overrides are used and invalid recipients never reach the provider", async (t) => {
+  const transport = t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const payload = JSON.parse(String(init?.body));
+      assert.deepEqual(payload.to, [
+        { email: "sales-team@example.com", name: "Casilica Sales" },
+      ]);
+      return Response.json({ messageId: "test-accepted" });
+    },
+  );
+  process.env.ENQUIRY_SALES_EMAIL = " sales-team@example.com ";
+  await sendEnquiryEmail(parseEnquiry(details));
+  process.env.ENQUIRY_SALES_EMAIL = "invalid";
+  await assert.rejects(sendEnquiryEmail(parseEnquiry(details)), /recipient/);
+  assert.equal(transport.mock.callCount(), 1);
 });
 
 test("retrying an acknowledged enquiry cannot duplicate it", async (t) => {

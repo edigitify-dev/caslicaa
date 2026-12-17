@@ -4,7 +4,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 // Run explicitly after adding PNG assets. Existing CMS URLs keep working via
-// the .png -> .webp fallback rewrite in next.config.ts.
+// the .png -> .webp fallback rewrite in next.config.mjs.
 const authoringDir = fileURLToPath(
   new URL("../assets/images/", import.meta.url),
 );
